@@ -21,6 +21,12 @@ class Entry:
     game: Game
     root: Path
     backup: Backup | None = None
+    alias: str = ""
+    starred: bool = False
+
+    @property
+    def title(self):
+        return self.alias or self.game.title
 
     @property
     def cover(self):
@@ -51,7 +57,7 @@ class Entries(QAbstractListModel):
             return None
         entry = self.items[index.row()]
         if role in (Qt.DisplayRole, Qt.AccessibleTextRole):
-            return entry.game.title + " · " + entry.game.system
+            return ("★ " if entry.starred else "") + entry.title + " · " + entry.game.system
         if role == Qt.ToolTipRole:
             return entry.game.rom
         return None
@@ -103,7 +109,10 @@ class Tiles(QStyledItemDelegate):
             box.moveCenter(art.center())
             painter.drawPixmap(box, self.consoles[slot])
         x, y, w = rect.x() + 13, art.bottom() + 7, rect.width() - 26
-        self.line(painter, QRect(x, y, w, 25), game.title, "#f3f4fc", 15, True)
+        if item.starred:
+            self.line(painter, QRect(x, y, 22, 25), "★", "#ffca85", 17, True)
+        offset = 22 if item.starred else 0
+        self.line(painter, QRect(x+offset, y, w-offset, 25), item.title, "#f3f4fc", 15, True)
         self.line(painter, QRect(x, y + 29, w - 78, 21), game.system, "#c3adff", 12, True)
         if game.saves:
             self.disk.paint(painter, QRect(x + w - 94, y + 32, 15, 15))

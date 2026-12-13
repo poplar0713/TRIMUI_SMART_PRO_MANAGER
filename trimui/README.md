@@ -52,7 +52,7 @@ Windows 배포판은 시작할 때 [최신 정식 릴리스](https://docs.github
 두 가이드는 [guide.py](guide.py)의 `BOOKS`에서 선택합니다. 각 가이드의 `TOPICS[주제 ID][언어 코드]`는 제목, 소개, 단계별 소제목과 본문 쌍, 참고 문구로 구성됩니다. 주제를 추가할 때는 해당 가이드의 `GROUPS`에 고유한 ID를 한 번만 등록하고 다섯 언어로 같은 단계를 작성하세요.
 
 - **게임기** 탭은 [목차](manual/__init__.py), [기본 조작](manual/basics.py), [게임과 카드](manual/games.py), [연결과 문제 해결](manual/extras.py)로 구성됩니다. 19개 주제 중 `keys`에서 [버튼 그림](controls.py)을 표시합니다.
-- **PC 앱** 탭에는 [목차와 앱 소개](manual/manager.py), [연결과 탐색](manual/manager_basics.py), [게임 관리](manual/manager_files.py), [저장 데이터와 문제 해결](manual/manager_extras.py)의 13개 주제가 있습니다. `DESTINATIONS`에 주제별 바로가기 대상을 지정합니다. 바로가기는 해당 화면을 열며 파일 전송이나 업데이트 설치를 시작하지 않습니다.
+- **PC 앱** 탭에는 [목차와 앱 소개](manual/manager.py), [연결과 탐색](manual/manager_basics.py), [게임 관리](manual/manager_files.py), [저장 데이터와 문제 해결](manual/manager_extras.py), [관리 도구](manual/manager_tools.py), [펌웨어와 Wi-Fi](manual/manager_wireless.py)의 20개 주제가 있습니다. `DESTINATIONS`에 주제별 바로가기 대상을 지정합니다. 바로가기는 해당 화면을 열며 파일 전송이나 업데이트 설치를 시작하지 않습니다.
 - [window.py](window.py)의 `context_help()`가 **F1**을 누른 화면에 맞는 앱 주제를 선택합니다. 게임 목록에서는 연결 여부, PC 백업에서는 백업 유무에 따라 안내가 달라집니다.
 - **Ctrl+F**는 현재 가이드의 제목과 본문을 검색합니다. `Bookmark`는 앱이 열려 있는 동안 각 탭의 주제, 검색어, 목차와 본문의 스크롤 위치를 기억합니다. 언어를 바꾸면 두 탭의 검색어와 스크롤 위치를 초기화하고 주제 ID와 그림에서 선택한 버튼은 유지합니다.
 - 펌웨어별 기능은 [TRIMUI의 TG5040 변경 기록](https://github.com/trimui/firmware_smartpro)과 [SD 기본팩](https://github.com/trimui/assets_smartpro)을 확인하세요. 기기에서 제공하는 `Apps/user_guide`의 표시 설정과 Netplay 안내도 참고할 수 있습니다. [CrossMix 단축키](https://github.com/cizia64/CrossMix-OS/wiki/Shortcuts)는 해당 버전을 명시합니다.
@@ -125,6 +125,18 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 - `partial` 오류는 원상 복구나 임시 폴더 정리가 끝나지 않았다는 뜻입니다. PC 백업 목록과 카드의 현재 파일을 대조합니다. `.incoming-*`는 완료된 백업으로 취급하지 않습니다.
 - 검증된 백업이 있으면 앱에서 복원합니다. 백업이 없으면 보존해 둔 `old/`의 상대 경로를 기준으로 누락된 파일만 복사합니다. 같은 경로에 내용이 다른 파일이 있으면 두 버전을 모두 보관하고 진행 상황을 확인합니다.
 
+## 관리 도구와 PC 데이터
+
+[toolbox.py](toolbox.py)는 여섯 개 도구와 대시보드의 기간별 집계를 제공합니다. 도구 창을 열면 드라이브 자동 탐색과 앱 교체를 일시 중지합니다. 작업 스레드는 전송 시 카드 식별자를 다시 검사합니다.
+
+- [personal.py](personal.py)와 [organizer.py](organizer.py)는 순정 `Roms/favourite2.json`의 줄별 JSON과 목록을 읽습니다. 게임기 즐겨찾기는 읽기 전용입니다. 별표, 표시 이름, 메모, 별점, 클리어 상태와 컬렉션은 PC의 `activity/library-<카드 식별자 해시>.sqlite3`에만 기록합니다. 게임 키는 카드 내 상대 경로의 해시입니다. 같은 카드의 같은 경로로 복원하면 다시 연결됩니다. 새 카드로 이전하면 PC 기록은 별개의 카드로 구분됩니다.
+- 기간별 통계는 최초 집계를 기준으로 누적 시간과 최소 실행 횟수가 이전 최댓값보다 증가한 양을 기록합니다. 수치를 처음 읽은 날은 기준점으로만 사용하고, 이후 7·30·90·365일 동안 PC에서 변화가 감지된 날짜로 집계합니다.
+- [snapshots.py](snapshots.py)는 설정을 켠 카드의 연결 시점과 수동 백업 시점에 연결된 세이브를 해시합니다. 백업 폴더의 `Save History/<카드 식별자 해시>/` 아래 `objects/`에 SHA-256별로 한 사본을 보존합니다. `history.db`는 세이브 경로, ROM과 사본의 해시, 확인 시각을 보관합니다. 둘을 함께 보존하세요. 복원은 게임과 슬롯이 일치하는 경우에만 가능하며 교체 전에 현재 게임을 백업합니다. 공유 파일은 PC에 내보내기만 할 수 있습니다. 이력은 자동으로 삭제되지 않습니다.
+- [art_catalog.py](art_catalog.py)와 [artwork.py](artwork.py)는 같은 기종 안에서 연결되지 않은 이미지를 찾습니다. 사용자가 요청하면 [Libretro 이미지 저장소](https://github.com/libretro-thumbnails/libretro-thumbnails)의 Git 트리를 조회해 로컬에서 이름을 비교합니다. 미리보기와 저장에는 선택한 이미지의 공개 경로가 사용됩니다. Git 객체 해시와 디코딩을 검사하고 540×400 안에 맞춘 PNG를 기존 파일과 충돌하지 않는 위치에 추가합니다. GitHub 요청 한도에 걸리면 카드와 PC 이미지를 이용할 수 있습니다.
+- [storage_ops.py](storage_ops.py)의 배치 정리는 모든 백업을 다시 읽어 검증한 뒤 한 번에 제거합니다. 공유 파일은 카드에 남기고 확보 예상 용량에서도 제외합니다. [게임 추가](dialogs.py)에서 용량이 부족한 경우 복사 입력과 기존 트랙도 보호하고 창을 닫으면 다시 검사합니다. 진단 시에는 파일 크기별로 묶은 후보의 모든 트랙을 SHA-256으로 비교합니다. SD 카드 이전은 숨김 파일과 빈 폴더를 포함한 파일 단위 복사입니다. 드라이브 루트의 Windows 관리 폴더는 제외하며 파티션이나 부트 영역을 복제하지 않습니다.
+- [device.py](device.py)는 사용자가 확인한 TG5040의 펌웨어 버전과 [공식 릴리스](https://github.com/trimui/firmware_smartpro/releases)를 비교합니다. 펌웨어 쓰기와 Windows 앱 업데이트는 별개입니다.
+- [wifi.py](wifi.py)와 [wifi_link.py](wifi_link.py)는 사용자가 지정한 사설 IPv4 주소에만 연결합니다. 호스트 키를 확인한 세션에서 비밀번호 인증 후 `/mnt/SDCARD` 아래 지원 경로에 접근합니다. USB 저장 모드를 먼저 종료하세요. 단일 파일을 전송하고 다시 읽어 검증합니다. 세이브 동기화는 선택한 폴더 한 단계에서 누락 파일만 양방향 복사합니다. 충돌하거나 변경된 파일을 덮어쓰지 않습니다. 자동 탐색이나 비밀번호 저장은 하지 않습니다. 실제 기기에서 SFTP 하위 시스템을 제공해야 하며 테스트는 임시 서버에서 진행합니다.
+
 ## 테스트와 유지보수
 
 ```powershell
@@ -149,8 +161,8 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 .\build.ps1
 ```
 
-[빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 게임기 19개 주제와 PC 앱 13개 주제, 버튼 그림과 바로가기가 다섯 언어에서 열리는지 검사합니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
+[빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 게임기 19개 주제와 PC 앱 20개 주제, 버튼 그림과 바로가기가 다섯 언어에서 열리는지 검사합니다. 관리 도구와 Paramiko도 번들 안에서 불러옵니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
 
-배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.6.0`이면 릴리스 태그는 `v1.6.0`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
+기능별로 태그를 만들지 않고 변경 사항과 회귀 테스트를 모아 한 번에 배포합니다. 배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.7.0`이면 릴리스 태그는 `v1.7.0`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
 
 배포에 포함되는 라이브러리의 버전을 변경할 때는 [외부 라이브러리 고지](../docs/licenses/README.md)와 번들에 포함되는 라이선스 파일도 함께 확인하세요.

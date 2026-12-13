@@ -186,12 +186,12 @@ class Updater(QObject):
         self.change("available")
         # No popup over an ongoing transfer, another dialog or an inactive window.
         # The version button stays highlighted until the user chooses to update.
-        if (automatic and self.enabled and self.manager.isActiveWindow()
+        if (automatic and self.enabled and not self.manager.capturing and self.manager.isActiveWindow()
                 and not QApplication.activeModalWidget()):
             self.open_panel()
 
     def begin(self):
-        if (self.state != "available" or not self.dialog or self.manager.progress
+        if (self.state != "available" or not self.dialog or self.manager.progress or self.manager.capturing
                 or self.manager.closed or not update_install.packaged()):
             return
         self.cancel = Event()

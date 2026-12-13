@@ -205,6 +205,8 @@ class Dashboard(QWidget):
         self.heading = label("", "heading")
         top.addWidget(self.heading)
         top.addStretch()
+        self.trends = button("", lambda: manager.tool("period"), symbol="clock")
+        top.addWidget(self.trends)
         self.help = button("", self.explain, "link")
         top.addWidget(self.help)
         top.addSpacing(6)
@@ -327,6 +329,8 @@ class Dashboard(QWidget):
         m, t = self.manager, self.manager.t
         self.heading.setText(t("dashboard"))
         self.help.setText(t("sources"))
+        self.trends.setText(t("period"))
+        self.trends.setVisible(bool(self.root))
         self.reload.setToolTip(t("refresh") + "  (F5)")
         self.reload.setAccessibleName(t("refresh"))
         self.reload.setEnabled(not m.initial and not m.scan_busy)

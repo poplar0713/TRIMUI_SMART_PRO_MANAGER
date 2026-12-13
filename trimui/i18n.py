@@ -1,10 +1,12 @@
 """Interface strings. The column order follows LANGUAGES."""
 from .check_text import TEXT as CHECK_TEXT
 from .update_text import TEXT as UPDATE_TEXT
+from .tools_text import TEXT as TOOLS_TEXT
 
 LANGUAGES = {"ko": "한국어", "en": "English", "zh": "简体中文", "ja": "日本語", "es": "Español"}
 
 TEXT = {
+    **TOOLS_TEXT,
     **UPDATE_TEXT,
     **CHECK_TEXT,
     "check_fat": (

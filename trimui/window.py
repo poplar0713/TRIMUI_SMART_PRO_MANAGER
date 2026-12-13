@@ -1,8 +1,10 @@
 """Main window and device lifecycle. The card is read-only until a user starts a transfer."""
+from dataclasses import replace
 from functools import partial
 from html import escape
 from pathlib import Path
 import shutil
+import sqlite3
 
 from PySide6.QtCore import QSettings, QSize, QStandardPaths, Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QKeySequence, QShortcut
@@ -11,7 +13,9 @@ from PySide6.QtWidgets import (
     QMenu, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from . import library, observations, transfer
+from . import library, observations, personal, snapshots, transfer
+from .organizer import Collections, Editor, apply_note
+from .toolbox import SaveHistory, Tools, Trends
 from .activity import read_activity
 from .dashboard import Dashboard, duration
 from .design import (
@@ -52,7 +56,7 @@ def activity_directory():
     return Path(base) / "activity" if base else None
 
 
-def scan_card(root, token, directory):
+def scan_card(root, token, directory, auto_vault=None):
     entries, platforms = index_card(root, token)
     emulators = read_emulators(root, platforms)
     history = read_activity(root, [entry.game for entry in entries])
@@ -66,7 +70,22 @@ def scan_card(root, token, directory):
     except OSError:
         counts = observations.estimate(history)
         local_error = True
-    return entries, platforms, history, counts, local_error, emulators
+    stock = personal.stock_stars(root, [e.game for e in entries])
+    try:
+        if not directory or directory.resolve().is_relative_to(root.resolve()):
+            raise OSError
+        data = personal.LibraryData(directory, token)
+        shelf = data.load(history, counts, stock)
+    except (OSError, sqlite3.Error):
+        data, shelf = None, personal.Shelf(stock)
+    capture = None
+    if auto_vault:
+        try:
+            capture = snapshots.capture(root, token, [e.game for e in entries], auto_vault)
+        except (OSError, transfer.TransferError, sqlite3.Error) as exc:
+            capture = exc
+    transfer._check(root, token)
+    return entries, platforms, history, counts, local_error, emulators, data, shelf, capture
 
 
 class Manager(QMainWindow):
@@ -86,6 +105,10 @@ class Manager(QMainWindow):
         self.root = self.token = self.manual = self.disk = None
         self.failed_card = None
         self.guide = self.progress = None
+        self.shelf = personal.Shelf()
+        self.data = None
+        self.history = None
+        self.capturing = False
         self.page = "games"
         self.group = None
         self.games, self.copies, self.platforms = [], [], {}
@@ -113,7 +136,7 @@ class Manager(QMainWindow):
         side.setFixedWidth(225)
         nav = QVBoxLayout(side)
         nav.setContentsMargins(17, 24, 17, 19)
-        nav.setSpacing(7)
+        nav.setSpacing(4)
         logo = QHBoxLayout()
         logo.setSpacing(9)
         device = label()
@@ -132,7 +155,7 @@ class Manager(QMainWindow):
         nav.addWidget(self.updates.button)
         nav.addSpacing(5)
         self.nav = {}
-        for key in ("games", "emulators", "dashboard", "backups", "guide"):
+        for key in ("games", "emulators", "dashboard", "backups", "toolbox", "guide"):
             btn = button("", lambda checked=False, k=key: self.navigate(k), "nav")
             btn.setCheckable(True)
             btn.setIconSize(QSize(20, 20))
@@ -212,10 +235,14 @@ class Manager(QMainWindow):
         self.search.setClearButtonEnabled(True)
         self.system = Combo()
         self.order = Combo()
+        self.scope = Combo()
+        self.scope.setSizeAdjustPolicy(Combo.AdjustToMinimumContentsLengthWithIcon)
+        self.scope.currentIndexChanged.connect(self.filter)
         self.search.textChanged.connect(self.filter)
         self.system.currentIndexChanged.connect(self.filter)
         self.order.currentIndexChanged.connect(self.filter)
         bar.addWidget(self.search, 1)
+        bar.addWidget(self.scope)
         bar.addWidget(self.system)
         bar.addWidget(self.order)
         body.addWidget(self.tools)
@@ -245,6 +272,8 @@ class Manager(QMainWindow):
         self.stack.addWidget(self.dashboard)
         self.browser = EmulatorBrowser(self)
         self.stack.addWidget(self.browser)
+        self.toolbox = Tools(self)
+        self.stack.addWidget(self.toolbox)
 
     def context_help(self):
         if self.page == "guide":
@@ -254,6 +283,7 @@ class Manager(QMainWindow):
             "backups": "restore" if self.copies else "backup",
             "emulators": "by_emulator",
             "dashboard": "history",
+            "toolbox": "tools_overview",
         }[self.page]
         self.navigate("guide")
         self.guide.switch_book("app", topic=topic)
@@ -265,7 +295,9 @@ class Manager(QMainWindow):
             self.navigate(key)
 
     def focus_search(self):
-        if self.page == "emulators":
+        if self.page == "toolbox":
+            return
+        elif self.page == "emulators":
             self.browser.search.setFocus()
         elif self.page == "dashboard":
             self.dashboard.search.setFocus()
@@ -299,6 +331,7 @@ class Manager(QMainWindow):
         self.dashboard.localize()
         self.browser.localize()
         self.updates.localize()
+        self.toolbox.localize()
         self.update_device()
         self.navigate(self.page, self.group)
 
@@ -311,6 +344,10 @@ class Manager(QMainWindow):
         for name, btn in self.nav.items():
             btn.setChecked(name == active)
             btn.setIcon(icon(name, LILAC if name == active else MUTED))
+        if key == "toolbox":
+            self.toolbox.localize()
+            self.stack.setCurrentWidget(self.toolbox)
+            return
         if key == "emulators":
             self.stack.setCurrentWidget(self.browser)
             return
@@ -335,6 +372,7 @@ class Manager(QMainWindow):
         if not same:
             self.search.clear()
             self.system.setCurrentIndex(-1)
+            self.scope.setCurrentIndex(0)
         self.fill_combo(self.order, [(t(k), k) for k in
                                     (["latest", "title", "size"] if pc else ["title", "size"])],
                         self.order.currentData() if same else None)
@@ -360,6 +398,12 @@ class Manager(QMainWindow):
         self.system.setVisible(not single)
         choices = [] if single else [(self.t("all"), "")]
         self.fill_combo(self.system, choices + [(n, n) for n in names], self.system.currentData())
+        self.scope.setVisible(self.page == "games")
+        filters = [(self.t(k), k) for k in ("shelf_all", "favorites", "recent", "added",
+                                               "missing_art", "finished_game", "notebook")]
+        filters += [("▸ " + name, "group/" + name) for name in self.shelf.groups]
+        self.fill_combo(self.scope, filters, self.scope.currentData())
+        self.scope.setFixedWidth(165 if self.width() > 1020 else 140)
         self.set_heading()
         self.filter()
 
@@ -378,7 +422,7 @@ class Manager(QMainWindow):
         self.browser.explain((code,) if code else self.browser.groups.get(self.group, ()))
 
     def filter(self):
-        if self.page in ("guide", "dashboard", "emulators"):
+        if self.page in ("guide", "dashboard", "emulators", "toolbox"):
             return
         pc = self.page == "backups"
         items = self.copies if pc else self.games
@@ -396,12 +440,30 @@ class Manager(QMainWindow):
         self.count.setVisible(bool(items))
         text = self.search.text().casefold().strip()
         self.info.setVisible(not pc and bool(codes or code in self.browser.metadata))
-        rows = [e for e in items if (not code or e.game.system == code) and
-                (not text or text in e.game.title.casefold() or text in e.game.rom.casefold())]
-        if self.order.currentData() == "size":
+        scope = self.scope.currentData() if not pc else ""
+        self.scope.setToolTip(escape(self.scope.currentText()))
+        visible = items
+        if scope == "favorites":
+            visible = [e for e in items if e.starred]
+        elif scope == "missing_art":
+            visible = [e for e in items if not e.game.cover]
+        elif scope in ("finished_game", "notebook"):
+            visible = [e for e in items if (n := self.shelf.notes.get(e.game.rom))
+                       and (n.completed if scope == "finished_game" else bool(n.memo))]
+        elif scope in ("recent", "added"):
+            allowed = {entry.game.rom: entry for entry in items}
+            visible = [allowed[r.game.rom] for r in self.dashboard.ordered[scope] if r.game.rom in allowed]
+        elif scope and scope.startswith("group/"):
+            members = self.shelf.groups.get(scope[6:], ())
+            visible = [e for e in items if e.game.rom in members]
+        chronological = scope in ("recent", "added")
+        self.order.setEnabled(not chronological)
+        rows = [e for e in visible if (not code or e.game.system == code) and
+                (not text or text in e.title.casefold() or text in e.game.rom.casefold())]
+        if not chronological and self.order.currentData() == "size":
             rows.sort(key=lambda e: -e.game.size)
-        elif self.order.currentData() == "title" and pc:
-            rows.sort(key=lambda e: e.game.title.casefold())
+        elif not chronological and self.order.currentData() == "title" and (pc or self.shelf.notes):
+            rows.sort(key=lambda e: e.title.casefold())
         self.count.setText(f"{len(rows):,}")
         self.grid.entries.replace(rows)
         self.grid.refresh_size()
@@ -441,14 +503,17 @@ class Manager(QMainWindow):
         else:
             self.search.clear()
             self.system.setCurrentIndex(0)
+            self.scope.setCurrentIndex(0)
 
     def update_device(self):
         online = bool(self.root)
         self.status.setText("●  " + self.t("connected" if online else "not_connected"))
+        if self.capturing:
+            self.status.setText(self.t("working"))
         self.status.setStyleSheet(f"color:{MINT if online else MUTED};font-weight:600;")
         self.device.setText("SMART PRO" + (f"    {self.root.drive or 'SD'}" if online else ""))
         self.device.setToolTip(str(self.root or ""))
-        self.mini.setVisible(online and self.height() >= 738)
+        self.mini.setVisible(online and self.height() >= 785)
         for w in (self.meter, self.space, self.total):
             w.setVisible(online)
         if online:
@@ -459,8 +524,13 @@ class Manager(QMainWindow):
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
+        if hasattr(self, "scope"):
+            self.scope.setFixedWidth(165 if self.width() > 1020 else 140)
+        if hasattr(self, "nav"):
+            for btn in self.nav.values():
+                btn.setStyleSheet("QPushButton#nav{min-height:32px;}" if self.height() < 672 else "")
         if hasattr(self, "mini"):
-            self.mini.setVisible(bool(self.root) and self.height() >= 738)
+            self.mini.setVisible(bool(self.root) and self.height() >= 785)
         if self.group and hasattr(self, "browser"):
             self.set_heading()
 
@@ -521,13 +591,24 @@ class Manager(QMainWindow):
         self.update_device()
         if force or changed:
             self.games, self.platforms = [], {}
+            self.data = self.history = None
+            self.shelf = personal.Shelf()
+            if changed:
+                self.scope.setCurrentIndex(0)
             if changed and self.page != "backups":
                 self.grid.entries.replace([])
                 self.count.setText("0")
             self.grid.clear_cache()
             if root:
                 self.scan_busy = True
-                submit(partial(scan_card, root, token, self.activity_path), self.scanned)
+                self.capturing = changed and self.auto_enabled()
+                if self.capturing:
+                    self.status.setText(self.t("working"))
+                    self.updates.button.setEnabled(False)
+                    self.change_folder.setEnabled(False)
+                submit(partial(scan_card, root, token, self.activity_path,
+                               self.vault if self.capturing else None), self.scanned)
+            self.toolbox.localize()
             self.dashboard.load(reset=changed)
             self.browser.load(reset=changed)
             if changed and self.group:
@@ -541,9 +622,11 @@ class Manager(QMainWindow):
             self.failure(error)
 
     def scanned(self, result, error):
-        self.scan_busy = False
+        self.scan_busy = self.capturing = False
         if self.closed:
             return
+        self.updates.button.setEnabled(True)
+        self.change_folder.setEnabled(True)
         if error:
             self.failed_card = (self.root, self.token)
             self.token = self.root = self.disk = None
@@ -551,15 +634,88 @@ class Manager(QMainWindow):
             self.dashboard.load(reset=True)
             self.browser.load(reset=True)
         else:
-            self.games, self.platforms, history, counts, local_error, emulators = result
-            self.dashboard.load(self.root, history, counts, local_error)
+            (self.games, self.platforms, self.history, counts, local_error, emulators,
+             self.data, self.shelf, capture) = result
+            self.update_device()
+            self.apply_notes(counts, local_error)
             self.browser.load(emulators)
+            if isinstance(capture, Exception):
+                self.status.setText(self.t("snap_failed"))
+                self.failure(capture)
+            elif capture is not None:
+                self.status.setText(self.t("captured", n=capture))
+        self.toolbox.localize()
         if self.group and self.group not in self.browser.groups:
             self.navigate("emulators")
         if self.page == "games":
             self.fill_systems()
         if error and not isinstance(error, FileNotFoundError):
             self.failure(error)
+
+    def apply_notes(self, counts, local_error):
+        self.games = [apply_note(e, self.shelf) for e in self.games]
+        notes = self.shelf.notes
+        records = tuple(replace(r, label=note.alias) if (note := notes.get(r.game.rom)) and note.alias
+                        else r for r in self.history.records)
+        self.dashboard.load(self.root, replace(self.history, records=records), counts, local_error)
+
+    def auto_key(self):
+        return "autoSave/" + personal.card_id(self.token)
+
+    def auto_enabled(self):
+        return self.settings.value(self.auto_key(), False, type=bool)
+
+    def run_dialog(self, dialog):
+        # Suspend drive detection and app replacement for the entire operation.
+        self.progress = dialog
+        try:
+            return dialog.exec()
+        finally:
+            self.progress = None
+            dialog.deleteLater()
+
+    def tool(self, key, game=None):
+        if self.progress or self.updates.busy or self.capturing:
+            return
+        if key == "device_info":
+            from .device import DeviceDialog
+            self.run_dialog(DeviceDialog(self.root, self.lang, self))
+        elif key == "wireless":
+            from .wifi import WifiDialog
+            self.run_dialog(WifiDialog(self.lang, self))
+        elif not self.root or self.scan_busy:
+            return
+        elif key == "organize" and self.data:
+            self.run_dialog(Collections(self))
+            self.fill_systems()
+        elif key == "period":
+            self.run_dialog(Trends(self))
+        elif key == "snapshots":
+            d = SaveHistory(self)
+            if self.run_dialog(d) and d.operation:
+                self.start(self.root, self.token, d.operation)
+        elif key == "artwork":
+            from .artwork import ArtworkDialog
+            d = ArtworkDialog(self.root, [e.game for e in self.games], self.lang, self, game=game)
+            self.run_dialog(d)
+            if d.changed:
+                self.refresh()
+        elif key == "storage":
+            self.storage()
+
+    def storage(self, needed=0, protected=()):
+        from .storage import StorageDialog
+        if self.scan_busy or not self.root or self.progress:
+            return
+        games = [e.game for e in self.games]
+        stars = [e.game for e in self.games if e.starred]
+        locked = [g for g in games if any(path.casefold() in protected for path in g.files)]
+        d = StorageDialog(self.root, games, self.lang, self, needed=needed,
+                          favorites=stars, protected=locked)
+        self.run_dialog(d)
+        self.read_vault()
+        if d.changed:
+            self.refresh()
 
     def read_vault(self):
         if self.vault_busy or self.closed:
@@ -639,6 +795,7 @@ class Manager(QMainWindow):
         root, token = self.root, self.token
         note = ""
         if not item.backup:
+            item = apply_note(item, self.shelf)
             record = next((r for r in self.dashboard.activity.records if r.game == item.game), None)
             count = self.dashboard.counts.get(item.game.rom)
             facts = []
@@ -651,7 +808,16 @@ class Manager(QMainWindow):
         if not dialog.exec():
             return
         key, game = dialog.action, item.game
-        if key == "open":
+        if not item.backup and (token != self.token or self.scan_busy):
+            self.failure(transfer.TransferError("card"))
+            return
+        if key == "notebook":
+            if self.data and self.run_dialog(Editor(self, item)):
+                self.apply_notes(self.dashboard.counts, self.dashboard.local_error)
+                self.filter()
+        elif key == "artwork":
+            self.tool("artwork", game)
+        elif key == "open":
             self.open_folder(item.backup.root)
         elif key in ("backup", "archive"):
             if key == "archive" and not confirm(self, key, game, self.vault):
@@ -671,7 +837,7 @@ class Manager(QMainWindow):
                                game, Path(name), save.slots.currentData(), overwrite_saves=True))
 
     def start(self, root, token, operation):
-        if self.updates.busy:
+        if self.updates.busy or self.capturing:
             return
         if not root or self.progress:
             self.failure(transfer.TransferError("card"))
@@ -697,6 +863,8 @@ class Manager(QMainWindow):
             body = self.t("updated")
             if isinstance(result, transfer.Backup):
                 body = self.t("folder") + "\n" + str(result.folder)
+            if type(result) is int:
+                body = self.t("captured", n=result)
             message(self, self.t("success"), body)
 
     def failure(self, error):
@@ -708,7 +876,7 @@ class Manager(QMainWindow):
         message(self, self.t("error"), body, True)
 
     def closeEvent(self, event):
-        if self.progress or self.updates.busy:
+        if self.progress or self.capturing or self.updates.busy:
             event.ignore()
             return
         self.closed = True

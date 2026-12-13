@@ -28,7 +28,7 @@ class GuideTests(unittest.TestCase):
 
     def test_complete_translations_and_steps(self):
         self.assertEqual(len(ORDER), 19)
-        self.assertEqual(len(manager.ORDER), 13)
+        self.assertEqual(len(manager.ORDER), 20)
         self.assertCountEqual(manager.ORDER, manager.DESTINATIONS)
         self.assertTrue(set(manager.ORDER).isdisjoint(ORDER))
         for strings in _TEXT.values():

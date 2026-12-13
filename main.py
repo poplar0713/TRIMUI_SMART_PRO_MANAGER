@@ -31,6 +31,13 @@ def application():
 def run():
     app = application()
     if "--check-bundle" in sys.argv:
+        # Also import the optional transport and its native crypto libraries
+        # from the one-file bundle without starting a network connection.
+        import paramiko
+        from trimui import artwork, device, storage, wifi
+        if not all((paramiko.SFTPClient, artwork.ArtworkDialog, device.DeviceDialog,
+                    storage.StorageDialog, wifi.WifiDialog)):
+            return 1
         # Exercise every packaged locale, including the interactive controls.
         reader = Guide("ko")
         reader.setAttribute(Qt.WA_DontShowOnScreen)

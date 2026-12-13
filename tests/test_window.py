@@ -595,3 +595,165 @@ class ManagerTests(unittest.TestCase):
             self.assertEqual(len(strings), len(LANGUAGES), key)
             fields = [{f for _, f, _, _ in Formatter().parse(s) if f} for s in strings]
             self.assertTrue(all(f == fields[0] for f in fields), key)
+
+    def test_organize_filter_and_note_without_touching_card(self):
+        from trimui.organizer import Editor, Collections
+        (self.root / "Roms/favourite2.json").write_text('{"rompath":"Roms/GB/Snow.gb"}')
+        self.connect_card()
+        w = self.window
+        w.scope.setCurrentIndex(w.scope.findData("favorites"))
+        self.assertEqual(w.count.text(), "1")
+        self.assertTrue(w.grid.entries.items[0].starred)
+        w.nav["toolbox"].click()
+        w.context_help()
+        self.assertEqual(w.guide.current, "tools_overview")
+        w.guide.jump.click()
+        self.assertEqual(w.page, "toolbox")
+        w.data.change_group("", "Arcade")
+        w.refresh()
+        self.idle()
+        seen = []
+
+        def check_one():
+            modal = QApplication.activeModalWidget()
+            if isinstance(modal, Collections):
+                modal.items.item(0).setCheckState(Qt.Checked)
+                seen.append(modal.count.text())
+                modal.save.click()
+            else:
+                modal.reject()
+
+        QTimer.singleShot(30, check_one)
+        w.toolbox.tiles["organize"][0].click()
+        self.assertEqual(seen, ["1"])
+        w.nav["games"].click()
+        w.scope.setCurrentIndex(w.scope.findData("group/Arcade"))
+        self.assertEqual(w.count.text(), "1")
+        d = Editor(w, w.grid.entries.items[0])
+        d.alias.setText("첫눈")
+        d.memo.setPlainText("level 2")
+        d.finished_box.setChecked(True)
+        d.accept()
+        w.refresh()
+        self.idle()
+        w.scope.setCurrentIndex(w.scope.findData("finished_game"))
+        w.search.setText("첫눈")
+        self.assertEqual(w.grid.entries.items[0].title, "첫눈")
+        self.assertEqual((self.root / "Roms/GB/Snow.gb").read_bytes(), b"snow")
+
+    def test_opt_in_save_history_captures_on_reconnection_only(self):
+        from trimui import snapshots
+        from trimui.toolbox import SaveHistory
+        self.connect_card()
+        w = self.window
+        token = w.token
+        self.assertFalse(self.vault.exists())
+        d = SaveHistory(w)
+        spin_until(lambda: not d.busy)
+        d.auto.click()
+        d.reject()
+        w.refresh()
+        self.idle()
+        self.assertFalse(self.vault.exists())
+        self.drives.return_value = []
+        w.poll()
+        self.idle()
+        self.connect_card()
+        self.assertEqual(len(snapshots.versions(self.vault, token)), 1)
+        d = SaveHistory(w)
+        spin_until(lambda: not d.busy)
+        self.assertTrue(d.auto.isChecked())
+        self.assertTrue(d.restore.isEnabled())
+        d.search.setText("no such file")
+        self.assertFalse(d.restore.isEnabled())
+        d.reject()
+
+    def test_low_space_rechecks_same_input_after_cleanup(self):
+        import shutil
+        self.connect_card()
+        w = self.window
+        incoming = self.root.parent / "new.gba"
+        incoming.write_bytes(bytes(4096))
+        d = dialogs.Install(w, w.platforms, "GBA")
+        d.show()
+        with patch.object(shutil, "disk_usage", return_value=Mock(free=42)):
+            d.rom.setText(str(incoming))
+            spin_until(lambda: not d.pending)
+        self.assertTrue(d.cleanup.isVisible())
+        with patch.object(w, "storage") as storage:
+            d.cleanup.click()
+            spin_until(lambda: not d.pending)
+            self.assertGreater(storage.call_args.args[0], 0)
+            self.assertIn("roms/gba/new.gba", storage.call_args.args[1])
+        self.assertEqual(d.state, "warn")
+        self.assertTrue(d.commit.isEnabled())
+        self.assertFalse(d.cleanup.isVisible())
+        self.assertEqual(d.rom.text(), str(incoming))
+        d.reject()
+
+    def test_install_with_batch_space_recovery_and_restore(self):
+        import shutil
+        from trimui import transfer
+        from trimui.storage import StorageDialog
+        self.connect_card()
+        w = self.window
+        incoming = self.root.parent / "new.gba"
+        data = bytearray(4096)
+        data[0xB2], data[0xBD] = 0x96, 0x51
+        incoming.write_bytes(data)
+        usage = shutil.disk_usage
+
+        def shortage(path):
+            actual = usage(path)
+            if Path(path) == self.root and self.rom.exists():
+                return actual._replace(free=len(data) + transfer._SPACE_MARGIN - 5)
+            return actual
+
+        steps = []
+
+        def select_archive():
+            s = QApplication.activeModalWidget()
+            if not isinstance(s, StorageDialog):
+                return
+            if s.running:
+                QTimer.singleShot(10, select_archive)
+                return
+            for i in range(s.tree.topLevelItemCount()):
+                row = s.tree.topLevelItem(i)
+                if row.text(0) == self.rom.name:
+                    row.setCheckState(0, Qt.Checked)
+            if s.review.isEnabled():
+                steps.append("archive")
+                with patch("trimui.storage.Panel.exec", return_value=1):
+                    s.review.click()
+            else:
+                s.reject()
+
+        def select_game():
+            d = QApplication.activeModalWidget()
+            d.system.setCurrentText("GBA")
+            d.rom.setText(str(incoming))
+            spin_until(lambda: not d.pending)
+            steps.append(d.state)
+            if d.cleanup.isVisible():
+                QTimer.singleShot(15, select_archive)
+                d.cleanup.click()
+                spin_until(lambda: not d.pending and not w.scan_busy and not w.poll_busy)
+                steps.append(d.state)
+            if d.commit.isEnabled():
+                d.commit.click()
+            else:
+                d.reject()
+
+        with patch.object(shutil, "disk_usage", side_effect=shortage), patch("trimui.storage.message"):
+            QTimer.singleShot(20, select_game)
+            w.action.click()
+            self.idle()
+        self.assertEqual(steps, ["block", "archive", "warn"])
+        self.assertEqual((self.rom.parent / incoming.name).read_bytes(), data)
+        self.assertFalse(self.rom.exists())
+        self.assertFalse(self.save.exists())
+        self.assertEqual(len(w.copies), 1)
+        transfer.restore(self.root, w.copies[0].backup)
+        self.assertEqual(self.rom.read_bytes(), b"sunrise")
+        self.assertEqual(self.save.read_bytes(), b"save")

@@ -2,6 +2,8 @@
 from .manager_basics import TOPICS as BASICS
 from .manager_files import TOPICS as FILES
 from .manager_extras import TOPICS as EXTRAS
+from .manager_tools import TOPICS as TOOLS
+from .manager_wireless import TOPICS as CONNECTIONS
 
 
 WORKSPACE = {
@@ -57,12 +59,14 @@ WORKSPACE = {
     ),
 }
 
-TOPICS = {"workspace": WORKSPACE, **BASICS, **FILES, **EXTRAS}
+TOPICS = {"workspace": WORKSPACE, **BASICS, **FILES, **EXTRAS, **TOOLS, **CONNECTIONS}
 GROUPS = (
     ("setup", ("workspace", "connect_card")),
     ("explore", ("find_game", "by_emulator", "history")),
     ("manage", ("add_game", "backup", "free_space", "restore")),
     ("save_files", ("restore_saves", "import_save")),
+    ("tools", ("tools_overview", "game_notes", "find_art", "manage_card", "save_history",
+               "check_firmware", "wifi_transfer")),
     ("support", ("app_update", "troubleshoot")),
 )
 ORDER = tuple(topic for _, topics in GROUPS for topic in topics)
@@ -74,4 +78,6 @@ DESTINATIONS = {
     "add_game": "games", "backup": "games", "free_space": "games",
     "restore": "backups", "restore_saves": "backups", "import_save": "games",
     "app_update": "update", "troubleshoot": "games",
+    **dict.fromkeys((*TOOLS, *CONNECTIONS), "toolbox"),
+    "game_notes": "games",
 }

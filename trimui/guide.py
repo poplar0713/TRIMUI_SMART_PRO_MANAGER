@@ -24,6 +24,7 @@ _TEXT = {
     "console": ("게임기", "Handheld", "掌机", "本体", "Consola"),
     "app": ("PC 앱", "PC app", "电脑应用", "PC アプリ", "Aplicación"),
     "setup": ("처음 시작하기", "Getting started", "入门", "はじめに", "Primeros pasos"),
+    "tools": ("관리 도구", "Tools", "管理工具", "管理ツール", "Herramientas"),
     "explore": ("게임과 기록", "Games and activity", "游戏与记录", "ゲームと履歴", "Juegos y actividad"),
     "manage": ("게임 관리", "Manage games", "管理游戏", "ゲームの管理", "Gestionar juegos"),
     "save_files": ("저장 데이터", "Save files", "游戏存档", "セーブデータ", "Partidas guardadas"),

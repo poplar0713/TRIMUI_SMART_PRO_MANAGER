@@ -456,6 +456,7 @@ class InstallError(TransferError):
     def __init__(self, reason, detail="", code="format", *, need=0, free=0):
         super().__init__(code, detail)
         self.reason, self.need, self.free = reason, need, free
+        self.protected = set()
 
 
 @dataclass(frozen=True)
@@ -558,9 +559,6 @@ def _plan_install(root, token, system, rom, cover, cancel):
     size = sum(incoming.values())
     need = size + _SPACE_MARGIN
     free = shutil.disk_usage(root).free
-    if free < need:
-        raise InstallError("space", code="space", need=need, free=free)
-
     if ext == "zip":
         reason = check_zip(rom, system, allowed, cancel)
     elif ext in DESCRIPTORS:
@@ -582,6 +580,14 @@ def _plan_install(root, token, system, rom, cover, cancel):
     if any(_signature(src) != signatures[name] for name, src in sources.items()):
         raise TransferError("changed", rom.name)
     _check(root, token)
+    if free < need:
+        # Only offer cleanup after validating the incoming game. Protect any
+        # tracks already present and inputs selected directly from the card.
+        error = InstallError("space", code="space", need=need, free=free)
+        error.protected = {name.casefold() for name in sources}
+        error.protected.update(src.relative_to(root).as_posix().casefold()
+                               for src in sources.values() if src.is_relative_to(root))
+        raise error
     snapshot = tuple((name, src, signatures[name]) for name, src in sources.items())
     return Review(reason, size, token, snapshot), sources
 

@@ -14,7 +14,7 @@ $pythonLicense = & $python -c "import os, sys; print(os.path.join(sys.base_prefi
     --icon "assets/manager.ico" `
     --add-data "docs/licenses:licenses/third-party" `
     --add-data "${pythonLicense}:licenses/python" --copy-metadata PySide6-Essentials `
-    --copy-metadata shiboken6 main.py
+    --copy-metadata shiboken6 --recursive-copy-metadata paramiko main.py
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 $binary = Join-Path $PSScriptRoot "dist\TRIMUI-Manager.exe"
 $test = Start-Process -FilePath $binary -ArgumentList "--check-bundle" -WindowStyle Hidden -Wait -PassThru

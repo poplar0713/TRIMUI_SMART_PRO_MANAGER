@@ -113,7 +113,7 @@ class Details(Panel):
             self.info = info_button(lambda: parent.browser.explain((g.system,)), t("emu_info"))
             line.addWidget(self.info)
         meta.addLayout(line)
-        title = label(g.title, "section", True)
+        title = label(("★ " if entry.starred else "") + entry.title, "section", True)
         title.setMaximumWidth(345)
         title.setTextInteractionFlags(Qt.TextSelectableByMouse)
         meta.addWidget(title)
@@ -146,6 +146,15 @@ class Details(Panel):
                 add("restore_save", "", online)
             add("open")
         else:
+            row = QHBoxLayout()
+            for key in ("notebook", "artwork"):
+                if key == "artwork" and g.cover:
+                    continue
+                btn = button(t(key), lambda checked=False, k=key: self.pick(k), "link", key)
+                btn.setAutoDefault(False)
+                btn.setEnabled(key == "artwork" or bool(parent.data))
+                row.addWidget(btn)
+            self.body.addLayout(row)
             self.body.addWidget(label(t("folder") + "   " + str(parent.vault), "note", True))
             add("backup", "primary")
             add("import")
@@ -178,6 +187,9 @@ class Install(Panel):
         self.engine = label("", "note")
         system_row.addStretch()
         system_row.addWidget(self.engine)
+        self.compatibility = info_button(
+            lambda: parent.browser.explain((self.system.currentText(),)), t("emu_info"))
+        system_row.addWidget(self.compatibility)
         self.body.addLayout(system_row)
         self.system = Combo()
         self.system.addItems(sorted(platforms))
@@ -208,6 +220,12 @@ class Install(Panel):
         self.detail = label("", "", True)
         self.detail.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         box.addWidget(self.detail)
+        self.cleanup = button(t("cleanup"), self.free_space, "link", "drive")
+        self.cleanup.setAutoDefault(False)
+        self.cleanup.hide()
+        self.needed = 0
+        self.protected = set()
+        box.addWidget(self.cleanup)
         self.body.addWidget(self.check_panel)
         self.note = label(t("check_note"), "note", True)
         self.body.addWidget(self.note)
@@ -221,6 +239,7 @@ class Install(Panel):
     def reset(self):
         system = self.system.currentText()
         meta = self.emulators.get(system)
+        self.compatibility.setVisible(bool(meta))
         launcher = meta.engine if meta else ""
         self.engine.setText(self.engine.fontMetrics().elidedText(launcher, Qt.ElideRight, 310))
         self.rom.setPlaceholderText("  ".join("." + e for e in self.platforms[system]))
@@ -233,6 +252,7 @@ class Install(Panel):
 
     def update_target(self):
         self.stop()
+        self.cleanup.hide()
         self.review = None
         self.commit.setEnabled(False)
         self.commit.setText(self.t("install"))
@@ -258,6 +278,10 @@ class Install(Panel):
         self.pending = None
         if error:
             if isinstance(error, transfer.InstallError):
+                if error.reason == "space":
+                    self.needed = error.need - error.free
+                    self.protected = error.protected
+                    self.cleanup.show()
                 name = self.detail.fontMetrics().elidedText(error.detail, Qt.ElideMiddle, 195)
                 detail = self.t("check_" + error.reason, system=self.system.currentText(),
                                 name=name, need=pretty_size(error.need), free=pretty_size(error.free))
@@ -279,6 +303,14 @@ class Install(Panel):
         self.show_result("ok" if review.passed else "warn", self.t("check_" + review.reason))
         self.commit.setText(self.t("install" if review.passed else "check_copy"))
         self.commit.setEnabled(True)
+
+    def free_space(self):
+        manager = self.parentWidget()
+        if manager.token != self.token or manager.root != self.root:
+            manager.failure(transfer.TransferError("card"))
+            return
+        manager.storage(self.needed, self.protected)
+        self.update_target()
 
     def show_result(self, state, detail):
         self.state = state

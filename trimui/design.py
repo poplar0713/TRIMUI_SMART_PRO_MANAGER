@@ -19,6 +19,8 @@ QLabel#muted {color:#a1aac1;}
 QLabel#note {color:#a1aac1;font-size:13px;}
 QLabel#number {background:#312946;color:#c7afff;padding:4px 9px;border-radius:6px;font-weight:650;}
 QLabel#badge {color:#61e6be;font-weight:600;}
+QCheckBox::indicator:unchecked,QListWidget::indicator:unchecked,QTreeWidget::indicator:unchecked {
+background:#242a40; border:1px solid #8994b2; border-radius:3px; width:13px; height:13px;}
 QPushButton,QComboBox,QLineEdit,QSpinBox {min-height:38px; background:#222637;
 border:1px solid #353b51; border-radius:8px; padding:0px 13px;}
 QPushButton {font-weight:600;}
@@ -59,6 +61,11 @@ QToolTip {padding:5px; background:#2e3348;color:#f1f3fc;border:1px solid #4d5370
 """
 
 _PATHS = {
+    "toolbox": "M3 7H21V21H3Z M8 7V3H16V7 M3 12H21 M10 12V15H14V12",
+    "wifi": "M2 8Q12 0 22 8 M5 12Q12 6 19 12 M8 16Q12 12 16 16 M12 20V19",
+    "artwork": "M3 3H21V21H3Z M4 18L10 11L15 16L18 13L21 16 M15 7H17V9H15Z",
+    "star": "M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z",
+    "notebook": "M6 3H20V21H6Z M3 7H8 M3 12H8 M3 17H8 M12 8H16 M12 12H16",
     "console": "M3 5H21Q23 5 23 7V17Q23 19 21 19H3Q1 19 1 17V7Q1 5 3 5Z M8 8H16V16H8Z M3 12H6 M4.5 10.5V13.5 M18.5 13V13.1 M20.5 11V11.1",
     "app": "M2 4H22V17H2Z M8 21H16 M12 17V21 M2 8H22 M5 6H6",
     "update": "M12 3V15 M6 9L12 15L18 9 M4 15V20H20V15",
