@@ -22,6 +22,19 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 <sub>화면의 게임과 경로는 설명용 예시입니다.</sub>
 
+#### 대시보드에서 플레이 기록 보기
+
+- 왼쪽 **대시보드**에서 **플레이 시간**, **실행 횟수**, **최근 실행**, **최근 추가**를 선택하세요. 게임을 검색한 뒤 항목을 누르면 상세 정보와 백업 메뉴가 열립니다. 다시 연결하거나 **F5**를 누르면 기록이 갱신됩니다.
+- 플레이 시간은 현재 설치된 게임 중 RetroArch에 기록이 있는 게임만 합산합니다. 실행 횟수는 카드 기록과 이 PC에서 확인한 변화로 집계한 **최소 횟수**입니다. 같은 횟수는 공동 순위로 표시합니다.
+- 최근 실행은 게임기의 최근 목록을 먼저 보여줍니다. 최근 추가는 카드에서 파일이 생성된 날짜를 기준으로 하므로 복원한 게임도 포함됩니다. 자세한 내용은 **집계 기준**을 확인하세요.
+
+<details>
+<summary>화면 보기 · 대시보드</summary>
+
+![대시보드의 게임별 플레이 시간 순위와 최근 실행 정보](docs/screenshots/ko-dashboard.png)
+
+</details>
+
 ### 2. 게임을 PC에 백업하고 공간 확보하기
 
 - 게임 표지를 클릭해 포함된 파일을 확인하세요. **목록에 없는 저장 데이터는 백업되지 않습니다.** 따로 저장한 파일은 직접 보관하세요.
@@ -76,6 +89,19 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **
 ![Games with covers and available storage](docs/screenshots/en-library.png)
 
 <sub>Games and paths shown are examples.</sub>
+
+#### Check your play history
+
+- Open **Dashboard** and choose **Play time**, **Launches**, **Recently played** or **Recently added**. Search for a game and select it to see details and backup options. Reconnect the card or press **F5** to refresh.
+- Play time covers installed games with RetroArch logs. Launch counts are **minimums** based on card records and changes observed on this PC. Games with equal counts share a rank.
+- Recently played shows the console’s own list first. Recently added uses file creation dates on the card, so restored games can appear here too. Select **How it works** for details.
+
+<details>
+<summary>View screenshot · Dashboard</summary>
+
+![Dashboard with play time rankings and the last game played](docs/screenshots/en-dashboard.png)
+
+</details>
 
 ### 2. Back up a game or free up space
 
@@ -133,6 +159,19 @@ Open **User guide** to read the included Korean-language PDF.
 
 <sub>截图中的游戏和路径仅为示例。</sub>
 
+#### 查看游玩记录
+
+- 打开左侧的**数据看板**，切换到**游玩时长**、**启动次数**、**最近游玩**或**最近添加**。搜索并点击游戏即可查看详情和备份选项。重新连接存储卡或按 **F5** 刷新记录。
+- 游玩时长只统计已安装且有 RetroArch 时长记录的游戏。启动次数是根据卡上记录和本机历次扫描结果确认的**最低次数**，次数相同的游戏并列。
+- 最近游玩优先显示游戏机上的最近记录。最近添加按文件在卡上的创建时间排序，因此恢复的游戏也可能排在前面。详情请查看**统计说明**。
+
+<details>
+<summary>查看截图 · 数据看板</summary>
+
+![数据看板中的游玩时长排名和上次游玩的游戏](docs/screenshots/zh-dashboard.png)
+
+</details>
+
 ### 2. 备份游戏，腾出空间
 
 - 点击游戏封面，核对文件列表。**只有列出的存档会随游戏一起备份。** 请另行保管其他目录中的存档。
@@ -189,6 +228,19 @@ Open **User guide** to read the included Korean-language PDF.
 
 <sub>画面内のゲームとパスは表示例です。</sub>
 
+#### プレイ履歴を確認する
+
+- 左側の**ダッシュボード**で、**プレイ時間**、**起動回数**、**最近プレイ**、**最近追加**を切り替えます。ゲームを検索して選ぶと、詳細やバックアップのメニューが開きます。カードを接続し直すか、**F5** キーを押すと更新できます。
+- プレイ時間は、カードにあるゲームのうち RetroArch に記録が残っているものだけを合計します。起動回数はカードの履歴とこの PC で確認できた変化に基づく**最少回数**です。回数が同じゲームは同順位になります。
+- 「最近プレイ」では本体の履歴を先に表示します。「最近追加」はカード上でのファイル作成日時順なので、復元したゲームも含まれます。詳しくは**集計方法**をご覧ください。
+
+<details>
+<summary>画面を見る · ダッシュボード</summary>
+
+![ダッシュボードのプレイ時間ランキングと最後に遊んだゲーム](docs/screenshots/ja-dashboard.png)
+
+</details>
+
 ### 2. ゲームをバックアップして空き容量を増やす
 
 - ゲームのカバーをクリックし、対象ファイルを確認します。**一覧にないセーブデータはバックアップされません。** 別の場所にあるセーブデータは個別に保管してください。
@@ -243,6 +295,19 @@ Ejecuta `TRIMUI-Manager.exe` directamente. No necesitas instalar la aplicación 
 ![Juegos con sus portadas y espacio disponible](docs/screenshots/es-library.png)
 
 <sub>Los juegos y las rutas de las capturas son ejemplos.</sub>
+
+#### Consulta tu historial de juego
+
+- Abre el **Panel de actividad** y elige **Tiempo de juego**, **Inicios**, **Recientes** o **Añadidos**. Busca un juego y selecciónalo para ver sus detalles y las opciones de copia de seguridad. Vuelve a conectar la tarjeta o pulsa **F5** para actualizar los datos.
+- El tiempo total solo incluye los juegos instalados con registros de RetroArch. Los inicios indican el **mínimo** que se ha podido comprobar a partir del historial de la tarjeta y de los cambios detectados en este PC. Los juegos empatados comparten puesto.
+- **Recientes** muestra primero el historial de la consola. **Añadidos** ordena los juegos por la fecha de creación del archivo en la tarjeta, por lo que también incluye los juegos restaurados. Para más detalles, pulsa **Cómo se calcula**.
+
+<details>
+<summary>Ver captura · Panel de actividad</summary>
+
+![Panel de actividad con la clasificación por tiempo de juego y el último juego abierto](docs/screenshots/es-dashboard.png)
+
+</details>
 
 ### 2. Haz una copia o libera espacio
 

@@ -82,7 +82,7 @@ def confirm(parent, key, game, destination):
 
 
 class Details(Panel):
-    def __init__(self, parent, entry):
+    def __init__(self, parent, entry, activity_note=""):
         super().__init__(parent, entry.game.title, 540)
         self.action = None
         t, g = self.t, entry.game
@@ -105,6 +105,8 @@ class Details(Panel):
         meta.addWidget(label(entry.date or t("saves", n=len(g.saves)), "muted"))
         header.addLayout(meta, 1)
         self.body.addLayout(header)
+        if activity_note:
+            self.body.addWidget(label(activity_note, "badge", True))
         self.body.addWidget(label(t("files", n=len(g.files))))
         files = file_list(g, t)
         if parent.screen().availableGeometry().height() < 760:

@@ -3,14 +3,16 @@ from functools import partial
 from pathlib import Path
 import shutil
 
-from PySide6.QtCore import QSettings, QSize, Qt, QTimer, QUrl
+from PySide6.QtCore import QSettings, QSize, QStandardPaths, Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QFileDialog, QHBoxLayout, QLineEdit, QMainWindow,
     QMenu, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from . import library, transfer
+from . import library, observations, transfer
+from .activity import read_activity
+from .dashboard import Dashboard, duration
 from .design import Combo, LILAC, MINT, MUTED, Meter, button, console, icon, label, pretty_size, wordmark
 from .dialogs import Details, ImportSave, Install, Progress, confirm, message
 from .grid import Entry, Grid
@@ -38,6 +40,27 @@ def index_card(root, token):
     return [Entry(g, root) for g in games], platforms
 
 
+def activity_directory():
+    base = QStandardPaths.writableLocation(QStandardPaths.AppLocalDataLocation)
+    return Path(base) / "activity" if base else None
+
+
+def scan_card(root, token, directory):
+    entries, platforms = index_card(root, token)
+    history = read_activity(root, [entry.game for entry in entries])
+    if transfer.card_token(root) != token:
+        raise transfer.TransferError("card", root)
+    try:
+        if not directory or directory.resolve().is_relative_to(root.resolve()):
+            raise OSError("No local storage")
+        counts = observations.observe(history, directory, token)
+        local_error = False
+    except OSError:
+        counts = observations.estimate(history)
+        local_error = True
+    return entries, platforms, history, counts, local_error
+
+
 class Manager(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -46,6 +69,7 @@ class Manager(QMainWindow):
         screen = self.screen().availableGeometry()
         self.resize(min(1280, screen.width() - 40), min(824, screen.height() - 60))
         self.settings = QSettings()
+        self.activity_path = activity_directory()
         self.lang = self.settings.value("language", "ko")
         if self.lang not in LANGUAGES:
             self.lang = "ko"
@@ -65,7 +89,7 @@ class Manager(QMainWindow):
         self.timer.timeout.connect(self.poll)
         self.timer.start()
         QShortcut(QKeySequence("F5"), self, activated=self.refresh)
-        QShortcut(QKeySequence("Ctrl+F"), self, activated=self.search.setFocus)
+        QShortcut(QKeySequence("Ctrl+F"), self, activated=self.focus_search)
         self.poll()
         self.read_vault()
 
@@ -96,7 +120,7 @@ class Manager(QMainWindow):
         nav.addWidget(sub)
         nav.addSpacing(28)
         self.nav = {}
-        for key in ("games", "backups", "guide"):
+        for key in ("games", "dashboard", "backups", "guide"):
             btn = button("", lambda checked=False, k=key: self.navigate(k), "nav")
             btn.setCheckable(True)
             btn.setIconSize(QSize(20, 20))
@@ -199,6 +223,14 @@ class Manager(QMainWindow):
             blank.addWidget(w, 0, Qt.AlignHCenter)
         blank.addStretch(6)
         self.content.addWidget(self.empty)
+        self.dashboard = Dashboard(self)
+        self.stack.addWidget(self.dashboard)
+
+    def focus_search(self):
+        if self.page == "dashboard":
+            self.dashboard.search.setFocus()
+        else:
+            self.search.setFocus()
 
     def change_language(self):
         self.lang = self.languages.currentData()
@@ -217,6 +249,7 @@ class Manager(QMainWindow):
         self.change_folder.setText(t("change"))
         if self.guide:
             self.guide.set_language(self.lang)
+        self.dashboard.localize()
         self.update_device()
         self.navigate(self.page)
 
@@ -227,6 +260,9 @@ class Manager(QMainWindow):
         for name, btn in self.nav.items():
             btn.setChecked(name == key)
             btn.setIcon(icon(name, LILAC if name == key else MUTED))
+        if key == "dashboard":
+            self.stack.setCurrentWidget(self.dashboard)
+            return
         if key == "guide":
             if not self.guide:
                 self.guide = Guide(self.lang)
@@ -270,7 +306,7 @@ class Manager(QMainWindow):
         self.filter()
 
     def filter(self):
-        if self.page == "guide":
+        if self.page in ("guide", "dashboard"):
             return
         pc = self.page == "backups"
         items = self.copies if pc else self.games
@@ -331,7 +367,7 @@ class Manager(QMainWindow):
         self.status.setStyleSheet(f"color:{MINT if online else MUTED};font-weight:600;")
         self.device.setText("SMART PRO" + (f"    {self.root.drive or 'SD'}" if online else ""))
         self.device.setToolTip(str(self.root or ""))
-        self.mini.setVisible(online)
+        self.mini.setVisible(online and self.height() >= 690)
         for w in (self.meter, self.space, self.total):
             w.setVisible(online)
         if online:
@@ -339,6 +375,11 @@ class Manager(QMainWindow):
             self.meter.update()
             self.space.setText(self.t("free", n=pretty_size(self.disk.free)))
             self.total.setText(self.t("total", n=pretty_size(self.disk.total)))
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, "mini"):
+            self.mini.setVisible(bool(self.root) and self.height() >= 690)
 
     def select_card(self):
         menu = QMenu(self)
@@ -398,7 +439,8 @@ class Manager(QMainWindow):
             self.grid.clear_cache()
             if root:
                 self.scan_busy = True
-                submit(partial(index_card, root, token), self.scanned)
+                submit(partial(scan_card, root, token, self.activity_path), self.scanned)
+            self.dashboard.load(reset=changed)
             if self.page == "games":
                 if changed:
                     self.search.clear()
@@ -414,8 +456,10 @@ class Manager(QMainWindow):
             self.failed_card = (self.root, self.token)
             self.token = self.root = self.disk = None
             self.update_device()
+            self.dashboard.load(reset=True)
         else:
-            self.games, self.platforms = result
+            self.games, self.platforms, history, counts, local_error = result
+            self.dashboard.load(self.root, history, counts, local_error)
         if self.page == "games":
             self.fill_systems()
         if error and not isinstance(error, FileNotFoundError):
@@ -481,9 +525,23 @@ class Manager(QMainWindow):
     def show_details(self, index):
         if self.progress or not index.isValid():
             return
-        item = self.grid.entries.items[index.row()]
+        self.open_entry(self.grid.entries.items[index.row()])
+
+    def open_entry(self, item):
+        if self.progress:
+            return
         root, token = self.root, self.token
-        dialog = Details(self, item)
+        note = ""
+        if not item.backup:
+            record = next((r for r in self.dashboard.activity.records if r.game == item.game), None)
+            count = self.dashboard.counts.get(item.game.rom)
+            facts = []
+            if record and record.seconds is not None:
+                facts.append(self.t("playtime") + "  " + duration(record.seconds))
+            if count:
+                facts.append(self.t("launches") + "  " + self.t("at_least", n=count))
+            note = "    ·    ".join(facts)
+        dialog = Details(self, item, note)
         if not dialog.exec():
             return
         key, game = dialog.action, item.game

@@ -49,6 +49,7 @@ class ManagerTests(unittest.TestCase):
         config = QSettings(str(pc / "settings.ini"), QSettings.IniFormat)
         config.setValue("vault", str(self.vault))
         self.enterContext(patch("trimui.window.QSettings", return_value=config))
+        self.enterContext(patch("trimui.window.activity_directory", return_value=pc / "activity"))
         self.drives = self.enterContext(patch("trimui.library.discover", return_value=[]))
         self.message = self.enterContext(patch("trimui.window.message"))
         self.window = Manager()
@@ -91,6 +92,78 @@ class ManagerTests(unittest.TestCase):
         self.assertFalse(w.space.isVisible())
         self.assertFalse(w.action.isVisible())
         self.assertEqual(w.grid.entries.rowCount(), 0)
+        self.assertFalse(self.message.called)
+
+    def test_dashboard_connection_ranking_and_refresh(self):
+        w = self.window
+        w.nav["dashboard"].click()
+        page = w.dashboard
+        self.assertTrue(page.blank.isVisible())
+        self.assertEqual(page.status.text(), w.t("connect"))
+        (self.root / "Roms/recentlist.json").write_text(
+            '[{"rompath":"Roms/GB/Snow.gb"},{"rompath":"Roms/GBA/Sunrise.gba"}]')
+        log = self.root / "RetroArch/.retroarch/playlists/logs/GBA/Sunrise.lrtl"
+        log.parent.mkdir(parents=True)
+        log.write_text('{"runtime":"1:02:03","last_played":"1970-02-01 03:00:00"}')
+        self.connect_card()
+        self.assertTrue(page.body.isVisible())
+        self.assertEqual(page.total.full[1], "01:02:03")
+        self.assertEqual(page.last.full[1:], ("Snow", w.t("stock")))
+        self.assertEqual(page.top.full[1], w.t("tied", n=2))
+        self.assertEqual(page.activity.invalid_dates, 1)
+        self.assertEqual(page.model.rowCount(), 1)
+        page.tabs["launches"].click()
+        self.assertEqual(page.model.ranks, [1, 1])
+        page.tabs["recent"].click()
+        self.assertEqual([r.game.title for r in page.model.rows], ["Snow", "Sunrise"])
+        page.search.setText("RISE")
+        self.assertEqual(page.model.rowCount(), 1)
+        with patch.object(w, "open_entry") as opened:
+            page.list.clicked.emit(page.model.index(0))
+            self.assertEqual(opened.call_args.args[0].game.title, "Sunrise")
+        initial = page.counts.copy()
+        page.reload.click()
+        self.idle()
+        self.assertEqual(page.search.text(), "RISE")
+        self.assertEqual(page.counts, initial)
+        self.assertEqual(page.mode, "recent")
+        page.search.clear()
+        log.write_text('{"runtime":"1:12:03"}')
+        w.refresh()
+        self.idle()
+        self.assertEqual(page.top.full[1:], ("Sunrise", w.t("at_least", n=2)))
+        page.tabs["added"].click()
+        if os.name == "nt":
+            self.assertEqual(page.model.rowCount(), 2)
+        for i in range(len(LANGUAGES)):
+            w.languages.setCurrentIndex(i)
+            self.assertEqual(page.heading.text(), TEXT["dashboard"][i])
+            self.assertEqual(page.tabs["added"].text(), TEXT["added"][i])
+        self.drives.return_value = []
+        w.poll()
+        self.idle()
+        self.assertTrue(page.blank.isVisible())
+        self.assertEqual(page.model.rowCount(), 0)
+        self.assertFalse(page.counts)
+        self.connect_card()
+        self.assertEqual(page.top.full[1:], ("Sunrise", w.t("at_least", n=2)))
+        self.assertFalse(self.message.called)
+
+    def test_dashboard_without_writable_pc_storage_or_runtime(self):
+        w = self.window
+        (self.root / "Roms/recentlist.json").write_text('{"rompath":"Roms/GB/Snow.gb"}')
+        with patch("trimui.window.observations.observe", side_effect=PermissionError()):
+            self.connect_card()
+        w.nav["dashboard"].click()
+        page = w.dashboard
+        self.assertEqual(page.mode, "recent")
+        self.assertEqual(page.total.full[1], "—")
+        self.assertEqual(page.model.rows[0].game.title, "Snow")
+        page.tabs["playtime"].click()
+        self.assertTrue(page.empty.isVisible())
+        page.tabs["launches"].click()
+        self.assertIn(w.t("local_error"), page.hint.text())
+        self.assertEqual(page.counts, {"Roms/GB/Snow.gb": 1})
         self.assertFalse(self.message.called)
 
     def test_archive_then_restore_from_grid(self):

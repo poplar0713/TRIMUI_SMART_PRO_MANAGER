@@ -21,6 +21,8 @@ py -3.12 -m venv .venv
 | [main.py](../main.py) | Qt 초기화, 글꼴, 앱 이름, 배포 파일의 PDF 표시 검사 |
 | [window.py](window.py) | 드라이브 자동 검색과 수동 선택, 검색·정렬, 전송 호출, 완료 후 목록 갱신 |
 | [library.py](library.py) | 카드 구조 판별, 기종별 확장자, 게임과 관련 파일의 연결 규칙 |
+| [activity.py](activity.py) · [observations.py](observations.py) | 카드의 실행 이력과 설치된 게임 연결, PC에서 카드별 최소 실행 횟수 집계 |
+| [dashboard.py](dashboard.py) | 플레이 기록 요약과 순위, 탭별 검색, 게임 상세 화면 연결 |
 | [transfer.py](transfer.py) | 백업, 설치, 복원, 세이브 가져오기, 해시 검증과 실패 시 복구 |
 | [jobs.py](jobs.py) · [grid.py](grid.py) | 백그라운드 작업, 진행률 신호, 화면에 보이는 표지의 로딩과 캐시 |
 | [design.py](design.py) · [dialogs.py](dialogs.py) | 공통 스타일과 픽셀 아이콘, 파일 선택과 전송 확인 창 |
@@ -42,6 +44,19 @@ Qt의 `QSettings`에 화면 언어(`language`), PC 백업 경로(`vault`), 직�
 | PPSSPP | ISO에서 읽은 디스크 ID를 `.config/ppsspp/PSP/SAVEDATA/`, `.config/ppsspp/PSP/PPSSPP_STATE/`와 대조합니다. |
 
 새 기종이나 저장 경로를 지원할 때는 `library.py`의 탐색 규칙과 `transfer.py`의 `_validate()`를 함께 확인하세요. 탐색 결과에 포함돼도 전송 경로 검증을 통과하지 못하면 백업할 수 없습니다. 별도 경로에 있는 저장 데이터와 펌웨어 전체 설정은 게임별 백업의 범위 밖입니다.
+
+## 대시보드와 실행 이력
+
+`window.scan_card()`는 백그라운드에서 게임 목록을 읽고 `read_activity()`로 현재 설치된 게임에 기록을 연결합니다. 읽기 전후에 카드 식별자를 확인합니다. 새로 연결하거나 F5를 누르면 다시 집계합니다. 대시보드는 카드에 파일을 쓰지 않습니다.
+
+| 항목 | 데이터와 처리 기준 |
+| --- | --- |
+| 플레이 시간 | `RetroArch/.retroarch/playlists/logs/` 또는 `RetroArch/playlists/logs/`의 `.lrtl` 파일에서 `runtime`을 읽습니다. 게임별 합산 기록이 있으면 코어별 시간을 다시 더하지 않습니다. 같은 이름을 가진 게임은 플레이리스트 경로와 코어 이름을 대조하고, 대상을 확정할 수 없으면 제외합니다. |
+| 최근 실행 | `Roms/recentlist.json`, RetroArch의 `content_history.lpl`, `.config/ppsspp/PSP/SYSTEM/ppsspp.ini`의 `[Recent]`, 유효한 `last_played` 순서로 중복을 제거합니다. 출처가 다른 기록은 각각의 목록 순서를 유지합니다. 1970년 등 잘못된 날짜는 숨기고 유효한 실행 시간은 유지합니다. |
+| 실행 횟수 | 카드의 최근 기록과 누적 시간에서 확인할 수 있는 최소 횟수를 표시합니다. 새 항목이 앞에 추가되거나 한 게임만 맨 앞으로 이동한 경우, 누적 시간이 이전 최댓값을 넘은 경우를 추적합니다. 같은 실행이 여러 곳에 기록될 수 있어 출처별 집계 중 가장 큰 값을 사용합니다. 스캔 사이에 같은 게임을 여러 번 실행해도 일부만 확인될 수 있습니다. |
+| 최근 추가 | Windows에서 카드에 있는 게임 파일의 생성 시각을 읽습니다. 복원과 재복사도 포함될 수 있습니다. 생성 시각을 알 수 없는 파일은 제외합니다. |
+
+PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아래에 카드별 JSON 파일을 저장합니다. 카드 식별자와 게임 상대 경로의 SHA-256 해시, 최근 목록 순서, 출처별 횟수와 시간 최댓값을 보관합니다. 파일을 저장할 수 없으면 현재 카드 기록으로만 계산합니다. PC 집계를 초기화하려면 앱을 종료하고 해당 JSON 파일을 다른 폴더로 옮긴 뒤 앱을 다시 실행하세요. 카드의 기존 이력은 다시 읽습니다.
 
 ## 전송과 복구
 
@@ -65,9 +80,10 @@ Qt의 `QSettings`에 화면 언어(`language`), PC 백업 경로(`vault`), 직�
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -v
 .\.venv\Scripts\python.exe -m unittest tests.test_transfer -v
+.\.venv\Scripts\python.exe -m unittest tests.test_activity tests.test_observations tests.test_window -v
 ```
 
-첫 명령은 전체 테스트를 실행하고, 두 번째 명령은 전송 로직만 다시 검사합니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 실기기 없이도 용량 부족, 카드 교체, 공유 파일, 해시 불일치, 작업 중단과 복구를 재현할 수 있습니다.
+순서대로 전체 테스트, 전송 테스트, 이력 집계 및 화면 테스트를 실행합니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 실기기 없이도 용량 부족, 카드 교체, 공유 파일, 해시 불일치, 작업 중단과 복구, 기록 누락, 재연결과 중복 집계를 검증할 수 있습니다.
 
 - 기종을 추가하면 [목록 테스트](../tests/test_library.py)에 같은 이름의 다른 게임, 누락된 참조, 공유 세이브 사례를 추가합니다. [전송 테스트](../tests/test_transfer.py)에서는 백업 후 제거와 복원까지 확인합니다.
 - 번역을 수정할 때는 `i18n.TEXT`의 한국어·영어·중국어 간체·일본어·스페인어 순서와 `{n}` 같은 자리표시자를 유지합니다. 뷰어 문구는 `guide._TEXT`에서 별도로 관리합니다.
