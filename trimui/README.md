@@ -30,8 +30,20 @@ py -3.12 -m venv .venv
 | [design.py](design.py) · [dialogs.py](dialogs.py) | 공통 스타일과 픽셀 아이콘, 파일 선택과 전송 확인 창 |
 | [i18n.py](i18n.py) · [guide.py](guide.py) | 앱 번역, 본체 가이드의 목차·검색·주제 이동 |
 | [manual/](manual/) · [controls.py](controls.py) | 다섯 언어의 사용 설명과 버튼을 눌러 보는 본체 그림 |
+| [releases.py](releases.py) · [update_install.py](update_install.py) | 공개 릴리스 확인과 다운로드 검증, Windows 단일 EXE 교체 및 복구 |
+| [updates.py](updates.py) · [update_text.py](update_text.py) | 시작 시 업데이트 확인, 설치 및 취소 화면, 다섯 언어의 안내 문구 |
 
-Qt의 `QSettings`에 화면 언어(`language`)와 PC 백업 경로(`vault`)를 저장합니다. 앱 이름이나 조직 이름을 변경하면 기존 설정을 찾지 못할 수 있습니다.
+Qt의 `QSettings`에 화면 언어(`language`), PC 백업 경로(`vault`), 업데이트 자동 확인 여부(`updates/auto`)를 저장합니다. 앱 이름이나 조직 이름을 변경하면 기존 설정을 찾지 못할 수 있습니다.
+
+## 앱 업데이트
+
+Windows 배포판은 시작할 때 [최신 정식 릴리스](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)를 백그라운드에서 확인합니다. 자동 확인을 꺼도 왼쪽 **업데이트 → 업데이트 확인**을 사용할 수 있습니다. 소스 실행 시에는 수동 조회만 가능하며 Python 실행 파일과 소스는 변경하지 않습니다.
+
+1. `fetch_latest()`는 `poplar0713/TRIMUI_SMART_PRO_MANAGER`의 공개 릴리스 정보만 요청합니다. 앱의 버전은 [버전 파일](__init__.py)의 `__version__`에 숫자 세 부분으로 기록합니다. 태그에서 `v`를 제외한 세 숫자를 비교해 더 높은 버전만 제안합니다.
+2. 사용자가 **업데이트 후 앱 재시작**을 선택하면 앱 폴더 아래에 임시 폴더를 만들고 해당 버전의 `TRIMUI-Manager.exe`를 받습니다. 로컬 고정 디스크의 쓰기 가능한 폴더가 필요합니다. 다운로드 중에는 취소가 가능하며, 게임 파일 전송과 설치는 동시에 진행되지 않습니다.
+3. 파일 크기와 [GitHub 릴리스 자산의 SHA-256](https://docs.github.com/en/rest/releases/assets)을 대조합니다. 메타데이터와 파일은 같은 GitHub 저장소를 신뢰합니다. 이 검사는 별도 배포자 인증서에 의한 코드 서명을 제공하지 않습니다.
+4. 기존 EXE를 같은 드라이브의 임시 폴더로 옮기고 검증한 파일을 원래 경로에 배치합니다. 새 프로세스에 [PyInstaller의 독립 재시작 설정](https://pyinstaller.org/en/stable/common-issues-and-pitfalls.html#using-sys-executable-to-spawn-subprocesses)과 일회성 식별자를 전달합니다. 새 버전이 창을 열고 시작을 확인하면 이전 앱을 종료하고 원본 파일의 잠금이 풀린 뒤 정리합니다.
+5. 새 프로세스가 시작 확인 전에 종료되거나 90초 동안 응답하지 않으면 원래 파일로 복구를 시도합니다. 복구까지 실패하면 앱 폴더의 `.trimui-update-*` 아래 `previous.exe`를 보존합니다. 해당 폴더를 지우기 전에 원본이 필요한지 확인하세요.
 
 ## 게임기 사용 가이드
 
@@ -104,9 +116,10 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 .\.venv\Scripts\python.exe -m unittest tests.test_activity tests.test_observations tests.test_window -v
 .\.venv\Scripts\python.exe -m unittest tests.test_emulators tests.test_platforms tests.test_window -v
 .\.venv\Scripts\python.exe -m unittest tests.test_guide tests.test_window -v
+.\.venv\Scripts\python.exe -m unittest tests.test_releases tests.test_update_install tests.test_window -v
 ```
 
-첫 명령은 전체 테스트를 실행합니다. 아래 네 명령은 전송, 이력 집계, 에뮬레이터 분류, 사용 가이드를 각각 검사할 때 씁니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 실기기 없이도 용량 부족, 카드 교체, 공유 파일, 해시 불일치, 작업 중단과 복구, 기록 누락, 재연결과 중복 집계를 검증할 수 있습니다.
+첫 명령은 전체 테스트를 실행합니다. 아래 다섯 명령은 전송, 이력 집계, 에뮬레이터 분류, 사용 가이드, 앱 업데이트를 각각 검사할 때 씁니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 업데이트 테스트는 실제 배포 파일을 실행하지 않고 연결 실패, 취소, 파일 변조, 재시작 실패와 복구를 검증합니다.
 
 - 기종을 추가하면 [목록 테스트](../tests/test_library.py)에 같은 이름의 다른 게임, 누락된 참조, 공유 세이브 사례를 추가합니다. [전송 테스트](../tests/test_transfer.py)에서는 백업 후 제거와 복원까지 확인합니다.
 - 번역을 수정할 때는 `i18n.TEXT`의 한국어·영어·중국어 간체·일본어·스페인어 순서와 `{n}` 같은 자리표시자를 유지합니다. 가이드의 화면 문구는 `guide._TEXT`, 버튼 설명은 `controls._ACTIONS`에서 관리합니다.
@@ -120,6 +133,6 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 
 [빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 내장 가이드의 19개 주제와 버튼 그림이 다섯 언어에서 열리는지 검사합니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
 
-GitHub Releases에 실행 파일을 첨부할 때 태그에는 버전을 넣고 파일명은 **`TRIMUI-Manager.exe`**로 유지합니다. 예를 들어 `v1.0.0` 이후 버전도 같은 이름을 사용해야 [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)가 계속 작동합니다. 게시한 파일을 해당 링크로 다시 내려받아 로컬 빌드의 SHA-256과 비교합니다.
+배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.4.0`이면 릴리스 태그는 `v1.4.0`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
 
 배포에 포함되는 라이브러리의 버전을 변경할 때는 [외부 라이브러리 고지](../docs/licenses/README.md)와 번들에 포함되는 라이선스 파일도 함께 확인하세요.

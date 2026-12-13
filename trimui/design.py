@@ -59,6 +59,7 @@ QToolTip {padding:5px; background:#2e3348;color:#f1f3fc;border:1px solid #4d5370
 """
 
 _PATHS = {
+    "update": "M12 3V15 M6 9L12 15L18 9 M4 15V20H20V15",
     "emulators": "M5 5H19V19H5Z M9 9H15V15H9Z M9 2V5 M15 2V5 M9 19V22 M15 19V22 M2 9H5 M2 15H5 M19 9H22 M19 15H22",
     "info": "M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12 M11 11H12V16 M10.5 16H13.5 M12 7.5V7.7",
     "back": "M20 12H4 M11 5L4 12L11 19",

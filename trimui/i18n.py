@@ -1,7 +1,10 @@
 """Interface strings. The column order follows LANGUAGES."""
+from .update_text import TEXT as UPDATE_TEXT
+
 LANGUAGES = {"ko": "한국어", "en": "English", "zh": "简体中文", "ja": "日本語", "es": "Español"}
 
 TEXT = {
+    **UPDATE_TEXT,
     "emulators": ("에뮬레이터", "Emulators", "模拟器", "エミュレーター", "Emuladores"),
     "by_engine": ("에뮬레이터별", "By emulator", "按模拟器", "エミュレーター別", "Por emulador"),
     "by_system": ("기종별", "By system", "按平台", "機種別", "Por plataforma"),

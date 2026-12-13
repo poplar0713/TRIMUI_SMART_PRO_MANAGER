@@ -25,6 +25,7 @@ from .grid import Entry, Grid
 from .guide import Guide
 from .i18n import LANGUAGES, TEXT, translator
 from .jobs import submit
+from .updates import Updater
 
 
 def detect(preferred):
@@ -110,7 +111,7 @@ class Manager(QMainWindow):
         side = QWidget(objectName="side")
         side.setFixedWidth(225)
         nav = QVBoxLayout(side)
-        nav.setContentsMargins(17, 34, 17, 22)
+        nav.setContentsMargins(17, 24, 17, 19)
         nav.setSpacing(7)
         logo = QHBoxLayout()
         logo.setSpacing(9)
@@ -126,7 +127,9 @@ class Manager(QMainWindow):
         sub = label("SMART PRO   /   MANAGER")
         sub.setStyleSheet("color:#b3a3df;font: bold 12px Consolas;letter-spacing:1px;padding-left:5px;")
         nav.addWidget(sub)
-        nav.addSpacing(28)
+        self.updates = Updater(self)
+        nav.addWidget(self.updates.button)
+        nav.addSpacing(5)
         self.nav = {}
         for key in ("games", "emulators", "dashboard", "backups", "guide"):
             btn = button("", lambda checked=False, k=key: self.navigate(k), "nav")
@@ -153,7 +156,7 @@ class Manager(QMainWindow):
         nav.addWidget(self.total)
         self.select = button("", self.select_card, "link")
         nav.addWidget(self.select)
-        nav.addSpacing(14)
+        nav.addSpacing(7)
         self.languages = Combo()
         for code, name in LANGUAGES.items():
             self.languages.addItem(icon("lang"), " " + name, code)
@@ -276,6 +279,7 @@ class Manager(QMainWindow):
             self.guide.set_language(self.lang)
         self.dashboard.localize()
         self.browser.localize()
+        self.updates.localize()
         self.update_device()
         self.navigate(self.page, self.group)
 
@@ -472,6 +476,8 @@ class Manager(QMainWindow):
         self.poll(True)
 
     def poll(self, force=False):
+        if self.updates.busy:
+            return
         if self.closed or self.progress or self.scan_busy or self.poll_busy:
             if force and not self.closed and not self.progress:
                 QTimer.singleShot(250, self.refresh)
@@ -644,6 +650,8 @@ class Manager(QMainWindow):
                                game, Path(name), save.slots.currentData(), overwrite_saves=True))
 
     def start(self, root, token, operation):
+        if self.updates.busy:
+            return
         if not root or self.progress:
             self.failure(transfer.TransferError("card"))
             return
@@ -679,7 +687,7 @@ class Manager(QMainWindow):
         message(self, self.t("error"), body, True)
 
     def closeEvent(self, event):
-        if self.progress:
+        if self.progress or self.updates.busy:
             event.ignore()
             return
         self.closed = True

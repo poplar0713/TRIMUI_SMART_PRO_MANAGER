@@ -6,7 +6,7 @@ from string import Formatter
 from tempfile import TemporaryDirectory
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -15,10 +15,11 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLabel, QPushButton
 
 from main import application
-from trimui import dialogs
+from trimui import __version__, dialogs
 from trimui.emulator_browser import EmulatorInfo
 from trimui.i18n import LANGUAGES, TEXT
 from trimui.platforms import describe
+from trimui.releases import Release, ReleaseError
 from trimui.window import Manager
 
 
@@ -73,6 +74,101 @@ class ManagerTests(unittest.TestCase):
         self.idle()
         self.assertEqual(self.window.root, self.root)
         self.assertEqual(len(self.window.games), 2)
+
+    def test_update_check_is_optional_and_does_not_install(self):
+        w = self.window
+        u = w.updates
+        self.assertIn(__version__, u.button.text())
+        future = Release("v8.0.0", 120, "a" * 64)
+        with patch("trimui.updates.update_install.packaged", return_value=True), patch(
+            "trimui.updates.releases.fetch_latest", return_value=future
+        ) as fetch, patch("trimui.updates.update_install.prepare") as prepare:
+            u.button.click()
+            dialog = u.dialog
+            self.assertTrue(dialog.auto.isChecked())
+            dialog.auto.click()
+            self.assertFalse(w.settings.value("updates/auto", type=bool))
+            u.automatic_check()
+            fetch.assert_not_called()
+            dialog.check.click()
+            spin_until(lambda: u.state == "available")
+            self.assertTrue(dialog.install.isVisible())
+            self.assertIn(future.tag, u.button.text())
+            prepare.assert_not_called()
+            dialog.dismiss.click()
+            self.assertIsNone(u.dialog)
+            u.button.click()
+            u.dialog.auto.click()
+            u.dialog.reject()
+            self.assertTrue(w.settings.value("updates/auto", type=bool))
+            prepare.assert_not_called()
+
+    def test_automatic_update_check_offline_retry_and_source_build(self):
+        w, u = self.window, self.window.updates
+        with patch("trimui.updates.releases.fetch_latest", side_effect=ReleaseError("network")):
+            u.automatic_check()
+            spin_until(lambda: u.state == "network")
+            self.assertIsNone(u.dialog)
+        future = Release("v8.0.0", 120, "a" * 64)
+        with patch("trimui.updates.releases.fetch_latest", return_value=future):
+            u.button.click()
+            self.assertEqual(u.dialog.status.text(), w.t("upd_network"))
+            u.dialog.check.click()
+            spin_until(lambda: u.state == "available")
+            self.assertTrue(u.dialog.install.isHidden())
+            self.assertEqual(u.dialog.caption.text(), w.t("upd_source"))
+            u.dialog.reject()
+        w.progress = object()
+        try:
+            u.checked(True, future, None)
+            self.assertIsNone(u.dialog)
+        finally:
+            w.progress = None
+        u.checked(False, Release("v" + __version__, 123, "b" * 64), None)
+        self.assertEqual(u.state, "latest")
+
+    def test_update_cancellation_exclusion_and_restart(self):
+        w, u = self.window, self.window.updates
+        future = Release("v8.0.0", 120, "a" * 64)
+        with patch("trimui.updates.update_install.packaged", return_value=True), patch(
+            "trimui.updates.submit"
+        ) as submit:
+            u.checked(False, future, None)
+            u.button.click()
+            dialog = u.dialog
+            w.progress = object()
+            try:
+                u.begin()
+                submit.assert_not_called()
+            finally:
+                w.progress = None
+            dialog.install.click()
+            self.assertTrue(u.busy)
+            self.assertFalse(w.close())
+            w.start(self.root, (), Mock())
+            self.assertFalse(w.progress)
+            u.progress(40, 120)
+            self.assertEqual(dialog.bar.value(), 333)
+            dialog.dismiss.click()
+            self.assertTrue(u.cancel.is_set())
+            package = Mock()
+            u.prepared(package, None)
+            package.discard.assert_called_once()
+            self.assertEqual(u.state, "available")
+            dialog.install.click()
+            u.progress(120, 120)
+            self.assertEqual(u.state, "verifying")
+            u.prepared(None, ReleaseError("invalid"))
+            self.assertEqual(u.state, "invalid")
+            self.assertTrue(dialog.check.isEnabled())
+            u.checked(False, future, None)
+            dialog.install.click()
+            u.prepared(package, None)
+            self.assertFalse(dialog.dismiss.isEnabled())
+            self.assertEqual(u.state, "installing")
+            self.assertFalse(w.closed)
+            u.installed(None, None)
+            self.assertTrue(w.closed)
 
     def test_discovery_search_filter_language_and_disconnect(self):
         w = self.window

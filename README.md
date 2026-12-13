@@ -12,6 +12,19 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 [Windows x64용 단일 EXE 다운로드](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe) 후 `TRIMUI-Manager.exe`를 더블 클릭하세요. 별도 설치나 Python이 필요 없습니다. 언어는 왼쪽 아래 **한국어** 메뉴에서 바꿀 수 있습니다.
 
+**앱 업데이트**는 v1.4.0부터 지원합니다. 이전 버전을 쓰고 있다면 위 링크에서 최신 EXE를 한 번 내려받아 실행하세요.
+
+<details>
+<summary>업데이트 확인과 설치 방법 · 화면 보기</summary>
+
+- Windows 앱을 시작하면 자동으로 새 버전을 확인합니다. 왼쪽 버전 번호 옆의 **업데이트**를 누르면 자동 확인을 끄거나 **업데이트 확인**으로 직접 확인할 수 있습니다.
+- 새 버전이 있으면 게임 파일 전송을 마친 뒤 **업데이트 후 앱 재시작**을 누르세요. 앱이 새 EXE를 내려받아 GitHub Releases에 표시된 SHA-256과 대조하고, 일치하면 기존 EXE를 교체하고 다시 시작합니다.
+- 게임과 저장 데이터는 전송하지 않으며 게임기 펌웨어도 변경하지 않습니다. 업데이트에 실패하면 위 링크에서 최신 EXE를 직접 받을 수 있습니다.
+
+![앱 버전과 시작 시 자동 확인 설정이 표시된 업데이트 창](docs/screenshots/ko-update.png)
+
+</details>
+
 ### 1. 게임기 연결과 용량 확인
 
 - 게임을 종료하고 USB로 연결해 **저장 장치 모드**를 켜거나, microSD 카드를 카드 리더기에 넣으세요.
@@ -109,6 +122,19 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **English** from the menu at the bottom left, initially labeled **한국어**.
 
+**In-app updates** are available from v1.4.0. If you use an earlier version, download and run the latest EXE once using the link above.
+
+<details>
+<summary>Check for and install updates · View screenshot</summary>
+
+- The Windows app checks for updates at startup by default. Select **Updates** beside the version number in the sidebar to turn off automatic checks or select **Check for updates** at any time.
+- If a new version is available, finish any game file transfers and select **Update and restart**. The app downloads the EXE and verifies its SHA-256 against GitHub Releases. If it matches, the app replaces the current EXE and restarts.
+- No games or saves are uploaded. The handheld’s firmware stays unchanged. If an update fails, download the latest EXE from the link above.
+
+![App version and automatic startup check in the update window](docs/screenshots/en-update.png)
+
+</details>
+
 ### 1. Connect your Smart Pro
 
 - Close any running game. Enable USB storage on your Smart Pro or insert its microSD card into a reader. If the app doesn’t detect the card automatically, click **Select drive** and choose the card’s root folder containing `Roms` and `Emus`.
@@ -204,6 +230,19 @@ Open **User guide** to read the Smart Pro handbook in your selected language. It
 [下载 Windows x64 版（单个 EXE）](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)，在电脑上管理 TRIMUI Smart Pro 的游戏和存档。
 
 无需安装，也无需 Python。双击 `TRIMUI-Manager.exe`，在左下角的「한국어」菜单中选择「简体中文」。
+
+**应用内更新**从 v1.4.0 起可用。使用旧版本时，请先通过上方链接手动下载并运行一次最新版 EXE。
+
+<details>
+<summary>检查并安装更新 · 查看截图</summary>
+
+- Windows 应用默认在启动时自动检查更新。点击左侧版本号旁的「更新」，可关闭自动检查，或点击「检查更新」手动查询。
+- 如果有新版本，请先等游戏文件传输完毕，再点击「更新并重启应用」。应用会下载新 EXE，并将其 SHA-256 与 GitHub Releases 上的值进行比对。验证通过后，应用会替换原 EXE 并重新启动。
+- 更新时不会上传游戏或存档，也不会更改掌机固件。若更新失败，可通过上方链接手动下载最新版 EXE。
+
+![更新窗口中的应用版本和启动时自动检查更新选项](docs/screenshots/zh-update.png)
+
+</details>
 
 ### 1. 连接游戏机，查看剩余空间
 
@@ -302,6 +341,19 @@ Open **User guide** to read the Smart Pro handbook in your selected language. It
 
 アプリのインストールも Python の準備も不要です。`TRIMUI-Manager.exe` をダブルクリックし、左下の「한국어」メニューから「日本語」を選びます。
 
+**アプリ内での更新**は v1.4.0 から利用できます。以前のバージョンをお使いの場合は、初回のみ上のリンクから最新版の EXE をダウンロードして実行してください。
+
+<details>
+<summary>更新の確認とインストール方法 · 画面を見る</summary>
+
+- 初期設定では Windows アプリの起動時に更新を自動で確認します。左側のバージョン番号の横にある「更新」を開くと、自動確認をオフにしたり、「更新を確認」で手動で確認したりできます。
+- 新しいバージョンがある場合は、ゲームファイルの転送が終わってから「更新してアプリを再起動」を選びます。アプリは新しい EXE をダウンロードし、SHA-256 が GitHub Releases の値と一致することを確認してから元の EXE を置き換え、再起動します。
+- ゲームやセーブデータの送信、本体のファームウェアの変更は行いません。更新に失敗した場合は、上のリンクから最新版をダウンロードできます。
+
+![アプリのバージョンと起動時の自動確認設定が表示された更新画面](docs/screenshots/ja-update.png)
+
+</details>
+
 ### 1. 本体を接続して空き容量を確認する
 
 - ゲームを終了し、本体を USB で PC に接続してストレージモードを有効にします。microSD カードをカードリーダーに挿しても自動で認識されます。
@@ -398,6 +450,19 @@ Open **User guide** to read the Smart Pro handbook in your selected language. It
 [Descarga TRIMUI Manager para Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe) para gestionar los juegos y las partidas de tu Smart Pro desde el PC.
 
 Ejecuta `TRIMUI-Manager.exe` directamente. No necesitas instalar la aplicación ni Python. Abre el menú **한국어** de la esquina inferior izquierda y elige **Español**.
+
+Las **actualizaciones desde la aplicación** están disponibles a partir de la versión 1.4.0. Si usas una versión anterior, descarga y ejecuta una vez el EXE más reciente desde el enlace de arriba.
+
+<details>
+<summary>Cómo buscar e instalar actualizaciones · Ver captura</summary>
+
+- De forma predeterminada, la aplicación de Windows busca actualizaciones al iniciarse. Pulsa **Actualizar** junto al número de versión en la barra lateral para desactivar la búsqueda automática o elegir **Buscar actualizaciones**.
+- Si hay una versión nueva, espera a que terminen las transferencias de juegos y pulsa **Actualizar y reiniciar la aplicación**. La aplicación descarga el EXE y compara su SHA-256 con el publicado en GitHub Releases. Si coinciden, sustituye el EXE anterior y se reinicia.
+- La actualización no envía juegos ni partidas guardadas. El firmware de la consola se mantiene intacto. Si la actualización falla, puedes descargar el EXE más reciente desde el enlace de arriba.
+
+![Versión de la aplicación y búsqueda automática al iniciar en la ventana de actualización](docs/screenshots/es-update.png)
+
+</details>
 
 ### 1. Conecta tu Smart Pro
 

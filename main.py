@@ -1,14 +1,17 @@
 """Launch the TRIMUI Smart Pro Manager desktop app."""
 import sys
+from threading import Thread
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont, QIcon
 from PySide6.QtWidgets import QApplication
 
+from trimui import __version__
 from trimui.design import STYLES, console
 from trimui.guide import Guide
 from trimui.i18n import LANGUAGES
 from trimui.manual import ORDER
+from trimui.update_install import startup_session
 from trimui.window import Manager
 
 
@@ -16,6 +19,7 @@ def application():
     app = QApplication.instance() or QApplication(sys.argv)
     app.setOrganizationName("TRIMUIManager")
     app.setApplicationName("TRIMUI Smart Pro Manager")
+    app.setApplicationVersion(__version__)
     app.setStyle("Fusion")
     font = QFont()
     font.setFamilies(["Segoe UI", "Malgun Gothic", "Yu Gothic UI", "Microsoft YaHei UI", "sans-serif"])
@@ -45,8 +49,14 @@ def run():
                 return 1
         reader.close()
         return 0
+    restart = startup_session()
     window = Manager()
     window.show()
+    if restart:
+        app.processEvents()
+        restart.acknowledge()
+        Thread(target=restart.clean, daemon=True).start()
+    window.updates.startup(restarted=bool(restart))
     return app.exec()
 
 
