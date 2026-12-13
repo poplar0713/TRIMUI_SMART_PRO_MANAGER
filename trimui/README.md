@@ -1,0 +1,86 @@
+# TRIMUI Smart Pro Manager 개발자 가이드
+
+일반 사용자용 다운로드와 언어별 사용법은 [저장소 첫 화면](../README.md)에 있습니다. 이 문서는 Windows x64에서 앱을 개발하고 테스트한 뒤 단일 EXE로 배포하는 과정을 다룹니다.
+
+## 개발 환경과 실행
+
+64비트 Python 3.12를 설치하고 **저장소 최상위 폴더**에서 PowerShell을 엽니다. 아래 명령은 가상 환경의 Python을 직접 호출하므로 별도의 활성화 단계가 필요 없습니다.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+앱을 시작하면 연결된 드라이브를 읽고 이후 3초마다 연결 상태를 확인합니다. 같은 카드의 파일을 외부에서 변경했다면 F5로 목록을 다시 읽습니다. 기기 없이도 PC 백업과 PDF 뷰어를 열 수 있습니다.
+
+## 코드 구조
+
+| 파일 | 변경할 때 살펴볼 곳 |
+| --- | --- |
+| [main.py](../main.py) | Qt 초기화, 글꼴, 앱 이름, 배포 파일의 PDF 표시 검사 |
+| [window.py](window.py) | 드라이브 자동 검색과 수동 선택, 검색·정렬, 전송 호출, 완료 후 목록 갱신 |
+| [library.py](library.py) | 카드 구조 판별, 기종별 확장자, 게임과 관련 파일의 연결 규칙 |
+| [transfer.py](transfer.py) | 백업, 설치, 복원, 세이브 가져오기, 해시 검증과 실패 시 복구 |
+| [jobs.py](jobs.py) · [grid.py](grid.py) | 백그라운드 작업, 진행률 신호, 화면에 보이는 표지의 로딩과 캐시 |
+| [design.py](design.py) · [dialogs.py](dialogs.py) | 공통 스타일과 픽셀 아이콘, 파일 선택과 전송 확인 창 |
+| [i18n.py](i18n.py) · [guide.py](guide.py) | 앱 번역, PDF 뷰어 전용 번역과 페이지 렌더링 |
+
+Qt의 `QSettings`에 화면 언어(`language`), PC 백업 경로(`vault`), 직접 선택한 PDF 경로(`guide/path`)를 저장합니다. 앱 이름이나 조직 이름을 변경하면 기존 설정을 찾지 못할 수 있습니다.
+
+## 카드 인식과 파일 연결
+
+`is_card()`는 카드 최상위에 `Roms`와 `Emus`가 모두 있고 `Imgs` 또는 `RetroArch`가 있는지 확인합니다. 드라이브 문자는 고정하지 않습니다. `scan()`은 실제 게임 파일을 기준으로 목록을 만들며 런처 캐시와 에뮬레이터 설정은 수정하지 않습니다.
+
+| 데이터 | 탐색 위치와 연결 방식 |
+| --- | --- |
+| 게임 | `Roms/<기종>/`과 `Best/` 컬렉션. `Emus/<에뮬레이터>/config.json`의 `rompath`, `imgpath`, `extlist`를 해석하고 지원 형식을 확인합니다. |
+| 표지와 패치 | 지정된 이미지 폴더, `Imgs/<기종>/` 또는 게임 폴더에서 같은 이름의 PNG·JPG·JPEG·WebP·BMP를 찾습니다. IPS·BPS·UPS 패치 등도 연결합니다. |
+| 디스크 게임 | CUE·GDI·TOC·M3U에서 같은 폴더 또는 하위 폴더에 있는 트랙과 디스크를 따라갑니다. 참조를 모두 확인할 수 없으면 제거를 제한합니다. |
+| RetroArch | `RetroArch/.retroarch/saves/`, `RetroArch/.retroarch/states/`, 게임 폴더와 그 안의 `.*_libretro/`에서 게임 이름과 슬롯 번호를 대조합니다. |
+| DraStic | `Emus/NDS/drastic/backup/`, `Emus/NDS/drastic/savestates/`를 검사합니다. |
+| PPSSPP | ISO에서 읽은 디스크 ID를 `.config/ppsspp/PSP/SAVEDATA/`, `.config/ppsspp/PSP/PPSSPP_STATE/`와 대조합니다. |
+
+새 기종이나 저장 경로를 지원할 때는 `library.py`의 탐색 규칙과 `transfer.py`의 `_validate()`를 함께 확인하세요. 탐색 결과에 포함돼도 전송 경로 검증을 통과하지 못하면 백업할 수 없습니다. 별도 경로에 있는 저장 데이터와 펌웨어 전체 설정은 게임별 백업의 범위 밖입니다.
+
+## 전송과 복구
+
+기본 백업 폴더는 `%USERPROFILE%\TRIMUI Backups`입니다. **PC 백업 → 폴더 변경**은 조회 및 저장 경로만 변경합니다. 백업마다 `files/` 아래에 카드의 상대 경로를 보존하고 `manifest.json`에 형식 버전, 생성 시각, 게임 정보, 파일별 SHA-256을 기록합니다. 기존 백업을 옮기려면 두 항목을 포함한 백업 폴더 전체를 이동하세요.
+
+1. **백업** 시 `backup()`은 PC의 `.incoming-*` 임시 폴더에 파일을 복사합니다. 사본을 다시 읽어 SHA-256을 대조하고, 카드에서 게임을 다시 찾아 파일 구성이 바뀌지 않았는지 확인합니다. 검증 후에만 백업 폴더 이름을 확정합니다.
+2. **제거**는 `remove=True`이고 해당 게임의 제거가 허용될 때만 진행합니다. 다른 게임과 공유하는 파일은 백업에 포함하되 카드에 남깁니다.
+3. **복원** 시 같은 경로에 있는 같은 내용의 파일은 건너뜁니다. 다른 내용의 게임 파일은 덮어쓰지 않습니다. 저장 데이터만 복원할 때는 기존 게임 파일의 해시도 확인합니다. 앱에서 전체 복원을 선택하면 기기에 남은 공유 세이브를 유지합니다.
+4. **세이브 교체** 전에는 현재 게임을 PC에 먼저 백업합니다. RetroArch의 `.srm`, `.sav`, `.state`, `.state1` 등은 저장 위치를 추정할 수 있습니다. PSP와 NDS는 감지된 기존 슬롯을 선택해야 합니다.
+
+전송 도중 `card_token()`으로 같은 드라이브 문자에 다른 카드가 연결됐는지 확인합니다. 대상이 FAT32이면 개별 파일 크기가 4 GiB 이상일 때 복사를 중단합니다.
+
+### 전송 도중 연결이 끊긴 경우
+
+- 같은 카드를 다시 연결합니다. 카드에 `.trimui-*`가 남았다면 **폴더 전체를 먼저 PC에 보존**합니다. `old/`에는 변경 전 원본, `new/`에는 전송 중이던 파일이 있을 수 있습니다.
+- `partial` 오류는 원상 복구나 임시 폴더 정리가 끝나지 않았다는 뜻입니다. PC 백업 목록과 카드의 현재 파일을 대조합니다. `.incoming-*`는 완료된 백업으로 취급하지 않습니다.
+- 검증된 백업이 있으면 앱에서 복원합니다. 백업이 없으면 보존해 둔 `old/`의 상대 경로를 기준으로 누락된 파일만 복사합니다. 같은 경로에 내용이 다른 파일이 있으면 두 버전을 모두 보관하고 진행 상황을 확인합니다.
+
+## 테스트와 유지보수
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -v
+.\.venv\Scripts\python.exe -m unittest tests.test_transfer -v
+```
+
+첫 명령은 전체 테스트를 실행하고, 두 번째 명령은 전송 로직만 다시 검사합니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 실기기 없이도 용량 부족, 카드 교체, 공유 파일, 해시 불일치, 작업 중단과 복구를 재현할 수 있습니다.
+
+- 기종을 추가하면 [목록 테스트](../tests/test_library.py)에 같은 이름의 다른 게임, 누락된 참조, 공유 세이브 사례를 추가합니다. [전송 테스트](../tests/test_transfer.py)에서는 백업 후 제거와 복원까지 확인합니다.
+- 번역을 수정할 때는 `i18n.TEXT`의 한국어·영어·중국어 간체·일본어·스페인어 순서와 `{n}` 같은 자리표시자를 유지합니다. 뷰어 문구는 `guide._TEXT`에서 별도로 관리합니다.
+- UI가 바뀌면 [사용자 안내](../README.md)의 버튼명과 `docs/screenshots/`의 언어별 화면 캡처도 갱신합니다. 공개용 캡처에는 테스트 데이터를 사용하고 개인 경로나 실제 게임 목록이 노출되지 않는지 확인합니다.
+
+## Windows 단일 실행 파일 배포
+
+```powershell
+.\build.ps1
+```
+
+[빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 내장 한국어 가이드가 열리고 렌더링되는지 검사합니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
+
+GitHub Releases에 실행 파일을 첨부할 때 태그에는 버전을 넣고 파일명은 **`TRIMUI-Manager.exe`**로 유지합니다. 예를 들어 `v1.0.0` 이후 버전도 같은 이름을 사용해야 [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)가 계속 작동합니다. 게시한 파일을 해당 링크로 다시 내려받아 로컬 빌드의 SHA-256과 비교합니다.
+
+배포에 포함되는 라이브러리의 버전을 변경할 때는 [외부 라이브러리 고지](../docs/licenses/README.md)와 번들에 포함되는 라이선스 파일도 함께 확인하세요.

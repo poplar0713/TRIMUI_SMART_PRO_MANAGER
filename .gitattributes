@@ -1,4 +1,6 @@
 *.pdf binary
 *.ico binary
+*.png binary
+docs/licenses/*.txt -text
 *.py text eol=lf
 *.ps1 text eol=crlf
