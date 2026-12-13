@@ -247,6 +247,9 @@ class Manager(QMainWindow):
             self.browser.search.setFocus()
         elif self.page == "dashboard":
             self.dashboard.search.setFocus()
+        elif self.page == "guide":
+            self.guide.search.setFocus()
+            self.guide.search.selectAll()
         else:
             self.search.setFocus()
 

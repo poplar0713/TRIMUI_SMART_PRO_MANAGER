@@ -84,7 +84,20 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 </details>
 
-**사용 가이드**에서 한국어 PDF를 오프라인으로 읽을 수 있습니다.
+### 4. 게임기 사용법 찾아보기
+
+왼쪽 **사용 가이드**에서 Smart Pro 본체의 조작법을 읽을 수 있습니다. 게임기를 연결하지 않아도 되며, 인터넷 없이 앱에서 선택한 언어로 열립니다.
+
+- **버튼과 단자**에서 그림 속 버튼을 누르면 용도가 표시됩니다.
+- **Ctrl+F**로 `저장`, `USB`, `PSP` 등을 검색하세요. 제목과 본문을 함께 검색하며, **이전**과 **다음**으로 결과를 넘길 수 있습니다.
+- 순정 펌웨어 기준으로 설명합니다. CrossMix-OS를 쓰면 **CrossMix 단축키**의 적용 버전을 확인하세요.
+
+<details>
+<summary>화면 보기 · 게임기 사용 가이드</summary>
+
+![본체 그림에서 MENU 버튼의 기능을 확인하는 화면](docs/screenshots/ko-guide.png)
+
+</details>
 
 [↑ 맨 위로](#trimui-smart-pro-manager)
 
@@ -167,7 +180,20 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **
 
 </details>
 
-Open **User guide** to read the included Korean-language PDF.
+### 4. Learn how to use your handheld
+
+Open **User guide** to read the Smart Pro handbook in your selected language. It works offline, even when the handheld is disconnected.
+
+- In **Buttons and ports**, select a button on the diagram to see what it does.
+- Press **Ctrl+F** to search titles and instructions for words like `save`, `USB` or `PSP`. Use **Previous** and **Next** to move through matching topics.
+- The guide covers stock firmware. If you use CrossMix-OS, check the version listed under **CrossMix shortcuts**.
+
+<details>
+<summary>View screenshot · User guide</summary>
+
+![Interactive Smart Pro diagram showing what the MENU button does](docs/screenshots/en-guide.png)
+
+</details>
 
 [↑ Back to top](#trimui-smart-pro-manager)
 
@@ -251,7 +277,20 @@ Open **User guide** to read the included Korean-language PDF.
 
 </details>
 
-「使用指南」中收录的是韩文版 PDF，切换界面语言不会改变文档语言。
+### 4. 查看掌机使用方法
+
+打开左侧的**使用指南**，即可用当前界面语言阅读 Smart Pro 的操作说明。无需联网，也不必连接掌机。
+
+- 在**按键与接口**中，点击掌机示意图上的按键即可查看功能。
+- 按 **Ctrl+F** 搜索标题和正文，例如输入「存档」、`USB` 或 `PSP`。用**上一节**和**下一节**切换搜索结果。
+- 指南以原厂固件为准。安装了 CrossMix-OS 的用户请先确认快捷键说明中标注的适用版本。
+
+<details>
+<summary>查看截图 · 使用指南</summary>
+
+![在掌机示意图中查看 MENU 键的功能](docs/screenshots/zh-guide.png)
+
+</details>
 
 [↑ 返回顶部](#trimui-smart-pro-manager)
 
@@ -335,7 +374,20 @@ Open **User guide** to read the included Korean-language PDF.
 
 </details>
 
-「使い方ガイド」の PDF は韓国語版です。表示言語を切り替えても、PDF の本文は韓国語のままです。
+### 4. 本体の使い方を調べる
+
+左側の**使い方ガイド**を開くと、アプリで選んだ言語で Smart Pro 本体の操作方法を読めます。インターネットや本体への接続は不要です。
+
+- **ボタンと端子**で本体の図にあるボタンを押すと、機能が表示されます。
+- **Ctrl+F** で「セーブ」「USB」「PSP」などを入力すると、見出しと本文を検索できます。**前へ**と**次へ**で該当する項目を順に読めます。
+- 純正ファームウェアを基準にしています。CrossMix-OS をお使いの場合は、ショートカットの説明にある対象バージョンをご確認ください。
+
+<details>
+<summary>画面を見る · 使い方ガイド</summary>
+
+![本体の図で MENU ボタンの機能を確認する画面](docs/screenshots/ja-guide.png)
+
+</details>
 
 [↑ 先頭に戻る](#trimui-smart-pro-manager)
 
@@ -418,7 +470,20 @@ Ejecuta `TRIMUI-Manager.exe` directamente. No necesitas instalar la aplicación 
 
 </details>
 
-**Guía de uso** abre el PDF incluido, que está en coreano.
+### 4. Aprende a usar la consola
+
+Abre **Guía de uso** para consultar el manual de la Smart Pro en el idioma de la aplicación. Funciona sin conexión a Internet y sin conectar la consola.
+
+- En **Botones y puertos**, pulsa un botón del dibujo para ver su función.
+- Pulsa **Ctrl+F** para buscar términos como `guardar`, `USB` o `PSP` en los títulos y el texto. Usa **Anterior** y **Siguiente** para recorrer los resultados.
+- La guía se basa en el firmware original. Si usas CrossMix-OS, comprueba la versión indicada en **Atajos de CrossMix**.
+
+<details>
+<summary>Ver captura · Guía de uso</summary>
+
+![Dibujo interactivo de la Smart Pro con la función del botón MENU](docs/screenshots/es-guide.png)
+
+</details>
 
 [↑ Volver arriba](#trimui-smart-pro-manager)
 

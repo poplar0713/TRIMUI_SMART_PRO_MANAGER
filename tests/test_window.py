@@ -98,6 +98,31 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(w.grid.entries.rowCount(), 0)
         self.assertFalse(self.message.called)
 
+    def test_handbook_offline_and_across_navigation_and_languages(self):
+        w = self.window
+        self.assertIsNone(w.root)
+        w.nav["guide"].click()
+        g = w.guide
+        self.assertTrue(g.isVisible())
+        g.search.setText("MENU")
+        w.focus_search()
+        self.assertEqual(g.search.selectedText(), "MENU")
+        g.select_topic("saves")
+        w.languages.setCurrentIndex(w.languages.findData("en"))
+        self.assertEqual(g.current, "saves")
+        self.assertEqual(g.heading.text(), "User guide")
+        self.assertEqual(g.search.text(), "")
+        w.nav["games"].click()
+        self.connect_card()
+        w.nav["guide"].click()
+        self.assertEqual(g.current, "saves")
+        self.drives.return_value = []
+        w.poll()
+        self.idle()
+        self.assertIsNone(w.root)
+        self.assertTrue(g.isVisible())
+        self.assertFalse(self.message.called)
+
     def test_emulator_browser_filters_launchers_and_opens_info(self):
         w, b = self.window, self.window.browser
         w.nav["emulators"].click()

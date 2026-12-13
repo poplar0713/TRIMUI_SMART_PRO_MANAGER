@@ -12,13 +12,13 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-앱을 시작하면 연결된 드라이브를 읽고 이후 3초마다 연결 상태를 확인합니다. 같은 카드의 파일을 외부에서 변경했다면 F5로 목록을 다시 읽습니다. 기기 없이도 PC 백업과 PDF 뷰어를 열 수 있습니다.
+앱을 시작하면 연결된 드라이브를 읽고 이후 3초마다 연결 상태를 확인합니다. 같은 카드의 파일을 외부에서 변경했다면 F5로 목록을 다시 읽습니다. 기기 없이도 PC 백업과 본체 사용 가이드를 열 수 있습니다.
 
 ## 코드 구조
 
 | 파일 | 변경할 때 살펴볼 곳 |
 | --- | --- |
-| [main.py](../main.py) | Qt 초기화, 글꼴, 앱 이름, 배포 파일의 PDF 표시 검사 |
+| [main.py](../main.py) | Qt 초기화, 글꼴, 앱 이름, 배포 파일의 내장 가이드 검사 |
 | [window.py](window.py) | 드라이브 자동 검색과 수동 선택, 검색·정렬, 전송 호출, 완료 후 목록 갱신 |
 | [library.py](library.py) | 카드 구조 판별, 기종별 확장자, 게임과 관련 파일의 연결 규칙 |
 | [emulators.py](emulators.py) · [emulator_browser.py](emulator_browser.py) | 런처 설정 읽기, 에뮬레이터별·기종별 분류, 검색과 정보 창 |
@@ -28,9 +28,19 @@ py -3.12 -m venv .venv
 | [transfer.py](transfer.py) | 백업, 설치, 복원, 세이브 가져오기, 해시 검증과 실패 시 복구 |
 | [jobs.py](jobs.py) · [grid.py](grid.py) | 백그라운드 작업, 진행률 신호, 화면에 보이는 표지의 로딩과 캐시 |
 | [design.py](design.py) · [dialogs.py](dialogs.py) | 공통 스타일과 픽셀 아이콘, 파일 선택과 전송 확인 창 |
-| [i18n.py](i18n.py) · [guide.py](guide.py) | 앱 번역, PDF 뷰어 전용 번역과 페이지 렌더링 |
+| [i18n.py](i18n.py) · [guide.py](guide.py) | 앱 번역, 본체 가이드의 목차·검색·주제 이동 |
+| [manual/](manual/) · [controls.py](controls.py) | 다섯 언어의 사용 설명과 버튼을 눌러 보는 본체 그림 |
 
-Qt의 `QSettings`에 화면 언어(`language`), PC 백업 경로(`vault`), 직접 선택한 PDF 경로(`guide/path`)를 저장합니다. 앱 이름이나 조직 이름을 변경하면 기존 설정을 찾지 못할 수 있습니다.
+Qt의 `QSettings`에 화면 언어(`language`)와 PC 백업 경로(`vault`)를 저장합니다. 앱 이름이나 조직 이름을 변경하면 기존 설정을 찾지 못할 수 있습니다.
+
+## 게임기 사용 가이드
+
+[기본 조작](manual/basics.py), [게임과 카드](manual/games.py), [연결과 문제 해결](manual/extras.py)에 19개 주제의 본문이 들어 있습니다. `TOPICS[주제 ID][언어 코드]`는 제목, 소개, 단계별 소제목과 본문 쌍, 참고 문구로 구성됩니다. 새 주제를 넣을 때는 [목차](manual/__init__.py)의 `GROUPS`에 ID를 한 번만 등록하고 다섯 언어로 같은 단계를 작성하세요.
+
+- 가이드에서 **Ctrl+F**는 제목과 본문을 함께 검색합니다. 언어를 바꾸면 검색어는 지우고 현재 주제 ID와 본체 그림에서 선택한 버튼은 유지합니다.
+- 펌웨어별 기능은 [TRIMUI의 TG5040 변경 기록](https://github.com/trimui/firmware_smartpro)과 [SD 기본팩](https://github.com/trimui/assets_smartpro)을 확인하세요. 기기에서 제공하는 `Apps/user_guide`의 표시 설정과 Netplay 안내도 참고할 수 있습니다. [CrossMix 단축키](https://github.com/cizia64/CrossMix-OS/wiki/Shortcuts)는 해당 버전을 명시합니다.
+- 실행기별 설명을 변경할 때는 [RetroArch 메뉴](https://docs.libretro.com/guides/xmb-menu-map/), [디스크 교체](https://docs.libretro.com/guides/disc-swapping/), [PPSSPP 게임별 설정](https://www.ppsspp.org/docs/reference/custom-game-configs/)과 [그래픽 옵션](https://www.ppsspp.org/docs/settings/graphics/)을 대조하세요.
+- 원래 제공된 `assets/guide-ko.pdf`는 저장소에 보관합니다. 앱은 이 파일을 열지 않으며, EXE에 원본 문서나 PDF 뷰어를 포함하지 않습니다.
 
 ## 카드 인식과 파일 연결
 
@@ -93,12 +103,13 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 .\.venv\Scripts\python.exe -m unittest tests.test_transfer -v
 .\.venv\Scripts\python.exe -m unittest tests.test_activity tests.test_observations tests.test_window -v
 .\.venv\Scripts\python.exe -m unittest tests.test_emulators tests.test_platforms tests.test_window -v
+.\.venv\Scripts\python.exe -m unittest tests.test_guide tests.test_window -v
 ```
 
-순서대로 전체 테스트, 전송 테스트, 이력 집계 및 화면 테스트, 에뮬레이터 분류 및 화면 테스트를 실행합니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 실기기 없이도 용량 부족, 카드 교체, 공유 파일, 해시 불일치, 작업 중단과 복구, 기록 누락, 재연결과 중복 집계를 검증할 수 있습니다.
+첫 명령은 전체 테스트를 실행합니다. 아래 네 명령은 전송, 이력 집계, 에뮬레이터 분류, 사용 가이드를 각각 검사할 때 씁니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 실기기 없이도 용량 부족, 카드 교체, 공유 파일, 해시 불일치, 작업 중단과 복구, 기록 누락, 재연결과 중복 집계를 검증할 수 있습니다.
 
 - 기종을 추가하면 [목록 테스트](../tests/test_library.py)에 같은 이름의 다른 게임, 누락된 참조, 공유 세이브 사례를 추가합니다. [전송 테스트](../tests/test_transfer.py)에서는 백업 후 제거와 복원까지 확인합니다.
-- 번역을 수정할 때는 `i18n.TEXT`의 한국어·영어·중국어 간체·일본어·스페인어 순서와 `{n}` 같은 자리표시자를 유지합니다. 뷰어 문구는 `guide._TEXT`에서 별도로 관리합니다.
+- 번역을 수정할 때는 `i18n.TEXT`의 한국어·영어·중국어 간체·일본어·스페인어 순서와 `{n}` 같은 자리표시자를 유지합니다. 가이드의 화면 문구는 `guide._TEXT`, 버튼 설명은 `controls._ACTIONS`에서 관리합니다.
 - UI가 바뀌면 [사용자 안내](../README.md)의 버튼명과 `docs/screenshots/`의 언어별 화면 캡처도 갱신합니다. 공개용 캡처에는 테스트 데이터를 사용하고 개인 경로나 실제 게임 목록이 노출되지 않는지 확인합니다.
 
 ## Windows 단일 실행 파일 배포
@@ -107,7 +118,7 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 .\build.ps1
 ```
 
-[빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 내장 한국어 가이드가 열리고 렌더링되는지 검사합니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
+[빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 내장 가이드의 19개 주제와 버튼 그림이 다섯 언어에서 열리는지 검사합니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
 
 GitHub Releases에 실행 파일을 첨부할 때 태그에는 버전을 넣고 파일명은 **`TRIMUI-Manager.exe`**로 유지합니다. 예를 들어 `v1.0.0` 이후 버전도 같은 이름을 사용해야 [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)가 계속 작동합니다. 게시한 파일을 해당 링크로 다시 내려받아 로컬 빌드의 SHA-256과 비교합니다.
 
