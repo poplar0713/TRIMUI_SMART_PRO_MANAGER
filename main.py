@@ -30,7 +30,18 @@ def application():
 
 def run():
     app = application()
+    if "--check-network" in sys.argv:
+        from trimui.network import check_services
+        return check_services()
     if "--check-bundle" in sys.argv:
+        # Exercise the same TLS initialization as urllib without any requests.
+        import ssl
+        try:
+            context = ssl.create_default_context()
+            if not context.check_hostname or context.verify_mode != ssl.CERT_REQUIRED:
+                return 2
+        except OSError:
+            return 2
         # Also import the optional transport and its native crypto libraries
         # from the one-file bundle without starting a network connection.
         import paramiko

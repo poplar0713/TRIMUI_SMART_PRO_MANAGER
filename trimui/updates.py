@@ -10,6 +10,7 @@ from . import __version__, releases, update_install
 from .design import LILAC, MINT, button, icon, label, pretty_size
 from .dialogs import Panel
 from .jobs import submit
+from .network import failure_key
 
 
 class UpdatePanel(Panel):
@@ -68,7 +69,7 @@ class UpdatePanel(Panel):
         busy = u.busy
         available = ready and update_install.packaged()
         version = u.release.tag[1:] if ready else __version__
-        self.status.setText(t("upd_" + state, version=version))
+        self.status.setText(t(u.failure or "upd_" + state, version=version))
         self.detail.setText(t("upd_ready" if available else "upd_note"))
         self.detail.setVisible(not busy)
         self.auto.setEnabled(not busy)
@@ -104,6 +105,7 @@ class Updater(QObject):
         super().__init__(manager)
         self.manager = manager
         self.state = "idle"
+        self.failure = None
         self.release = None
         self.dialog = None
         self.cancel = Event()
@@ -160,8 +162,9 @@ class Updater(QObject):
     def closed(self):
         self.dialog = None
 
-    def change(self, state):
+    def change(self, state, error=None):
         self.state = state
+        self.failure = failure_key(error) if state == "network" else None
         self.localize()
         if self.dialog:
             self.dialog.render()
@@ -177,7 +180,7 @@ class Updater(QObject):
         if self.manager.closed:
             return
         if error:
-            self.change(getattr(error, "code", "network"))
+            self.change(error.code if isinstance(error, releases.ReleaseError) else "network", error)
             return
         self.release = release
         if not release.newer_than(__version__):
@@ -215,7 +218,7 @@ class Updater(QObject):
                 package.discard()
             self.change("available")
         elif error:
-            self.change(getattr(error, "code", "disk"))
+            self.change(error.code if isinstance(error, releases.ReleaseError) else "disk", error)
         elif self.manager.progress or self.manager.closed:
             package.discard()
             self.change("busy")

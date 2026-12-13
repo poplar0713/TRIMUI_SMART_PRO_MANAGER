@@ -1,5 +1,9 @@
 {
   "common": {
+    "net_limit": "Đã đạt giới hạn yêu cầu của GitHub. Vui lòng thử lại sau.",
+    "net_tls": "Không thể thiết lập kết nối bảo mật (TLS). Hãy kiểm tra ngày giờ trên máy tính.",
+    "net_dns": "Không thể phân giải địa chỉ máy chủ. Hãy kiểm tra kết nối mạng và cài đặt DNS.",
+    "net_timeout": "Đã hết thời gian chờ phản hồi từ máy chủ. Vui lòng thử lại sau.",
     "toolbox": "Công cụ",
     "organize": "Bộ sưu tập",
     "organize_hint": "Sắp xếp trò chơi thành từng danh sách trên PC.",

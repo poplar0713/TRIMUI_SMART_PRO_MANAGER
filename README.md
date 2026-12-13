@@ -10,7 +10,7 @@
 
 ## 한국어
 
-**v1.7.0에서 언어가 5개만 보이나요?** 앱을 종료하고 위 링크에서 EXE를 다시 받아 기존 파일을 교체하면 13개 언어를 사용할 수 있습니다. 버전 번호가 같아 자동 업데이트에는 표시되지 않습니다.
+**v1.7.0에서 인터넷 기능이 바로 실패하거나 언어가 5개만 보이나요?** 앱을 종료하고 위 링크에서 EXE를 다시 받아 기존 파일을 교체하세요. 수정본은 13개 언어를 지원하며 업데이트 확인, 펌웨어 조회, 표지 검색의 연결 오류를 해결했습니다. 버전 번호가 같아 자동 업데이트에는 표시되지 않습니다.
 
 TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니다. 자주 하지 않는 게임을 PC에 보관해 카드 공간을 확보하고, 다시 하고 싶을 때 저장 데이터와 함께 복원할 수 있습니다.
 
@@ -235,7 +235,7 @@ SD 카드만으로는 설치된 버전을 확인할 수 없습니다. 펌웨어 
 
 ## English
 
-**Only five languages in v1.7.0?** Close the app and replace the EXE with a fresh download from the link above to get all 13 languages. The updater skips builds with the same version number.
+**Online features failing immediately or only five languages in v1.7.0?** Close the app and replace the EXE with a fresh download from the link above to restore update checks, firmware lookup and artwork search in all 13 languages. The updater skips builds with the same version number.
 
 [Download TRIMUI Manager for Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe) to manage games and saves on your Smart Pro from your PC.
 
@@ -459,7 +459,7 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## 简体中文
 
-**v1.7.0 里只有 5 种语言？** 请退出应用，通过上方链接重新下载并替换原来的 EXE，即可使用全部 13 种语言。版本号相同，应用不会提示更新。
+**v1.7.0 一联网就报错，或只能选择 5 种语言？** 请退出应用，通过上方链接重新下载并替换原来的 EXE，即可使用全部 13 种语言。版本号相同，应用不会提示更新。
 
 [下载 Windows x64 版（单个 EXE）](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)，在电脑上管理 TRIMUI Smart Pro 的游戏和存档。
 
@@ -684,7 +684,7 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## 日本語
 
-**v1.7.0 で言語が5つしか表示されない場合**は、アプリを終了し、上のリンクから EXE を再ダウンロードして差し替えると、全13言語を選べます。バージョン番号が同じため、更新通知は表示されません。
+**v1.7.0 で接続エラーがすぐに出る場合や、言語が5つしか表示されない場合**は、アプリを終了し、上のリンクから EXE を再ダウンロードして差し替えると、全13言語を選べます。バージョン番号が同じため、更新通知は表示されません。
 
 [Windows x64 版をダウンロード](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)して、TRIMUI Smart Pro のゲームとセーブデータを PC で管理できます。
 
@@ -909,7 +909,7 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## Español
 
-**¿Solo ves cinco idiomas en la versión 1.7.0?** Cierra la aplicación, vuelve a descargar el EXE desde el enlace de arriba y sustituye el archivo anterior para tener los 13 idiomas. El actualizador no avisa si el número de versión es el mismo.
+**¿Las funciones en línea fallan de inmediato o solo ves cinco idiomas en la versión 1.7.0?** Cierra la aplicación, vuelve a descargar el EXE desde el enlace de arriba y sustituye el archivo anterior para tener los 13 idiomas. El actualizador no avisa si el número de versión es el mismo.
 
 [Descarga TRIMUI Manager para Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe) para gestionar los juegos y las partidas de tu Smart Pro desde el PC.
 
@@ -1139,7 +1139,7 @@ No se guardan tus credenciales. Usa USB para juegos con varios archivos, copias 
 
 **[Скачать TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Запустите файл двойным щелчком. Устанавливать программу или Python не нужно. Если в версии 1.7.0 всего пять языков, закройте программу и замените EXE вручную. При том же номере версии уведомления об обновлении не будет.
+Запустите файл двойным щелчком. Устанавливать программу или Python не нужно. Если в версии 1.7.0 сразу возникает ошибка подключения или доступны только пять языков, закройте программу и замените EXE вручную. При том же номере версии уведомления об обновлении не будет.
 
 Внизу слева выберите язык приложения и обоих руководств. Язык консоли не изменится. Сохранитесь и выйдите из игры. На консоли откройте App → USB Storage и подключите кабель USB для данных. Если используете картридер, полностью выключите консоль перед извлечением карты.
 
@@ -1431,7 +1431,7 @@ Confira o espaço no console, guarde jogos no PC e restaure as partidas quando q
 
 **[Baixar TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Clique duas vezes no arquivo para abrir o app. Você não precisa instalar o app nem o Python. Se a versão 1.7.0 só mostrar cinco idiomas, feche o app e substitua o EXE manualmente. Como a versão continua a mesma, não haverá aviso de atualização.
+Clique duas vezes no arquivo para abrir o app. Você não precisa instalar o app nem o Python. Se a versão 1.7.0 der erro de conexão logo de início ou só mostrar cinco idiomas, feche o app e substitua o EXE manualmente. Como a versão continua a mesma, não haverá aviso de atualização.
 
 O menu no canto inferior esquerdo muda o idioma do app e dos dois guias. O console mantém seu próprio idioma. Salve e saia do jogo, abra App → USB Storage e conecte um cabo USB de dados. Para usar um leitor, desligue o console antes de tirar o cartão.
 
@@ -1723,7 +1723,7 @@ Xem dung lượng còn lại, chuyển trò chơi sang PC rồi khôi phục c�
 
 **[Tải xuống TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Nhấp đúp vào tệp để mở ứng dụng. Không cần cài đặt ứng dụng hay Python. Nếu bản 1.7.0 chỉ có năm ngôn ngữ, hãy đóng ứng dụng rồi tải lại và thay tệp EXE. Ứng dụng sẽ không báo cập nhật vì số phiên bản vẫn giữ nguyên.
+Nhấp đúp vào tệp để mở ứng dụng. Không cần cài đặt ứng dụng hay Python. Nếu bản 1.7.0 báo lỗi kết nối ngay khi dùng tính năng trực tuyến hoặc chỉ có năm ngôn ngữ, hãy đóng ứng dụng rồi tải lại và thay tệp EXE. Ứng dụng sẽ không báo cập nhật vì số phiên bản vẫn giữ nguyên.
 
 Dùng menu ở góc dưới bên trái để đổi ngôn ngữ ứng dụng và cả hai hướng dẫn. Ngôn ngữ trên máy chơi game không đổi. Lưu và thoát trò chơi. Vào App → USB Storage, cắm cáp USB truyền dữ liệu. Nếu dùng đầu đọc, tắt hẳn máy trước khi tháo thẻ.
 
@@ -2015,7 +2015,7 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 **[ดาวน์โหลด TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-ดับเบิลคลิกไฟล์เพื่อเปิดแอปได้เลย ไม่ต้องติดตั้งแอปหรือ Python หากรุ่น 1.7.0 มีให้เลือกเพียง 5 ภาษา ให้ปิดแอปแล้วดาวน์โหลดไฟล์ EXE ใหม่มาแทนไฟล์เดิม แอปจะไม่แจ้งเตือนให้อัปเดตเพราะเลขรุ่นยังเหมือนเดิม
+ดับเบิลคลิกไฟล์เพื่อเปิดแอปได้เลย ไม่ต้องติดตั้งแอปหรือ Python หากรุ่น 1.7.0 แจ้งข้อผิดพลาดทันทีที่เชื่อมต่ออินเทอร์เน็ตหรือมีให้เลือกเพียง 5 ภาษา ให้ปิดแอปแล้วดาวน์โหลดไฟล์ EXE ใหม่มาแทนไฟล์เดิม แอปจะไม่แจ้งเตือนให้อัปเดตเพราะเลขรุ่นยังเหมือนเดิม
 
 เมนูท้ายแถบด้านข้างเปลี่ยนภาษาแอปและคู่มือทั้งสอง โดยไม่เปลี่ยนภาษาของเครื่องเกม เซฟแล้วออกจากเกม เปิด App → USB Storage และต่อสายข้อมูล USB ถ้าใช้ตัวอ่านการ์ดให้ปิดเครื่องก่อนถอดการ์ด
 
@@ -2309,7 +2309,7 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 **[تنزيل TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-انقر مرتين على الملف لتشغيل التطبيق دون تثبيت أي برامج إضافية. إذا وجدت خمس لغات فقط في الإصدار 1.7.0، فأغلق التطبيق ونزّل ملف EXE من جديد واستبدل به الملف القديم. لن يظهر إشعار بالتحديث لأن رقم الإصدار لم يتغيّر.
+انقر مرتين على الملف لتشغيل التطبيق دون تثبيت أي برامج إضافية. إذا ظهر خطأ فور الاتصال بالإنترنت أو وجدت خمس لغات فقط في الإصدار 1.7.0، فأغلق التطبيق ونزّل ملف EXE من جديد واستبدل به الملف القديم. لن يظهر إشعار بالتحديث لأن رقم الإصدار لم يتغيّر.
 
 تغيّر القائمة أسفل الشريط الجانبي لغة التطبيق والدليلين دون تغيير لغة جهاز الألعاب. احفظ واخرج. افتح App ثم USB Storage ووصّل كابل بيانات USB. لاستخدام قارئ بطاقات أطفئ الجهاز قبل نزع البطاقة.
 
@@ -2603,7 +2603,7 @@ Consultez l’espace libre, déplacez des jeux sur le PC et remettez-les sur la 
 
 **[Télécharger TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Double-cliquez sur le fichier pour lancer l’application. Aucune installation n’est nécessaire, pas même celle de Python. Si la version 1.7.0 ne propose que cinq langues, fermez l’application et remplacez le fichier EXE par celui du lien ci-dessus. Le numéro de version reste le même, vous ne recevrez donc aucune notification de mise à jour.
+Double-cliquez sur le fichier pour lancer l’application. Aucune installation n’est nécessaire, pas même celle de Python. Si la version 1.7.0 affiche aussitôt une erreur de connexion ou ne propose que cinq langues, fermez l’application et remplacez le fichier EXE par celui du lien ci-dessus. Le numéro de version reste le même, vous ne recevrez donc aucune notification de mise à jour.
 
 Le menu en bas à gauche règle la langue de l’application et des deux guides. La console garde sa propre langue. Sauvegardez et quittez le jeu. Ouvrez App → USB Storage sur la console et branchez un câble USB de données. Pour utiliser un lecteur, éteignez complètement la console avant de retirer la carte.
 
@@ -2895,7 +2895,7 @@ Prüfe den freien Platz, verschiebe Spiele auf den PC und hole sie mit ihren Spi
 
 **[Herunterladen TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Starte die Datei per Doppelklick. Du brauchst weder die App noch Python zu installieren. Wenn Version 1.7.0 nur fünf Sprachen anzeigt, schließe die App und ersetze die bisherige EXE durch den neuen Download. Bei gleicher Versionsnummer erscheint kein Update-Hinweis.
+Starte die Datei per Doppelklick. Du brauchst weder die App noch Python zu installieren. Wenn Version 1.7.0 sofort einen Verbindungsfehler meldet oder nur fünf Sprachen anzeigt, schließe die App und ersetze die bisherige EXE durch den neuen Download. Bei gleicher Versionsnummer erscheint kein Update-Hinweis.
 
 Das Menü unten links ändert die Sprache der App und beider Anleitungen. Die Gerätesprache bleibt unverändert. Speichere und beende das Spiel. Öffne App → USB Storage und verbinde das Gerät per USB-Datenkabel. Für einen Kartenleser schalte das Gerät vor der Entnahme ganz aus.
 
@@ -3187,7 +3187,7 @@ Zkontrolujte volné místo na konzoli. Hry můžete přesunout na PC a později 
 
 **[Stáhnout TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Dvojím kliknutím na soubor aplikaci spustíte. Aplikaci ani Python nemusíte instalovat. Pokud verze 1.7.0 nabízí jen pět jazyků, zavřete aplikaci, stáhněte soubor EXE znovu a nahraďte jím původní soubor. Číslo verze se nemění, takže se upozornění na aktualizaci nezobrazí.
+Dvojím kliknutím na soubor aplikaci spustíte. Aplikaci ani Python nemusíte instalovat. Pokud verze 1.7.0 ihned hlásí chybu připojení nebo nabízí jen pět jazyků, zavřete aplikaci, stáhněte soubor EXE znovu a nahraďte jím původní soubor. Číslo verze se nemění, takže se upozornění na aktualizaci nezobrazí.
 
 Vlevo dole změňte jazyk aplikace a obou příruček. Jazyk konzole zůstane stejný. Uložte a ukončete hru. Na konzoli otevřete App → USB Storage a připojte datový kabel USB. Používáte-li čtečku, před vyjmutím karty konzoli vypněte.
 

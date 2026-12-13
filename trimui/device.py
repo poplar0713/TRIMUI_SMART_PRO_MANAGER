@@ -14,6 +14,7 @@ from .design import Meter, button, console, label, pretty_size
 from .device_text import words
 from .jobs import submit
 from .library import is_card
+from .network import failure_key
 
 
 NOTES_PAGE = "https://trimui.com/pages/trimui-smart-pro-firmware"
@@ -152,7 +153,7 @@ class DeviceDialog(QDialog):
         self.latest = version
         self._render()
         if error:
-            self.status.setText(self.t("fw_unavailable"))
+            self.status.setText(self.t(failure_key(error) or "fw_unavailable"))
 
     def done(self, result):
         if not self.busy:

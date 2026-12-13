@@ -1,5 +1,9 @@
 {
   "common": {
+    "net_limit": "Byl dosažen limit požadavků na GitHub. Zkuste to znovu později.",
+    "net_tls": "Nepodařilo se navázat zabezpečené spojení (TLS). Zkontrolujte datum a čas v počítači.",
+    "net_dns": "Adresu serveru se nepodařilo zjistit. Zkontrolujte připojení a nastavení DNS.",
+    "net_timeout": "Vypršel časový limit pro odpověď serveru. Zkuste to znovu později.",
     "toolbox": "Nástroje",
     "organize": "Moje sbírky",
     "organize_hint": "Uspořádejte si hry do seznamů na tomto PC.",

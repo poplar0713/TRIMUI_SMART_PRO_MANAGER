@@ -1,5 +1,9 @@
 {
   "common": {
+    "net_limit": "La limite de requêtes de GitHub est atteinte. Réessayez plus tard.",
+    "net_tls": "Impossible d’établir une connexion sécurisée (TLS). Vérifiez la date et l’heure du PC.",
+    "net_dns": "Impossible de résoudre l’adresse du serveur. Vérifiez votre connexion et les paramètres DNS.",
+    "net_timeout": "Le serveur a mis trop de temps à répondre. Réessayez plus tard.",
     "toolbox": "Outils",
     "organize": "Mes collections",
     "organize_hint": "Regroupez vos jeux dans des listes sur ce PC.",

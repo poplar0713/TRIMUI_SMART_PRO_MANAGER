@@ -17,6 +17,7 @@ from .design import Combo, button, label
 from .i18n import LANGUAGES, translator
 from .jobs import submit
 from .library import IMAGES
+from .network import failure_key
 
 
 class ArtworkDialog(QDialog):
@@ -236,7 +237,8 @@ class ArtworkDialog(QDialog):
         if self.closed or request != self.preview_id:
             return
         if error:
-            self.image.setText(self.tr_art("failed"))
+            key = failure_key(error) if source.origin in art.KINDS else None
+            self.image.setText(self.t(key) if key else self.tr_art("failed"))
             return
         image, self.hashes[source] = result
         pixmap = QPixmap.fromImage(image)
@@ -270,7 +272,8 @@ class ArtworkDialog(QDialog):
             return
         self.panel.setEnabled(True)
         if error:
-            self.status.setText(self.tr_art("offline"))
+            key = failure_key(error)
+            self.status.setText(self.t(key) if key else self.tr_art("offline"))
             self._footer()
             return
         self.indexes[group] = index

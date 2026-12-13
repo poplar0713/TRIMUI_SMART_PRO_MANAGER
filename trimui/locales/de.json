@@ -1,5 +1,9 @@
 {
   "common": {
+    "net_limit": "Das Anfragelimit von GitHub ist erreicht. Versuche es später erneut.",
+    "net_tls": "Keine sichere Verbindung (TLS) möglich. Prüfe Datum und Uhrzeit am PC.",
+    "net_dns": "Die Serveradresse konnte nicht aufgelöst werden. Prüfe deine Verbindung und die DNS-Einstellungen.",
+    "net_timeout": "Der Server hat nicht rechtzeitig geantwortet. Versuche es später erneut.",
     "toolbox": "Werkzeuge",
     "organize": "Meine Sammlungen",
     "organize_hint": "Ordne deine Spiele auf diesem PC in Listen.",

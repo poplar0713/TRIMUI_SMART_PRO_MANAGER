@@ -165,7 +165,15 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 .\build.ps1
 ```
 
-[빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 게임기 19개 주제와 PC 앱 20개 주제, 버튼 그림과 바로가기가 13개 언어에서 열리는지 검사합니다. 관리 도구와 Paramiko도 번들 안에서 불러옵니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
+[빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 게임기 19개 주제와 PC 앱 20개 주제, 버튼 그림과 바로가기가 13개 언어에서 열리는지 검사합니다. 관리 도구와 Paramiko도 번들 안에서 불러옵니다. 네트워크에 연결하지 않고 기본 TLS 컨텍스트를 생성해 인증서와 호스트 이름 검증이 켜져 있는지 확인합니다. 빌드 환경의 `ssl.py` 옆에 `codex-rejected-cas.pem`이 있으면 EXE의 압축 해제 루트에도 넣습니다. 이 파일을 요구하는 Python 배포판에서는 누락 시 모든 HTTPS 요청이 전송 전에 실패합니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
+
+### 배포 전 실제 연결 검사
+
+`.\build.ps1 -CheckNetwork`로 빌드하면 위 검사 후 EXE의 `--check-network`를 실행합니다. [연결 검사](network.py)는 공개 앱 릴리스와 TG5040 펌웨어 정보를 읽고 Libretro의 Atari 2600 표지 목록에서 이미지 하나를 내려받아 해시와 디코딩을 확인합니다. 사용자 카드나 설정을 읽지 않으며 업데이트와 펌웨어를 설치하지 않습니다.
+
+종료 코드가 0이면 모두 성공입니다. 실패 코드는 업데이트 조회 1, 펌웨어 조회 2, 표지 목록 4, 이미지 검증 8의 합입니다. 목록 조회가 실패하면 이미지 검사는 건너뜁니다. Wi-Fi 전송은 별도 SFTP 기능으로 [테스트 서버](../tests/test_wifi.py)에서 검사합니다.
+
+### GitHub 릴리스
 
 기능별로 태그를 만들지 않고 변경 사항과 회귀 테스트를 모아 한 번에 배포합니다. 새 버전을 배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.7.0`이면 릴리스 태그는 `v1.7.0`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
 

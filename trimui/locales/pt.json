@@ -1,5 +1,9 @@
 {
   "common": {
+    "net_limit": "O limite de solicitações do GitHub foi atingido. Tente mais tarde.",
+    "net_tls": "Não foi possível estabelecer uma conexão segura (TLS). Confira a data e a hora do PC.",
+    "net_dns": "Não foi possível localizar o servidor. Confira a conexão e as configurações de DNS.",
+    "net_timeout": "O servidor demorou para responder. Tente novamente mais tarde.",
     "toolbox": "Ferramentas",
     "organize": "Minhas coleções",
     "organize_hint": "Organize os jogos em listas neste PC.",
