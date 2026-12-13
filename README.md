@@ -1,10 +1,34 @@
 # TRIMUI Smart Pro Manager
 
-**[⬇ Windows x64 · 단일 EXE 다운로드 / Download EXE](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)** &nbsp; · &nbsp; [Releases & SHA-256](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest)
+<img align="right" width="40%" src="docs/branding/trimui-smart-pro-manager.png" alt="TRIMUI Smart Pro Manager in pixel art with a lavender handheld at sunset">
+
+**A Windows ROM and save manager for the TRIMUI Smart Pro (TG5040).**
+
+Need room for a new game? Back up a game and its detected saves to your PC. If you choose to remove it from the SD card, the app verifies the backup first. Restore both when you're ready to play again.
+
+트리무이 스마트 프로에 새 게임을 넣을 공간이 부족한가요? **백업 후 게임기에서 제거**를 선택하면 게임과 감지된 세이브를 PC에 백업하고, 사본을 검증한 뒤 SD 카드에서 제거합니다. 나중에 게임과 세이브를 함께 복원할 수 있습니다.
+
+<br clear="right">
+
+**[⬇ Download for Windows x64 · 단일 EXE 다운로드](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)** &nbsp; · &nbsp; [Releases & SHA-256](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest)
+
+Run `TRIMUI-Manager.exe` directly. No installation or Python required. &nbsp; · &nbsp; 설치 없이 바로 실행하세요.
+
+**Guides in 13 languages · 13개 언어 사용 가이드**
 
 [한국어](#한국어) &nbsp; · &nbsp; [English](#english) &nbsp; · &nbsp; [简体中文](#简体中文) &nbsp; · &nbsp; [日本語](#日本語) &nbsp; · &nbsp; [Español](#español)
 
 [Русский](#guide-ru) · [Português (Brasil)](#guide-pt) · [Tiếng Việt](#guide-vi) · [ไทย](#guide-th) · [العربية](#guide-ar) · [Français](#guide-fr) · [Deutsch](#guide-de) · [Čeština](#guide-cs)
+
+![TRIMUI Smart Pro game library on Windows showing cover art, save icons and free SD card space](docs/screenshots/en-library.png)
+
+<sub>Sample library · 예시 게임 목록</sub>
+
+- **[Browse by emulator](#find-games-by-emulator)** or system, search by title and sort by size to find games that take up the most space.
+- **[Back up games and saves](#2-back-up-a-game-or-free-up-space)** together. Review the files included before you free up space.
+- **[Add or restore games](#3-add-or-restore-a-game)** with format checks for new ROMs and the option to restore just your saves.
+- **[Check play time](#check-your-play-history)** from RetroArch logs and see your recently played and newly added games.
+- **[Explore the tools](#manager-tools)** to find cover art, keep older saves or transfer files over Wi-Fi with SFTP (experimental).
 
 ---
 
@@ -355,6 +379,8 @@ Open **User guide** and choose **Handheld** or **PC app**. Both guides work offl
 ![PC app guide showing how to free up space and where to open Games](docs/screenshots/en-app-guide.png)
 
 </details>
+
+<a name="manager-tools"></a>
 
 ### 5. Tools · v1.7.1
 
