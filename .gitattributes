@@ -1,0 +1,4 @@
+*.pdf binary
+*.ico binary
+*.py text eol=lf
+*.ps1 text eol=crlf
