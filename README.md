@@ -28,7 +28,7 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 ### 1. 게임기 연결과 용량 확인
 
 - 게임을 종료하고 USB로 연결해 **저장 장치 모드**를 켜거나, microSD 카드를 카드 리더기에 넣으세요.
-- 자동으로 인식되지 않거나 카드가 여러 장이면 **드라이브 선택**에서 `Roms`와 `Emus`가 있는 카드의 최상위 폴더를 지정하세요.
+- 자동으로 인식되지 않거나 카드가 여러 장이면 **드라이브 선택**에서 카드의 최상위 폴더를 지정하세요. 이 폴더에 `Roms`와 `Emus`가 모두 있고, `RetroArch`와 `Imgs` 중 하나 이상이 있어야 합니다.
 - 왼쪽에서 남은 용량을 확인하세요. **게임 목록**에서는 이름이나 파일명으로 검색하고 기종별로 필터링할 수 있습니다. 공간이 부족하면 **큰 용량순**으로 정렬해 보세요.
 
 ![게임 표지와 남은 용량이 표시된 게임 목록](docs/screenshots/ko-library.png)
@@ -97,18 +97,26 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 </details>
 
-### 4. 게임기 사용법 찾아보기
+### 4. 게임기와 PC 앱 가이드
 
-왼쪽 **사용 가이드**에서 Smart Pro 본체의 조작법을 읽을 수 있습니다. 게임기를 연결하지 않아도 되며, 인터넷 없이 앱에서 선택한 언어로 열립니다.
+왼쪽 **사용 가이드**에서 **게임기** 또는 **PC 앱** 탭을 선택하세요. 두 가이드 모두 게임기나 인터넷 연결 없이 앱에서 선택한 언어로 읽을 수 있습니다.
 
-- **버튼과 단자**에서 그림 속 버튼을 누르면 용도가 표시됩니다.
-- **Ctrl+F**로 `저장`, `USB`, `PSP` 등을 검색하세요. 제목과 본문을 함께 검색하며, **이전**과 **다음**으로 결과를 넘길 수 있습니다.
-- 순정 펌웨어 기준으로 설명합니다. CrossMix-OS를 쓰면 **CrossMix 단축키**의 적용 버전을 확인하세요.
+- **게임기** 탭에서는 본체 조작과 설정, 게임 저장 방법을 확인하세요. **버튼과 단자**에서 그림 속 버튼을 누르면 기능이 표시됩니다. 순정 펌웨어를 기준으로 하며 **CrossMix 단축키**에는 적용 버전이 표시됩니다.
+- **PC 앱** 탭에서는 게임 추가, 백업 후 공간 확보, 게임과 저장 데이터 복원 등을 단계별로 안내합니다. 본문 아래 버튼으로 관련 화면을 열 수 있습니다.
+- 게임 목록, 에뮬레이터, 대시보드, PC 백업 화면에서 **F1**을 누르면 해당 화면의 앱 가이드가 열립니다.
+- **Ctrl+F**로 현재 탭의 제목과 본문을 검색하세요. **이전**과 **다음**으로 결과를 넘길 수 있습니다. 탭을 바꿨다가 돌아오면 검색어와 읽던 위치가 유지됩니다.
 
 <details>
 <summary>화면 보기 · 게임기 사용 가이드</summary>
 
 ![본체 그림에서 MENU 버튼의 기능을 확인하는 화면](docs/screenshots/ko-guide.png)
+
+</details>
+
+<details>
+<summary>화면 보기 · PC 앱 사용 가이드</summary>
+
+![PC 앱 가이드의 백업 후 공간 확보 절차와 게임 목록 바로가기](docs/screenshots/ko-app-guide.png)
 
 </details>
 
@@ -137,7 +145,7 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **
 
 ### 1. Connect your Smart Pro
 
-- Close any running game. Enable USB storage on your Smart Pro or insert its microSD card into a reader. If the app doesn’t detect the card automatically, click **Select drive** and choose the card’s root folder containing `Roms` and `Emus`.
+- Close any running game. Enable USB storage on your Smart Pro or insert its microSD card into a reader. If the app doesn’t detect the card automatically, click **Select drive** and choose the card’s root folder. It must contain `Roms`, `Emus` and at least one of `RetroArch` or `Imgs`.
 - Check free space in the sidebar. In **Games**, search by title or filename, filter by system, or sort by **Largest first**.
 
 ![Games with covers and available storage](docs/screenshots/en-library.png)
@@ -206,18 +214,26 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **
 
 </details>
 
-### 4. Learn how to use your handheld
+### 4. Handheld and PC app guides
 
-Open **User guide** to read the Smart Pro handbook in your selected language. It works offline, even when the handheld is disconnected.
+Open **User guide** and choose **Handheld** or **PC app**. Both guides work offline in your selected language, even when the handheld is disconnected.
 
-- In **Buttons and ports**, select a button on the diagram to see what it does.
-- Press **Ctrl+F** to search titles and instructions for words like `save`, `USB` or `PSP`. Use **Previous** and **Next** to move through matching topics.
-- The guide covers stock firmware. If you use CrossMix-OS, check the version listed under **CrossMix shortcuts**.
+- **Handheld** covers controls, settings and saves. In **Buttons and ports**, select a button on the diagram to see what it does. The guide covers stock firmware. For CrossMix-OS, check the version under **CrossMix shortcuts**.
+- **PC app** walks you through adding games, freeing up space with backups and restoring games and saves. The button below each topic opens the relevant screen.
+- Press **F1** in Games, Emulators, Dashboard or PC backups to open help for that screen.
+- Press **Ctrl+F** to search titles and instructions in the current tab. Use **Previous** and **Next** to browse matches. Each tab remembers your search and reading position when you switch.
 
 <details>
-<summary>View screenshot · User guide</summary>
+<summary>View screenshot · Handheld guide</summary>
 
 ![Interactive Smart Pro diagram showing what the MENU button does](docs/screenshots/en-guide.png)
+
+</details>
+
+<details>
+<summary>View screenshot · PC app guide</summary>
+
+![PC app guide showing how to free up space and where to open Games](docs/screenshots/en-app-guide.png)
 
 </details>
 
@@ -247,7 +263,7 @@ Open **User guide** to read the Smart Pro handbook in your selected language. It
 ### 1. 连接游戏机，查看剩余空间
 
 - 退出游戏，用 USB 连接电脑并在游戏机上开启存储模式，或将 microSD 卡插入读卡器。应用会自动识别存储卡。
-- 如果未识别或检测到多张卡，点击「选择驱动器」，选中存储卡的根目录。
+- 如果未识别或检测到多张卡，点击「选择驱动器」，选中存储卡的根目录。根目录下需有 `Roms` 和 `Emus`，还需有 `RetroArch` 或 `Imgs` 中的至少一个文件夹。
 - 左侧显示可用空间。在「游戏库」中可按游戏名或文件名搜索、按平台筛选。选择「从大到小」可优先查看占用空间较大的游戏。
 
 ![游戏封面和可用空间](docs/screenshots/zh-library.png)
@@ -316,18 +332,26 @@ Open **User guide** to read the Smart Pro handbook in your selected language. It
 
 </details>
 
-### 4. 查看掌机使用方法
+### 4. 掌机和电脑应用使用指南
 
-打开左侧的**使用指南**，即可用当前界面语言阅读 Smart Pro 的操作说明。无需联网，也不必连接掌机。
+打开左侧的**使用指南**，选择**掌机**或**电脑应用**。两份指南都使用当前界面语言，无需联网，也不必连接掌机。
 
-- 在**按键与接口**中，点击掌机示意图上的按键即可查看功能。
-- 按 **Ctrl+F** 搜索标题和正文，例如输入「存档」、`USB` 或 `PSP`。用**上一节**和**下一节**切换搜索结果。
-- 指南以原厂固件为准。安装了 CrossMix-OS 的用户请先确认快捷键说明中标注的适用版本。
+- **掌机**介绍按键、设置和存档方法。在**按键与接口**中点击示意图上的按键即可查看功能。说明以原厂固件为准。使用 CrossMix-OS 时，请先确认快捷键说明中标注的适用版本。
+- **电脑应用**分步介绍如何添加游戏、通过备份腾出空间，以及恢复游戏和存档。点击正文下方的按钮即可打开相关页面。
+- 在游戏库、模拟器、数据看板或电脑备份页面按 **F1**，可直接打开当前页面的使用说明。
+- 按 **Ctrl+F** 可搜索当前标签页的标题和正文。用**上一节**和**下一节**切换搜索结果。切换标签页时，两份指南会分别保留搜索词和阅读位置。
 
 <details>
-<summary>查看截图 · 使用指南</summary>
+<summary>查看截图 · 掌机指南</summary>
 
 ![在掌机示意图中查看 MENU 键的功能](docs/screenshots/zh-guide.png)
+
+</details>
+
+<details>
+<summary>查看截图 · 电脑应用指南</summary>
+
+![电脑应用指南中的备份和腾出空间步骤，以及打开游戏库的按钮](docs/screenshots/zh-app-guide.png)
 
 </details>
 
@@ -357,7 +381,7 @@ Open **User guide** to read the Smart Pro handbook in your selected language. It
 ### 1. 本体を接続して空き容量を確認する
 
 - ゲームを終了し、本体を USB で PC に接続してストレージモードを有効にします。microSD カードをカードリーダーに挿しても自動で認識されます。
-- カードが認識されない場合や複数のカードが見つかった場合は、「ドライブを選択」でカードのルートフォルダーを指定します。
+- カードが認識されない場合や複数のカードが見つかった場合は、「ドライブを選択」でカードのルートフォルダーを指定します。ここに `Roms` と `Emus` の両方と、`RetroArch` または `Imgs` の少なくとも一方が必要です。
 - 空き容量は画面左側に表示されます。「ゲーム一覧」ではタイトルやファイル名で検索したり、機種で絞り込んだりできます。空きを増やしたいときは「容量が大きい順」が便利です。
 
 ![ゲームのカバーと空き容量](docs/screenshots/ja-library.png)
@@ -426,18 +450,26 @@ Open **User guide** to read the Smart Pro handbook in your selected language. It
 
 </details>
 
-### 4. 本体の使い方を調べる
+### 4. 本体と PC アプリの使い方を調べる
 
-左側の**使い方ガイド**を開くと、アプリで選んだ言語で Smart Pro 本体の操作方法を読めます。インターネットや本体への接続は不要です。
+左側の**使い方ガイド**を開き、**本体**または **PC アプリ**を選びます。どちらもアプリで選んだ言語で読めます。インターネットや本体への接続は不要です。
 
-- **ボタンと端子**で本体の図にあるボタンを押すと、機能が表示されます。
-- **Ctrl+F** で「セーブ」「USB」「PSP」などを入力すると、見出しと本文を検索できます。**前へ**と**次へ**で該当する項目を順に読めます。
-- 純正ファームウェアを基準にしています。CrossMix-OS をお使いの場合は、ショートカットの説明にある対象バージョンをご確認ください。
+- **本体**では操作や設定、セーブ方法を確認できます。**ボタンと端子**で図のボタンを押すと機能が表示されます。説明は純正ファームウェアが基準です。CrossMix-OS の場合は、ショートカットの対象バージョンをご確認ください。
+- **PC アプリ**ではゲームの追加、バックアップによる空き容量の確保、ゲームやセーブデータの復元手順を確認できます。本文下のボタンから操作画面に移動できます。
+- ゲーム一覧、エミュレーター、ダッシュボード、PC バックアップの各画面で **F1** を押すと、その画面の説明が開きます。
+- **Ctrl+F** で現在のタブの見出しと本文を検索できます。**前へ**と**次へ**で該当する項目を順に読めます。タブを切り替えても、検索語と読んでいた位置はそれぞれのタブに残ります。
 
 <details>
-<summary>画面を見る · 使い方ガイド</summary>
+<summary>画面を見る · 本体のガイド</summary>
 
 ![本体の図で MENU ボタンの機能を確認する画面](docs/screenshots/ja-guide.png)
+
+</details>
+
+<details>
+<summary>画面を見る · PC アプリのガイド</summary>
+
+![バックアップで空き容量を増やす手順とゲーム一覧に移動するボタン](docs/screenshots/ja-app-guide.png)
 
 </details>
 
@@ -466,7 +498,7 @@ Las **actualizaciones desde la aplicación** están disponibles a partir de la v
 
 ### 1. Conecta tu Smart Pro
 
-- Cierra el juego y activa el almacenamiento USB en la consola o inserta la tarjeta microSD en un lector. Si la aplicación no detecta la tarjeta, pulsa **Elegir unidad** y selecciona la carpeta raíz de la tarjeta que contiene `Roms` y `Emus`.
+- Cierra el juego y activa el almacenamiento USB en la consola o inserta la tarjeta microSD en un lector. Si la aplicación no detecta la tarjeta, pulsa **Elegir unidad** y selecciona la carpeta raíz de la tarjeta. Debe contener `Roms` y `Emus`, además de `RetroArch` o `Imgs`.
 - Consulta el espacio libre en la barra lateral. En **Juegos**, busca por título o archivo, filtra por plataforma o elige **Mayor tamaño** para ver primero los juegos que más ocupan.
 
 ![Juegos con sus portadas y espacio disponible](docs/screenshots/es-library.png)
@@ -535,18 +567,26 @@ Las **actualizaciones desde la aplicación** están disponibles a partir de la v
 
 </details>
 
-### 4. Aprende a usar la consola
+### 4. Guías de la consola y de la aplicación
 
-Abre **Guía de uso** para consultar el manual de la Smart Pro en el idioma de la aplicación. Funciona sin conexión a Internet y sin conectar la consola.
+Abre **Guía de uso** y elige **Consola** o **Aplicación**. Ambas guías están disponibles en el idioma que hayas elegido, sin conexión a Internet ni a la consola.
 
-- En **Botones y puertos**, pulsa un botón del dibujo para ver su función.
-- Pulsa **Ctrl+F** para buscar términos como `guardar`, `USB` o `PSP` en los títulos y el texto. Usa **Anterior** y **Siguiente** para recorrer los resultados.
-- La guía se basa en el firmware original. Si usas CrossMix-OS, comprueba la versión indicada en **Atajos de CrossMix**.
+- **Consola** explica los controles, los ajustes y cómo guardar partidas. En **Botones y puertos**, pulsa un botón del dibujo para ver su función. La guía se basa en el firmware original. Si usas CrossMix-OS, comprueba la versión indicada en **Atajos de CrossMix**.
+- **Aplicación** explica paso a paso cómo añadir juegos, liberar espacio con copias de seguridad y restaurar juegos y partidas. El botón al final de cada tema abre la pantalla correspondiente.
+- Pulsa **F1** en Juegos, Emuladores, Panel de actividad o Copias en el PC para abrir la ayuda de esa pantalla.
+- Pulsa **Ctrl+F** para buscar en los títulos y el texto de la pestaña actual. Usa **Anterior** y **Siguiente** para recorrer los resultados. Cada pestaña conserva la búsqueda y el punto de lectura al cambiar de una a otra.
 
 <details>
-<summary>Ver captura · Guía de uso</summary>
+<summary>Ver captura · Guía de la consola</summary>
 
 ![Dibujo interactivo de la Smart Pro con la función del botón MENU](docs/screenshots/es-guide.png)
+
+</details>
+
+<details>
+<summary>Ver captura · Guía de la aplicación</summary>
+
+![Guía para liberar espacio con una copia de seguridad y botón para abrir Juegos](docs/screenshots/es-app-guide.png)
 
 </details>
 

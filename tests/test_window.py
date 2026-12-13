@@ -219,6 +219,40 @@ class ManagerTests(unittest.TestCase):
         self.assertTrue(g.isVisible())
         self.assertFalse(self.message.called)
 
+    def test_app_guide_shortcuts_never_start_a_transfer_or_install(self):
+        w = self.window
+        with patch.object(w, "start") as start, patch.object(w.updates, "begin") as install:
+            w.context_help()
+            g = w.guide
+            self.assertEqual((w.page, g.book, g.current), ("guide", "app", "connect_card"))
+            g.search.setText("no-matches")
+            w.focus_search()
+            self.assertEqual(g.search.selectedText(), "no-matches")
+            self.connect_card()
+            for key, topic in (("games", "find_game"), ("dashboard", "history"),
+                               ("emulators", "by_emulator"), ("backups", "backup")):
+                w.nav[key].click()
+                w.context_help()
+                self.assertEqual(g.current, topic)
+                self.assertEqual(g.search.text(), "")
+                self.assertEqual(g.book, "app")
+                self.assertTrue(g.isVisible())
+            for topic, key in (("add_game", "games"), ("by_emulator", "emulators"),
+                               ("history", "dashboard"), ("restore_saves", "backups")):
+                g.select_topic(topic)
+                g.jump.click()
+                self.assertEqual(w.page, key)
+                w.nav["guide"].click()
+                self.assertEqual(g.current, topic)
+            g.select_topic("app_update")
+            g.jump.click()
+            self.assertIsNotNone(w.updates.dialog)
+            w.updates.dialog.reject()
+            self.assertEqual(g.current, "app_update")
+            self.assertEqual(w.page, "guide")
+            start.assert_not_called()
+            install.assert_not_called()
+
     def test_emulator_browser_filters_launchers_and_opens_info(self):
         w, b = self.window, self.window.browser
         w.nav["emulators"].click()

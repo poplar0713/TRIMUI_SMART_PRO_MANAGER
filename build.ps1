@@ -1,4 +1,4 @@
-# Build a single Windows x64 executable with the offline Smart Pro handbook.
+# Build a single Windows x64 executable with both offline guides.
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
 $python = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
@@ -18,6 +18,6 @@ $pythonLicense = & $python -c "import os, sys; print(os.path.join(sys.base_prefi
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 $binary = Join-Path $PSScriptRoot "dist\TRIMUI-Manager.exe"
 $test = Start-Process -FilePath $binary -ArgumentList "--check-bundle" -WindowStyle Hidden -Wait -PassThru
-if ($test.ExitCode -ne 0) { throw "The offline handbook check failed inside the Windows build." }
+if ($test.ExitCode -ne 0) { throw "The offline guide check failed inside the Windows build." }
 Write-Output "Built dist\TRIMUI-Manager.exe"
 Write-Output (Get-FileHash -LiteralPath $binary -Algorithm SHA256).Hash

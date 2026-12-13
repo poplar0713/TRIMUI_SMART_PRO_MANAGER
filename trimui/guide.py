@@ -1,27 +1,40 @@
-"""The console handbook is part of the app and needs no card or online services."""
+"""Offline guides to the handheld and the Windows app, with separate reading positions."""
+from functools import partial
 from html import escape
 import re
+from typing import NamedTuple
 from unicodedata import normalize
 
-from PySide6.QtCore import QSignalBlocker, QSize, Qt
+from PySide6.QtCore import QSignalBlocker, QSize, Qt, QTimer, Signal
 from PySide6.QtWidgets import (
-    QFrame, QHBoxLayout, QLineEdit, QListWidget, QListWidgetItem, QScrollArea,
+    QButtonGroup, QFrame, QHBoxLayout, QLineEdit, QListWidget, QListWidgetItem, QScrollArea,
     QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
 )
 
+from . import manual
 from .controls import Controls
-from .design import button, console, icon, label
+from .design import LILAC, MUTED, button, console, icon, label
 from .i18n import LANGUAGES, translator
-from .manual import GROUPS, ORDER, TOPICS
+from .manual import manager
+
+BOOKS = {"console": manual, "app": manager}
 
 
 _TEXT = {
+    "console": ("게임기", "Handheld", "掌机", "本体", "Consola"),
+    "app": ("PC 앱", "PC app", "电脑应用", "PC アプリ", "Aplicación"),
+    "setup": ("처음 시작하기", "Getting started", "入门", "はじめに", "Primeros pasos"),
+    "explore": ("게임과 기록", "Games and activity", "游戏与记录", "ゲームと履歴", "Juegos y actividad"),
+    "manage": ("게임 관리", "Manage games", "管理游戏", "ゲームの管理", "Gestionar juegos"),
+    "save_files": ("저장 데이터", "Save files", "游戏存档", "セーブデータ", "Partidas guardadas"),
+    "support": ("업데이트와 문제 해결", "Updates and support", "更新与故障排查", "更新とトラブル", "Actualizaciones y ayuda"),
     "basics": ("기본 조작", "Getting started", "基本操作", "基本操作", "Primeros pasos"),
     "storage": ("게임과 SD 카드", "Games and storage", "游戏和存储卡", "ゲームと SD カード", "Juegos y tarjeta SD"),
     "play": ("기종별 사용법", "Emulators", "模拟器使用", "機種別の使い方", "Emuladores"),
     "connect": ("무선 연결과 멀티플레이", "Connectivity", "连接与联机", "通信と接続", "Conexiones"),
     "help": ("시스템과 문제 해결", "System and support", "系统与故障排查", "システムとトラブル", "Sistema y ayuda"),
-    "search": ("가이드 검색", "Search the guide", "搜索指南", "ガイドを検索", "Buscar en la guía"),
+    "search_console": ("게임기 가이드 검색", "Search handheld guide", "搜索掌机指南", "本体ガイドを検索", "Buscar en esta guía"),
+    "search_app": ("앱 가이드 검색", "Search app guide", "搜索应用指南", "アプリガイドを検索", "Buscar en esta guía"),
     "none": ("일치하는 주제가 없습니다", "No matching topics", "没有符合条件的主题", "該当する項目がありません", "No hay temas que coincidan"),
     "clear": ("검색 지우기", "Clear search", "清除搜索", "検索をクリア", "Borrar búsqueda"),
     "previous": ("이전", "Previous", "上一节", "前へ", "Anterior"),
@@ -47,10 +60,21 @@ def _reading_line(style):
     return line
 
 
+class Bookmark(NamedTuple):
+    topic: str
+    query: str = ""
+    scroll: int = 0
+    contents_scroll: int = 0
+
+
 class Guide(QWidget):
+    open_screen = Signal(str)
+
     def __init__(self, lang):
         super().__init__()
-        self.current = ORDER[0]
+        self.book = "console"
+        self.bookmarks = {key: Bookmark(book.ORDER[0]) for key, book in BOOKS.items()}
+        self.current = self.bookmarks[self.book].topic
         self.matches = []
         outer = QVBoxLayout(self)
         outer.setContentsMargins(30, 27, 30, 20)
@@ -59,8 +83,29 @@ class Guide(QWidget):
         top.setSpacing(12)
         self.heading = label("", "heading")
         top.addWidget(self.heading)
-        self.model = label("SMART PRO  ·  TG5040", "number")
-        top.addWidget(self.model)
+        switch = QFrame(objectName="switch")
+        switch.setStyleSheet("""
+            QFrame#switch {background:#1c2030; border:1px solid #32374d; border-radius:10px;}
+            QPushButton {min-height:34px; padding:0 10px; border-radius:7px;
+                         color:#bdc6df; background:transparent; border:1px solid transparent;}
+            QPushButton:hover {background:#282d44;}
+            QPushButton:checked {background:#3d325e; color:#e1d7ff;}
+            QPushButton:focus {border-color:#ac96ec;}""")
+        modes = QHBoxLayout(switch)
+        modes.setContentsMargins(4, 4, 4, 4)
+        modes.setSpacing(3)
+        self.tabs = {}
+        self.group = QButtonGroup(self)
+        for key in BOOKS:
+            tab = button("", partial(self.switch_book, key))
+            tab.setCheckable(True)
+            tab.setIconSize(QSize(20, 20))
+            self.group.addButton(tab)
+            modes.addWidget(tab)
+            self.tabs[key] = tab
+        self.tabs["console"].setToolTip("TRIMUI Smart Pro · TG5040")
+        self.tabs["app"].setToolTip("TRIMUI Smart Pro Manager · Windows")
+        top.addWidget(switch)
         top.addStretch()
         self.search = QLineEdit()
         self.search.setMinimumWidth(195)
@@ -131,7 +176,8 @@ class Guide(QWidget):
         self.controls.setMaximumWidth(455)
         self.flow.addWidget(self.controls, 0, Qt.AlignHCenter)
         self.steps = []
-        most = max(len(version[2]) for languages in TOPICS.values() for version in languages.values())
+        most = max(len(version[2]) for book in BOOKS.values()
+                   for languages in book.TOPICS.values() for version in languages.values())
         for i in range(most):
             step = QWidget()
             step.setStyleSheet("background:transparent;")
@@ -156,6 +202,12 @@ class Guide(QWidget):
         self.tip = _reading_line("font-size:14px;color:#b4dfd7;background:#1a3135;"
                                  "padding:12px;border-radius:8px;")
         self.flow.addWidget(self.tip)
+        self.jump = button("", self._jump)
+        self.jump.setIconSize(QSize(18, 18))
+        self.jump.setStyleSheet("""
+            QPushButton {color:#d8caff; background:#302945; border-color:#4e4369;}
+            QPushButton:hover, QPushButton:focus {background:#403458; border-color:#ae94ff;}""")
+        self.flow.addWidget(self.jump, 0, Qt.AlignLeft)
         self.flow.addStretch()
         self.scroll.setWidget(article)
         footer = QHBoxLayout()
@@ -176,37 +228,79 @@ class Guide(QWidget):
     def t(self, key):
         return _TEXT[key][self.column]
 
+    @property
+    def book_data(self):
+        return BOOKS[self.book]
+
+    def _jump(self):
+        if self.book == "app":
+            self.open_screen.emit(manager.DESTINATIONS[self.current])
+
     def set_language(self, lang):
         self.lang = lang if lang in LANGUAGES else "ko"
         self.column = tuple(LANGUAGES).index(self.lang)
         self.heading.setText(translator(self.lang)("guide"))
-        self.search.setPlaceholderText(self.t("search"))
-        self.search.setAccessibleName(self.t("search"))
-        self.contents.setAccessibleName(self.heading.text())
+        for key, tab in self.tabs.items():
+            tab.setText(" " + self.t(key))
+            tab.setAccessibleName(self.t(key))
         self.empty.setText(self.t("none"))
         self.reset.setText(self.t("clear"))
         self.previous.setText("‹  " + self.t("previous"))
         self.next.setText(self.t("next") + "  ›")
         self.instruction.setText(self.t("press"))
         self.controls.set_language(self.lang)
+        # A query in one language should not hide the translated topic.
+        self.bookmarks = {key: Bookmark(mark.topic) for key, mark in self.bookmarks.items()}
+        self._load(Bookmark(self.current))
+
+    def switch_book(self, key, *, topic=None):
+        if key == self.book and not topic:
+            return
+        self.bookmarks[self.book] = Bookmark(
+            self.current, self.search.text(), self.scroll.verticalScrollBar().value(),
+            self.contents.verticalScrollBar().value(),
+        )
+        self.book = key
+        if topic:
+            self.bookmarks[key] = Bookmark(topic)
+        self._load(self.bookmarks[key])
+
+    def _load(self, bookmark):
+        self.current = bookmark.topic
+        for key, tab in self.tabs.items():
+            tab.setChecked(key == self.book)
+            tab.setIcon(icon(key, LILAC if key == self.book else MUTED))
+        prompt = self.t("search_" + self.book)
+        self.search.setPlaceholderText(prompt)
+        self.search.setAccessibleName(prompt)
+        self.contents.setAccessibleName(self.heading.text() + " · " + self.t(self.book))
         self.index = {}
-        for key in ORDER:
-            title, intro, steps, tip = TOPICS[key][self.lang]
+        for key in self.book_data.ORDER:
+            title, intro, steps, tip = self.book_data.TOPICS[key][self.lang]
             words = [title, intro, *(part for step in steps for part in step), tip]
             self.index[key] = _fold(" ".join(words))
         with QSignalBlocker(self.search):
-            self.search.clear()
+            self.search.setText(bookmark.query)
         self.filter()
+        if bookmark.scroll or bookmark.contents_scroll:
+            # Qt recalculates the text height on the next layout pass.
+            QTimer.singleShot(0, self, partial(self._restore_scroll, bookmark))
+
+    def _restore_scroll(self, bookmark):
+        if (self.current == bookmark.topic and self.search.text() == bookmark.query
+                and self.bookmarks[self.book] is bookmark):
+            self.scroll.verticalScrollBar().setValue(bookmark.scroll)
+            self.contents.verticalScrollBar().setValue(bookmark.contents_scroll)
 
     def filter(self):
         query = _fold(self.search.text().strip())
-        self.matches = [k for k in ORDER if all(word in self.index[k] for word in query.split())]
+        self.matches = [k for k in self.book_data.ORDER if all(word in self.index[k] for word in query.split())]
         self.pages.setCurrentWidget(self.page if self.matches else self.blank)
         if self.matches and self.current not in self.matches:
             self.current = self.matches[0]
         with QSignalBlocker(self.contents):
             self.contents.clear()
-            for section, items in GROUPS:
+            for section, items in self.book_data.GROUPS:
                 visible = [k for k in items if k in self.matches]
                 if not visible:
                     continue
@@ -219,7 +313,7 @@ class Guide(QWidget):
                 section_item.setFont(font)
                 self.contents.addItem(section_item)
                 for key in visible:
-                    title = TOPICS[key][self.lang][0]
+                    title = self.book_data.TOPICS[key][self.lang][0]
                     item = QListWidgetItem(title)
                     item.setData(Qt.UserRole, key)
                     item.setSizeHint(QSize(0, 37))
@@ -251,12 +345,14 @@ class Guide(QWidget):
                 self.select_topic(self.matches[target])
 
     def render_topic(self):
-        title, intro, steps, tip = TOPICS[self.current][self.lang]
+        title, intro, steps, tip = self.book_data.TOPICS[self.current][self.lang]
         words = self.search.text().split()
         pattern = re.compile("|".join(map(re.escape, words)), re.IGNORECASE) if words else None
 
         def marked(text):
             def plain(chunk):
+                if self.book == "app":
+                    return escape(chunk)
                 return _BUTTON.sub(lambda m: '<b style="color:#dbcaff">' + m[0] + '</b>', escape(chunk))
 
             if not pattern:
@@ -279,6 +375,13 @@ class Guide(QWidget):
                 name.setText(marked(steps[i][0]))
                 content.setText(marked(steps[i][1]))
         self.tip.setText(f'<b style="color:#75edca">{self.t("tip")}</b>　{marked(tip)}')
+        self.jump.setVisible(self.book == "app")
+        if self.book == "app":
+            target = manager.DESTINATIONS[self.current]
+            action = translator(self.lang)("upd_title" if target == "update" else target)
+            self.jump.setText(" " + action + "   ›")
+            self.jump.setAccessibleName(action)
+            self.jump.setIcon(icon(target, LILAC))
         index = self.matches.index(self.current)
         self.position.setText(f"{index + 1:02}   /   {len(self.matches):02}")
         self.previous.setEnabled(index > 0)

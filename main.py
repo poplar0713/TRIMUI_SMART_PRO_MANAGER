@@ -8,9 +8,8 @@ from PySide6.QtWidgets import QApplication
 
 from trimui import __version__
 from trimui.design import STYLES, console
-from trimui.guide import Guide
+from trimui.guide import BOOKS, Guide
 from trimui.i18n import LANGUAGES
-from trimui.manual import ORDER
 from trimui.update_install import startup_session
 from trimui.window import Manager
 
@@ -39,14 +38,17 @@ def run():
         reader.show()
         for lang in LANGUAGES:
             reader.set_language(lang)
-            for topic in ORDER:
-                reader.select_topic(topic)
-                if reader.current != topic or not reader.title.text():
+            for name, book in BOOKS.items():
+                reader.switch_book(name)
+                for topic in book.ORDER:
+                    reader.select_topic(topic)
+                    if reader.current != topic or not reader.title.text():
+                        return 1
+                reader.select_topic("keys" if name == "console" else "workspace")
+                app.processEvents()
+                if (reader.controls.isVisible() != (name == "console")
+                        or reader.jump.isVisible() != (name == "app") or reader.grab().isNull()):
                     return 1
-            reader.select_topic("keys")
-            app.processEvents()
-            if not reader.controls.isVisible() or reader.grab().isNull():
-                return 1
         reader.close()
         return 0
     restart = startup_session()

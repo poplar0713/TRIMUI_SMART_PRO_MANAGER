@@ -12,7 +12,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-앱을 시작하면 연결된 드라이브를 읽고 이후 3초마다 연결 상태를 확인합니다. 같은 카드의 파일을 외부에서 변경했다면 F5로 목록을 다시 읽습니다. 기기 없이도 PC 백업과 본체 사용 가이드를 열 수 있습니다.
+앱을 시작하면 연결된 드라이브를 읽고 이후 3초마다 연결 상태를 확인합니다. 같은 카드의 파일을 외부에서 변경했다면 F5로 목록을 다시 읽습니다. 기기 없이도 PC 백업과 두 사용 가이드를 열 수 있습니다.
 
 ## 코드 구조
 
@@ -28,7 +28,7 @@ py -3.12 -m venv .venv
 | [transfer.py](transfer.py) | 백업, 설치, 복원, 세이브 가져오기, 해시 검증과 실패 시 복구 |
 | [jobs.py](jobs.py) · [grid.py](grid.py) | 백그라운드 작업, 진행률 신호, 화면에 보이는 표지의 로딩과 캐시 |
 | [design.py](design.py) · [dialogs.py](dialogs.py) | 공통 스타일과 픽셀 아이콘, 파일 선택과 전송 확인 창 |
-| [i18n.py](i18n.py) · [guide.py](guide.py) | 앱 번역, 본체 가이드의 목차·검색·주제 이동 |
+| [i18n.py](i18n.py) · [guide.py](guide.py) | 앱 번역, 게임기와 PC 앱 가이드의 목차·검색·주제 이동 |
 | [manual/](manual/) · [controls.py](controls.py) | 다섯 언어의 사용 설명과 버튼을 눌러 보는 본체 그림 |
 | [releases.py](releases.py) · [update_install.py](update_install.py) | 공개 릴리스 확인과 다운로드 검증, Windows 단일 EXE 교체 및 복구 |
 | [updates.py](updates.py) · [update_text.py](update_text.py) | 시작 시 업데이트 확인, 설치 및 취소 화면, 다섯 언어의 안내 문구 |
@@ -45,11 +45,14 @@ Windows 배포판은 시작할 때 [최신 정식 릴리스](https://docs.github
 4. 기존 EXE를 같은 드라이브의 임시 폴더로 옮기고 검증한 파일을 원래 경로에 배치합니다. 새 프로세스에 [PyInstaller의 독립 재시작 설정](https://pyinstaller.org/en/stable/common-issues-and-pitfalls.html#using-sys-executable-to-spawn-subprocesses)과 일회성 식별자를 전달합니다. 새 버전이 창을 열고 시작을 확인하면 이전 앱을 종료하고 원본 파일의 잠금이 풀린 뒤 정리합니다.
 5. 새 프로세스가 시작 확인 전에 종료되거나 90초 동안 응답하지 않으면 원래 파일로 복구를 시도합니다. 복구까지 실패하면 앱 폴더의 `.trimui-update-*` 아래 `previous.exe`를 보존합니다. 해당 폴더를 지우기 전에 원본이 필요한지 확인하세요.
 
-## 게임기 사용 가이드
+## 게임기와 PC 앱 사용 가이드
 
-[기본 조작](manual/basics.py), [게임과 카드](manual/games.py), [연결과 문제 해결](manual/extras.py)에 19개 주제의 본문이 들어 있습니다. `TOPICS[주제 ID][언어 코드]`는 제목, 소개, 단계별 소제목과 본문 쌍, 참고 문구로 구성됩니다. 새 주제를 넣을 때는 [목차](manual/__init__.py)의 `GROUPS`에 ID를 한 번만 등록하고 다섯 언어로 같은 단계를 작성하세요.
+두 가이드는 [guide.py](guide.py)의 `BOOKS`에서 선택합니다. 각 가이드의 `TOPICS[주제 ID][언어 코드]`는 제목, 소개, 단계별 소제목과 본문 쌍, 참고 문구로 구성됩니다. 주제를 추가할 때는 해당 가이드의 `GROUPS`에 고유한 ID를 한 번만 등록하고 다섯 언어로 같은 단계를 작성하세요.
 
-- 가이드에서 **Ctrl+F**는 제목과 본문을 함께 검색합니다. 언어를 바꾸면 검색어는 지우고 현재 주제 ID와 본체 그림에서 선택한 버튼은 유지합니다.
+- **게임기** 탭은 [목차](manual/__init__.py), [기본 조작](manual/basics.py), [게임과 카드](manual/games.py), [연결과 문제 해결](manual/extras.py)로 구성됩니다. 19개 주제 중 `keys`에서 [버튼 그림](controls.py)을 표시합니다.
+- **PC 앱** 탭에는 [목차와 앱 소개](manual/manager.py), [연결과 탐색](manual/manager_basics.py), [게임 관리](manual/manager_files.py), [저장 데이터와 문제 해결](manual/manager_extras.py)의 13개 주제가 있습니다. `DESTINATIONS`에 주제별 바로가기 대상을 지정합니다. 바로가기는 해당 화면을 열며 파일 전송이나 업데이트 설치를 시작하지 않습니다.
+- [window.py](window.py)의 `context_help()`가 **F1**을 누른 화면에 맞는 앱 주제를 선택합니다. 게임 목록에서는 연결 여부, PC 백업에서는 백업 유무에 따라 안내가 달라집니다.
+- **Ctrl+F**는 현재 가이드의 제목과 본문을 검색합니다. `Bookmark`는 앱이 열려 있는 동안 각 탭의 주제, 검색어, 목차와 본문의 스크롤 위치를 기억합니다. 언어를 바꾸면 두 탭의 검색어와 스크롤 위치를 초기화하고 주제 ID와 그림에서 선택한 버튼은 유지합니다.
 - 펌웨어별 기능은 [TRIMUI의 TG5040 변경 기록](https://github.com/trimui/firmware_smartpro)과 [SD 기본팩](https://github.com/trimui/assets_smartpro)을 확인하세요. 기기에서 제공하는 `Apps/user_guide`의 표시 설정과 Netplay 안내도 참고할 수 있습니다. [CrossMix 단축키](https://github.com/cizia64/CrossMix-OS/wiki/Shortcuts)는 해당 버전을 명시합니다.
 - 실행기별 설명을 변경할 때는 [RetroArch 메뉴](https://docs.libretro.com/guides/xmb-menu-map/), [디스크 교체](https://docs.libretro.com/guides/disc-swapping/), [PPSSPP 게임별 설정](https://www.ppsspp.org/docs/reference/custom-game-configs/)과 [그래픽 옵션](https://www.ppsspp.org/docs/settings/graphics/)을 대조하세요.
 - 원래 제공된 `assets/guide-ko.pdf`는 저장소에 보관합니다. 앱은 이 파일을 열지 않으며, EXE에 원본 문서나 PDF 뷰어를 포함하지 않습니다.
@@ -131,8 +134,8 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 .\build.ps1
 ```
 
-[빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 내장 가이드의 19개 주제와 버튼 그림이 다섯 언어에서 열리는지 검사합니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
+[빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 게임기 19개 주제와 PC 앱 13개 주제, 버튼 그림과 바로가기가 다섯 언어에서 열리는지 검사합니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
 
-배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.4.0`이면 릴리스 태그는 `v1.4.0`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
+배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.5.0`이면 릴리스 태그는 `v1.5.0`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
 
 배포에 포함되는 라이브러리의 버전을 변경할 때는 [외부 라이브러리 고지](../docs/licenses/README.md)와 번들에 포함되는 라이선스 파일도 함께 확인하세요.

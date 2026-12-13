@@ -97,6 +97,7 @@ class Manager(QMainWindow):
         self.timer = QTimer(self, interval=3000)
         self.timer.timeout.connect(self.poll)
         self.timer.start()
+        QShortcut(QKeySequence("F1"), self, activated=self.context_help)
         QShortcut(QKeySequence("F5"), self, activated=self.refresh)
         QShortcut(QKeySequence("Ctrl+F"), self, activated=self.focus_search)
         self.poll()
@@ -245,6 +246,24 @@ class Manager(QMainWindow):
         self.browser = EmulatorBrowser(self)
         self.stack.addWidget(self.browser)
 
+    def context_help(self):
+        if self.page == "guide":
+            return
+        topic = {
+            "games": "find_game" if self.root else "connect_card",
+            "backups": "restore" if self.copies else "backup",
+            "emulators": "by_emulator",
+            "dashboard": "history",
+        }[self.page]
+        self.navigate("guide")
+        self.guide.switch_book("app", topic=topic)
+
+    def open_guide_screen(self, key):
+        if key == "update":
+            self.updates.open_panel()
+        else:
+            self.navigate(key)
+
     def focus_search(self):
         if self.page == "emulators":
             self.browser.search.setFocus()
@@ -301,6 +320,7 @@ class Manager(QMainWindow):
         if key == "guide":
             if not self.guide:
                 self.guide = Guide(self.lang)
+                self.guide.open_screen.connect(self.open_guide_screen)
                 self.stack.addWidget(self.guide)
             self.stack.setCurrentWidget(self.guide)
             return
