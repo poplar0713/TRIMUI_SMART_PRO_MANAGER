@@ -1,6 +1,8 @@
 """Navigate the actual widgets with an isolated vault and a disposable SD card."""
 import json
 import os
+from dataclasses import replace
+from datetime import datetime
 from pathlib import Path
 from string import Formatter
 from tempfile import TemporaryDirectory
@@ -246,6 +248,59 @@ class ManagerTests(unittest.TestCase):
         self.assertFalse(w.grid.isRightToLeft())
         self.assertEqual(w.grid.entries.rowCount(), 2)
 
+    def test_guide_and_tools_share_text_size_without_losing_place(self):
+        w = self.window
+        w.navigate("toolbox")
+        tools = w.toolbox
+        self.assertFalse(tools.tiles["storage"][0].isEnabled())
+        self.assertTrue(tools.tiles["device_info"][0].isEnabled())
+        self.assertTrue(tools.tiles["wireless"][0].isEnabled())
+        title = tools.tiles["storage"][1]
+        original = title.font().pixelSize()
+        tools.zoom.larger.click()
+        self.assertGreater(title.font().pixelSize(), original)
+        w.navigate("guide")
+        guide = w.guide
+        self.assertEqual(guide.zoom.size_step, 1)
+        guide.switch_book("app", topic="free_space")
+        start = guide.intro.font().pixelSize()
+        guide.zoom.larger.click()
+        self.assertFalse(guide.zoom.larger.isEnabled())
+        self.assertEqual(guide.current, "free_space")
+        self.assertGreater(guide.intro.font().pixelSize(), start)
+        self.assertEqual(w.settings.value("reading/size", type=int), 2)
+        self.assertEqual(tools.zoom.size_step, 2)
+        self.connect_card()
+        w.navigate("toolbox")
+        self.assertTrue(tools.tiles["storage"][0].isEnabled())
+        for _ in range(3):
+            tools.zoom.smaller.click()
+        self.assertFalse(tools.zoom.smaller.isEnabled())
+        self.assertLess(title.font().pixelSize(), original)
+        self.assertEqual(guide.zoom.size_step, -1)
+
+    def test_tool_text_fits_at_minimum_window_size(self):
+        w = self.window
+        self.addCleanup(QApplication.setLayoutDirection, self.app.layoutDirection())
+        w.resize(920, 560)
+        w.navigate("toolbox")
+        tools = w.toolbox
+        for i, lang in enumerate(LANGUAGES):
+            w.languages.setCurrentIndex(i)
+            for step in (2, 0):
+                tools.zoom.set_step(step)
+                for _ in range(3):
+                    self.app.processEvents()
+                self.assertEqual(tools.scroll.horizontalScrollBar().maximum(), 0)
+                for name, (tile, title, desc) in tools.tiles.items():
+                    with self.subTest(lang=lang, step=step, tool=name):
+                        for line in (title, desc):
+                            size = line.fontMetrics().boundingRect(
+                                0, 0, line.width(), 0, Qt.TextWordWrap, line.text())
+                            self.assertLessEqual(size.width(), line.width() + 1)
+                            self.assertLessEqual(size.height(), line.height() + 1)
+                            self.assertTrue(tile.rect().contains(line.geometry()))
+
     def test_app_guide_shortcuts_never_start_a_transfer_or_install(self):
         w = self.window
         with patch.object(w, "start") as start, patch.object(w.updates, "begin") as install:
@@ -422,8 +477,9 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(page.top.full[1], w.t("tied", n=2))
         self.assertEqual(page.activity.invalid_dates, 1)
         self.assertEqual(page.model.rowCount(), 1)
-        page.tabs["launches"].click()
-        self.assertEqual(page.model.ranks, [1, 1])
+        self.assertEqual(tuple(page.tabs), ("playtime", "recent", "added"))
+        self.assertEqual(tuple(page.ordered), tuple(page.tabs))
+        self.assertEqual(page.top.toolTip(), w.t("launches_hint"))
         page.tabs["recent"].click()
         self.assertEqual([r.game.title for r in page.model.rows], ["Snow", "Sunrise"])
         page.search.setText("RISE")
@@ -445,10 +501,17 @@ class ManagerTests(unittest.TestCase):
         page.tabs["added"].click()
         if os.name == "nt":
             self.assertEqual(page.model.rowCount(), 2)
-        for i in range(len(LANGUAGES)):
-            w.languages.setCurrentIndex(i)
-            self.assertEqual(page.heading.text(), TEXT["dashboard"][i])
-            self.assertEqual(page.tabs["added"].text(), TEXT["added"][i])
+        w.resize(920, 560)
+        for i, lang in enumerate(LANGUAGES):
+            with self.subTest(lang=lang):
+                w.languages.setCurrentIndex(i)
+                self.app.processEvents()
+                self.assertEqual(page.heading.text(), TEXT["dashboard"][i])
+                self.assertGreaterEqual(page.search.width(), page.search.minimumWidth())
+                for mode, tab in page.tabs.items():
+                    self.assertEqual(tab.text(), TEXT[mode][i])
+                    self.assertGreaterEqual(tab.width(), tab.sizeHint().width())
+                    self.assertFalse(tab.geometry().intersects(page.search.geometry()))
         self.drives.return_value = []
         w.poll()
         self.idle()
@@ -471,10 +534,27 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual(page.model.rows[0].game.title, "Snow")
         page.tabs["playtime"].click()
         self.assertTrue(page.empty.isVisible())
-        page.tabs["launches"].click()
         self.assertIn(w.t("local_error"), page.hint.text())
         self.assertEqual(page.counts, {"Roms/GB/Snow.gb": 1})
         self.assertFalse(self.message.called)
+
+    def test_dashboard_counts_do_not_select_a_tab_or_include_removed_games(self):
+        self.connect_card()
+        w = self.window
+        w.nav["dashboard"].click()
+        page = w.dashboard
+        records = tuple(replace(r, added=datetime(2026, 1, 1)) for r in page.activity.records)
+        history = replace(page.activity, records=records)
+        current = records[0].game
+        page.load(self.root, history, {current.rom: 4, "removed.gb": 9}, reset=True)
+        self.assertEqual(page.mode, "added")
+        self.assertEqual(page.top.full[1:], (current.title, w.t("at_least", n=4)))
+        self.assertEqual(page.counts, {current.rom: 4})
+        timed = replace(history, records=tuple(replace(r, seconds=60) for r in records))
+        page.load(self.root, timed, {current.rom: 0, "removed.gb": 9}, reset=True)
+        self.assertEqual(page.mode, "playtime")
+        self.assertEqual(page.model.ranks, [1, 1])
+        self.assertEqual(page.top.full[1:], ("—", w.t("no_history")))
 
     def test_archive_then_restore_from_grid(self):
         self.connect_card()

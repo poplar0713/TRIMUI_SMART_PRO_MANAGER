@@ -274,7 +274,14 @@ class Manager(QMainWindow):
         self.browser = EmulatorBrowser(self)
         self.stack.addWidget(self.browser)
         self.toolbox = Tools(self)
+        self.toolbox.zoom.set_step(self.settings.value("reading/size", 0, type=int))
+        self.toolbox.zoom.changed.connect(self.resize_text)
         self.stack.addWidget(self.toolbox)
+
+    def resize_text(self, step):
+        self.settings.setValue("reading/size", step)
+        if self.guide:
+            self.guide.zoom.set_step(step)
 
     def context_help(self):
         if self.page == "guide":
@@ -370,6 +377,8 @@ class Manager(QMainWindow):
         if key == "guide":
             if not self.guide:
                 self.guide = Guide(self.lang)
+                self.guide.zoom.set_step(self.toolbox.zoom.size_step)
+                self.guide.zoom.changed.connect(self.toolbox.zoom.set_step)
                 self.guide.open_screen.connect(self.open_guide_screen)
                 self.stack.addWidget(self.guide)
             self.stack.setCurrentWidget(self.guide)

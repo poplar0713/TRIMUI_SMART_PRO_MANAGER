@@ -5,15 +5,17 @@ import re
 from typing import NamedTuple
 from unicodedata import normalize
 
-from PySide6.QtCore import QSignalBlocker, QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QPointF, QSignalBlocker, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QTextLayout, QTextOption
 from PySide6.QtWidgets import (
     QButtonGroup, QFrame, QHBoxLayout, QLineEdit, QListWidget, QListWidgetItem, QScrollArea,
-    QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
+    QSizePolicy, QStackedWidget, QStyle, QStyledItemDelegate, QVBoxLayout, QWidget,
 )
 
 from . import manual
 from .controls import Controls
-from .design import LILAC, MUTED, button, console, icon, label
+from .design import INK, LILAC, button, console, icon, label
+from .reading import TextSize
 from .translations import columns
 from .i18n import LANGUAGES, translator
 from .manual import manager
@@ -72,6 +74,55 @@ class Bookmark(NamedTuple):
     contents_scroll: int = 0
 
 
+class TopicLines(QStyledItemDelegate):
+    """Use identical line wrapping for measurement and painting in the index."""
+
+    def __init__(self, contents):
+        super().__init__(contents)
+        self.contents = contents
+        self.step = 0
+
+    def lines(self, index):
+        heading = index.data(Qt.UserRole) is None
+        font = self.contents.font()
+        font.setPixelSize((14 if heading else 16) + self.step)
+        font.setWeight(font.Weight.Bold if heading else font.Weight.Medium)
+        text = QTextLayout(index.data(), font)
+        option = QTextOption()
+        option.setWrapMode(QTextOption.WrapAtWordBoundaryOrAnywhere)
+        option.setTextDirection(self.contents.layoutDirection())
+        option.setAlignment(Qt.AlignRight if self.contents.isRightToLeft() else Qt.AlignLeft)
+        text.setTextOption(option)
+        width = max(90, self.contents.viewport().width() - 28)
+        text.beginLayout()
+        y = 0
+        while (line := text.createLine()).isValid():
+            line.setLineWidth(width)
+            line.setPosition(QPointF(0, y))
+            y += line.height()
+        text.endLayout()
+        return text, y, heading
+
+    def sizeHint(self, option, index):
+        _, height, heading = self.lines(index)
+        return QSize(0, int(height) + (23 if heading else 20))
+
+    def paint(self, painter, option, index):
+        text, height, heading = self.lines(index)
+        selected = bool(option.state & QStyle.State_Selected)
+        painter.save()
+        painter.setRenderHint(painter.RenderHint.Antialiasing)
+        rect = option.rect
+        if not heading and (selected or option.state & QStyle.State_MouseOver):
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(QColor("#c4afff" if selected else "#303852"))
+            painter.drawRoundedRect(rect.adjusted(2, 1, -2, -1), 7, 7)
+        painter.setPen(QColor("#77efd2" if heading else INK if selected else "#edf0fd"))
+        y = rect.top() + (rect.height() - height) / 2 + (4 if heading else 0)
+        text.draw(painter, QPointF(rect.left() + 14, y))
+        painter.restore()
+
+
 class Guide(QWidget):
     open_screen = Signal(str)
 
@@ -82,20 +133,20 @@ class Guide(QWidget):
         self.current = self.bookmarks[self.book].topic
         self.matches = []
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(30, 27, 30, 20)
-        outer.setSpacing(18)
+        outer.setContentsMargins(24, 20, 24, 18)
+        outer.setSpacing(16)
         top = QHBoxLayout()
         top.setSpacing(12)
         self.heading = label("", "heading")
         top.addWidget(self.heading)
         switch = QFrame(objectName="switch")
         switch.setStyleSheet("""
-            QFrame#switch {background:#1c2030; border:1px solid #32374d; border-radius:10px;}
-            QPushButton {min-height:34px; padding:0 10px; border-radius:7px;
-                         color:#bdc6df; background:transparent; border:1px solid transparent;}
+            QFrame#switch {background:#1d2335; border:1px solid #48516c; border-radius:10px;}
+            QPushButton {min-height:36px; padding:0 10px; border-radius:7px;
+                         font-size:16px; color:#edf1ff; background:transparent; border:1px solid transparent;}
             QPushButton:hover {background:#282d44;}
-            QPushButton:checked {background:#3d325e; color:#e1d7ff;}
-            QPushButton:focus {border-color:#ac96ec;}""")
+            QPushButton:checked {background:#c4afff; color:#171426;}
+            QPushButton:focus {border-color:#ffffff;}""")
         modes = QHBoxLayout(switch)
         modes.setContentsMargins(4, 4, 4, 4)
         modes.setSpacing(3)
@@ -112,32 +163,36 @@ class Guide(QWidget):
         self.tabs["app"].setToolTip("TRIMUI Smart Pro Manager · Windows")
         top.addWidget(switch)
         top.addStretch()
-        self.search = QLineEdit()
-        self.search.setMinimumWidth(110)
-        self.search.setMaximumWidth(315)
-        self.search.setClearButtonEnabled(True)
-        self.search.setMaxLength(120)
-        self.search.addAction(icon("search"), QLineEdit.LeadingPosition)
-        self.search.textChanged.connect(self.filter)
-        top.addWidget(self.search, 1)
+        self.zoom = TextSize(self)
+        top.addWidget(self.zoom)
         outer.addLayout(top)
         body = QHBoxLayout()
         body.setSpacing(16)
         outer.addLayout(body, 1)
+        self.index_panel = QWidget()
+        index_layout = QVBoxLayout(self.index_panel)
+        index_layout.setContentsMargins(0, 0, 0, 0)
+        index_layout.setSpacing(5)
+        body.addWidget(self.index_panel)
+        self.search = QLineEdit()
+        self.search.setStyleSheet("font-size:15px; placeholder-text-color:#c6cee4; padding:0 6px;")
+        self.search.setClearButtonEnabled(True)
+        self.search.setMaxLength(120)
+        self.search.addAction(icon("search"), QLineEdit.LeadingPosition)
+        self.search.textChanged.connect(self.filter)
+        index_layout.addWidget(self.search)
         self.contents = QListWidget()
-        self.contents.setFixedWidth(207)
+        self.contents.setResizeMode(QListWidget.Adjust)
+        self.topic_lines = TopicLines(self.contents)
+        self.contents.setItemDelegate(self.topic_lines)
         self.contents.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.contents.setVerticalScrollMode(QListWidget.ScrollPerPixel)
         self.contents.setCursor(Qt.PointingHandCursor)
         self.contents.setStyleSheet("""
             QListWidget {background:transparent; border:none; padding:0; outline:0;}
-            QListWidget::item {padding:0 9px; border-radius:7px; color:#c2c9df;}
-            QListWidget::item:disabled {color:#999fbb;}
-            QListWidget::item:hover:enabled {background:#24283a;}
-            QListWidget::item:selected {background:#393053; color:#e1d6ff;}
-            QListWidget::item:focus {border:1px solid #9479d1;}""")
+            QScrollBar::handle:vertical {background:#66718d;}""")
         self.contents.currentItemChanged.connect(self._selected)
-        body.addWidget(self.contents)
+        index_layout.addWidget(self.contents, 1)
         self.pages = QStackedWidget()
         body.addWidget(self.pages, 1)
         self.blank = QWidget()
@@ -154,7 +209,7 @@ class Guide(QWidget):
         self.pages.addWidget(self.blank)
         self.page = QFrame(objectName="paper")
         self.page.setStyleSheet("""
-            QFrame#paper {background:#1b1f2d; border-radius:12px; border:1px solid #31364a;}
+            QFrame#paper {background:#1c2131; border-radius:12px; border:1px solid #424a64;}
             QScrollArea, QWidget#article {background:transparent;}""")
         self.pages.addWidget(self.page)
         layout = QVBoxLayout(self.page)
@@ -169,12 +224,16 @@ class Guide(QWidget):
         article = QWidget(objectName="article")
         self.article = article
         self.flow = QVBoxLayout(article)
-        self.flow.setContentsMargins(22, 11, 14, 15)
-        self.flow.setSpacing(12)
-        self.title = _reading_line("font-size:22px; font-weight:700; color:#f6f4ff;")
-        self.intro = _reading_line("font-size:15px; color:#c6cbe0;")
+        self.flow.setContentsMargins(18, 12, 18, 18)
+        self.flow.setSpacing(15)
+        self.title = _reading_line("font-weight:700; color:#ffffff;")
+        self.intro = _reading_line("color:#e2e8fc;")
         self.flow.addWidget(self.title)
         self.flow.addWidget(self.intro)
+        rule = QFrame()
+        rule.setFixedHeight(1)
+        rule.setStyleSheet("background:#414b64;")
+        self.flow.addWidget(rule)
         self.instruction = label("", "badge", True)
         self.flow.addWidget(self.instruction)
         self.controls = Controls()
@@ -190,22 +249,22 @@ class Guide(QWidget):
             row.setContentsMargins(0, 4, 0, 0)
             row.setSpacing(12)
             number = label(f"{i + 1:02}")
-            number.setStyleSheet("background:#352f50;color:#cebbff;font-size:13px;"
-                                 "font-weight:bold;border-radius:6px;")
-            number.setFixedSize(30, 25)
+            number.setStyleSheet("background:#c4afff;color:#1a1035;font-size:15px;"
+                                 "font-weight:bold;border-radius:7px;")
+            number.setFixedSize(34, 29)
             number.setAlignment(Qt.AlignCenter)
             row.addWidget(number, 0, Qt.AlignTop)
             lines = QVBoxLayout()
-            lines.setSpacing(5)
-            name = _reading_line("font-size:16px;font-weight:650;color:#f3f4fe;")
-            content = _reading_line("font-size:15px;color:#c7cee3;")
+            lines.setSpacing(7)
+            name = _reading_line("font-weight:700;color:#ffffff;")
+            content = _reading_line("color:#e5eafa;")
             lines.addWidget(name)
             lines.addWidget(content)
             row.addLayout(lines, 1)
             self.flow.addWidget(step)
             self.steps.append((step, name, content))
-        self.tip = _reading_line("font-size:14px;color:#b4dfd7;background:#1a3135;"
-                                 "padding:12px;border-radius:8px;")
+        self.tip = _reading_line("color:#dbfff5;background:#193b40;"
+                                 "padding:13px;border-radius:8px;")
         self.flow.addWidget(self.tip)
         self.jump = button("", self._jump)
         self.jump.setIconSize(QSize(18, 18))
@@ -217,18 +276,43 @@ class Guide(QWidget):
         self.scroll.setWidget(article)
         footer = QHBoxLayout()
         footer.setContentsMargins(18, 3, 18, 0)
-        self.previous = button("", lambda: self.move_topic(-1), "link")
-        self.next = button("", lambda: self.move_topic(1), "link")
-        self.position = label("", "note")
+        self.previous = button("", lambda: self.move_topic(-1))
+        self.next = button("", lambda: self.move_topic(1))
+        self.position = label()
+        self.position.setStyleSheet("font-size:15px; font-weight:600; color:#d4dafa;")
         for btn in (self.previous, self.next):
-            btn.setStyleSheet("QPushButton:disabled {background:transparent; color:#727e98;}")
+            btn.setStyleSheet("""
+                QPushButton {background:#2e344c; color:#f0eaff; border-color:#525b77; font-size:15px;}
+                QPushButton:hover, QPushButton:focus {background:#484268; border-color:#cebaff;}
+                QPushButton:disabled {background:transparent; color:#959fbc; border-color:transparent;}
+            """)
         footer.addWidget(self.previous)
         footer.addStretch()
         footer.addWidget(self.position)
         footer.addStretch()
         footer.addWidget(self.next)
         layout.addLayout(footer)
+        sizes = [(self.title, 25), (self.intro, 17), (self.tip, 16), (self.instruction, 16)]
+        for _, name, content in self.steps:
+            sizes.extend(((name, 19), (content, 17)))
+        self.text_lines = [(line, base, line.styleSheet()) for line, base in sizes]
+        self.zoom.changed.connect(self._text_size)
+        self._text_size(0)
         self.set_language(lang)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.index_panel.setFixedWidth(max(206, min(287, round(self.width() * .26))))
+
+    def _text_size(self, step):
+        self.topic_lines.step = step
+        self.contents.doItemsLayout()
+        if item := self.contents.currentItem():
+            self.contents.scrollToItem(item)
+        for line, base, style in self.text_lines:
+            line.setStyleSheet(f"{style}font-size:{base + 2*step}px;")
+        self.flow.invalidate()
+        self.article.updateGeometry()
 
     def t(self, key):
         return _TEXT[key][self.column]
@@ -247,6 +331,7 @@ class Guide(QWidget):
         self.position.setLayoutDirection(Qt.LeftToRight)
         self.column = tuple(LANGUAGES).index(self.lang)
         self.heading.setText(translator(self.lang)("guide"))
+        self.zoom.localize(self.lang)
         for key, tab in self.tabs.items():
             tab.setText(" " + self.t(key))
             tab.setAccessibleName(self.t(key))
@@ -276,9 +361,10 @@ class Guide(QWidget):
         self.current = bookmark.topic
         for key, tab in self.tabs.items():
             tab.setChecked(key == self.book)
-            tab.setIcon(icon(key, LILAC if key == self.book else MUTED))
+            tab.setIcon(icon(key, INK if key == self.book else "#d7dff7"))
         prompt = self.t("search_" + self.book)
-        self.search.setPlaceholderText(prompt)
+        self.search.setPlaceholderText(translator(self.lang)("topic_search"))
+        self.search.setToolTip(prompt + "   Ctrl+F")
         self.search.setAccessibleName(prompt)
         self.contents.setAccessibleName(self.heading.text() + " · " + self.t(self.book))
         self.index = {}
@@ -313,17 +399,11 @@ class Guide(QWidget):
                     continue
                 section_item = QListWidgetItem(self.t(section))
                 section_item.setFlags(Qt.NoItemFlags)
-                section_item.setSizeHint(QSize(0, 32))
-                font = section_item.font()
-                font.setPixelSize(13)
-                font.setBold(True)
-                section_item.setFont(font)
                 self.contents.addItem(section_item)
                 for key in visible:
                     title = self.book_data.TOPICS[key][self.lang][0]
                     item = QListWidgetItem(title)
                     item.setData(Qt.UserRole, key)
-                    item.setSizeHint(QSize(0, 37))
                     item.setToolTip(title)
                     self.contents.addItem(item)
                     if key == self.current:
@@ -373,14 +453,17 @@ class Guide(QWidget):
             return "".join(chunks) + plain(text[start:])
 
         self.title.setText(marked(title))
-        self.intro.setText(marked(intro))
+        def paragraph(text):
+            return f'<div style="line-height:125%">{marked(text)}</div>'
+
+        self.intro.setText(paragraph(intro))
         self.controls.setVisible(self.current == "keys")
         self.instruction.setVisible(self.current == "keys")
         for i, (step, name, content) in enumerate(self.steps):
             step.setVisible(i < len(steps))
             if i < len(steps):
                 name.setText(marked(steps[i][0]))
-                content.setText(marked(steps[i][1]))
+                content.setText(paragraph(steps[i][1]))
         self.tip.setText(f'<b style="color:#75edca">{self.t("tip")}</b>　{marked(tip)}')
         if self.isRightToLeft():
             # An initial "USB" or "RetroArch" should not change the direction

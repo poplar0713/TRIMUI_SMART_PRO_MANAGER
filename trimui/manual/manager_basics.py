@@ -165,58 +165,53 @@ TOPICS = {
     "history": {
         "ko": (
             "플레이 기록 읽기",
-            "‘대시보드’에서 현재 카드에 설치된 게임의 기록을 살펴보세요. 목록에서 게임을 누르면 상세 정보가 열립니다.",
+            "‘대시보드’의 세 탭에서 카드에 설치된 게임의 기록을 살펴보세요. 게임을 누르면 상세 정보와 확인된 최소 실행 횟수를 볼 수 있습니다.",
             (
                 ("플레이 시간", "RetroArch가 시간을 기록한 게임만 표시합니다. 일시 정지한 시간도 포함될 수 있습니다."),
-                ("실행 횟수", "카드와 이 PC에서 확인한 최소 횟수입니다. 두 번의 연결 사이에 여러 번 실행해도 한 번으로 집계될 수 있습니다."),
                 ("최근 실행", "게임기의 최근 목록이 먼저 나오고, 나머지 게임은 에뮬레이터별로 표시됩니다."),
                 ("최근 추가", "카드에 게임 파일이 생성된 날짜를 기준으로 정렬합니다. 복원하거나 다시 복사한 게임도 포함됩니다."),
             ),
-            "다시 연결하거나 F5를 눌러 기록을 갱신하세요. 기록이 예상과 다르면 ‘집계 기준’을 확인하세요.",
+            "가장 자주 실행한 게임은 상단의 ‘최다 실행’에서, 실행 횟수의 변화는 ‘기간별 통계’에서 확인하세요. F5를 누르면 기록이 갱신됩니다.",
         ),
         "en": (
             "Read your play history",
-            "Open “Dashboard” for records of games currently on the card. Click any game in a list to open its details.",
+            "Use the three tabs on the Dashboard to browse the games on your card. Click a game for details, including its minimum confirmed launch count.",
             (
                 ("Play time", "Only games with time logged by RetroArch appear here. The total may include time spent on pause."),
-                ("Launches", "These are minimum counts confirmed on the card and this PC. Several sessions between scans may count as one."),
                 ("Recently played", "The handheld’s recent list comes first. The remaining games are grouped by emulator."),
                 ("Recently added", "Games are sorted by the date their files were created on the card. Restored or recopied games can appear here too."),
             ),
-            "Reconnect the card or press F5 to refresh. If the numbers look unexpected, open “How it works” for details.",
+            "“Most launches” shows the game you opened most often. Open “Trends” to see how many launches were recorded over a period. Press F5 to refresh.",
         ),
         "zh": (
             "查看游玩记录",
-            "打开“数据看板”，查看当前卡上已安装游戏的记录。点击列表中的游戏可查看详情。",
+            "在“数据看板”的三个标签页中查看卡上游戏的记录。点击游戏可查看详情，包括能确认的最低启动次数。",
             (
                 ("游玩时长", "这里只显示 RetroArch 记录了时长的游戏。累计时长可能包含暂停时间。"),
-                ("启动次数", "这里显示的是根据存储卡和本机记录能确认的最低次数。两次扫描之间多次启动同一游戏，可能只计为一次。"),
                 ("最近游玩", "先显示游戏机上的最近游玩列表，其余游戏按模拟器分组显示。"),
                 ("最近添加", "按游戏文件在存储卡上的创建日期排序。恢复或重新复制的游戏也可能出现在这里。"),
             ),
-            "重新连接存储卡或按 F5 可刷新记录。如果数据与预期不符，请查看“统计说明”。",
+            "顶部的“启动次数最多”显示最常启动的游戏。“时段统计”显示所选时段内启动次数的增量。按 F5 刷新记录。",
         ),
         "ja": (
             "プレイ履歴を見る",
-            "「ダッシュボード」では、現在カードに入っているゲームの記録を確認できます。一覧のゲームをクリックすると詳細が開きます。",
+            "「ダッシュボード」の3つのタブで、カードにあるゲームの履歴を確認できます。ゲームを選ぶと、確認できた最少起動回数などの詳細が開きます。",
             (
                 ("プレイ時間", "RetroArch が時間を記録したゲームのみ表示されます。一時停止中の時間も含まれる場合があります。"),
-                ("起動回数", "カードとこの PC で確認できた最少回数です。前回の読み込みから何度か起動していても、1 回と数えることがあります。"),
                 ("最近プレイ", "本体の履歴を先に表示し、残りのゲームはエミュレーター別に表示します。"),
                 ("最近追加", "カード上でゲームファイルが作成された日時順に並びます。復元したゲームやコピーし直したゲームも含まれます。"),
             ),
-            "再接続するか F5 を押すと記録が更新されます。数値が予想と違う場合は「集計方法」を確認してください。",
+            "最も多く起動したゲームは上部の「起動回数トップ」に表示されます。「期間別」では指定期間の起動回数の増加分を確認できます。F5 で更新します。",
         ),
         "es": (
             "Historial de juego",
-            "Abre «Panel de actividad» para ver el historial de los juegos que siguen en la tarjeta. Pulsa un juego de la lista para ver sus detalles.",
+            "Las tres pestañas del «Panel de actividad» muestran el historial de los juegos de la tarjeta. Pulsa un juego para ver sus detalles y el mínimo de inicios confirmados.",
             (
                 ("Tiempo de juego", "Solo aparecen juegos con tiempos registrados por RetroArch. El total puede incluir las pausas."),
-                ("Inicios", "Se muestra el mínimo de inicios comprobados en la tarjeta y en este PC. Varias sesiones entre dos lecturas pueden contar como una sola."),
                 ("Recientes", "Primero aparece el historial de la consola. Los demás juegos se agrupan por emulador."),
                 ("Añadidos", "Los juegos se ordenan por la fecha de creación del archivo en la tarjeta. También pueden aparecer juegos restaurados o copiados de nuevo."),
             ),
-            "Vuelve a conectar la tarjeta o pulsa F5 para actualizar los datos. Si las cifras te sorprenden, consulta «Cómo se calcula».",
+            "«Más inicios» muestra el juego que más veces has abierto. En «Por periodo» verás cuántos inicios se registraron en el intervalo elegido. Pulsa F5 para actualizar.",
         ),
     },
 }

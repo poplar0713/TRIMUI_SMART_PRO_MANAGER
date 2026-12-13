@@ -3,86 +3,178 @@ from functools import partial
 from pathlib import Path
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QFileDialog, QGridLayout, QHBoxLayout, QLineEdit,
-                               QListWidget, QListWidgetItem, QPushButton, QSizePolicy, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QCheckBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QLineEdit,
+                               QListWidget, QListWidgetItem, QPushButton, QScrollArea, QSizePolicy,
+                               QVBoxLayout, QWidget)
 
 from . import snapshots
 from .dashboard import duration
 from .design import Combo, LILAC, MINT, button, icon, label, pretty_size
 from .dialogs import Panel
 from .jobs import submit
+from .reading import TextSize
+from .tool_art import tool_art
 
 
 class Tools(QWidget):
+    """Two columns of tools, with readable labels even while the SD card is absent."""
+
     def __init__(self, manager):
         super().__init__()
         self.manager = manager
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(32, 28, 32, 28)
-        layout.setSpacing(18)
+        layout.setContentsMargins(26, 20, 26, 18)
+        layout.setSpacing(16)
+        heading = QHBoxLayout()
         self.heading = label("", "heading")
-        layout.addWidget(self.heading)
-        grid = QGridLayout()
-        grid.setSpacing(14)
-        grid.setColumnStretch(0, 1)
-        grid.setColumnStretch(1, 1)
+        heading.addWidget(self.heading, 1)
+        self.zoom = TextSize(self)
+        heading.addWidget(self.zoom)
+        layout.addLayout(heading)
+
+        self.scroll = QScrollArea()
+        self.scroll.setFrameShape(QFrame.NoFrame)
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        layout.addWidget(self.scroll, 1)
+        self.sheet = QWidget()
+        self.scroll.setWidget(self.sheet)
+        self.grid = QGridLayout(self.sheet)
+        self.grid.setContentsMargins(0, 0, 0, 0)
+        self.grid.setSpacing(14)
         self.tiles = {}
-        for i, (key, symbol) in enumerate((
-            ("organize", "star"), ("artwork", "artwork"), ("storage", "drive"),
-            ("snapshots", "save"), ("device_info", "console"), ("wireless", "wifi")
-        )):
+        self.columns = 2
+        self.marks = {}
+        for i, key in enumerate(("organize", "artwork", "storage", "snapshots", "device_info", "wireless")):
             tile = QPushButton()
             tile.setCursor(Qt.PointingHandCursor)
             tile.setStyleSheet("""
-                QPushButton {background:#1c2030; border:1px solid #32384c; border-radius:12px;}
-                QPushButton:hover, QPushButton:focus {background:#2b2841; border-color:#af95f3;}
-                QPushButton:disabled {background:#191c28;}
-                QLabel:disabled {color:#82899f;}
+                QPushButton {background:#212638; border:1px solid #444d67; border-radius:13px; padding:0;}
+                QPushButton:hover {background:#2b3047; border-color:#a893ed;}
+                QPushButton:focus {border:2px solid #c6adff; background:#302c4c;}
+                QPushButton:pressed {background:#3c3458;}
+                QPushButton:disabled {background:#1c2030; border:1px dashed #555e78;}
+                QLabel {background:transparent;}
             """)
             box = QVBoxLayout(tile)
-            box.setContentsMargins(18, 12, 18, 12)
-            box.setSpacing(6)
+            box.setContentsMargins(18, 10, 18, 12)
+            box.setSpacing(9)
             box.addStretch()
             top = QHBoxLayout()
-            mark = label()
-            mark.setPixmap(icon(symbol, (LILAC, MINT, "#ffca85")[i % 3]).pixmap(22))
-            title = label("", "section")
-            top.addWidget(mark)
-            top.addSpacing(5)
+            top.setSpacing(12)
+            art = label()
+            art.setPixmap(tool_art(key))
+            art.setFixedSize(56, 48)
+            top.addWidget(art)
+            title = label("", wrap=True)
+            title.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
             top.addWidget(title, 1)
-            top.addWidget(label("›", "section"))
+            mark = label()
+            mark.setFixedSize(22, 22)
+            top.addWidget(mark)
+            self.marks[key] = mark
             box.addLayout(top)
-            desc = label("", "muted", True)
+            desc = label("", wrap=True)
+            desc.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
             box.addWidget(desc)
             box.addStretch()
             for child in tile.findChildren(QWidget):
                 child.setAttribute(Qt.WA_TransparentForMouseEvents)
             tile.clicked.connect(lambda checked=False, k=key: manager.tool(k))
-            tile.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+            tile.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Expanding)
             self.tiles[key] = tile, title, desc
-            grid.addWidget(tile, i//2, i%2)
-            grid.setRowStretch(i//2, 1)
-        layout.addLayout(grid, 1)
-        self.foot = label("", "note", True)
-        layout.addWidget(self.foot)
+            self.grid.addWidget(tile, i // 2, i % 2)
+            self.grid.setRowStretch(i // 2, 1)
+            self.grid.setColumnStretch(i % 2, 1)
+        status = QHBoxLayout()
+        status.setSpacing(10)
+        self.status_icon = label()
+        status.addWidget(self.status_icon)
+        self.foot = label("", wrap=True)
+        self.foot.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        self.foot.setStyleSheet("color:#d2d9ef;font-size:15px;")
+        status.addWidget(self.foot, 1)
+        layout.addLayout(status)
+        self.zoom.changed.connect(self._style_text)
+        self._style_text(0)
+
+    def _style_text(self, step):
+        for tile, title, desc in self.tiles.values():
+            title.setStyleSheet(f"font-size:{20 + 2*step}px; font-weight:700; color:#fbfaff;")
+            desc.setStyleSheet(f"font-size:{16 + 2*step}px; color:#d9dff3;")
+        self._fit_rows()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._fit_rows()
+
+    def _fit_rows(self):
+        # Measure independently of previous fixed heights. Wide translated
+        # words should expand the tile rather than clip or shrink the text.
+        def measure(widget, space):
+            return widget.fontMetrics().boundingRect(
+                0, 0, space, 0, Qt.TextWordWrap, widget.text())
+
+        available = max(570, self.scroll.width() - 14)
+        width = (available - self.grid.spacing()) // 2 - 40
+        # The illustration, spacing and arrow take 102 px of the title row.
+        single = any(measure(title, width - 102).width() > width - 102 or
+                     measure(desc, width).width() > width for _, title, desc in self.tiles.values())
+        columns = 1 if single else 2
+        if columns != self.columns:
+            self.columns = columns
+            for row in range(len(self.tiles)):
+                self.grid.setRowMinimumHeight(row, 0)
+                self.grid.setRowStretch(row, 0)
+            self.grid.setColumnStretch(1, int(columns == 2))
+            for i, (tile, _, _) in enumerate(self.tiles.values()):
+                self.grid.removeWidget(tile)
+                self.grid.addWidget(tile, i // columns, i % columns)
+                self.grid.setRowStretch(i // columns, 1)
+        if single:
+            width = available - 40
+        tiles = list(self.tiles.values())
+        height = 0
+        for i in range(0, len(tiles), columns):
+            row = tiles[i:i + columns]
+            head = max(48, *(measure(title, width - 102).height() for _, title, _ in row))
+            body = max(measure(desc, width).height() for _, _, desc in row) + 2
+            for _, title, desc in row:
+                title.setFixedHeight(head)
+                desc.setFixedHeight(body)
+                desc.setAlignment(Qt.AlignLeading | Qt.AlignTop)
+            self.grid.setRowMinimumHeight(i // columns, head + body + 36)
+            height += head + body + 36 + self.grid.spacing()
+        self.sheet.setMinimumHeight(height - self.grid.spacing())
 
     def localize(self):
         m, t = self.manager, self.manager.t
         self.heading.setText(t("toolbox"))
-        for key, (tile, title, desc) in self.tiles.items():
-            title.setText(t(key))
-            desc.setText(t(key+"_hint"))
-            tile.setAccessibleName(t(key))
-            tile.setAccessibleDescription(desc.text())
-            tile.setEnabled(key in ("device_info", "wireless") or bool(
-                m.root and not m.scan_busy and (key != "organize" or m.data)))
-        if m.scan_busy or m.initial or not m.root:
-            hint = t("scanning" if m.scan_busy else "checking" if m.initial else "connect")
+        self.zoom.localize(m.lang)
+        if m.capturing or m.scan_busy or m.initial or not m.root:
+            hint = t("working" if m.capturing else "scanning" if m.scan_busy else
+                     "checking" if m.initial else "need_card")
         elif not m.data:
             hint = t("pc_failed")
         else:
             hint = f'{t("folder")}    ·    {m.vault}'
         self.foot.setText(hint)
+        self.foot.setToolTip(hint)
+        folder = m.root and m.data and not m.scan_busy
+        self.status_icon.setPixmap(icon("folder" if folder else "info", MINT if folder else "#ffd38c").pixmap(21))
+        arrow = "back" if m.lang == "ar" else "forward"
+        for key, (tile, title, desc) in self.tiles.items():
+            title.setText(t(key))
+            desc.setText(t(key + "_hint"))
+            enabled = not m.capturing and (key in ("device_info", "wireless") or bool(
+                m.root and not m.scan_busy and (key != "organize" or m.data)))
+            tile.setEnabled(enabled)
+            tile.setAccessibleName(title.text())
+            tile.setAccessibleDescription(desc.text() if enabled else hint)
+            tile.setToolTip("" if enabled else hint)
+            self.marks[key].setPixmap(icon(arrow if enabled else "lock",
+                                           LILAC if enabled else "#ffd38c").pixmap(22))
+        self._fit_rows()
 
 
 class Trends(Panel):

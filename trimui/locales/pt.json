@@ -1,5 +1,9 @@
 {
   "common": {
+    "text_smaller": "Diminuir texto",
+    "text_larger": "Aumentar texto",
+    "topic_search": "Buscar tópicos",
+    "need_card": "Conecte o cartão SD",
     "net_limit": "O limite de solicitações do GitHub foi atingido. Tente mais tarde.",
     "net_tls": "Não foi possível estabelecer uma conexão segura (TLS). Confira a data e a hora do PC.",
     "net_dns": "Não foi possível localizar o servidor. Confira a conexão e as configurações de DNS.",
@@ -134,7 +138,7 @@
     "no_history": "Sem registros",
     "stock": "Histórico do console",
     "playtime_hint": "Só aparecem jogos com tempo registrado pelo RetroArch, em horas, minutos e segundos.",
-    "launches_hint": "Mínimo de aberturas confirmado no cartão e no PC. Empates ocupam a mesma posição.",
+    "launches_hint": "É o número mínimo de aberturas confirmado no cartão e neste PC. Várias sessões entre duas leituras podem contar como uma só.",
     "recent_hint": "Primeiro vem o histórico do console. Os demais jogos aparecem por emulador.",
     "added_hint": "Por data de criação do arquivo no cartão, incluindo jogos restaurados ou copiados de novo.",
     "local_error": "Não foi possível guardar o histórico neste PC. Só aparecem os registros do cartão.",
@@ -961,15 +965,11 @@
     ],
     "history": [
       "Histórico de jogos",
-      "O Painel mostra registros dos jogos instalados. Clique em um jogo para ver seus detalhes.",
+      "Nas três abas do Painel, consulte o histórico dos jogos do cartão. Clique em um jogo para ver os detalhes, incluindo o número mínimo de aberturas confirmadas.",
       [
         [
           "Tempo de jogo",
           "Só aparece o tempo registrado pelo RetroArch, que pode incluir pausas."
-        ],
-        [
-          "Aberturas",
-          "É o mínimo confirmado no cartão e neste PC. Várias sessões podem contar como uma entre duas leituras."
         ],
         [
           "Recentes",
@@ -980,7 +980,7 @@
           "A ordem segue a data de criação do arquivo no cartão, inclusive em restaurações e novas cópias."
         ]
       ],
-      "Reconecte o cartão ou pressione F5 para atualizar. Consulte Como funciona para entender os valores."
+      "“Mais aberturas” mostra o jogo que você abriu mais vezes. Em “Por período”, veja quantas aberturas foram registradas no intervalo escolhido. Pressione F5 para atualizar."
     ],
     "add_game": [
       "Adicionar jogo",

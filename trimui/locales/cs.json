@@ -1,5 +1,9 @@
 {
   "common": {
+    "text_smaller": "Zmenšit text",
+    "text_larger": "Zvětšit text",
+    "topic_search": "Hledat téma",
+    "need_card": "Připojte SD kartu",
     "net_limit": "Byl dosažen limit požadavků na GitHub. Zkuste to znovu později.",
     "net_tls": "Nepodařilo se navázat zabezpečené spojení (TLS). Zkontrolujte datum a čas v počítači.",
     "net_dns": "Adresu serveru se nepodařilo zjistit. Zkontrolujte připojení a nastavení DNS.",
@@ -134,7 +138,7 @@
     "no_history": "Zatím bez záznamů",
     "stock": "Historie konzole",
     "playtime_hint": "Zobrazeny jsou hry s časem z RetroArchu. Hodnoty uvádějí hodiny, minuty a sekundy.",
-    "launches_hint": "Nejnižší doložený počet spuštění podle karty a PC. Hry se stejným počtem sdílejí pořadí.",
+    "launches_hint": "Jde o nejnižší počet spuštění doložený záznamy na kartě a v tomto počítači. Několik herních relací mezi kontrolami se může počítat jako jediné spuštění.",
     "recent_hint": "Nejprve se zobrazí historie konzole a poté ostatní hry podle emulátoru.",
     "added_hint": "Podle data vytvoření souboru na kartě včetně obnovených a znovu zkopírovaných her.",
     "local_error": "Místní historii nelze uložit. Zobrazují se jen záznamy z karty.",
@@ -961,15 +965,11 @@
     ],
     "history": [
       "Historie hraní",
-      "Přehled zobrazuje záznamy her právě na kartě. Kliknutím na hru otevřete podrobnosti.",
+      "Na třech kartách v části Přehled najdete historii her na paměťové kartě. Kliknutím na hru zobrazíte podrobnosti včetně nejnižšího doloženého počtu spuštění.",
       [
         [
           "Herní čas",
           "Zde jsou jen hry s časem z RetroArchu. Do času se mohou započítat i pauzy."
-        ],
-        [
-          "Spuštění",
-          "Uvádí se doložené minimum podle karty a PC. Několik herních relací mezi kontrolami se může počítat jako jediné spuštění."
         ],
         [
           "Nedávné",
@@ -980,7 +980,7 @@
           "Řadí se podle data vytvoření souboru na kartě. Zahrnuty jsou i obnovené nebo znovu zkopírované hry."
         ]
       ],
-      "Pro obnovení znovu připojte kartu nebo stiskněte F5. Nečekané hodnoty objasní část Jak to funguje."
+      "V horní části pod záhlavím „Nejvíce spuštění“ najdete nejčastěji spouštěnou hru. Volba „Za období“ ukáže přírůstek spuštění ve zvoleném období. Údaje obnovíte klávesou F5."
     ],
     "add_game": [
       "Přidání hry",

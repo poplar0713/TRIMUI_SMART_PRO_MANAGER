@@ -10,7 +10,9 @@
 
 ## 한국어
 
-**v1.7.0에서 인터넷 기능이 바로 실패하거나 언어가 5개만 보이나요?** 앱을 종료하고 위 링크에서 EXE를 다시 받아 기존 파일을 교체하세요. 수정본은 13개 언어를 지원하며 업데이트 확인, 펌웨어 조회, 표지 검색의 연결 오류를 해결했습니다. 버전 번호가 같아 자동 업데이트에는 표시되지 않습니다.
+업데이트 확인이 바로 실패하는 구버전이라면 앱을 종료하고 위 링크에서 EXE를 직접 내려받아 교체하세요.
+
+**v1.7.1** · **사용 가이드**와 **관리 도구**에서 오른쪽 위 **A− / A+**로 글자 크기를 바꿀 수 있습니다. 두 화면에 함께 적용되며 다음 실행 때도 유지됩니다.
 
 TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니다. 자주 하지 않는 게임을 PC에 보관해 카드 공간을 확보하고, 다시 하고 싶을 때 저장 데이터와 함께 복원할 수 있습니다.
 
@@ -56,8 +58,8 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 #### 대시보드에서 플레이 기록 보기
 
-- 왼쪽 **대시보드**에서 **플레이 시간**, **실행 횟수**, **최근 실행**, **최근 추가**를 선택하세요. 게임을 검색한 뒤 항목을 누르면 상세 정보와 백업 메뉴가 열립니다. 다시 연결하거나 **F5**를 누르면 기록이 갱신됩니다.
-- 플레이 시간은 현재 설치된 게임 중 RetroArch에 기록이 있는 게임만 합산합니다. 실행 횟수는 카드 기록과 이 PC에서 확인한 변화로 집계한 **최소 횟수**입니다. 같은 횟수는 공동 순위로 표시합니다.
+- 왼쪽 **대시보드**에서 **플레이 시간**, **최근 실행**, **최근 추가**를 선택하세요. 게임을 검색한 뒤 항목을 누르면 상세 정보와 백업 메뉴가 열립니다. 다시 연결하거나 **F5**를 누르면 기록이 갱신됩니다.
+- 플레이 시간은 현재 설치된 게임 중 RetroArch에 기록이 있는 게임만 합산합니다. 실행 횟수는 카드 기록과 이 PC에서 확인한 변화로 집계한 **최소 횟수**입니다. 상단 **최다 실행**에서 가장 많이 실행한 게임을 확인할 수 있습니다.
 - 최근 실행은 게임기의 최근 목록을 먼저 보여줍니다. 최근 추가는 카드에서 파일이 생성된 날짜를 기준으로 하므로 복원한 게임도 포함됩니다. 자세한 내용은 **집계 기준**을 확인하세요.
 
 <details>
@@ -128,7 +130,7 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 </details>
 
-### 5. 관리 도구 · v1.7.0
+### 5. 관리 도구 · v1.7.1
 
 새 게임을 추가할 때 공간이 부족하면 **공간 확보**를 누르세요. 선택한 게임을 PC에 백업하고 검증한 뒤 카드에서 제거합니다. 원래 창으로 돌아오면 설치 검사가 다시 실행됩니다. 결과를 확인하고 복사를 누르세요.
 
@@ -235,7 +237,9 @@ SD 카드만으로는 설치된 버전을 확인할 수 없습니다. 펌웨어 
 
 ## English
 
-**Online features failing immediately or only five languages in v1.7.0?** Close the app and replace the EXE with a fresh download from the link above to restore update checks, firmware lookup and artwork search in all 13 languages. The updater skips builds with the same version number.
+If update checks fail immediately in an older build, close the app and replace the EXE using the link above.
+
+**v1.7.1** · Use **A− / A+** in **User guide** or **Tools** to adjust the text size. Both screens remember your choice the next time you open the app.
 
 [Download TRIMUI Manager for Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe) to manage games and saves on your Smart Pro from your PC.
 
@@ -280,8 +284,8 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **
 
 #### Check your play history
 
-- Open **Dashboard** and choose **Play time**, **Launches**, **Recently played** or **Recently added**. Search for a game and select it to see details and backup options. Reconnect the card or press **F5** to refresh.
-- Play time covers installed games with RetroArch logs. Launch counts are **minimums** based on card records and changes observed on this PC. Games with equal counts share a rank.
+- Open **Dashboard** and choose **Play time**, **Recently played** or **Recently added**. Search for a game and select it to see details and backup options. Reconnect the card or press **F5** to refresh.
+- Play time covers installed games with RetroArch logs. Launch counts are **minimums** based on card records and changes observed on this PC. The **Most launches** summary shows which game you started most often.
 - Recently played shows the console’s own list first. Recently added uses file creation dates on the card, so restored games can appear here too. Select **How it works** for details.
 
 <details>
@@ -352,7 +356,7 @@ Open **User guide** and choose **Handheld** or **PC app**. Both guides work offl
 
 </details>
 
-### 5. Tools · v1.7.0
+### 5. Tools · v1.7.1
 
 If a new game won’t fit, choose **Free up space**. The app backs up the games you select to your PC, verifies the copies and removes those games from the card. It rechecks the new game when you return. Review the result and confirm the copy.
 
@@ -459,7 +463,9 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## 简体中文
 
-**v1.7.0 一联网就报错，或只能选择 5 种语言？** 请退出应用，通过上方链接重新下载并替换原来的 EXE，即可使用全部 13 种语言。版本号相同，应用不会提示更新。
+如果旧版应用一检查更新就报错，请退出应用，从上方链接重新下载并替换 EXE。
+
+**v1.7.1** · 在**使用指南**或**管理工具**中，点击 **A− / A+** 调整字号。两个页面共用此设置，下次打开时仍然有效。
 
 [下载 Windows x64 版（单个 EXE）](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)，在电脑上管理 TRIMUI Smart Pro 的游戏和存档。
 
@@ -505,8 +511,8 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 #### 查看游玩记录
 
-- 打开左侧的**数据看板**，切换到**游玩时长**、**启动次数**、**最近游玩**或**最近添加**。搜索并点击游戏即可查看详情和备份选项。重新连接存储卡或按 **F5** 刷新记录。
-- 游玩时长只统计已安装且有 RetroArch 时长记录的游戏。启动次数是根据卡上记录和本机历次扫描结果确认的**最低次数**，次数相同的游戏并列。
+- 打开左侧的**数据看板**，切换到**游玩时长**、**最近游玩**或**最近添加**。搜索并点击游戏即可查看详情和备份选项。重新连接存储卡或按 **F5** 刷新记录。
+- 游玩时长只统计已安装且有 RetroArch 时长记录的游戏。启动次数是根据卡上记录和本机历次扫描结果确认的**最低次数**。顶部的**启动次数最多**显示最常启动的游戏。
 - 最近游玩优先显示游戏机上的最近记录。最近添加按文件在卡上的创建时间排序，因此恢复的游戏也可能排在前面。详情请查看**统计说明**。
 
 <details>
@@ -577,7 +583,7 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 </details>
 
-### 5. 管理工具 · v1.7.0
+### 5. 管理工具 · v1.7.1
 
 添加游戏时如果空间不足，点 **腾出空间**。应用会将选中的游戏备份到电脑，验证成功后再从卡中移除。返回原窗口后会重新检查新游戏，请查看结果再确认复制。
 
@@ -684,7 +690,9 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## 日本語
 
-**v1.7.0 で接続エラーがすぐに出る場合や、言語が5つしか表示されない場合**は、アプリを終了し、上のリンクから EXE を再ダウンロードして差し替えると、全13言語を選べます。バージョン番号が同じため、更新通知は表示されません。
+旧版で更新の確認に失敗する場合は、アプリを終了し、上のリンクから EXE をダウンロードして差し替えてください。
+
+**v1.7.1** · **使い方ガイド**と**管理ツール**の **A− / A+** で文字サイズを変更できます。設定は両方の画面に適用され、次回起動時も維持されます。
 
 [Windows x64 版をダウンロード](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)して、TRIMUI Smart Pro のゲームとセーブデータを PC で管理できます。
 
@@ -730,8 +738,8 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 #### プレイ履歴を確認する
 
-- 左側の**ダッシュボード**で、**プレイ時間**、**起動回数**、**最近プレイ**、**最近追加**を切り替えます。ゲームを検索して選ぶと、詳細やバックアップのメニューが開きます。カードを接続し直すか、**F5** キーを押すと更新できます。
-- プレイ時間は、カードにあるゲームのうち RetroArch に記録が残っているものだけを合計します。起動回数はカードの履歴とこの PC で確認できた変化に基づく**最少回数**です。回数が同じゲームは同順位になります。
+- 左側の**ダッシュボード**で、**プレイ時間**、**最近プレイ**、**最近追加**を切り替えます。ゲームを検索して選ぶと、詳細やバックアップのメニューが開きます。カードを接続し直すか、**F5** キーを押すと更新できます。
+- プレイ時間は、カードにあるゲームのうち RetroArch に記録が残っているものだけを合計します。起動回数はカードの履歴とこの PC で確認できた変化に基づく**最少回数**です。最も多く起動したゲームは、上部の**起動回数トップ**で確認できます。
 - 「最近プレイ」では本体の履歴を先に表示します。「最近追加」はカード上でのファイル作成日時順なので、復元したゲームも含まれます。詳しくは**集計方法**をご覧ください。
 
 <details>
@@ -802,7 +810,7 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 </details>
 
-### 5. 管理ツール · v1.7.0
+### 5. 管理ツール · v1.7.1
 
 ゲームを追加する際に容量が足りない場合は **空きを増やす** を選びます。選択したゲームを PC にバックアップし、検証してからカード上のゲームを削除します。元の画面に戻ると再検査が始まります。結果を確認してコピーしてください。
 
@@ -909,7 +917,9 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## Español
 
-**¿Las funciones en línea fallan de inmediato o solo ves cinco idiomas en la versión 1.7.0?** Cierra la aplicación, vuelve a descargar el EXE desde el enlace de arriba y sustituye el archivo anterior para tener los 13 idiomas. El actualizador no avisa si el número de versión es el mismo.
+Si tu versión falla al buscar actualizaciones, cierra la aplicación y sustituye el EXE por el del enlace de arriba.
+
+**v1.7.1** · Usa **A− / A+** en la guía o en las herramientas para ajustar el tamaño del texto. La aplicación guarda tu elección para ambas pantallas.
 
 [Descarga TRIMUI Manager para Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe) para gestionar los juegos y las partidas de tu Smart Pro desde el PC.
 
@@ -954,8 +964,8 @@ Las **actualizaciones desde la aplicación** están disponibles a partir de la v
 
 #### Consulta tu historial de juego
 
-- Abre el **Panel de actividad** y elige **Tiempo de juego**, **Inicios**, **Recientes** o **Añadidos**. Busca un juego y selecciónalo para ver sus detalles y las opciones de copia de seguridad. Vuelve a conectar la tarjeta o pulsa **F5** para actualizar los datos.
-- El tiempo total solo incluye los juegos instalados con registros de RetroArch. Los inicios indican el **mínimo** que se ha podido comprobar a partir del historial de la tarjeta y de los cambios detectados en este PC. Los juegos empatados comparten puesto.
+- Abre el **Panel de actividad** y elige **Tiempo de juego**, **Recientes** o **Añadidos**. Busca un juego y selecciónalo para ver sus detalles y las opciones de copia de seguridad. Vuelve a conectar la tarjeta o pulsa **F5** para actualizar los datos.
+- El tiempo total solo incluye los juegos instalados con registros de RetroArch. Los inicios indican el **mínimo** que se ha podido comprobar a partir del historial de la tarjeta y de los cambios detectados en este PC. En **Más inicios** verás el juego que has abierto más veces.
 - **Recientes** muestra primero el historial de la consola. **Añadidos** ordena los juegos por la fecha de creación del archivo en la tarjeta, por lo que también incluye los juegos restaurados. Para más detalles, pulsa **Cómo se calcula**.
 
 <details>
@@ -1026,7 +1036,7 @@ Abre **Guía de uso** y elige **Consola** o **Aplicación**. Ambas guías están
 
 </details>
 
-### 5. Herramientas · v1.7.0
+### 5. Herramientas · v1.7.1
 
 Si no cabe un juego nuevo, pulsa **Liberar espacio**. La aplicación copia los juegos seleccionados al PC, verifica las copias y los retira de la tarjeta. Al volver, se repite la comprobación del juego nuevo. Revisa el resultado y confirma la copia.
 
@@ -1139,7 +1149,9 @@ No se guardan tus credenciales. Usa USB para juegos con varios archivos, copias 
 
 **[Скачать TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Запустите файл двойным щелчком. Устанавливать программу или Python не нужно. Если в версии 1.7.0 сразу возникает ошибка подключения или доступны только пять языков, закройте программу и замените EXE вручную. При том же номере версии уведомления об обновлении не будет.
+Запустите файл двойным щелчком. Устанавливать программу или Python не нужно. Если проверка обновлений не работает, закройте приложение и замените EXE вручную.
+
+**v1.7.1** · Кнопками **A− / A+** в руководстве или инструментах можно изменить размер текста. Приложение запомнит настройку для обоих разделов.
 
 Внизу слева выберите язык приложения и обоих руководств. Язык консоли не изменится. Сохранитесь и выйдите из игры. На консоли откройте App → USB Storage и подключите кабель USB для данных. Если используете картридер, полностью выключите консоль перед извлечением карты.
 
@@ -1206,14 +1218,13 @@ No se guardan tus credenciales. Usa USB para juegos con varios archivos, copias 
 <details>
 <summary>История игр</summary>
 
-**История игр** — «Статистика» показывает записи об играх на карте. Нажмите игру для просмотра подробностей.
+**История игр** — На трёх вкладках раздела «Статистика» можно посмотреть историю игр на карте. Нажмите на игру, чтобы узнать подробности, в том числе минимальное число подтверждённых запусков.
 
 1. **Время игры** Видны только игры с учётом времени в RetroArch. Время может включать паузы.
-2. **Запуски** Это подтверждённый минимум по карте и ПК. Несколько сеансов между проверками могут засчитаться как один.
-3. **Недавние** Сначала идёт история консоли. Остальные игры сгруппированы по эмуляторам.
-4. **Новые** Учитывается дата создания файла на карте, в том числе при восстановлении или повторном копировании.
+2. **Недавние** Сначала идёт история консоли. Остальные игры сгруппированы по эмуляторам.
+3. **Новые** Учитывается дата создания файла на карте, в том числе при восстановлении или повторном копировании.
 
-> **Примечание** Для обновления подключите карту заново или нажмите F5. Если значения неожиданны, откройте «Как считаем».
+> **Примечание** Вверху в блоке «Чаще всего запускали» показана игра с наибольшим числом запусков. В разделе «По периодам» виден прирост за выбранное время. Для обновления нажмите F5.
 
 ![История игр](docs/screenshots/ru-dashboard.png)
 
@@ -1431,7 +1442,9 @@ Confira o espaço no console, guarde jogos no PC e restaure as partidas quando q
 
 **[Baixar TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Clique duas vezes no arquivo para abrir o app. Você não precisa instalar o app nem o Python. Se a versão 1.7.0 der erro de conexão logo de início ou só mostrar cinco idiomas, feche o app e substitua o EXE manualmente. Como a versão continua a mesma, não haverá aviso de atualização.
+Clique duas vezes no arquivo para abrir o app. Não é preciso instalar o app nem o Python. Se a busca por atualizações falhar, feche o app e substitua o EXE manualmente.
+
+**v1.7.1** · Use **A− / A+** no guia ou nas ferramentas para ajustar o tamanho do texto. O app salva a escolha para as duas telas.
 
 O menu no canto inferior esquerdo muda o idioma do app e dos dois guias. O console mantém seu próprio idioma. Salve e saia do jogo, abra App → USB Storage e conecte um cabo USB de dados. Para usar um leitor, desligue o console antes de tirar o cartão.
 
@@ -1498,14 +1511,13 @@ As telas mostram uma biblioteca de exemplo.
 <details>
 <summary>Histórico de jogos</summary>
 
-**Histórico de jogos** — O Painel mostra registros dos jogos instalados. Clique em um jogo para ver seus detalhes.
+**Histórico de jogos** — Nas três abas do Painel, consulte o histórico dos jogos do cartão. Clique em um jogo para ver os detalhes, incluindo o número mínimo de aberturas confirmadas.
 
 1. **Tempo de jogo** Só aparece o tempo registrado pelo RetroArch, que pode incluir pausas.
-2. **Aberturas** É o mínimo confirmado no cartão e neste PC. Várias sessões podem contar como uma entre duas leituras.
-3. **Recentes** A lista do console vem primeiro. Os demais jogos aparecem por emulador.
-4. **Adicionados** A ordem segue a data de criação do arquivo no cartão, inclusive em restaurações e novas cópias.
+2. **Recentes** A lista do console vem primeiro. Os demais jogos aparecem por emulador.
+3. **Adicionados** A ordem segue a data de criação do arquivo no cartão, inclusive em restaurações e novas cópias.
 
-> **Observação** Reconecte o cartão ou pressione F5 para atualizar. Consulte Como funciona para entender os valores.
+> **Observação** “Mais aberturas” mostra o jogo que você abriu mais vezes. Em “Por período”, veja quantas aberturas foram registradas no intervalo escolhido. Pressione F5 para atualizar.
 
 ![Histórico de jogos](docs/screenshots/pt-dashboard.png)
 
@@ -1723,7 +1735,9 @@ Xem dung lượng còn lại, chuyển trò chơi sang PC rồi khôi phục c�
 
 **[Tải xuống TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Nhấp đúp vào tệp để mở ứng dụng. Không cần cài đặt ứng dụng hay Python. Nếu bản 1.7.0 báo lỗi kết nối ngay khi dùng tính năng trực tuyến hoặc chỉ có năm ngôn ngữ, hãy đóng ứng dụng rồi tải lại và thay tệp EXE. Ứng dụng sẽ không báo cập nhật vì số phiên bản vẫn giữ nguyên.
+Nhấp đúp vào tệp để mở ứng dụng. Không cần cài đặt ứng dụng hay Python. Nếu không kiểm tra được bản cập nhật, hãy đóng ứng dụng rồi tải lại và thay tệp EXE.
+
+**v1.7.1** · Dùng **A− / A+** trong phần hướng dẫn hoặc công cụ để đổi cỡ chữ. Ứng dụng ghi nhớ lựa chọn này cho cả hai màn hình.
 
 Dùng menu ở góc dưới bên trái để đổi ngôn ngữ ứng dụng và cả hai hướng dẫn. Ngôn ngữ trên máy chơi game không đổi. Lưu và thoát trò chơi. Vào App → USB Storage, cắm cáp USB truyền dữ liệu. Nếu dùng đầu đọc, tắt hẳn máy trước khi tháo thẻ.
 
@@ -1790,14 +1804,13 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 <details>
 <summary>Lịch sử chơi</summary>
 
-**Lịch sử chơi** — Tổng quan hiển thị lịch sử các trò hiện có trên thẻ. Bấm vào trò để xem chi tiết.
+**Lịch sử chơi** — Ba thẻ trong mục Tổng quan hiển thị lịch sử các trò trên thẻ nhớ. Bấm vào một trò để xem chi tiết, bao gồm số lần mở tối thiểu đã xác nhận.
 
 1. **Thời gian** Chỉ hiện thời gian do RetroArch ghi lại, có thể bao gồm thời gian tạm dừng.
-2. **Số lần mở** Đây là số lần tối thiểu xác nhận được trên thẻ và PC. Nhiều lần chơi giữa hai lần quét có thể chỉ tính là một.
-3. **Vừa chơi** Danh sách gần đây trên máy được ưu tiên, sau đó là các trò còn lại theo trình giả lập.
-4. **Vừa thêm** Xếp theo ngày tạo tệp trên thẻ, kể cả trò đã khôi phục hoặc chép lại.
+2. **Vừa chơi** Danh sách gần đây trên máy được ưu tiên, sau đó là các trò còn lại theo trình giả lập.
+3. **Vừa thêm** Xếp theo ngày tạo tệp trên thẻ, kể cả trò đã khôi phục hoặc chép lại.
 
-> **Lưu ý** Kết nối lại thẻ hoặc nhấn F5 để cập nhật. Chọn Cách tính nếu muốn biết nguồn số liệu.
+> **Lưu ý** Mục “Mở nhiều nhất” ở trên cùng hiển thị trò bạn mở thường xuyên nhất. Chọn “Theo kỳ” để xem số lần mở tăng thêm trong khoảng thời gian đã chọn. Nhấn F5 để cập nhật.
 
 ![Lịch sử chơi](docs/screenshots/vi-dashboard.png)
 
@@ -2015,7 +2028,9 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 **[ดาวน์โหลด TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-ดับเบิลคลิกไฟล์เพื่อเปิดแอปได้เลย ไม่ต้องติดตั้งแอปหรือ Python หากรุ่น 1.7.0 แจ้งข้อผิดพลาดทันทีที่เชื่อมต่ออินเทอร์เน็ตหรือมีให้เลือกเพียง 5 ภาษา ให้ปิดแอปแล้วดาวน์โหลดไฟล์ EXE ใหม่มาแทนไฟล์เดิม แอปจะไม่แจ้งเตือนให้อัปเดตเพราะเลขรุ่นยังเหมือนเดิม
+ดับเบิลคลิกไฟล์เพื่อเปิดแอปได้เลย ไม่ต้องติดตั้งแอปหรือ Python หากตรวจสอบอัปเดตไม่ได้ ให้ปิดแอปแล้วดาวน์โหลดไฟล์ EXE มาแทนไฟล์เดิม
+
+**v1.7.1** · ใช้ **A− / A+** ในคู่มือหรือเครื่องมือเพื่อปรับขนาดตัวอักษร แอปจะจำค่าที่เลือกไว้สำหรับทั้งสองหน้าจอ
 
 เมนูท้ายแถบด้านข้างเปลี่ยนภาษาแอปและคู่มือทั้งสอง โดยไม่เปลี่ยนภาษาของเครื่องเกม เซฟแล้วออกจากเกม เปิด App → USB Storage และต่อสายข้อมูล USB ถ้าใช้ตัวอ่านการ์ดให้ปิดเครื่องก่อนถอดการ์ด
 
@@ -2082,14 +2097,13 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 <details>
 <summary>ดูประวัติการเล่น</summary>
 
-**ดูประวัติการเล่น** — แดชบอร์ดแสดงประวัติเกมที่อยู่บนการ์ด กดเกมเพื่อดูรายละเอียด
+**ดูประวัติการเล่น** — ดูประวัติเกมบนการ์ดได้จากสามแท็บในแดชบอร์ด กดที่เกมเพื่อดูรายละเอียดและจำนวนครั้งขั้นต่ำที่ยืนยันได้ว่าเปิดเกม
 
 1. **เวลาเล่น** แสดงเฉพาะเวลาที่ RetroArch บันทึก ซึ่งอาจรวมเวลาที่พักเกม
-2. **จำนวนครั้ง** เป็นจำนวนขั้นต่ำที่ยืนยันได้จากการ์ดและพีซี การเล่นหลายรอบระหว่างสแกนอาจนับเป็นครั้งเดียว
-3. **เล่นล่าสุด** แสดงรายการล่าสุดจากเครื่องเกมก่อน แล้วจัดเกมที่เหลือตามอีมูเลเตอร์
-4. **เพิ่มล่าสุด** เรียงตามวันที่สร้างไฟล์บนการ์ด รวมเกมที่กู้คืนหรือคัดลอกซ้ำ
+2. **เล่นล่าสุด** แสดงรายการล่าสุดจากเครื่องเกมก่อน แล้วจัดเกมที่เหลือตามอีมูเลเตอร์
+3. **เพิ่มล่าสุด** เรียงตามวันที่สร้างไฟล์บนการ์ด รวมเกมที่กู้คืนหรือคัดลอกซ้ำ
 
-> **หมายเหตุ** เชื่อมต่อการ์ดใหม่หรือกด F5 เพื่อรีเฟรช เปิด “วิธีคำนวณ” เพื่อดูที่มาของตัวเลข
+> **หมายเหตุ** ดูเกมที่เปิดบ่อยที่สุดได้ที่ “เปิดบ่อยที่สุด” ด้านบน เลือก “สถิติตามช่วงเวลา” เพื่อดูจำนวนครั้งที่เปิดเกมเพิ่มขึ้นในช่วงที่เลือก กด F5 เพื่อรีเฟรช
 
 ![ดูประวัติการเล่น](docs/screenshots/th-dashboard.png)
 
@@ -2309,7 +2323,9 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 **[تنزيل TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-انقر مرتين على الملف لتشغيل التطبيق دون تثبيت أي برامج إضافية. إذا ظهر خطأ فور الاتصال بالإنترنت أو وجدت خمس لغات فقط في الإصدار 1.7.0، فأغلق التطبيق ونزّل ملف EXE من جديد واستبدل به الملف القديم. لن يظهر إشعار بالتحديث لأن رقم الإصدار لم يتغيّر.
+انقر مرتين على الملف لتشغيل التطبيق دون تثبيت برامج إضافية. إذا تعذّر البحث عن تحديثات، فأغلق التطبيق واستبدل ملف EXE يدويًا.
+
+**v1.7.1** · استخدم **A− / A+** في الدليل أو الأدوات لتغيير حجم النص. يحفظ التطبيق اختيارك للشاشتين معًا.
 
 تغيّر القائمة أسفل الشريط الجانبي لغة التطبيق والدليلين دون تغيير لغة جهاز الألعاب. احفظ واخرج. افتح App ثم USB Storage ووصّل كابل بيانات USB. لاستخدام قارئ بطاقات أطفئ الجهاز قبل نزع البطاقة.
 
@@ -2376,14 +2392,13 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 <details>
 <summary>سجل اللعب</summary>
 
-**سجل اللعب** — تعرض «لوحة المعلومات» سجلات الألعاب الموجودة على البطاقة. انقر على لعبة لعرض التفاصيل.
+**سجل اللعب** — تصفّح سجل الألعاب الموجودة على البطاقة في علامات التبويب الثلاث في «لوحة المعلومات». انقر على لعبة لعرض تفاصيلها، بما فيها الحد الأدنى المؤكد لمرات التشغيل.
 
 1. **وقت اللعب** يظهر ما سجّله RetroArch فقط، وقد يشمل الوقت فترات التوقف المؤقت.
-2. **مرات التشغيل** هذه أقل أعداد مؤكدة من البطاقة والكمبيوتر. قد تُحسب عدة جلسات بين فحصين كمرة واحدة.
-3. **لُعبت مؤخرًا** يظهر سجل الجهاز أولًا ثم الألعاب الأخرى حسب المحاكي.
-4. **أُضيفت مؤخرًا** الترتيب حسب تاريخ إنشاء الملف على البطاقة، ويشمل الألعاب المستعادة أو المنسوخة مجددًا.
+2. **لُعبت مؤخرًا** يظهر سجل الجهاز أولًا ثم الألعاب الأخرى حسب المحاكي.
+3. **أُضيفت مؤخرًا** الترتيب حسب تاريخ إنشاء الملف على البطاقة، ويشمل الألعاب المستعادة أو المنسوخة مجددًا.
 
-> **ملاحظة** أعد توصيل البطاقة أو اضغط F5 للتحديث. افتح «طريقة الحساب» لفهم الأرقام.
+> **ملاحظة** تظهر اللعبة التي شغّلتها أكثر من غيرها في «الأكثر تشغيلًا» أعلى الصفحة. افتح «الإحصاءات» لمعرفة عدد مرات التشغيل المسجّلة خلال الفترة المحددة. اضغط F5 للتحديث.
 
 ![سجل اللعب](docs/screenshots/ar-dashboard.png)
 
@@ -2603,7 +2618,9 @@ Consultez l’espace libre, déplacez des jeux sur le PC et remettez-les sur la 
 
 **[Télécharger TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Double-cliquez sur le fichier pour lancer l’application. Aucune installation n’est nécessaire, pas même celle de Python. Si la version 1.7.0 affiche aussitôt une erreur de connexion ou ne propose que cinq langues, fermez l’application et remplacez le fichier EXE par celui du lien ci-dessus. Le numéro de version reste le même, vous ne recevrez donc aucune notification de mise à jour.
+Double-cliquez sur le fichier pour lancer l’application. Aucune installation n’est nécessaire. Si la recherche de mises à jour échoue, fermez l’application et remplacez le fichier EXE par celui du lien ci-dessus.
+
+**v1.7.1** · Réglez la taille du texte avec **A− / A+** dans le guide ou les outils. L’application mémorise ce réglage pour les deux écrans.
 
 Le menu en bas à gauche règle la langue de l’application et des deux guides. La console garde sa propre langue. Sauvegardez et quittez le jeu. Ouvrez App → USB Storage sur la console et branchez un câble USB de données. Pour utiliser un lecteur, éteignez complètement la console avant de retirer la carte.
 
@@ -2670,14 +2687,13 @@ Les captures montrent une bibliothèque de démonstration.
 <details>
 <summary>Lire l’historique</summary>
 
-**Lire l’historique** — Le Tableau de bord réunit les données des jeux présents sur la carte. Cliquez sur un jeu pour afficher ses détails.
+**Lire l’historique** — Les trois onglets du Tableau de bord présentent l’historique des jeux de la carte. Cliquez sur un jeu pour en voir les détails et le nombre minimal de lancements confirmés.
 
 1. **Temps de jeu** Seuls les jeux dont RetroArch a enregistré la durée sont listés. Les pauses peuvent être incluses.
-2. **Lancements** Ces minimums sont établis à partir de la carte et de ce PC. Plusieurs sessions entre deux analyses peuvent compter pour une seule.
-3. **Jeux récents** La liste récente de la console s’affiche d’abord. Les autres jeux sont regroupés par émulateur.
-4. **Ajouts récents** Le tri suit la date de création des fichiers sur la carte, y compris les jeux restaurés ou recopiés.
+2. **Jeux récents** La liste récente de la console s’affiche d’abord. Les autres jeux sont regroupés par émulateur.
+3. **Ajouts récents** Le tri suit la date de création des fichiers sur la carte, y compris les jeux restaurés ou recopiés.
 
-> **À savoir** Reconnectez la carte ou appuyez sur F5 pour actualiser. Pour comprendre les résultats, ouvrez Fonctionnement.
+> **À savoir** « Le plus lancé » indique le jeu que vous avez ouvert le plus souvent. « Évolution » affiche les lancements enregistrés sur la période choisie. Appuyez sur F5 pour actualiser.
 
 ![Lire l’historique](docs/screenshots/fr-dashboard.png)
 
@@ -2895,7 +2911,9 @@ Prüfe den freien Platz, verschiebe Spiele auf den PC und hole sie mit ihren Spi
 
 **[Herunterladen TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Starte die Datei per Doppelklick. Du brauchst weder die App noch Python zu installieren. Wenn Version 1.7.0 sofort einen Verbindungsfehler meldet oder nur fünf Sprachen anzeigt, schließe die App und ersetze die bisherige EXE durch den neuen Download. Bei gleicher Versionsnummer erscheint kein Update-Hinweis.
+Starte die Datei per Doppelklick. Du brauchst weder die App noch Python zu installieren. Wenn die Update-Suche fehlschlägt, schließe die App und ersetze die bisherige EXE durch den neuen Download.
+
+**v1.7.1** · Mit **A− / A+** passt du die Textgröße in der Anleitung und den Werkzeugen an. Die App speichert deine Wahl für beide Ansichten.
 
 Das Menü unten links ändert die Sprache der App und beider Anleitungen. Die Gerätesprache bleibt unverändert. Speichere und beende das Spiel. Öffne App → USB Storage und verbinde das Gerät per USB-Datenkabel. Für einen Kartenleser schalte das Gerät vor der Entnahme ganz aus.
 
@@ -2962,14 +2980,13 @@ Die Bilder zeigen eine Beispielbibliothek.
 <details>
 <summary>Spielverlauf lesen</summary>
 
-**Spielverlauf lesen** — Die Übersicht zeigt die Spiele auf der Karte. Klicke auf ein Spiel für Details.
+**Spielverlauf lesen** — Die drei Tabs der Übersicht zeigen den Verlauf der Spiele auf der Karte. Klicke auf ein Spiel, um Details und die Mindestzahl der bestätigten Starts zu sehen.
 
 1. **Spielzeit** Hier erscheinen Spiele mit erfasster RetroArch-Zeit. Pausen können enthalten sein.
-2. **Starts** Karte und PC liefern bestätigte Mindestzahlen. Mehrere Sitzungen zwischen Erfassungen können als eine zählen.
-3. **Letzte Spiele** Zuerst erscheint der Geräteverlauf. Die übrigen Spiele sind nach Emulator gruppiert.
-4. **Neuzugänge** Maßgeblich ist das Erstellungsdatum auf der Karte. Auch erneut kopierte oder wiederhergestellte Spiele können erscheinen.
+2. **Letzte Spiele** Zuerst erscheint der Geräteverlauf. Die übrigen Spiele sind nach Emulator gruppiert.
+3. **Neuzugänge** Maßgeblich ist das Erstellungsdatum auf der Karte. Auch erneut kopierte oder wiederhergestellte Spiele können erscheinen.
 
-> **Hinweis** Verbinde die Karte erneut oder drücke F5. Unter „So funktioniert’s“ erfährst du mehr zu den Zahlen.
+> **Hinweis** Unter „Häufigste Starts“ siehst du, welches Spiel du am häufigsten gestartet hast. „Verlauf“ zeigt die Zunahme der Starts im gewählten Zeitraum. Mit F5 aktualisierst du die Anzeige.
 
 ![Spielverlauf lesen](docs/screenshots/de-dashboard.png)
 
@@ -3187,7 +3204,9 @@ Zkontrolujte volné místo na konzoli. Hry můžete přesunout na PC a později 
 
 **[Stáhnout TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Dvojím kliknutím na soubor aplikaci spustíte. Aplikaci ani Python nemusíte instalovat. Pokud verze 1.7.0 ihned hlásí chybu připojení nebo nabízí jen pět jazyků, zavřete aplikaci, stáhněte soubor EXE znovu a nahraďte jím původní soubor. Číslo verze se nemění, takže se upozornění na aktualizaci nezobrazí.
+Dvojím kliknutím na soubor aplikaci spustíte. Aplikaci ani Python nemusíte instalovat. Pokud kontrola aktualizací selže, zavřete aplikaci a nahraďte původní soubor EXE novým.
+
+**v1.7.1** · Pomocí **A− / A+** v příručce nebo v nástrojích upravíte velikost písma. Aplikace si nastavení zapamatuje pro obě obrazovky.
 
 Vlevo dole změňte jazyk aplikace a obou příruček. Jazyk konzole zůstane stejný. Uložte a ukončete hru. Na konzoli otevřete App → USB Storage a připojte datový kabel USB. Používáte-li čtečku, před vyjmutím karty konzoli vypněte.
 
@@ -3254,14 +3273,13 @@ Na snímcích obrazovky je ukázková knihovna.
 <details>
 <summary>Historie hraní</summary>
 
-**Historie hraní** — Přehled zobrazuje záznamy her právě na kartě. Kliknutím na hru otevřete podrobnosti.
+**Historie hraní** — Na třech kartách v části Přehled najdete historii her na paměťové kartě. Kliknutím na hru zobrazíte podrobnosti včetně nejnižšího doloženého počtu spuštění.
 
 1. **Herní čas** Zde jsou jen hry s časem z RetroArchu. Do času se mohou započítat i pauzy.
-2. **Spuštění** Uvádí se doložené minimum podle karty a PC. Několik herních relací mezi kontrolami se může počítat jako jediné spuštění.
-3. **Nedávné** Nejprve se ukáže historie konzole, poté ostatní hry podle emulátorů.
-4. **Přidané** Řadí se podle data vytvoření souboru na kartě. Zahrnuty jsou i obnovené nebo znovu zkopírované hry.
+2. **Nedávné** Nejprve se ukáže historie konzole, poté ostatní hry podle emulátorů.
+3. **Přidané** Řadí se podle data vytvoření souboru na kartě. Zahrnuty jsou i obnovené nebo znovu zkopírované hry.
 
-> **Poznámka** Pro obnovení znovu připojte kartu nebo stiskněte F5. Nečekané hodnoty objasní část Jak to funguje.
+> **Poznámka** V horní části pod záhlavím „Nejvíce spuštění“ najdete nejčastěji spouštěnou hru. Volba „Za období“ ukáže přírůstek spuštění ve zvoleném období. Údaje obnovíte klávesou F5.
 
 ![Historie hraní](docs/screenshots/cs-dashboard.png)
 

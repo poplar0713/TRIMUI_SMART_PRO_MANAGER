@@ -1,5 +1,9 @@
 {
   "common": {
+    "text_smaller": "Text verkleinern",
+    "text_larger": "Text vergrößern",
+    "topic_search": "Themen suchen",
+    "need_card": "SD-Karte verbinden",
     "net_limit": "Das Anfragelimit von GitHub ist erreicht. Versuche es später erneut.",
     "net_tls": "Keine sichere Verbindung (TLS) möglich. Prüfe Datum und Uhrzeit am PC.",
     "net_dns": "Die Serveradresse konnte nicht aufgelöst werden. Prüfe deine Verbindung und die DNS-Einstellungen.",
@@ -134,7 +138,7 @@
     "no_history": "Noch keine Einträge",
     "stock": "Geräteverlauf",
     "playtime_hint": "Nur von RetroArch erfasste Spiele werden gezeigt. Die Zeit ist in Stunden, Minuten und Sekunden angegeben.",
-    "launches_hint": "Mindestzahl bestätigter Starts auf Karte und PC. Gleiche Werte teilen sich einen Rang.",
+    "launches_hint": "Das ist die Mindestzahl der auf der Karte und diesem PC bestätigten Starts. Mehrere Sitzungen zwischen zwei Scans können als eine zählen.",
     "recent_hint": "Zuerst kommt der Geräteverlauf, dann die übrigen Spiele nach Emulator.",
     "added_hint": "Sortiert nach Erstellungsdatum auf der Karte, einschließlich wiederhergestellter und erneut kopierter Spiele.",
     "local_error": "Lokaler Verlauf konnte nicht gespeichert werden. Es werden nur Kartendaten angezeigt.",
@@ -961,15 +965,11 @@
     ],
     "history": [
       "Spielverlauf lesen",
-      "Die Übersicht zeigt die Spiele auf der Karte. Klicke auf ein Spiel für Details.",
+      "Die drei Tabs der Übersicht zeigen den Verlauf der Spiele auf der Karte. Klicke auf ein Spiel, um Details und die Mindestzahl der bestätigten Starts zu sehen.",
       [
         [
           "Spielzeit",
           "Hier erscheinen Spiele mit erfasster RetroArch-Zeit. Pausen können enthalten sein."
-        ],
-        [
-          "Starts",
-          "Karte und PC liefern bestätigte Mindestzahlen. Mehrere Sitzungen zwischen Erfassungen können als eine zählen."
         ],
         [
           "Letzte Spiele",
@@ -980,7 +980,7 @@
           "Maßgeblich ist das Erstellungsdatum auf der Karte. Auch erneut kopierte oder wiederhergestellte Spiele können erscheinen."
         ]
       ],
-      "Verbinde die Karte erneut oder drücke F5. Unter „So funktioniert’s“ erfährst du mehr zu den Zahlen."
+      "Unter „Häufigste Starts“ siehst du, welches Spiel du am häufigsten gestartet hast. „Verlauf“ zeigt die Zunahme der Starts im gewählten Zeitraum. Mit F5 aktualisierst du die Anzeige."
     ],
     "add_game": [
       "Spiel hinzufügen",

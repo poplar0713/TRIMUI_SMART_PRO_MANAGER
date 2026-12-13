@@ -61,6 +61,7 @@ QToolTip {padding:5px; background:#2e3348;color:#f1f3fc;border:1px solid #4d5370
 """
 
 _PATHS = {
+    "lock": "M5 10H19V21H5Z M8 10V7A4 4 0 0 1 16 7V10 M12 14V17",
     "toolbox": "M3 7H21V21H3Z M8 7V3H16V7 M3 12H21 M10 12V15H14V12",
     "wifi": "M2 8Q12 0 22 8 M5 12Q12 6 19 12 M8 16Q12 12 16 16 M12 20V19",
     "artwork": "M3 3H21V21H3Z M4 18L10 11L15 16L18 13L21 16 M15 7H17V9H15Z",

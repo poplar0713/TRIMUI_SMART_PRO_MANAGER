@@ -31,6 +31,7 @@ py -3.12 -m venv .venv
 | [jobs.py](jobs.py) · [grid.py](grid.py) | 백그라운드 작업, 진행률 신호, 화면에 보이는 표지의 로딩과 캐시 |
 | [design.py](design.py) · [dialogs.py](dialogs.py) | 공통 스타일과 픽셀 아이콘, 파일 선택과 전송 확인 창 |
 | [i18n.py](i18n.py) · [guide.py](guide.py) | 앱 번역, 게임기와 PC 앱 가이드의 목차·검색·주제 이동 |
+| [reading.py](reading.py) · [tool_art.py](tool_art.py) | 가이드와 관리 도구의 글자 크기 조절, 도구별 픽셀 아이콘 |
 | [translations.py](translations.py) · [locales/](locales/) | 언어별 JSON 파일을 읽어 화면 문구와 가이드에 병합 |
 | [manual/](manual/) · [controls.py](controls.py) | 13개 언어의 사용 설명과 버튼을 눌러 보는 본체 그림 |
 | [releases.py](releases.py) · [update_install.py](update_install.py) | 공개 릴리스 확인과 다운로드 검증, Windows 단일 EXE 교체 및 복구 |
@@ -49,6 +50,8 @@ Windows 배포판은 시작할 때 [최신 정식 릴리스](https://docs.github
 5. 새 프로세스가 시작 확인 전에 종료되거나 90초 동안 응답하지 않으면 원래 파일로 복구를 시도합니다. 복구까지 실패하면 앱 폴더의 `.trimui-update-*` 아래 `previous.exe`를 보존합니다. 해당 폴더를 지우기 전에 원본이 필요한지 확인하세요.
 
 ## 게임기와 PC 앱 사용 가이드
+
+사용 가이드와 관리 도구에서 **A− / A+** 또는 `Ctrl`과 `-`, `+` 키를 사용하면 글자 크기가 네 단계로 바뀝니다. 두 화면은 `QSettings`의 `reading/size` 값을 공유합니다. 관리 도구는 긴 단어가 들어가지 않는 경우 한 열로 표시합니다.
 
 두 가이드는 [guide.py](guide.py)의 `BOOKS`에서 선택합니다. 각 가이드의 `TOPICS[주제 ID][언어 코드]`는 제목, 소개, 단계별 소제목과 본문 쌍, 참고 문구로 구성됩니다. 주제를 추가할 때는 해당 가이드의 `GROUPS`에 고유한 ID를 한 번만 등록하고 13개 언어로 같은 단계를 작성하세요.
 
@@ -92,7 +95,7 @@ Windows 배포판은 시작할 때 [최신 정식 릴리스](https://docs.github
 | --- | --- |
 | 플레이 시간 | `RetroArch/.retroarch/playlists/logs/` 또는 `RetroArch/playlists/logs/`의 `.lrtl` 파일에서 `runtime`을 읽습니다. 게임별 합산 기록이 있으면 코어별 시간을 다시 더하지 않습니다. 같은 이름을 가진 게임은 플레이리스트 경로와 코어 이름을 대조하고, 대상을 확정할 수 없으면 제외합니다. |
 | 최근 실행 | `Roms/recentlist.json`, RetroArch의 `content_history.lpl`, `.config/ppsspp/PSP/SYSTEM/ppsspp.ini`의 `[Recent]`, 유효한 `last_played` 순서로 중복을 제거합니다. 출처가 다른 기록은 각각의 목록 순서를 유지합니다. 1970년 등 잘못된 날짜는 숨기고 유효한 실행 시간은 유지합니다. |
-| 실행 횟수 | 카드의 최근 기록과 누적 시간에서 확인할 수 있는 최소 횟수를 표시합니다. 새 항목이 앞에 추가되거나 한 게임만 맨 앞으로 이동한 경우, 누적 시간이 이전 최댓값을 넘은 경우를 추적합니다. 같은 실행이 여러 곳에 기록될 수 있어 출처별 집계 중 가장 큰 값을 사용합니다. 스캔 사이에 같은 게임을 여러 번 실행해도 일부만 확인될 수 있습니다. |
+| 최다 실행 요약과 게임별 실행 횟수 | 대시보드의 탭은 플레이 시간·최근 실행·최근 추가 세 개입니다. 실행 횟수는 상단 요약, 게임 상세 및 기간별 통계에 사용합니다. 카드의 최근 기록과 누적 시간에서 확인할 수 있는 최소 횟수를 표시합니다. 새 항목이 앞에 추가되거나 한 게임만 맨 앞으로 이동한 경우, 누적 시간이 이전 최댓값을 넘은 경우를 추적합니다. 같은 실행이 여러 곳에 기록될 수 있어 출처별 집계 중 가장 큰 값을 사용합니다. 스캔 사이에 같은 게임을 여러 번 실행해도 일부만 확인될 수 있습니다. |
 | 최근 추가 | Windows에서 카드에 있는 게임 파일의 생성 시각을 읽습니다. 복원과 재복사도 포함될 수 있습니다. 생성 시각을 알 수 없는 파일은 제외합니다. |
 
 PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아래에 카드별 JSON 파일을 저장합니다. 카드 식별자와 게임 상대 경로의 SHA-256 해시, 최근 목록 순서, 출처별 횟수와 시간 최댓값을 보관합니다. 파일을 저장할 수 없으면 현재 카드 기록으로만 계산합니다. PC 집계를 초기화하려면 앱을 종료하고 해당 JSON 파일을 다른 폴더로 옮긴 뒤 앱을 다시 실행하세요. 카드의 기존 이력은 다시 읽습니다.
@@ -175,7 +178,7 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 
 ### GitHub 릴리스
 
-기능별로 태그를 만들지 않고 변경 사항과 회귀 테스트를 모아 한 번에 배포합니다. 새 버전을 배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.7.0`이면 릴리스 태그는 `v1.7.0`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
+기능별로 태그를 만들지 않고 변경 사항과 회귀 테스트를 모아 한 번에 배포합니다. 새 버전을 배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.7.1`이면 릴리스 태그는 `v1.7.1`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
 
 배포에 포함되는 라이브러리의 버전을 변경할 때는 [외부 라이브러리 고지](../docs/licenses/README.md)와 번들에 포함되는 라이선스 파일도 함께 확인하세요.
 

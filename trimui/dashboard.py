@@ -4,7 +4,7 @@ from pathlib import Path
 from PySide6.QtCore import QAbstractListModel, QModelIndex, QRect, QSize, Qt
 from PySide6.QtGui import QColor, QPainter, QPainterPath
 from PySide6.QtWidgets import (
-    QFrame, QHBoxLayout, QLineEdit, QListView, QSizePolicy, QStackedWidget, QStyle,
+    QBoxLayout, QFrame, QHBoxLayout, QLineEdit, QListView, QSizePolicy, QStackedWidget, QStyle,
     QStyledItemDelegate, QVBoxLayout, QWidget,
 )
 
@@ -13,7 +13,7 @@ from .design import LILAC, MINT, MUTED, button, console, icon, label, pretty_siz
 from .dialogs import Panel
 from .grid import Entry, Tiles
 
-MODES = ("playtime", "launches", "recent", "added")
+MODES = ("playtime", "recent", "added")
 GOLD = "#ffca85"
 
 
@@ -87,7 +87,7 @@ class Records(QAbstractListModel):
         self.max_value = values[0] if values else 0
         self.ranks = []
         for i in range(len(rows)):
-            # Competition ranking. Equal times or counts receive the same rank.
+            # Equal play times receive the same rank.
             tied = values and i and values[i] == values[i - 1]
             self.ranks.append(self.ranks[-1] if tied else i + 1)
         self.endResetModel()
@@ -157,12 +157,6 @@ class ActivityRow(QStyledItemDelegate):
             primary = duration(value)
             if rec.last_played:
                 sub += "    ·    " + stamp(rec.last_played)
-        elif page.mode == "launches":
-            value = page.counts[game.rom]
-            primary = t("at_least", n=value)
-            accent = GOLD
-            if rec.seconds is not None:
-                sub += "    ·    " + duration(rec.seconds)
         elif page.mode == "recent":
             primary = stamp(rec.last_played) or t("undated")
             sub += "    ·    " + source_name(rec, t)
@@ -171,7 +165,7 @@ class ActivityRow(QStyledItemDelegate):
             primary = stamp(rec.added)
             sub += "    ·    " + pretty_size(game.size)
             accent = LILAC
-        with_bar = page.mode in ("playtime", "launches")
+        with_bar = page.mode == "playtime"
         bar_width = min(250, w // 4) if with_bar else 0
         right = 128 if with_bar else 173
         text_width = w - 180 - right - bar_width
@@ -244,8 +238,11 @@ class Dashboard(QWidget):
         for section in (self.total, self.top, self.last):
             stats.addWidget(section, 1)
         content.addLayout(stats)
-        tools = QHBoxLayout()
-        tools.setSpacing(6)
+        self.tools = QBoxLayout(QBoxLayout.LeftToRight)
+        self.tools.setSpacing(12)
+        self.tab_row = QHBoxLayout()
+        self.tab_row.setSpacing(6)
+        self.tools.addLayout(self.tab_row)
         self.tabs = {}
         for mode in MODES:
             tab = button("", lambda checked=False, k=mode: self.switch(k))
@@ -255,15 +252,14 @@ class Dashboard(QWidget):
                 QPushButton:hover {background:#22283a;}
                 QPushButton:checked {background:#352e50; color:#d3c2ff;}""")
             self.tabs[mode] = tab
-            tools.addWidget(tab)
-        tools.addSpacing(6)
+            self.tab_row.addWidget(tab)
         self.search = QLineEdit()
         self.search.addAction(icon("search"), QLineEdit.LeadingPosition)
         self.search.setClearButtonEnabled(True)
-        self.search.setMinimumWidth(105)
+        self.search.setMinimumWidth(170)
         self.search.textChanged.connect(self.filter)
-        tools.addWidget(self.search, 1)
-        content.addLayout(tools)
+        self.tools.addWidget(self.search, 1)
+        content.addLayout(self.tools)
         self.results = QStackedWidget()
         self.empty = label("", "muted", True)
         self.empty.setAlignment(Qt.AlignCenter)
@@ -310,21 +306,20 @@ class Dashboard(QWidget):
             self.search.clear()
         self.root = root
         self.activity = activity or Activity(())
-        self.counts = counts or {}
         self.local_error = local_error
         records = self.activity.records
+        # Keep counts for the summary and details of currently installed games.
+        counts = counts or {}
+        self.counts = {r.game.rom: n for r in records if (n := counts.get(r.game.rom, 0)) > 0}
         self.ordered = {
             "playtime": sorted((r for r in records if r.seconds is not None),
                                key=lambda r: -r.seconds),
-            "launches": sorted((r for r in records if r.game.rom in self.counts),
-                               key=lambda r: (-self.counts[r.game.rom], -(r.seconds or 0))),
             "recent": sorted((r for r in records if r.recent_rank is not None),
                              key=lambda r: r.recent_rank),
             "added": sorted((r for r in records if r.added), key=lambda r: r.added, reverse=True),
         }
         if root and self.choose_initial_tab:
-            self.mode = next((k for k in ("playtime", "recent", "launches", "added")
-                              if self.ordered[k]), "playtime")
+            self.mode = next((k for k in MODES if self.ordered[k]), "playtime")
             self.choose_initial_tab = False
         self.localize()
 
@@ -350,15 +345,30 @@ class Dashboard(QWidget):
         self.total.display(t("recorded"), duration(sum(r.seconds for r in timed)) if timed else "—",
                            t("measured", n=len(timed)) if timed else t("missing_time"))
         high = max(self.counts.values(), default=0)
-        ties = sum(v == high for v in self.counts.values())
-        leader = title(self.ordered["launches"][0]) if ties == 1 else t("tied", n=ties)
-        self.top.display(t("most"), leader if ties else "—",
-                         t("at_least", n=high) if ties else t("no_history"))
+        leaders = [r for r in self.activity.records if self.counts.get(r.game.rom) == high]
+        leader = title(leaders[0]) if len(leaders) == 1 else t("tied", n=len(leaders))
+        self.top.display(t("most"), leader if leaders else "—",
+                         t("at_least", n=high) if leaders else t("no_history"))
+        self.top.setToolTip(t("launches_hint"))
         latest = next(iter(self.ordered["recent"]), None)
         self.last.display(t("last"), title(latest) if latest else "—",
                           (stamp(latest.last_played) or source_name(latest, t))
                           if latest else t("no_history"))
         self.switch(self.mode)
+        self.layout_tools()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.layout_tools()
+
+    def layout_tools(self):
+        # Leave room for a usable search field with wide fonts and long translations.
+        margins = self.layout().contentsMargins()
+        available = self.width() - margins.left() - margins.right()
+        tab_width = sum(tab.sizeHint().width() for tab in self.tabs.values())
+        tab_width += self.tab_row.spacing() * (len(self.tabs) - 1)
+        needed = tab_width + self.tools.spacing() + self.search.minimumWidth()
+        self.tools.setDirection(QBoxLayout.TopToBottom if needed > available else QBoxLayout.LeftToRight)
 
     def switch(self, mode):
         self.mode = mode
@@ -366,7 +376,7 @@ class Dashboard(QWidget):
             tab.setChecked(key == mode)
         t = self.manager.t
         hint = t(mode + "_hint")
-        if self.local_error and mode == "launches":
+        if self.local_error:
             hint = t("local_error") + " " + hint
         self.hint.setText(hint)
         self.filter()
@@ -376,11 +386,7 @@ class Dashboard(QWidget):
         text = self.search.text().strip().casefold()
         if text:
             records = [r for r in records if text in title(r).casefold() or text in r.game.rom.casefold()]
-        values = []
-        if self.mode == "playtime":
-            values = [r.seconds for r in records]
-        elif self.mode == "launches":
-            values = [self.counts[r.game.rom] for r in records]
+        values = [r.seconds for r in records] if self.mode == "playtime" else []
         self.model.replace(records, values)
         self.list.scrollToTop()
         self.number.setText(f"{len(records):,}")

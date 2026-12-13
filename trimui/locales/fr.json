@@ -1,5 +1,9 @@
 {
   "common": {
+    "text_smaller": "Réduire le texte",
+    "text_larger": "Agrandir le texte",
+    "topic_search": "Rechercher un sujet",
+    "need_card": "Connectez la carte SD",
     "net_limit": "La limite de requêtes de GitHub est atteinte. Réessayez plus tard.",
     "net_tls": "Impossible d’établir une connexion sécurisée (TLS). Vérifiez la date et l’heure du PC.",
     "net_dns": "Impossible de résoudre l’adresse du serveur. Vérifiez votre connexion et les paramètres DNS.",
@@ -134,7 +138,7 @@
     "no_history": "Aucun historique",
     "stock": "Historique de la console",
     "playtime_hint": "Seuls les jeux chronométrés par RetroArch apparaissent. Les durées sont en heures, minutes et secondes.",
-    "launches_hint": "Nombre minimal de lancements confirmés sur cette carte et ce PC. Les ex æquo partagent le même rang.",
+    "launches_hint": "Il s’agit du nombre minimal de lancements confirmés sur la carte et ce PC. Plusieurs sessions entre deux analyses peuvent compter pour une seule.",
     "recent_hint": "L’historique de la console s’affiche en premier, puis les autres jeux regroupés par émulateur.",
     "added_hint": "Tri par date de création sur la carte, y compris les jeux restaurés ou recopiés.",
     "local_error": "L’historique local n’a pas pu être enregistré. Seules les données de la carte s’affichent.",
@@ -961,15 +965,11 @@
     ],
     "history": [
       "Lire l’historique",
-      "Le Tableau de bord réunit les données des jeux présents sur la carte. Cliquez sur un jeu pour afficher ses détails.",
+      "Les trois onglets du Tableau de bord présentent l’historique des jeux de la carte. Cliquez sur un jeu pour en voir les détails et le nombre minimal de lancements confirmés.",
       [
         [
           "Temps de jeu",
           "Seuls les jeux dont RetroArch a enregistré la durée sont listés. Les pauses peuvent être incluses."
-        ],
-        [
-          "Lancements",
-          "Ces minimums sont établis à partir de la carte et de ce PC. Plusieurs sessions entre deux analyses peuvent compter pour une seule."
         ],
         [
           "Jeux récents",
@@ -980,7 +980,7 @@
           "Le tri suit la date de création des fichiers sur la carte, y compris les jeux restaurés ou recopiés."
         ]
       ],
-      "Reconnectez la carte ou appuyez sur F5 pour actualiser. Pour comprendre les résultats, ouvrez Fonctionnement."
+      "« Le plus lancé » indique le jeu que vous avez ouvert le plus souvent. « Évolution » affiche les lancements enregistrés sur la période choisie. Appuyez sur F5 pour actualiser."
     ],
     "add_game": [
       "Ajouter un jeu",

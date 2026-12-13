@@ -1,5 +1,9 @@
 {
   "common": {
+    "text_smaller": "Giảm cỡ chữ",
+    "text_larger": "Tăng cỡ chữ",
+    "topic_search": "Tìm chủ đề",
+    "need_card": "Hãy kết nối thẻ SD",
     "net_limit": "Đã đạt giới hạn yêu cầu của GitHub. Vui lòng thử lại sau.",
     "net_tls": "Không thể thiết lập kết nối bảo mật (TLS). Hãy kiểm tra ngày giờ trên máy tính.",
     "net_dns": "Không thể phân giải địa chỉ máy chủ. Hãy kiểm tra kết nối mạng và cài đặt DNS.",
@@ -134,7 +138,7 @@
     "no_history": "Chưa có dữ liệu",
     "stock": "Lịch sử trên máy",
     "playtime_hint": "Chỉ hiện trò có thời gian do RetroArch ghi lại, theo giờ, phút và giây.",
-    "launches_hint": "Số lần mở tối thiểu xác nhận được trên thẻ và PC. Các trò bằng điểm có cùng thứ hạng.",
+    "launches_hint": "Đây là số lần mở tối thiểu xác nhận được trên thẻ và PC này. Nhiều lần chơi giữa hai lần quét có thể chỉ được tính là một lần.",
     "recent_hint": "Lịch sử trên máy được ưu tiên. Các trò còn lại được nhóm theo trình giả lập.",
     "added_hint": "Xếp theo ngày tạo tệp trên thẻ, kể cả trò đã khôi phục hoặc chép lại.",
     "local_error": "Không lưu được lịch sử trên PC. Chỉ hiển thị dữ liệu trên thẻ.",
@@ -961,15 +965,11 @@
     ],
     "history": [
       "Lịch sử chơi",
-      "Tổng quan hiển thị lịch sử các trò hiện có trên thẻ. Bấm vào trò để xem chi tiết.",
+      "Ba thẻ trong mục Tổng quan hiển thị lịch sử các trò trên thẻ nhớ. Bấm vào một trò để xem chi tiết, bao gồm số lần mở tối thiểu đã xác nhận.",
       [
         [
           "Thời gian",
           "Chỉ hiện thời gian do RetroArch ghi lại, có thể bao gồm thời gian tạm dừng."
-        ],
-        [
-          "Số lần mở",
-          "Đây là số lần tối thiểu xác nhận được trên thẻ và PC. Nhiều lần chơi giữa hai lần quét có thể chỉ tính là một."
         ],
         [
           "Vừa chơi",
@@ -980,7 +980,7 @@
           "Xếp theo ngày tạo tệp trên thẻ, kể cả trò đã khôi phục hoặc chép lại."
         ]
       ],
-      "Kết nối lại thẻ hoặc nhấn F5 để cập nhật. Chọn Cách tính nếu muốn biết nguồn số liệu."
+      "Mục “Mở nhiều nhất” ở trên cùng hiển thị trò bạn mở thường xuyên nhất. Chọn “Theo kỳ” để xem số lần mở tăng thêm trong khoảng thời gian đã chọn. Nhấn F5 để cập nhật."
     ],
     "add_game": [
       "Thêm trò chơi",
