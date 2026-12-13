@@ -49,6 +49,7 @@ class Backup:
     folder: Path
     game: Game
     created: str
+    recovery: bool = False
 
     @property
     def root(self) -> Path:
@@ -228,7 +229,7 @@ def _read(folder: Path) -> tuple[Backup, dict[str, str]]:
             raise ValueError
         _validate(game)
         datetime.fromisoformat(data["created"])
-        item = Backup(folder, game, data["created"])
+        item = Backup(folder, game, data["created"], data.get("recovery") is True)
         hashes = data["sha256"]
         if (set(hashes) != set(game.files)
                 or any(not re.fullmatch("[0-9a-f]{64}", h) for h in hashes.values())):
@@ -319,9 +320,12 @@ def _transaction(root: Path, token: tuple, sources: dict[str, Path],
 
 @_translate_io
 def backup(root: Path, vault: Path, game: Game, remove: bool = False,
-           progress: Progress | None = None) -> Backup:
+           progress: Progress | None = None, *, reuse: Backup | None = None,
+           expected_token=None, recovery=False, batch_index=None) -> Backup:
     root, vault = _absolute(root), _absolute(vault)
     token = card_token(root)
+    if expected_token is not None and token != expected_token:
+        raise TransferError("card", root)
     _separate(root, vault)
     _validate(game)
     if remove and (not game.removable or game.rom in game.shared):
@@ -330,21 +334,46 @@ def backup(root: Path, vault: Path, game: Game, remove: bool = False,
     now = datetime.now().astimezone()
     folder = vault / (now.strftime("%Y%m%d-%H%M%S-%f-") + uuid.uuid4().hex[:10])
     sources = {name: _path(root, name) for name in game.files}
+    if batch_index is not None:
+        # Only a non-removing sync may share its recent card snapshot. A
+        # removal or save overwrite must always re-enumerate the entire card.
+        if remove or recovery or batch_index.get(game.rom) != game:
+            raise TransferError("changed", game.rom)
+        signatures = {name: _signature(src) for name, src in sources.items()}
     tmp = Path(mkdtemp(prefix=".incoming-", dir=vault))
     try:
         (tmp / "files").mkdir()
-        hashes = _copy(sources, tmp / "files", progress, root, token)
+        # A sync snapshot is standalone, even if an older version is removed.
+        # Reuse verified local bytes instead of retransferring unchanged files.
+        original = None
+        if reuse is not None:
+            if remove or reuse.folder.parent != vault or reuse.game.rom != game.rom:
+                raise TransferError("unsafe", game.rom)
+            prior, known = _read(reuse.folder)
+            if prior != reuse:
+                raise TransferError("changed", game.rom)
+            original = {name: _digest(src) for name, src in sources.items()}
+            for name, digest in original.items():
+                if known.get(name) == digest:
+                    local = _path(reuse.root, name)
+                    if local.is_file() and _digest(local) == digest:
+                        sources[name] = local
+        hashes = _copy(sources, tmp / "files", progress, root, token, original)
         _check(root, token)
         # The displayed file list may be stale even on the same card (new save slot).
-        if _current(root, game.rom) != game:
+        if ((batch_index is None and _current(root, game.rom) != game) or
+                (batch_index is not None and any(_signature(_path(root, n)) != sig
+                                                  for n, sig in signatures.items()))):
             raise TransferError("changed", game.rom)
         created = now.isoformat(timespec="seconds")
         data = dict(version=1, created=created, game=asdict(game), sha256=hashes)
+        if recovery:
+            data["recovery"] = True
         with (tmp / "manifest.json").open("x", encoding="utf-8") as out:
             json.dump(data, out, ensure_ascii=False, indent=2)
             out.flush()
             os.fsync(out.fileno())
-        if _read(tmp) != (Backup(tmp, game, created), hashes):
+        if _read(tmp) != (Backup(tmp, game, created, recovery), hashes):
             raise TransferError("corrupt", str(tmp))
         tmp.rename(folder)
     except Exception:
@@ -353,7 +382,7 @@ def backup(root: Path, vault: Path, game: Game, remove: bool = False,
     if remove:
         outgoing = {n: h for n, h in hashes.items() if n not in game.shared}
         _transaction(root, token, {}, outgoing, None)
-    return Backup(folder, game, created)
+    return Backup(folder, game, created, recovery)
 
 
 def _receive(root: Path, token: tuple, sources: dict[str, Path],
@@ -400,7 +429,7 @@ def _receive(root: Path, token: tuple, sources: dict[str, Path],
             def report(done, total):
                 progress(current.size + done, current.size + total)
 
-        previous = backup(root, vault, current, progress=first)
+        previous = backup(root, vault, current, progress=first, expected_token=token, recovery=True)
         if _current(root, game.rom) != current:
             raise TransferError("changed", game.rom)
         _, original = _read(previous.folder)
@@ -411,9 +440,11 @@ def _receive(root: Path, token: tuple, sources: dict[str, Path],
 @_translate_io
 def restore(root: Path, item: Backup, saves_only: bool = False,
             progress: Progress | None = None, overwrite_saves: bool = False,
-            keep_shared_saves: bool = False) -> None:
+            keep_shared_saves: bool = False, *, expected_token=None) -> None:
     root = _absolute(root)
     token = card_token(root)
+    if expected_token is not None and token != expected_token:
+        raise TransferError("card", root)
     _separate(root, _absolute(item.folder).parent)
     saved, hashes = _read(item.folder)
     if saved != item:
@@ -521,12 +552,12 @@ def _same_file(src, dest, cancel):
     raise TransferError("changed")
 
 
-def _plan_install(root, token, system, rom, cover, cancel):
+def _plan_install(root, token, system, rom, cover, cancel, *, check_space=True, layout=None):
     _check(root, token)
     rom = _absolute(rom)
     ext = _extension(rom)
     try:
-        allowed, art, folder, config = install_target(root, system)
+        allowed, art, folder, config = layout or install_target(root, system)
     except ValueError as exc:
         raise TransferError("changed", system) from exc
     if len(_parts(system)) != 1 or ext not in allowed:
@@ -580,7 +611,7 @@ def _plan_install(root, token, system, rom, cover, cancel):
     if any(_signature(src) != signatures[name] for name, src in sources.items()):
         raise TransferError("changed", rom.name)
     _check(root, token)
-    if free < need:
+    if check_space and free < need:
         # Only offer cleanup after validating the incoming game. Protect any
         # tracks already present and inputs selected directly from the card.
         error = InstallError("space", code="space", need=need, free=free)

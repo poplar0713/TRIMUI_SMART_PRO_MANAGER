@@ -16,6 +16,8 @@ from trimui.window import Manager
 
 def application():
     app = QApplication.instance() or QApplication(sys.argv)
+    if app.property("trimuiReady"):
+        return app
     app.setOrganizationName("TRIMUIManager")
     app.setApplicationName("TRIMUI Smart Pro Manager")
     app.setApplicationVersion(__version__)
@@ -25,6 +27,7 @@ def application():
     app.setFont(font)
     app.setStyleSheet(STYLES)
     app.setWindowIcon(QIcon(console(5, False).copy(65, 0, 250, 180)))
+    app.setProperty("trimuiReady", True)
     return app
 
 
@@ -45,9 +48,11 @@ def run():
         # Also import the optional transport and its native crypto libraries
         # from the one-file bundle without starting a network connection.
         import paramiko
-        from trimui import artwork, device, storage, wifi
+        import zeroconf
+        from trimui import artwork, device, storage, wifi, inspector, game_lists, exchange
         if not all((paramiko.SFTPClient, artwork.ArtworkDialog, device.DeviceDialog,
-                    storage.StorageDialog, wifi.WifiDialog)):
+                    storage.StorageDialog, wifi.WifiDialog, zeroconf.Zeroconf, inspector.InspectorDialog,
+                    game_lists.GameLists, exchange.Exchange)):
             return 1
         # Exercise every packaged locale, including the interactive controls.
         reader = Guide("ko")

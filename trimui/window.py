@@ -13,7 +13,9 @@ from PySide6.QtWidgets import (
     QMenu, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from . import library, observations, personal, snapshots, transfer
+from . import library, observations, personal, snapshots, transfer, pc_library
+from .exchange import Audit, Exchange, Sources, registered, audit_key, _local_paths, accept_copy
+from .library_text import language
 from .organizer import Collections, Editor, apply_note
 from .toolbox import SaveHistory, Tools, Trends
 from .activity import read_activity
@@ -22,7 +24,7 @@ from .design import (
     Combo, LILAC, MINT, MUTED, Meter, button, console, icon, info_button, label,
     pretty_size, wordmark,
 )
-from .dialogs import Details, ImportSave, Install, Progress, confirm, message
+from .dialogs import Details, ImportSave, Install, Panel, Progress, confirm, message
 from .emulator_browser import EmulatorBrowser
 from .emulators import read_emulators
 from .grid import Entry, Grid
@@ -92,6 +94,7 @@ class Manager(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("TRIMUI Smart Pro Manager")
+        self.setAcceptDrops(True)
         self.setMinimumSize(920, 560)
         screen = self.screen().availableGeometry()
         self.resize(min(1280, screen.width() - 40), min(824, screen.height() - 60))
@@ -106,6 +109,10 @@ class Manager(QMainWindow):
         self.failed_card = None
         self.guide = self.progress = None
         self.shelf = personal.Shelf()
+        self.pc_shelf = personal.Shelf()
+        self.pc_data = None
+        self.pc_issues = []
+        self.vault_again = False
         self.data = None
         self.history = None
         self.capturing = False
@@ -155,9 +162,9 @@ class Manager(QMainWindow):
         nav.addWidget(self.updates.button)
         nav.addSpacing(5)
         self.nav = {}
-        for key in ("games", "emulators", "dashboard", "backups", "toolbox", "guide"):
-            btn = button("", lambda checked=False, k=key: self.navigate(k), "nav")
-            btn.setCheckable(True)
+        for key in ("games", "emulators", "dashboard", "backups", "sync", "toolbox", "guide"):
+            btn = button("", lambda checked=False, k=key: self.exchange() if k == "sync" else self.navigate(k), "nav")
+            btn.setCheckable(key != "sync")
             btn.setIconSize(QSize(20, 20))
             self.nav[key] = btn
             nav.addWidget(btn)
@@ -210,6 +217,10 @@ class Manager(QMainWindow):
         self.info = info_button(self.explain_group)
         top.addWidget(self.info)
         top.addStretch()
+        self.more = button("•••", self.library_menu)
+        self.more.setFixedWidth(44)
+        self.more.setStyleSheet("padding:0;")
+        top.addWidget(self.more)
         self.reload = button("", self.refresh, symbol="refresh")
         self.reload.setFixedWidth(44)
         self.reload.setStyleSheet("padding:0;")
@@ -227,6 +238,8 @@ class Manager(QMainWindow):
         loc.addWidget(self.path, 1)
         loc.addWidget(self.change_folder)
         body.addWidget(self.location)
+        self.pc_warning = button("", self.show_pc_errors, "link", "alert")
+        body.addWidget(self.pc_warning)
         self.tools = QWidget()
         bar = QHBoxLayout(self.tools)
         bar.setContentsMargins(0, 3, 10, 3)
@@ -323,6 +336,7 @@ class Manager(QMainWindow):
 
     def localize(self):
         t = self.t
+        self.lt = language(self.lang)
         rtl = self.lang == "ar"
         # New dialogs use the application direction. Keep drive letters and
         # paths in their usual reading order.
@@ -336,7 +350,7 @@ class Manager(QMainWindow):
             field.setLayoutDirection(Qt.LeftToRight)
         self.back.setIcon(icon("forward" if rtl else "back"))
         for key, btn in self.nav.items():
-            btn.setText("  " + t(key))
+            btn.setText("  " + self.lt("pc_library" if key == "backups" else key))
         self.search.setPlaceholderText(t("search"))
         self.reload.setToolTip(t("refresh") + "  (F5)")
         self.reload.setAccessibleName(t("refresh"))
@@ -386,8 +400,10 @@ class Manager(QMainWindow):
         self.stack.setCurrentWidget(self.library_page)
         pc = key == "backups"
         self.back.setVisible(bool(group))
-        self.action.setText(" " + t("open" if pc else "add"))
+        self.action.setText(" " + self.lt("add_folder" if pc else "add"))
         self.action.setIcon(icon("folder" if pc else "plus", "#171426"))
+        self.more.setToolTip(self.lt("audit" if pc else "batch"))
+        self.more.setAccessibleName(self.more.toolTip())
         self.location.setVisible(pc)
         self.path.setText(str(self.vault))
         self.path.setToolTip(str(self.vault))
@@ -420,10 +436,14 @@ class Manager(QMainWindow):
         self.system.setVisible(not single)
         choices = [] if single else [(self.t("all"), "")]
         self.fill_combo(self.system, choices + [(n, n) for n in names], self.system.currentData())
-        self.scope.setVisible(self.page == "games")
+        self.scope.setVisible(True)
         filters = [(self.t(k), k) for k in ("shelf_all", "favorites", "recent", "added",
-                                               "missing_art", "finished_game", "notebook")]
-        filters += [("▸ " + name, "group/" + name) for name in self.shelf.groups]
+                                               "missing_art", "finished_game", "notebook")
+                   if self.page == "games" or k not in ("recent", "added")]
+        if self.page == "backups":
+            filters += [(self.t("backups"), "archives"), (self.lt("sources"), "sources")]
+        shelf = self.pc_shelf if self.page == "backups" else self.shelf
+        filters += [("▸ " + name, "group/" + name) for name in shelf.groups]
         self.fill_combo(self.scope, filters, self.scope.currentData())
         self.scope.setFixedWidth(165 if self.width() > 1020 else 140)
         self.set_heading()
@@ -436,7 +456,7 @@ class Manager(QMainWindow):
             self.heading.setText(self.heading.fontMetrics().elidedText(name, Qt.ElideRight, width))
             self.heading.setToolTip(escape(name))
         else:
-            self.heading.setText(self.t(self.page))
+            self.heading.setText(self.lt("pc_library" if self.page == "backups" else self.page))
             self.heading.setToolTip("")
 
     def explain_group(self):
@@ -448,6 +468,9 @@ class Manager(QMainWindow):
             return
         pc = self.page == "backups"
         items = self.copies if pc else self.games
+        self.pc_warning.setVisible(pc and bool(self.pc_issues))
+        self.pc_warning.setText(f"{self.lt('unreadable')}   ·   {len(self.pc_issues)}")
+        self.more.setVisible(pc or bool(self.root))
         codes = self.browser.groups.get(self.group, ())
         if self.group:
             items = [item for item in items if item.game.system in codes]
@@ -462,22 +485,27 @@ class Manager(QMainWindow):
         self.count.setVisible(bool(items))
         text = self.search.text().casefold().strip()
         self.info.setVisible(not pc and bool(codes or code in self.browser.metadata))
-        scope = self.scope.currentData() if not pc else ""
+        scope = self.scope.currentData()
+        shelf = self.pc_shelf if pc else self.shelf
         self.scope.setToolTip(escape(self.scope.currentText()))
         visible = items
         if scope == "favorites":
             visible = [e for e in items if e.starred]
         elif scope == "missing_art":
-            visible = [e for e in items if not e.game.cover]
+            visible = [e for e in items if not e.cover]
+        elif scope == "archives":
+            visible = [e for e in items if e.backup]
+        elif scope == "sources":
+            visible = [e for e in items if e.source]
         elif scope in ("finished_game", "notebook"):
-            visible = [e for e in items if (n := self.shelf.notes.get(e.game.rom))
+            visible = [e for e in items if (n := shelf.notes.get(e.library_key))
                        and (n.completed if scope == "finished_game" else bool(n.memo))]
         elif scope in ("recent", "added"):
             allowed = {entry.game.rom: entry for entry in items}
             visible = [allowed[r.game.rom] for r in self.dashboard.ordered[scope] if r.game.rom in allowed]
         elif scope and scope.startswith("group/"):
-            members = self.shelf.groups.get(scope[6:], ())
-            visible = [e for e in items if e.game.rom in members]
+            members = shelf.groups.get(scope[6:], ())
+            visible = [e for e in items if e.library_key in members]
         chronological = scope in ("recent", "added")
         self.order.setEnabled(not chronological)
         rows = [e for e in visible if (not code or e.game.system == code) and
@@ -487,6 +515,9 @@ class Manager(QMainWindow):
         elif not chronological and self.order.currentData() == "title" and (pc or self.shelf.notes):
             rows.sort(key=lambda e: e.title.casefold())
         self.count.setText(f"{len(rows):,}")
+        if pc:
+            on_card = {e.game.rom.casefold() for e in self.games}
+            rows = [replace(e, status=self.pc_status(e, on_card)) for e in rows]
         self.grid.entries.replace(rows)
         self.grid.refresh_size()
         if rows:
@@ -510,9 +541,12 @@ class Manager(QMainWindow):
         self.content.setCurrentWidget(self.empty)
         self.headline.setText(t(title))
         self.explanation.setVisible(bool(info))
-        self.explanation.setText(t(info) if info else "")
+        self.explanation.setText(self.lt("source_help") if pc and not items else t(info) if info else "")
         self.prompt.setVisible(bool(prompt))
-        self.prompt.setText(t(prompt) if prompt else "")
+        if pc and not items and not self.vault_busy:
+            self.headline.setText(self.lt("pc_library"))
+            prompt = "add_folder"
+        self.prompt.setText(self.lt(prompt) if prompt else "")
         self.prompt_key = prompt
 
     def prompt_action(self):
@@ -520,7 +554,7 @@ class Manager(QMainWindow):
             self.select_card()
         elif self.prompt_key == "games":
             self.navigate("games")
-        elif self.prompt_key == "add":
+        elif self.prompt_key in ("add", "add_folder"):
             self.page_action()
         else:
             self.search.clear()
@@ -535,7 +569,7 @@ class Manager(QMainWindow):
         self.status.setStyleSheet(f"color:{MINT if online else MUTED};font-weight:600;")
         self.device.setText("SMART PRO" + (f"    {self.root.drive or 'SD'}" if online else ""))
         self.device.setToolTip(str(self.root or ""))
-        self.mini.setVisible(online and self.height() >= 785)
+        self.mini.setVisible(online and self.height() >= 840)
         for w in (self.meter, self.space, self.total):
             w.setVisible(online)
         if online:
@@ -550,9 +584,9 @@ class Manager(QMainWindow):
             self.scope.setFixedWidth(165 if self.width() > 1020 else 140)
         if hasattr(self, "nav"):
             for btn in self.nav.values():
-                btn.setStyleSheet("QPushButton#nav{min-height:32px;}" if self.height() < 672 else "")
+                btn.setStyleSheet("QPushButton#nav{min-height:29px;}" if self.height() < 715 else "")
         if hasattr(self, "mini"):
-            self.mini.setVisible(bool(self.root) and self.height() >= 785)
+            self.mini.setVisible(bool(self.root) and self.height() >= 840)
         if self.group and hasattr(self, "browser"):
             self.set_heading()
 
@@ -640,6 +674,8 @@ class Manager(QMainWindow):
                     self.search.clear()
                     self.system.setCurrentIndex(0)
                 self.filter()
+            elif self.page == "backups":
+                self.filter()
         if error and force:
             self.failure(error)
 
@@ -671,6 +707,8 @@ class Manager(QMainWindow):
             self.navigate("emulators")
         if self.page == "games":
             self.fill_systems()
+        elif self.page == "backups":
+            self.filter()
         if error and not isinstance(error, FileNotFoundError):
             self.failure(error)
 
@@ -705,8 +743,18 @@ class Manager(QMainWindow):
         elif key == "wireless":
             from .wifi import WifiDialog
             self.run_dialog(WifiDialog(self.lang, self))
+        elif key == "inspect":
+            from .inspector import InspectorDialog
+            self.run_dialog(InspectorDialog(self.root, self.lang, self,
+                            system=game.system if game else "", path=self.root / game.rom if game else None))
         elif not self.root or self.scan_busy:
             return
+        elif key == "lists":
+            from .game_lists import GameLists
+            d = GameLists(self, game=game)
+            self.run_dialog(d)
+            if d.changed:
+                self.refresh()
         elif key == "organize" and self.data:
             self.run_dialog(Collections(self))
             self.fill_systems()
@@ -740,19 +788,35 @@ class Manager(QMainWindow):
             self.refresh()
 
     def read_vault(self):
-        if self.vault_busy or self.closed:
+        if self.vault_busy:
+            self.vault_again = True
+            return
+        if self.closed:
             return
         self.vault_busy = True
-        submit(partial(transfer.backups, self.vault), partial(self.vault_loaded, self.vault))
+        submit(partial(pc_library.read_library, self.vault, tuple(registered(self.settings).items())),
+               partial(self.vault_loaded, self.vault))
 
     def vault_loaded(self, vault, items, error):
         self.vault_busy = False
         if self.closed:
             return
-        if vault != self.vault:
+        if vault != self.vault or self.vault_again:
+            self.vault_again = False
             self.read_vault()
             return
-        self.copies = [Entry(item.game, item.root, item) for item in items or []]
+        backups, loose, errors, broken = items or ([], [], [], [])
+        self.pc_issues = errors + [str(p) for p in broken]
+        self.copies = [Entry(item.game, item.root, item) for item in backups]
+        self.copies.extend(Entry(i.game, i.path.parent, source=i.path, local_cover=i.cover) for i in loose)
+        try:
+            if not self.activity_path:
+                raise OSError
+            self.pc_data = personal.LibraryData(self.activity_path, ("pc", str(vault)))
+            self.pc_shelf = self.pc_data.load(None, {}, set(), offline=[e.library_key for e in self.copies])
+        except (OSError, sqlite3.Error):
+            self.pc_data, self.pc_shelf = None, personal.Shelf()
+        self.apply_pc_notes()
         if self.page == "backups":
             self.grid.clear_cache()
             self.fill_systems()
@@ -774,6 +838,139 @@ class Manager(QMainWindow):
             self.read_vault()
             self.filter()
 
+    def pc_status(self, entry, on_card):
+        if not self.root or self.scan_busy:
+            return entry.date or "PC"
+        status = self.lt("linked" if entry.game.rom.casefold() in on_card else "pc")
+        return f'{entry.date[:10]}  ·  {status}' if entry.backup else status
+
+    def apply_pc_notes(self):
+        updated = []
+        for entry in self.copies:
+            entry = apply_note(entry, self.pc_shelf)
+            cover = self.settings.value("pc/art/" + personal.key(entry.library_key))
+            if cover:
+                entry = replace(entry, local_cover=Path(cover))
+            updated.append(entry)
+        self.copies = updated
+
+    def pc_note(self, item):
+        if self.pc_data and self.run_dialog(Editor(self, item, pc=True)):
+            self.apply_pc_notes()
+            self.filter()
+
+    def pc_cover(self, item):
+        name, _ = QFileDialog.getOpenFileName(self, self.t("artwork"), "", "*.png *.jpg *.jpeg *.bmp *.webp")
+        if name:
+            from .images import read_image
+            if read_image(Path(name)) is None:
+                self.failure(transfer.TransferError("format", name))
+                return
+            self.settings.setValue("pc/art/" + personal.key(item.library_key), name)
+            self.apply_pc_notes()
+            self.grid.clear_cache()
+            self.filter()
+
+    def local_details(self, item):
+        t = self.lt
+        panel = Panel(self, item.title, 475)
+        panel.body.addWidget(label(item.title, "section", True))
+        panel.body.addWidget(label(item.game.system + "   ·   " + pretty_size(item.game.size), "badge"))
+        panel.body.addWidget(label(str(item.source), "muted", True))
+        from .inspector import InspectorDialog, title
+        actions = [
+            (t("install"), lambda: self.exchange([item.source], {item.source: item.game.system},
+                                                   {item.source: item.cover}), bool(self.root)),
+            (title(self.lang), lambda: self.run_dialog(InspectorDialog(
+                self.root, self.lang, self, system=item.game.system, path=item.source)), True),
+            (t("notebook"), lambda: self.pc_note(item), bool(self.pc_data)),
+            (t("artwork"), lambda: self.pc_cover(item), True),
+            (t("open"), lambda: self.open_folder(item.source.parent), True),
+        ]
+        for i, (text, _, enabled) in enumerate(actions, 1):
+            b = button(text, lambda checked=False, index=i: panel.done(index), "primary" if i == 1 else "")
+            b.setEnabled(enabled)
+            b.setAutoDefault(False)
+            panel.body.addWidget(b)
+        panel.body.addWidget(button(t("close"), panel.reject, "link"))
+        choice = panel.exec()
+        if choice:
+            actions[choice-1][1]()
+
+    def sources(self, paths=()):
+        if self.run_dialog(Sources(self, paths)):
+            self.read_vault()
+
+    def show_pc_errors(self):
+        message(self, self.lt("unreadable"), "\n".join(self.pc_issues[:8]), True)
+
+    def library_menu(self):
+        from .inspector import title
+        from .game_lists import list_text
+        t = self.lt
+        menu = QMenu(self)
+        if self.page == "backups":
+            menu.addAction(t("sources"), lambda: self.sources())
+            menu.addAction(t("open"), lambda: self.open_folder(self.vault))
+            menu.addAction(t("organize"), self.pc_collections).setEnabled(bool(self.pc_data))
+            menu.addSeparator()
+            menu.addAction(t("audit"), lambda: self.run_dialog(Audit(self)))
+            last = self.settings.value(audit_key(self.vault))
+            if last:
+                menu.addAction(t("stamp") + "   " + last).setEnabled(False)
+        else:
+            menu.addAction(t("batch"), self.batch)
+            menu.addAction(t("add_folder"), self.batch_folder)
+            menu.addAction(list_text(self.lang, "title"), lambda: self.tool("lists"))
+        menu.addAction(title(self.lang), lambda: self.tool("inspect"))
+        menu.exec(self.more.mapToGlobal(self.more.rect().bottomLeft()))
+        menu.deleteLater()
+
+    def pc_collections(self):
+        if self.pc_data:
+            self.run_dialog(Collections(self, pc=True))
+            self.fill_systems()
+
+    def batch(self):
+        files, _ = QFileDialog.getOpenFileNames(self, self.lt("batch"))
+        if files:
+            self.exchange([Path(f) for f in files])
+
+    def batch_folder(self):
+        folder = QFileDialog.getExistingDirectory(self, self.lt("add_folder"))
+        if folder:
+            self.exchange([Path(folder)])
+
+    def dragEnterEvent(self, event):
+        if self.page in ("games", "backups") and _local_paths(event):
+            accept_copy(event)
+
+    def dropEvent(self, event):
+        paths = _local_paths(event)
+        if not paths or self.progress or self.capturing or self.updates.busy:
+            return
+        accept_copy(event)
+        if self.page == "backups" or not self.root:
+            self.navigate("backups")
+            self.sources(paths)
+        elif self.page == "games":
+            self.exchange(paths)
+
+    def exchange(self, paths=None, overrides=None, covers=None):
+        if self.progress or self.capturing or self.updates.busy:
+            return
+        if not self.root:
+            message(self, self.lt("sync"), self.t("how"))
+            return
+        if self.scan_busy or (paths is None and self.vault_busy):
+            message(self, self.lt("sync"), self.t("scanning"))
+            return
+        d = Exchange(self, paths, overrides, covers)
+        self.run_dialog(d)
+        if d.changed:
+            self.read_vault()
+            self.refresh()
+
     def open_folder(self, path):
         try:
             if path == self.vault:
@@ -787,7 +984,7 @@ class Manager(QMainWindow):
 
     def page_action(self):
         if self.page == "backups":
-            self.open_folder(self.vault)
+            self.sources()
         elif self.root and self.platforms:
             root, token = self.root, self.token
             current = self.system.currentData()
@@ -816,6 +1013,9 @@ class Manager(QMainWindow):
             return
         root, token = self.root, self.token
         note = ""
+        if item.source:
+            self.local_details(item)
+            return
         if not item.backup:
             item = apply_note(item, self.shelf)
             record = next((r for r in self.dashboard.activity.records if r.game == item.game), None)
@@ -834,9 +1034,15 @@ class Manager(QMainWindow):
             self.failure(transfer.TransferError("card"))
             return
         if key == "notebook":
-            if self.data and self.run_dialog(Editor(self, item)):
+            if item.backup:
+                self.pc_note(item)
+            elif self.data and self.run_dialog(Editor(self, item)):
                 self.apply_notes(self.dashboard.counts, self.dashboard.local_error)
                 self.filter()
+        elif key in ("inspect", "lists"):
+            self.tool(key, game)
+        elif key == "local_cover":
+            self.pc_cover(item)
         elif key == "artwork":
             self.tool("artwork", game)
         elif key == "open":

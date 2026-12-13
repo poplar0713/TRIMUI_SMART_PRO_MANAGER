@@ -5,6 +5,7 @@ from .manager_files import TOPICS as FILES
 from .manager_extras import TOPICS as EXTRAS
 from .manager_tools import TOPICS as TOOLS
 from .manager_wireless import TOPICS as CONNECTIONS
+from .manager_library import revise
 
 
 WORKSPACE = {
@@ -61,7 +62,7 @@ WORKSPACE = {
 }
 
 TOPICS = {"workspace": WORKSPACE, **BASICS, **FILES, **EXTRAS, **TOOLS, **CONNECTIONS}
-TOPICS = chapters("manager", TOPICS)
+TOPICS = revise(chapters("manager", TOPICS))
 GROUPS = (
     ("setup", ("workspace", "connect_card")),
     ("explore", ("find_game", "by_emulator", "history")),

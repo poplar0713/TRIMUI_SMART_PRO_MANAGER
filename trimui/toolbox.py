@@ -45,7 +45,8 @@ class Tools(QWidget):
         self.tiles = {}
         self.columns = 2
         self.marks = {}
-        for i, key in enumerate(("organize", "artwork", "storage", "snapshots", "device_info", "wireless")):
+        for i, key in enumerate(("organize", "artwork", "storage", "snapshots", "inspect", "lists",
+                                 "device_info", "wireless")):
             tile = QPushButton()
             tile.setCursor(Qt.PointingHandCursor)
             tile.setStyleSheet("""
@@ -164,9 +165,18 @@ class Tools(QWidget):
         self.status_icon.setPixmap(icon("folder" if folder else "info", MINT if folder else "#ffd38c").pixmap(21))
         arrow = "back" if m.lang == "ar" else "forward"
         for key, (tile, title, desc) in self.tiles.items():
-            title.setText(t(key))
-            desc.setText(t(key + "_hint"))
-            enabled = not m.capturing and (key in ("device_info", "wireless") or bool(
+            if key == "inspect":
+                from . import inspector
+                title.setText(inspector.title(m.lang))
+                desc.setText(inspector.hint(m.lang))
+            elif key == "lists":
+                from .game_lists import list_text
+                title.setText(list_text(m.lang, "title"))
+                desc.setText(list_text(m.lang, "intro"))
+            else:
+                title.setText(t(key))
+                desc.setText(t(key + "_hint"))
+            enabled = not m.capturing and (key in ("device_info", "wireless", "inspect") or bool(
                 m.root and not m.scan_busy and (key != "organize" or m.data)))
             tile.setEnabled(enabled)
             tile.setAccessibleName(title.text())

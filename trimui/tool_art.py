@@ -1,4 +1,4 @@
-"""Pixel illustrations for the six management tools on a 28 × 24 grid."""
+"""Pixel illustrations for management tools on a 28 × 24 grid."""
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QPainter, QPixmap
 
@@ -129,6 +129,27 @@ def tool_art(key: str, scale: int = 2) -> QPixmap:
         for x, y, color in ((23, 8, ink), (21, 10, ink), (25, 10, "#bc3670"), (23, 12, ink)):
             box(x, y, 2, 2, color)
 
+    elif key == "inspect":
+        for x in range(5, 24, 4):
+            box(x, 1, 2, 21, gold)
+            box(3, x - 2, 22, 2, gold)
+        bevel(4, 3, 20, 18, ink)
+        bevel(5, 4, 18, 16, purple)
+        bevel(7, 6, 14, 12, navy)
+        for x, y in ((9, 11), (11, 13), (13, 11), (15, 9), (17, 7)):
+            box(x, y, 3, 3, mint)
+        glint(24, 3, ice)
+    elif key == "lists":
+        bevel(4, 3, 19, 21, ink)
+        bevel(5, 1, 18, 21, purple)
+        bevel(6, 1, 16, 20, lilac)
+        box(8, 4, 12, 15, cream)
+        for y in (6, 10, 14):
+            box(9, y, 2, 2, peach)
+            box(13, y, 6, 2, navy)
+        for n in range(8):
+            box(16 + n, 18 - n, 3, 3, gold)
+        glint(24, 5, mint)
     elif key == "wireless":
         # Concentric signal bands with stepped outer highlights.
         for top, widths, color, shade in (

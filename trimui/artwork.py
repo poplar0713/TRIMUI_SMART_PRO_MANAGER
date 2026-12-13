@@ -15,6 +15,7 @@ from . import art_catalog as art, dialogs, transfer
 from .art_text import TEXT
 from .design import Combo, button, label
 from .i18n import LANGUAGES, translator
+from .inspect_text import tr
 from .jobs import submit
 from .library import IMAGES
 from .network import failure_key
@@ -26,7 +27,9 @@ class ArtworkDialog(QDialog):
         self.root, self.token = root, getattr(parent, "token", None)
         self.changed = self.saving = self.closed = False
         self.missing = {g.rom: g for g in games if not g.cover}
-        self.options, self.checked, self.hashes, self.indexes = {}, set(), {}, {}
+        self.options, self.checked, self.hashes, self.certain = {}, set(), {}, set()
+        self.lang = lang
+        self.search_cancel = Event()
         self.preview_id = 0
         self.finished.connect(self._closed)
         if parent is not None:
@@ -88,8 +91,11 @@ class ArtworkDialog(QDialog):
         self.choice = Combo()
         self.choice.setFixedWidth(284)
         self.choice.setSizeAdjustPolicy(Combo.AdjustToMinimumContentsLengthWithIcon)
+        self.retry = button(tr(lang, "retry"), self._preview, "link", "refresh")
+        self.retry.hide()
         self.file = button(self.tr_art("pc"), self._browse, symbol="folder")
         right.addWidget(self.choice)
+        right.addWidget(self.retry)
         right.addWidget(self.file)
         center.addLayout(right)
         panel.addLayout(center, 1)
@@ -128,6 +134,7 @@ class ArtworkDialog(QDialog):
 
     def _closed(self):
         self.closed = True
+        self.search_cancel.set()
         self.delay.stop()
 
     def reject(self):
@@ -159,19 +166,26 @@ class ArtworkDialog(QDialog):
         game = self.missing[rom]
         origin = self.options[rom][0].origin if self.options.get(rom) else ""
         tag = self.tr_art(origin) if origin in art.KINDS else origin.upper()
-        return "  ·  ".join(s for s in (game.system, tag, Path(rom).stem) if s)
+        note = tr(self.lang, "review") if self._uncertain(rom) else ""
+        return "  ·  ".join(s for s in (game.system, tag, note, Path(rom).stem) if s)
+
+    def _uncertain(self, rom):
+        if not self.options.get(rom):
+            return False
+        source = self.options[rom][0]
+        return source.origin in art.KINDS and (rom, source) not in self.certain
 
     def _list(self, initial, note=""):
         system = self.system.currentData()
-        online = system.upper() in art.REPOS
-        self.notice.setText(self.tr_art("net" if online or not system else "unsupported"))
-        self.kind.setEnabled(online)
-        self.lookup.setEnabled(online)
         query = self.search.text().strip().casefold()
         games = [g for g in self.missing.values() if (not system or g.system == system)
                  and (not query or query in g.rom.casefold() or query in g.title.casefold())]
         games.sort(key=lambda g: (not self.options.get(g.rom), g.title.casefold()))
         self.visible = {g.rom for g in games}
+        online = any(g.system.upper() in art.REPOS for g in games)
+        self.notice.setText(tr(self.lang, "art_notice") if online else self.tr_art("unsupported"))
+        self.kind.setEnabled(online)
+        self.lookup.setEnabled(online)
         self.checked.intersection_update(self.visible)
         with QSignalBlocker(self.listing):
             self.listing.clear()
@@ -181,7 +195,8 @@ class ArtworkDialog(QDialog):
                 item = QListWidgetItem(self._item_text(rom))
                 item.setData(Qt.UserRole, rom)
                 item.setToolTip(escape(rom))
-                if self.options.get(rom):
+                if self.options.get(rom) and (
+                        not self._uncertain(rom) or self.options[rom][0] in self.hashes):
                     item.setCheckState(Qt.Checked if rom in self.checked else Qt.Unchecked)
                 else:
                     item.setFlags(item.flags() & ~Qt.ItemIsUserCheckable)
@@ -201,6 +216,7 @@ class ArtworkDialog(QDialog):
         rom = self._rom()
         self.delay.stop()
         self.preview_id += 1
+        self.retry.hide()
         items = self.options.get(rom, [])
         self.file.setEnabled(bool(rom))
         with QSignalBlocker(self.choice):
@@ -221,11 +237,24 @@ class ArtworkDialog(QDialog):
 
     def _choose(self, pos):
         if pos > 0:
-            items = self.options[self._rom()]
+            rom = self._rom()
+            items = self.options[rom]
             items.insert(0, items.pop(pos))
+            self.checked.discard(rom)
             with QSignalBlocker(self.listing):
-                self.listing.currentItem().setText(self._item_text(self._rom()))
+                item = self.listing.currentItem()
+                item.setText(self._item_text(rom))
+                self._enable_choice(item, rom)
             self._details()
+            self._footer()
+
+    def _enable_choice(self, item, rom):
+        if self._uncertain(rom) and self.options[rom][0] not in self.hashes:
+            item.setFlags(item.flags() & ~Qt.ItemIsUserCheckable)
+            item.setData(Qt.CheckStateRole, None)
+        else:
+            item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
+            item.setCheckState(Qt.Checked if rom in self.checked else Qt.Unchecked)
 
     def _preview(self):
         source = self.choice.currentData()
@@ -239,8 +268,12 @@ class ArtworkDialog(QDialog):
         if error:
             key = failure_key(error) if source.origin in art.KINDS else None
             self.image.setText(self.t(key) if key else self.tr_art("failed"))
+            self.retry.show()
             return
+        self.retry.hide()
         image, self.hashes[source] = result
+        with QSignalBlocker(self.listing):
+            self._enable_choice(self.listing.currentItem(), self._rom())
         pixmap = QPixmap.fromImage(image)
         self.image.setPixmap(pixmap.scaled(self.image.width() - 12, self.image.height() - 12,
                                            Qt.KeepAspectRatio, Qt.SmoothTransformation))
@@ -257,39 +290,46 @@ class ArtworkDialog(QDialog):
             self._list(rom)
 
     def _online(self):
-        group = self.system.currentData(), self.kind.currentData()
-        if group in self.indexes:
-            self._matched(group, self.indexes[group], None)
-            return
+        self.delay.stop()
+        self.preview_id += 1
+        games = [self.missing[rom] for rom in sorted(self.visible)]
         self.panel.setEnabled(False)
         self.status.setText(self.tr_art("fetch"))
         self.status.show()
         self._footer()
-        submit(partial(art.catalog, *group), partial(self._matched, group))
+        submit(partial(art.find_all, self.root, self.token, games,
+                       self.kind.currentData(), self.search_cancel),
+               self._matched, self._search_progress)
 
-    def _matched(self, group, index, error):
+    def _search_progress(self, done, total):
+        if not self.closed:
+            self.status.setText(f"{self.tr_art('fetch')}   {done + 1} / {total}")
+
+    def _matched(self, result, error):
         if self.closed:
             return
         self.panel.setEnabled(True)
         if error:
-            key = failure_key(error)
+            key = "err_card" if isinstance(error, transfer.TransferError) else failure_key(error)
             self.status.setText(self.t(key) if key else self.tr_art("offline"))
             self._footer()
             return
-        self.indexes[group] = index
-        count = 0
-        for rom in self.visible:
-            matches = art.alternatives(index, rom)
-            if matches:
-                count += 1
-                existing = self.options.get(rom, [])
-                # A new search must never change previously approved choices.
-                keep = [s for s in existing if s not in matches]
-                if existing and (rom in self.checked or existing[0].origin == "pc"):
-                    self.options[rom] = existing + [s for s in matches if s not in existing]
-                else:
-                    self.options[rom] = matches + keep
-        self._list(self._rom(), self.tr_art("matches", n=count))
+        found, certain, failed = result
+        self.certain.update(certain.items())
+        for rom, matches in found.items():
+            existing = self.options.get(rom, [])
+            # A new search must never change previously approved choices.
+            keep = [s for s in existing if s not in matches]
+            if existing and (rom in self.checked or existing[0].origin == "pc"):
+                self.options[rom] = existing + [s for s in matches if s not in existing]
+            else:
+                self.options[rom] = matches + keep
+        note = self.tr_art("matches", n=len(found))
+        if failed:
+            key = failure_key(next(iter(failed.values())))
+            note += "   ·   " + ", ".join(failed) + "   ·   "
+            note += self.t(key) if key else self.tr_art("offline")
+        self._list(self._rom(), note)
 
     def _checked(self, item):
         rom = item.data(Qt.UserRole)
@@ -304,7 +344,9 @@ class ArtworkDialog(QDialog):
             for i in range(self.listing.count()):
                 item = self.listing.item(i)
                 rom = item.data(Qt.UserRole)
-                if self.options.get(rom):
+                if self.options.get(rom) and item.flags() & Qt.ItemIsUserCheckable:
+                    if enabled and self._uncertain(rom):
+                        continue
                     item.setCheckState(Qt.Checked if enabled else Qt.Unchecked)
                     if enabled:
                         self.checked.add(rom)

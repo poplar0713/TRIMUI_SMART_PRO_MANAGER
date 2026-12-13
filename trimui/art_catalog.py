@@ -3,21 +3,24 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 import hashlib
 from http.client import HTTPException
 import json
 from pathlib import Path, PurePosixPath
 import re
-from tempfile import TemporaryDirectory
+import sqlite3
+from tempfile import NamedTemporaryFile, TemporaryDirectory
+import time
 import unicodedata
 from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from PySide6.QtCore import QBuffer, QIODevice, Qt
+from PySide6.QtCore import QBuffer, QIODevice, QStandardPaths, Qt
 from PySide6.QtGui import QImage, QImageReader
 
-from . import library, transfer
+from . import identify, library, transfer
 
 
 # Repository names from https://github.com/libretro-thumbnails/libretro-thumbnails
@@ -102,7 +105,7 @@ class _NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def _fetch(url, limit):
+def _fetch_once(url, limit):
     request = Request(url, headers={"User-Agent": "TRIMUI-Smart-Pro-Manager"})
     try:
         with build_opener(_NoRedirect).open(request, timeout=10) as response:
@@ -115,6 +118,19 @@ def _fetch(url, limit):
         raise
     except HTTPException as exc:
         raise OSError("response") from exc
+
+
+def _fetch(url, limit):
+    # Retry a transient failure once. Respect rate limits, never retry a denied request.
+    try:
+        return _fetch_once(url, limit)
+    except HTTPError as exc:
+        if exc.code not in (502, 503, 504) or (exc.headers or {}).get("Retry-After"):
+            raise
+    except OSError:
+        pass
+    time.sleep(.35)
+    return _fetch_once(url, limit)
 
 
 def _tree(repo, ref):
@@ -130,22 +146,60 @@ def _image_name(name):
             and not re.search(r"[\\/\x00-\x1f]", name))
 
 
-def catalog(system, kind):
+def _index(rows, repo, kind):
+    result = defaultdict(list)
+    for name, sha in rows:
+        if (_image_name(name) and isinstance(sha, str) and re.fullmatch("[a-f0-9]{40}", sha)
+                and (match := key(name))):
+            result[match].append(Candidate(kind, name, repo, sha))
+    return dict(result)
+
+
+def _cache_file(repo, folder):
+    cache = Path(QStandardPaths.writableLocation(QStandardPaths.CacheLocation))
+    return cache / "art-index-v1" / f"{repo}-{folder}.json"
+
+
+def catalog(system, kind, *, cache=False):
     """Two small tree lookups rather than one search or request per game."""
     repo = REPOS[system.upper()]
     folder = KINDS[kind]
+    if cache:
+        file = _cache_file(repo, folder)
+        try:
+            age = time.time() - file.stat().st_mtime
+            if 0 <= age < 7 * 86400:
+                with file.open("rb") as fh:
+                    data = json.loads(fh.read(16 * 1024 * 1024))
+                if isinstance(data, list) and (cached := _index(data, repo, kind)):
+                    return cached
+        except (OSError, TypeError, ValueError, RecursionError):
+            pass
     tree = next((f["sha"] for f in _tree(repo, "master")
                  if f["type"] == "tree" and f["path"] == folder), "")
-    result = defaultdict(list)
+    rows = []
     if re.fullmatch("[a-f0-9]{40}", tree):
         for entry in _tree(repo, tree):
             name = entry["path"]
             if (entry["type"] == "blob" and _image_name(name)
                     and 0 < entry["size"] <= _LIMIT
                     and re.fullmatch("[a-f0-9]{40}", entry["sha"])):
-                if match := key(name):
-                    result[match].append(Candidate(kind, name, repo, entry["sha"]))
-    return dict(result)
+                rows.append((name, entry["sha"]))
+    if cache and rows:
+        temp = None
+        try:
+            file.parent.mkdir(exist_ok=True, parents=True)
+            with NamedTemporaryFile("w", encoding="utf-8", dir=file.parent, delete=False) as out:
+                temp = Path(out.name)
+                json.dump(rows, out, ensure_ascii=False)
+            temp.replace(file)
+        except OSError:
+            if temp:
+                try:
+                    temp.unlink(missing_ok=True)
+                except OSError:
+                    pass
+    return _index(rows, repo, kind)
 
 
 def alternatives(index, rom):
@@ -157,6 +211,72 @@ def alternatives(index, rom):
         return (other != name, -len(tags.intersection(re.findall(r"\(([^)]+)\)", other))), other)
 
     return sorted(index.get(key(rom), ()), key=rank)
+
+
+def _similar(prefixes, query):
+    """Bound fuzzy comparisons even on large arcade catalogues. Never auto-approve."""
+    title = key(query)
+    if not 6 <= len(title) <= 120:
+        return []
+    digits = re.findall(r"\d+", title)
+    scores = []
+    for other, covers in prefixes[title[:3]][:100]:
+        if abs(len(title) - len(other)) > 5 or digits != re.findall(r"\d+", other):
+            continue
+        ratio = SequenceMatcher(None, title, other).ratio()
+        if ratio >= .87:
+            scores.extend((ratio, art) for art in covers[:3])
+    return [art for _, art in sorted(scores, key=lambda row: -row[0])[:6]]
+
+
+def find_all(root, token, games, kind, cancel, progress):
+    """Fetch one index per supported system. Keep successes if another system fails."""
+    transfer._check(root, token)
+    platforms = defaultdict(list)
+    for game in games:
+        if game.system.upper() in REPOS and not game.cover:
+            platforms[game.system.upper()].append(game)
+    try:
+        known = identify.catalogues()
+    except (OSError, sqlite3.Error):
+        known = {}
+    found, certain, failed = {}, {}, {}
+    for pos, (code, subset) in enumerate(sorted(platforms.items())):
+        if cancel.is_set():
+            break
+        progress(pos, len(platforms))
+        try:
+            index = catalog(code, kind, cache=True)
+        except (OSError, TypeError, KeyError, ValueError, RecursionError) as exc:
+            failed[code] = exc
+            continue
+        prefixes = defaultdict(list)
+        for name, items in index.items():
+            prefixes[name[:3]].append((name, items))
+        for game in subset:
+            if cancel.is_set():
+                break
+            rom = game.rom
+            query, confident = rom, True
+            if code in known:
+                path = transfer._path(root, rom)
+                match = identify.identify(path, code, cancel=cancel)
+                if match and not match.ambiguous and match.system == code:
+                    query = re.sub(r"[/\\]", "_", match.title) + ".png"
+                    confident = match.strong
+                elif match:
+                    confident = False
+            options = alternatives(index, query)
+            if not options and query != rom:
+                options = alternatives(index, rom)
+            if not options:
+                options = _similar(prefixes, query)
+            if options:
+                found[rom] = options
+                if confident and _title(query).casefold() == _title(options[0].name).casefold():
+                    certain[rom] = options[0]
+    transfer._check(root, token)
+    return found, certain, failed
 
 
 def load(root: Path, token, source: Candidate):

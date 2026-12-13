@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 import hashlib
 import os
 from pathlib import Path
@@ -51,6 +51,30 @@ def _excluded(favorites, protected):
     for game in protected:
         names.update(p.casefold() for p in getattr(game, "files", (game,)))
     return names
+
+
+def recommend(rows, target, finished=(), now=None, *, undated=False):
+    """Prefer old, completed games. Trim surplus selections without touching the card."""
+    if target <= 0:
+        return []
+    cutoff = (now or datetime.now()) - timedelta(days=30)
+    eligible = [r for r in rows if not r.recent and (r.played < cutoff if r.played else undated)
+                and r.reclaim > 0 and r.game.removable and r.game.rom not in r.game.shared]
+    eligible.sort(key=lambda r: (r.game.rom not in finished, r.played is None, r.played, -r.reclaim))
+    result, total = [], 0
+    for row in eligible:
+        if total >= target:
+            break
+        result.append(row)
+        total += row.reclaim
+    # Drop the least preferred games first if the last title alone covers the deficit.
+    keep = []
+    for row in reversed(result):
+        if total - row.reclaim >= target:
+            total -= row.reclaim
+        else:
+            keep.append(row)
+    return list(reversed(keep))
 
 
 def _eligible(game, excluded):

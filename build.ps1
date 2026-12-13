@@ -26,6 +26,7 @@ if ($policy) {
     --add-data "trimui/locales:trimui/locales" `
     --add-data "docs/licenses:licenses/third-party" `
     --add-data "${pythonLicense}:licenses/python" --copy-metadata PySide6-Essentials `
+    --collect-all zeroconf --recursive-copy-metadata zeroconf `
     --copy-metadata shiboken6 --recursive-copy-metadata paramiko main.py
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 $binary = Join-Path $PSScriptRoot "dist\TRIMUI-Manager.exe"
@@ -35,9 +36,9 @@ if ($test.ExitCode -ne 0) { throw "The offline bundle check failed inside the Wi
 if ($CheckNetwork) {
     $test = Start-Process -FilePath $binary -ArgumentList "--check-network" -WindowStyle Hidden -Wait -PassThru
     if ($test.ExitCode -ne 0) {
-        throw "Network check failed ($($test.ExitCode)). Flags: 1 updates, 2 firmware, 4 catalog, 8 image."
+        throw "Network check failed ($($test.ExitCode)). Flags: 1 updates, 2 firmware, 4 catalog, 8 image, 16 DAT."
     }
-    Write-Output "Verified updates, firmware, artwork catalog and image in the Windows build."
+    Write-Output "Verified updates, firmware, artwork catalog, image and game metadata in the Windows build."
 }
 Write-Output "Built dist\TRIMUI-Manager.exe"
 Write-Output (Get-FileHash -LiteralPath $binary -Algorithm SHA256).Hash

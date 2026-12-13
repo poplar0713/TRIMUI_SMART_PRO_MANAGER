@@ -9,7 +9,7 @@ from urllib.error import HTTPError, URLError
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import main
-from trimui import art_catalog, device, network, releases
+from trimui import art_catalog, device, network, releases, identify
 
 
 class BundleTests(unittest.TestCase):
@@ -27,6 +27,7 @@ class BundleTests(unittest.TestCase):
             patch.object(main, "Manager") as window,
             patch.object(releases, "fetch_latest") as updates,
             patch.object(device, "latest_firmware") as firmware,
+            patch.object(identify, "check_service") as dat,
             patch.object(art_catalog, "catalog", return_value={"sample": [item]}) as catalog,
             patch.object(art_catalog, "load") as preview,
         ):
@@ -34,6 +35,7 @@ class BundleTests(unittest.TestCase):
             window.assert_not_called()
             updates.assert_called_once_with()
             firmware.assert_called_once_with()
+            dat.assert_called_once_with()
             catalog.assert_called_once_with("ATARI2600", "box")
             preview.assert_called_once_with(None, None, item)
 
@@ -41,13 +43,14 @@ class BundleTests(unittest.TestCase):
         with (
             patch.object(releases, "fetch_latest", side_effect=TimeoutError),
             patch.object(device, "latest_firmware", side_effect=OSError),
+            patch.object(identify, "check_service", side_effect=ValueError),
             patch.object(art_catalog, "catalog", return_value={}) as catalog,
             patch.object(art_catalog, "load", side_effect=ValueError) as preview,
         ):
-            self.assertEqual(network.check_services(), 1 | 2 | 4)
+            self.assertEqual(network.check_services(), 1 | 2 | 4 | 16)
             preview.assert_not_called()
             catalog.return_value = {"sample": [art_catalog.Candidate("box", "a.png")]}
-            self.assertEqual(network.check_services(), 1 | 2 | 8)
+            self.assertEqual(network.check_services(), 1 | 2 | 8 | 16)
 
 
 class MessageTests(unittest.TestCase):

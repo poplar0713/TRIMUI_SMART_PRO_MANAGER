@@ -9,7 +9,7 @@ from time import monotonic
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QButtonGroup, QDialog, QFileDialog, QHBoxLayout, QHeaderView, QLineEdit,
+    QButtonGroup, QCheckBox, QDialog, QFileDialog, QHBoxLayout, QHeaderView, QLineEdit, QSpinBox,
     QListWidget, QProgressBar, QStackedWidget, QTreeWidget,
     QTreeWidgetItem, QVBoxLayout, QWidget,
 )
@@ -34,6 +34,10 @@ class StorageDialog(QDialog):
         self.needed = max(0, needed)
         self.favorites, self.protected = tuple(favorites), tuple(protected)
         self.column = list(LANGUAGES).index(lang)
+        from .library_text import language
+        self.lt = language(lang)
+        self.finished_games = {rom for rom, note in getattr(getattr(parent, "shelf", None), "notes", {}).items()
+                               if note.completed}
         self.changed = False
         self.running = None
         self.selected = {}
@@ -111,6 +115,22 @@ class StorageDialog(QDialog):
         self.sort.currentIndexChanged.connect(self._fill)
         search_row.addWidget(self.sort)
         area.addLayout(search_row)
+        suggestions = QHBoxLayout()
+        self.goal = QSpinBox()
+        self.goal.setRange(1, 4_194_304)
+        self.goal.setSuffix(" MiB")
+        self.goal.setValue((self.needed + 1048575) // 1048576 if self.needed else 1024)
+        self.goal.setReadOnly(bool(self.needed))
+        self.prefer = QCheckBox(self.lt("finished_first"))
+        self.include_undated = QCheckBox("+ " + self.t("undated"))
+        suggestions.addWidget(self.goal)
+        suggestions.addWidget(self.prefer)
+        suggestions.addWidget(self.include_undated)
+        suggestions.addStretch()
+        recommend = button(self.lt("suggest"), self._recommend, symbol="star")
+        recommend.setToolTip(self.lt("older"))
+        suggestions.addWidget(recommend)
+        area.addLayout(suggestions)
         self.tree = QTreeWidget()
         self.tree.setRootIsDecorated(False)
         self.tree.setUniformRowHeights(True)
@@ -192,6 +212,23 @@ class StorageDialog(QDialog):
         self.selected.clear()
         self._fill()
         self._summarize()
+
+    def _recommend(self):
+        self.search.clear()
+        chosen = ops.recommend(self.rows, self.needed or self.goal.value() * 1048576,
+                               self.finished_games if self.prefer.isChecked() else (),
+                               undated=self.include_undated.isChecked())
+        self.selected = {r.game.rom: r for r in chosen}
+        self._fill()
+        self._summarize()
+        hint = self.lt("older") if not self.include_undated.isChecked() else self.t("cleanup_tip")
+        self.status.setText(hint if chosen else self.t("no_candidates") + "  " + hint)
+        if chosen:
+            for i in range(self.tree.topLevelItemCount()):
+                item = self.tree.topLevelItem(i)
+                if item.checkState(0) == Qt.Checked:
+                    self.tree.scrollToItem(item)
+                    break
 
     def _summarize(self):
         self.chosen = sum(row.reclaim for row in self.selected.values())

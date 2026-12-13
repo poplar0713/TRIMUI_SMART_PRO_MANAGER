@@ -7,7 +7,7 @@ from threading import Event
 from PySide6.QtCore import Qt, QSize
 from PySide6.QtWidgets import (
     QDialog, QFileDialog, QFrame, QHBoxLayout, QLineEdit, QListWidget, QListWidgetItem,
-    QProgressBar, QSizePolicy, QVBoxLayout,
+    QMenu, QProgressBar, QSizePolicy, QVBoxLayout,
 )
 
 from . import transfer
@@ -112,6 +112,22 @@ class Details(Panel):
         if emulator:
             self.info = info_button(lambda: parent.browser.explain((g.system,)), t("emu_info"))
             line.addWidget(self.info)
+        extra = button("•••")
+        extra.setFixedWidth(42)
+        extra.setAutoDefault(False)
+        extra.setStyleSheet("padding:0;min-height:26px;")
+        extra.setAccessibleName(t("toolbox"))
+        more = QMenu(extra)
+        if entry.backup:
+            more.addAction(t("notebook"), lambda: self.pick("notebook"))
+            more.addAction(t("artwork"), lambda: self.pick("local_cover"))
+        else:
+            from .inspector import title as inspector_title
+            from .game_lists import list_text
+            more.addAction(inspector_title(parent.lang), lambda: self.pick("inspect"))
+            more.addAction(list_text(parent.lang, "title"), lambda: self.pick("lists"))
+        extra.clicked.connect(lambda: more.exec(extra.mapToGlobal(extra.rect().bottomLeft())))
+        line.addWidget(extra)
         meta.addLayout(line)
         title = label(("★ " if entry.starred else "") + entry.title, "section", True)
         title.setMaximumWidth(345)
@@ -166,6 +182,13 @@ class Details(Panel):
     def pick(self, key):
         self.action = key
         self.accept()
+
+
+def _read_preview(root, token, system, rom, cover, cancel, lang):
+    from . import bios, identify
+    review = transfer.check_install(root, token, system, rom, cover, cancel)
+    match = identify.identify(rom, cancel=cancel)
+    return review, match, bios.summary(root, system, lang, rom)
 
 
 class Install(Panel):
@@ -269,7 +292,8 @@ class Install(Panel):
         self.show_result("wait", "")
         cover = Path(self.art.text()) if self.art.text() else None
         self.pending = Event()
-        submit(partial(transfer.check_install, self.root, self.token, system, rom, cover, self.pending),
+        submit(partial(_read_preview, self.root, self.token, system, rom, cover, self.pending,
+                       self.parentWidget().lang),
                partial(self.checked, self.pending))
 
     def checked(self, request, review, error):
@@ -300,9 +324,22 @@ class Install(Panel):
                 detail = self.t("err_io")
             self.show_result("block", detail)
             return
-        self.review = review
-        self.show_result("ok" if review.passed else "warn", self.t("check_" + review.reason))
-        self.commit.setText(self.t("install" if review.passed else "check_copy"))
+        self.review, match, bios = review
+        passed = self.review.passed
+        detail = [self.t("check_" + self.review.reason)]
+        if match:
+            from .inspect_text import tr
+            if match.ambiguous:
+                detail.append(tr(self.parentWidget().lang, "ambiguous"))
+            else:
+                detail.append("   ·   ".join(filter(None, (match.title, match.region, match.system))))
+            passed = passed and match.strong and not match.ambiguous and match.system == self.system.currentText()
+        if bios:
+            from .bios import needs_review
+            passed = passed and not needs_review(bios, self.parentWidget().lang)
+            detail.append(bios)
+        self.show_result("ok" if passed else "warn", "\n".join(detail))
+        self.commit.setText(self.t("install" if passed else "check_copy"))
         self.commit.setEnabled(True)
 
     def free_space(self):

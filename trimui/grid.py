@@ -23,6 +23,13 @@ class Entry:
     backup: Backup | None = None
     alias: str = ""
     starred: bool = False
+    source: Path | None = None
+    local_cover: Path | None = None
+    status: str = ""
+
+    @property
+    def library_key(self):
+        return str(self.source) if self.source else self.game.rom
 
     @property
     def title(self):
@@ -30,7 +37,7 @@ class Entry:
 
     @property
     def cover(self):
-        return self.root / self.game.cover if self.game.cover else None
+        return self.local_cover or (self.root / self.game.cover if self.game.cover else None)
 
     @property
     def date(self):
@@ -77,7 +84,7 @@ class Tiles(QStyledItemDelegate):
         item = self.view.entries.items[index.row()]
         game = item.game
         rect = option.rect.adjusted(0, 2, -14, -14)
-        description = 92 if item.backup else 69
+        description = 92 if item.backup or item.source else 69
         art = rect.adjusted(1, 1, -1, -description)
         active = option.state & (QStyle.State_MouseOver | QStyle.State_Selected)
         painter.save()
@@ -123,8 +130,8 @@ class Tiles(QStyledItemDelegate):
             self.disk.paint(painter, field(x + w - 94, y + 32, 15, 15))
         self.line(painter, field(x + w - 78, y + 29, 78, 21), pretty_size(game.size),
                   MUTED, 12, False, Qt.AlignRight)
-        if item.backup:
-            self.line(painter, QRect(x, y + 51, w, 20), item.date, MUTED, 12)
+        if item.backup or item.source:
+            self.line(painter, field(x, y + 51, w, 20), item.status or item.date, MINT, 12)
         painter.setClipping(False)
         painter.setPen(QPen(QColor(LILAC if active else "#2d3142"), 2 if active else 1))
         painter.drawPath(path)
@@ -195,7 +202,7 @@ class Grid(QListView):
         width = self.viewport().width()
         columns = max(1, width // 216)
         tile = max(1, (width - 1) // columns)
-        extra = 23 if self.entries.items and self.entries.items[0].backup else 0
+        extra = 23 if self.entries.items and (self.entries.items[0].backup or self.entries.items[0].source) else 0
         self.setGridSize(QSize(tile, round((tile - 14) * 0.64) + 85 + extra))
 
     def resizeEvent(self, event):

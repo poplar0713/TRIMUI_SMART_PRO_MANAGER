@@ -73,10 +73,12 @@ class LibraryData:
     def __init__(self, directory, token):
         self.path = directory / f"library-{card_id(token)}.sqlite3"
 
-    def load(self, history, counts, stock, today=None):
+    def load(self, history, counts, stock, today=None, *, offline=()):
         result = Shelf(stock)
         today = today or date.today()
-        known = {key(r.game.rom): r.game.rom for r in history.records}
+        records = history.records if history is not None else ()
+        known = {key(r.game.rom): r.game.rom for r in records}
+        known.update({key(p): p for p in offline})
         with open_db(self.path) as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS notes (
@@ -100,7 +102,7 @@ class LibraryData:
                     result.groups[name].add(known[code])
             # An initial scan is a baseline, never attribute existing play to today.
             previous = {k: (s, n) for k, s, n in db.execute("SELECT * FROM baseline")}
-            for record in history.records:
+            for record in records:
                 rom = record.game.rom
                 code = key(rom)
                 seconds, count = record.seconds, counts.get(rom)

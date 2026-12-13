@@ -28,10 +28,10 @@ def failure_key(error):
 
 def check_services():
     """Opt-in live smoke test. No card, user settings, game names or installs."""
-    from . import art_catalog, device, releases
+    from . import art_catalog, device, releases, identify
 
     failures = 0
-    for flag, check in ((1, releases.fetch_latest), (2, device.latest_firmware)):
+    for flag, check in ((1, releases.fetch_latest), (2, device.latest_firmware), (16, identify.check_service)):
         try:
             check()
         except Exception:

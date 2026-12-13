@@ -25,21 +25,21 @@ def selection(box):
 
 
 def apply_note(entry, shelf):
-    rom = entry.game.rom
+    rom = entry.library_key
     note = shelf.notes.get(rom)
     return replace(entry, alias=note.alias if note else "", starred=shelf.starred(rom))
 
 
 class Editor(Panel):
-    def __init__(self, manager, entry):
+    def __init__(self, manager, entry, *, pc=False):
         t = manager.t
         super().__init__(manager, t("notebook"), 490)
         self.setFixedWidth(510)
         self.body.setSpacing(9)
         self.manager = manager
-        self.rom = entry.game.rom
-        self.data = manager.data
-        self.shelf = manager.shelf
+        self.rom = entry.library_key
+        self.data = manager.pc_data if pc else manager.data
+        self.shelf = manager.pc_shelf if pc else manager.shelf
         note = self.shelf.notes.get(self.rom, Note())
         self.body.addWidget(label(t("alias"), "section"))
         self.alias = QLineEdit(note.alias)
@@ -90,13 +90,14 @@ class Editor(Panel):
 
 
 class Collections(Panel):
-    def __init__(self, manager):
+    def __init__(self, manager, *, pc=False):
         t = manager.t
         super().__init__(manager, t("organize"), 650)
         self.resize(710, min(660, manager.screen().availableGeometry().height()-80))
         self.manager = manager
-        self.groups = manager.shelf.groups
-        self.data = manager.data
+        self.groups = (manager.pc_shelf if pc else manager.shelf).groups
+        self.entries = manager.copies if pc else manager.games
+        self.data = manager.pc_data if pc else manager.data
         self.body.addWidget(label(t("organize"), "section"))
         self.body.addWidget(label(t("pc_only"), "note", True))
         self.box = Combo()
@@ -148,8 +149,8 @@ class Collections(Panel):
         self.items.clear()
         if enabled:
             selected = self.pending[group]
-            for entry in self.manager.games:
-                rom = entry.game.rom
+            for entry in self.entries:
+                rom = entry.library_key
                 row = item_for(self.items, f"{entry.game.system}    ·    {entry.title}", rom in selected, rom)
                 row.setToolTip(rom)
             self.count.setText(str(len(selected)))

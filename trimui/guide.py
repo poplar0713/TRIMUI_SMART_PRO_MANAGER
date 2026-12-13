@@ -476,7 +476,8 @@ class Guide(QWidget):
         self.jump.setVisible(self.book == "app")
         if self.book == "app":
             target = manager.DESTINATIONS[self.current]
-            action = translator(self.lang)("upd_title" if target == "update" else target)
+            from .library_text import language
+            action = language(self.lang)({"update": "upd_title", "backups": "pc_library"}.get(target, target))
             self.jump.setText(" " + action + "   ›")
             self.jump.setAccessibleName(action)
             self.jump.setIcon(icon(target, LILAC))
