@@ -234,7 +234,15 @@
     "previous": "Zurück",
     "next": "Weiter",
     "press": "Wähle eine Taste in der Abbildung, um ihre Funktion zu sehen.",
-    "tip": "Hinweis"
+    "tip": "Hinweis",
+    "example_screen": "Bildschirmbeispiel",
+    "example_diagram": "Abbildung",
+    "view_image": "Vergrößern",
+    "zoom_in": "Heranzoomen",
+    "zoom_out": "Herauszoomen",
+    "actual_size": "Originalgröße",
+    "fit_image": "Ans Fenster anpassen",
+    "mark_control": "Hervorheben"
   },
   "controls": {
     "A": "Bestätigt standardmäßig eine Auswahl oder startet ein Spiel.",
@@ -670,11 +678,11 @@
         ],
         [
           "Spielstände prüfen",
-          "Prüfe RetroArch/.retroarch/ sowie SAVEDATA und PPSSPP_STATE unter .config/ppsspp/PSP/. Einige Spiele speichern auch unter Roms."
+          "Prüfe saves und states unter RetroArch/.retroarch/, backup und savestates unter Emus/NDS/drastic/ sowie SAVEDATA und PPSSPP_STATE unter .config/ppsspp/PSP/. Einige Spiele speichern auch unter Roms."
         ],
         [
           "Karte vorbereiten",
-          "Trenne das Original. Kopiere den Ordnerinhalt auf eine ausreichend große leere FAT32-Karte. Roms, Emus und RetroArch gehören ins Stammverzeichnis."
+          "Trenne das Original. Kopiere den Ordnerinhalt auf eine ausreichend große leere FAT32-Karte. Roms, Emus und RetroArch gehören ins Stammverzeichnis. Auf FAT32 muss jede Datei kleiner als 4 GiB sein."
         ],
         [
           "Fortschritt testen",
@@ -750,7 +758,7 @@
         ],
         [
           "Liste erstellen",
-          "Schreibe die genauen .cue-Dateinamen in Disc-Reihenfolge zeilenweise in eine Textdatei im selben Ordner. Speichere sie als Sky.m3u und starte diese Datei."
+          "Erstelle im selben Ordner Sky.m3u. Trage die genauen .cue-Dateinamen in der Reihenfolge der Discs ein, einen pro Zeile. Achte darauf, dass der Name nicht auf .txt endet. Öffne Sky.m3u mit einem kompatiblen Starter. Fehlt die Datei in der Liste, prüfe, ob extlist des PS1-Starters m3u enthält."
         ],
         [
           "Disc wechseln",
@@ -765,7 +773,7 @@
       [
         [
           "Verbinden",
-          "Aktiviere WLAN unter Settings → Wi-Fi. Wähle dein Netz, gib das Passwort ein und prüfe das Verbindungssymbol."
+          "Aktiviere WLAN unter Settings → Wi-Fi. Wähle dein Netz, gib das Passwort ein und prüfe das Verbindungssymbol. Ab Version 1.1.0 der Originalfirmware findest du die IP-Adresse des verbundenen Geräts unter Settings → Device Information."
         ],
         [
           "Uhr einstellen",
@@ -795,7 +803,7 @@
           "Wähle auf dem zweiten Gerät den Raum des Gastgebers in Netplay mit A. Aktiviere nach dem Verbinden den Zweispielermodus."
         ]
       ],
-      "Fehlt der Raum, prüfe, ob ihr im Gast-WLAN seid. Es kann Verbindungen zwischen Geräten blockieren."
+      "Fehlt der Raum, prüfe, ob ihr im Gast-WLAN seid. Es kann Verbindungen zwischen Geräten blockieren. Ohne Router kannst du den Hotspot auf dem Gerät des Gastgebers aktivieren und das zweite Gerät damit verbinden."
     ],
     "streaming": [
       "Streaming und Medien",
@@ -856,7 +864,7 @@
           "Sichere die gesamte Karte auf dem PC und lade das Gerät auf. Prüfe ggf. die CrossMix-Kompatibilität. Folge dann der offiziellen Anleitung für diese Version."
         ]
       ],
-      "Lass nach Start des Updates das Gerät eingeschaltet und die Karte eingesteckt, bis der Neustart abgeschlossen ist."
+      "Für Updates der Originalfirmware brauchst du eine FAT32-Karte. Hat deine Spielekarte ein anderes Format, lass sie unverändert und nimm eine separate leere FAT32-Karte. Lass nach Start des Updates das Gerät eingeschaltet und die Karte eingesteckt, bis der Neustart abgeschlossen ist."
     ],
     "trouble": [
       "Fehler beheben",
@@ -901,6 +909,56 @@
         ]
       ],
       "Zu wenig Platz? Lies „Platz schaffen“. Tasten und Geräteeinstellungen findest du im Reiter Gerät."
+    ],
+    "library_folders": [
+      "{pc_library} · {manage_folders}",
+      "Oben in der Ansicht „{pc_library}“ steht der aktuelle Sicherungspfad. Mit „{open}“ öffnest du ihn im Explorer. Unter „{manage_folders}“ legst du beide Speicherorte fest.",
+      [
+        [
+          "{folder}",
+          "Wähle über „{change}“ einen Ordner auf dem PC. „{default_vault}“ setzt den Pfad auf TRIMUI Backups in deinem Benutzerordner zurück."
+        ],
+        [
+          "{pc_games}",
+          "Wähle die Plattform oder lass sie automatisch erkennen. Nutze „{add_files}“ oder „{add_folder}“ oder ziehe die Einträge ins Fenster. Das Hinzufügen erstellt keine Sicherung."
+        ],
+        [
+          "{unlink}",
+          "Markiere einen Pfad und entferne ihn mit dieser Schaltfläche aus der Bibliothek. Die Originaldateien bleiben auf dem PC."
+        ],
+        [
+          "{save_folders}",
+          "Übernimm beide Einstellungen und aktualisiere die Liste. Mit „{cancel}“ behältst du die bisherigen Einstellungen."
+        ]
+      ],
+      "Verwende für Originale und Sicherungen getrennte Ordner außerhalb der SD-Karte. Alte Sicherungen und der Spielstandverlauf bleiben am bisherigen Ort. Wähle den alten Ordner erneut aus und speichere die Einstellung, um sie wieder anzuzeigen."
+    ],
+    "sync_games": [
+      "Spiele und Spielstände abgleichen",
+      "Verbinde die Karte und öffne „{sync}“ in der Seitenleiste, um die Spiele zu vergleichen. Möchtest du nur ein Spiel übertragen, markiere sein Kästchen.",
+      [
+        [
+          "{select_safe}",
+          "Fügt die angezeigten Spiele mit dem Status „{pc}“ oder „{card}“ zur Auswahl hinzu. Die Übertragung startet noch nicht. Ein Filterwechsel behält die Auswahl bei. Mit „{clear_all}“ beginnst du von vorn."
+        ],
+        [
+          "SD → PC",
+          "Um deinen Fortschritt auf der Karte zu sichern, wähle das Spiel und darunter „{backup}“. Auf dem PC entsteht eine neue Kopie des Spiels und der erkannten Spielstände. Die Originale bleiben auf der Karte."
+        ],
+        [
+          "PC → SD",
+          "Wähle für eine verknüpfte PC-Datei „{install}“ oder für eine Sicherung „{restore}“. Eine ältere Kopie findest du anhand des Datums in der Ansicht „{pc_library}“."
+        ],
+        [
+          "{different}",
+          "Die App erkennt nicht, welcher Spielstand neuer ist. Wähle im Zweifel „{skip}“. Vor dem Ersetzen sichert die App das aktuelle Spiel auf dem PC. Gemeinsame Spielstände auf der Karte bleiben erhalten."
+        ],
+        [
+          "{confirm_jobs}",
+          "Prüfe den freien Platz auf PC und Karte. Wenn zwei Vorgänge dieselbe Datei schreiben, wähle nur einen aus. Prüfe im Bestätigungsfenster alle Aktionen und Zielpfade und klicke auf „{proceed}“."
+        ]
+      ],
+      "Der Abgleich löscht keine Spiele. Ein Abbruch macht abgeschlossene Übertragungen nicht rückgängig. Lass die Karte verbunden, bis das aktuelle Spiel übertragen ist."
     ],
     "connect_card": [
       "Karte verbinden",

@@ -234,7 +234,15 @@
     "previous": "Anterior",
     "next": "Próximo",
     "press": "Selecione um botão na figura para ver sua função.",
-    "tip": "Observação"
+    "tip": "Observação",
+    "example_screen": "Exemplo de tela",
+    "example_diagram": "Ilustração",
+    "view_image": "Ampliar",
+    "zoom_in": "Aumentar zoom",
+    "zoom_out": "Diminuir zoom",
+    "actual_size": "Tamanho real",
+    "fit_image": "Ajustar à janela",
+    "mark_control": "Destacar"
   },
   "controls": {
     "A": "Por padrão, confirma ou inicia o jogo.",
@@ -670,11 +678,11 @@
         ],
         [
           "Localize as partidas",
-          "Confira saves e states em RetroArch/.retroarch/, SAVEDATA e PPSSPP_STATE em .config/ppsspp/PSP/ e também Roms."
+          "Confira saves e states em RetroArch/.retroarch/, backup e savestates em Emus/NDS/drastic/ e SAVEDATA e PPSSPP_STATE em .config/ppsspp/PSP/. Alguns jogos também salvam em Roms."
         ],
         [
           "Prepare o cartão novo",
-          "Desconecte o original. Copie o conteúdo do backup para um cartão FAT32 vazio com espaço suficiente. Roms, Emus e RetroArch devem ficar na raiz."
+          "Desconecte o original. Copie o conteúdo do backup para um cartão FAT32 vazio com espaço suficiente. Roms, Emus e RetroArch devem ficar na raiz. No FAT32, cada arquivo deve ter menos de 4 GiB."
         ],
         [
           "Teste o progresso",
@@ -750,7 +758,7 @@
         ],
         [
           "Crie a lista",
-          "Em texto simples, escreva os nomes exatos dos .cue na ordem dos discos, um por linha. Salve como Sky.m3u na mesma pasta e abra esse arquivo."
+          "Crie Sky.m3u na mesma pasta com os nomes exatos dos arquivos .cue na ordem dos discos, um por linha. Confira se o nome não termina em .txt. Abra Sky.m3u em um iniciador compatível. Se não aparecer na lista, procure m3u no campo extlist do iniciador de PS1."
         ],
         [
           "Troque o disco",
@@ -765,7 +773,7 @@
       [
         [
           "Entre na rede",
-          "Ative Settings → Wi-Fi, escolha a rede, digite a senha e confira o ícone de conexão."
+          "Ative Settings → Wi-Fi, escolha a rede, digite a senha e confira o ícone de conexão. No firmware original 1.1.0 ou posterior, consulte o endereço IP do aparelho conectado em Settings → Device Information."
         ],
         [
           "Acerte o relógio",
@@ -795,7 +803,7 @@
           "No outro console, escolha a sala em Netplay e pressione A. Após conectar, selecione o modo para dois jogadores."
         ]
       ],
-      "Se a sala não aparecer, verifique se a rede é de convidados. Ela pode bloquear conexões entre dispositivos."
+      "Se a sala não aparecer, verifique se a rede é de convidados. Ela pode bloquear conexões entre dispositivos. Se não tiver roteador, ative o ponto de acesso no aparelho anfitrião e conecte o outro a essa rede."
     ],
     "streaming": [
       "Streaming e mídia",
@@ -856,7 +864,7 @@
           "Faça backup completo do cartão, carregue o console e siga as instruções oficiais da versão. Com CrossMix, confira a compatibilidade antes."
         ]
       ],
-      "Mantenha o console ligado e o cartão inserido até terminar a reinicialização."
+      "A atualização do firmware original exige um cartão FAT32. Se o cartão de jogos tiver outro formato, mantenha-o intacto e use outro cartão FAT32 vazio. Mantenha o console ligado e o cartão inserido até terminar a reinicialização."
     ],
     "trouble": [
       "Resolver problemas",
@@ -901,6 +909,56 @@
         ]
       ],
       "Se o cartão estiver cheio, veja Liberar espaço. Para conhecer os botões do Smart Pro, consulte a aba Console."
+    ],
+    "library_folders": [
+      "{pc_library} · {manage_folders}",
+      "No alto de “{pc_library}”, confira o caminho dos backups. Use “{open}” para abrir o Explorador de Arquivos ou “{manage_folders}” para configurar os dois locais.",
+      [
+        [
+          "{folder}",
+          "Clique em “{change}” e escolha uma pasta do PC. “{default_vault}” volta à pasta TRIMUI Backups no seu perfil de usuário."
+        ],
+        [
+          "{pc_games}",
+          "Escolha a plataforma ou mantenha a detecção automática. Use “{add_files}” ou “{add_folder}”, ou arraste os itens. Cadastrar um caminho não cria um backup."
+        ],
+        [
+          "{unlink}",
+          "Selecione o caminho e clique neste botão para removê-lo da biblioteca. Os arquivos originais permanecem no PC."
+        ],
+        [
+          "{save_folders}",
+          "Aplique as duas configurações e atualize a lista. “{cancel}” mantém as configurações anteriores."
+        ]
+      ],
+      "Use pastas separadas fora do cartão SD para os originais e os backups. Os backups antigos e o histórico de saves permanecem no local anterior. Para vê-los, escolha a pasta anterior e salve."
+    ],
+    "sync_games": [
+      "Sincronizar jogos e partidas",
+      "Conecte o cartão e abra “{sync}” no menu lateral para comparar os jogos. Para transferir um único jogo, marque a caixa na linha dele.",
+      [
+        [
+          "{select_safe}",
+          "Adiciona à seleção os jogos visíveis marcados como “{pc}” ou “{card}”. A transferência ainda não começa. A seleção é mantida ao mudar os filtros. Use “{clear_all}” para recomeçar."
+        ],
+        [
+          "SD → PC",
+          "Para guardar o progresso do cartão, selecione o jogo e escolha “{backup}” abaixo da lista. O PC recebe uma nova cópia do jogo e dos saves detectados. Os originais ficam no cartão."
+        ],
+        [
+          "PC → SD",
+          "Para um arquivo vinculado no PC, escolha “{install}”. Para um backup, use “{restore}”. Para recuperar uma versão anterior, procure a cópia pela data em “{pc_library}”."
+        ],
+        [
+          "{different}",
+          "O aplicativo não identifica qual save é mais recente. Na dúvida, escolha “{skip}”. Antes de substituir um save, o jogo atual é copiado para o PC. Os saves compartilhados no cartão são preservados."
+        ],
+        [
+          "{confirm_jobs}",
+          "Confira o espaço no cartão e no PC. Se duas ações gravarem o mesmo arquivo, mantenha só uma. Na janela de confirmação, revise as ações e os caminhos de destino antes de clicar em “{proceed}”."
+        ]
+      ],
+      "A sincronização não apaga jogos. Cancelar mantém as transferências concluídas. Deixe o cartão conectado até terminar a transferência do jogo atual."
     ],
     "connect_card": [
       "Conectar o cartão",

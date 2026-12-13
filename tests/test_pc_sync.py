@@ -53,6 +53,64 @@ class PCSync(unittest.TestCase):
     def perform(self, *selected):
         return sync.apply(self.root, self.token, self.vault, selected, self.cancel, self.report)
 
+    def test_vault_accepts_a_missing_destination_without_accessing_offline_sources(self):
+        self.assertEqual(pc.DEFAULT_VAULT, Path.home() / "TRIMUI Backups")
+        offline = self.input / "unplugged" / "game.gba"
+        new = self.vault / "nested" / "백업"
+        stat = Path.stat
+
+        def check_stat(path, *args, **kwargs):
+            self.assertFalse(path.is_relative_to(self.input))
+            return stat(path, *args, **kwargs)
+
+        with patch.object(Path, "stat", check_stat):
+            self.assertEqual(pc.validate_vault(new, {str(offline): "GBA"}, self.root), new)
+        self.assertFalse(self.vault.exists())
+
+    def test_vault_rejects_nested_sources_and_cards_in_either_direction(self):
+        for path, sources, root, reason in (
+                (self.input, [str(self.input)], None, "folder_overlap"),
+                (self.input / "copies", [str(self.input)], None, "folder_overlap"),
+                (self.input, [str(self.input / "games" / "Dawn.gba")], None, "folder_overlap"),
+                (self.root, [], None, "card_folder"),
+                (self.root / "Imgs" / "copies", [], None, "card_folder"),
+                (self.root.parent, [], self.root, "card_folder"),
+                (self.input / "copies", [], self.input, "card_folder")):
+            with self.subTest(path=path, sources=sources, root=root):
+                with self.assertRaises(tx.TransferError) as caught:
+                    pc.validate_vault(path, sources, root)
+                self.assertEqual(caught.exception.code, reason)
+
+    def test_vault_rejects_files_drive_roots_and_linked_ancestors(self):
+        file = self.input / "game.gba"
+        file.write_bytes(b"original")
+        for path in (file, file / "copies", Path(file.anchor), Path("relative")):
+            with self.subTest(path=path):
+                with self.assertRaises(tx.TransferError) as caught:
+                    pc.validate_vault(path)
+                self.assertEqual(caught.exception.code, "unsafe")
+        for method in ("is_symlink", "is_junction"):
+            with self.subTest(method=method), patch.object(
+                    Path, method, lambda path: path == self.input, create=True):
+                with self.assertRaises(tx.TransferError) as caught:
+                    pc.validate_vault(self.input / "copies")
+                self.assertEqual(caught.exception.code, "unsafe")
+        self.assertEqual(file.read_bytes(), b"original")
+
+    def test_source_policy_explains_card_and_folder_conflicts_only_on_request(self):
+        self.assertEqual(pc.validate_source(self.input, self.vault, explain=True), self.input)
+        for source, vault, reason in (
+                (self.input, self.input, "folder_overlap"),
+                (self.input, self.input / "copies", "folder_overlap"),
+                (self.input, self.input.parent, "folder_overlap"),
+                (self.root / "Roms", self.vault, "card_folder"),
+                (self.input / "missing", self.vault, "unsafe")):
+            for explain in (False, True):
+                with self.subTest(source=source, vault=vault, explain=explain):
+                    with self.assertRaises(tx.TransferError) as caught:
+                        pc.validate_source(source, vault, explain=explain)
+                    self.assertEqual(caught.exception.code, reason if explain else "unsafe")
+
     def test_backup_and_restore_both_directions_are_explicit(self):
         game = self.game()
         job, = self.jobs()

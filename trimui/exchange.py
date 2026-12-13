@@ -4,15 +4,14 @@ from __future__ import annotations
 from collections import Counter
 from datetime import datetime
 from functools import partial
-import json
-from pathlib import Path
+from html import escape
 import shutil
 from threading import Event
 
 from PySide6.QtCore import Qt, QSignalBlocker
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
-    QDialog, QFileDialog, QHBoxLayout, QHeaderView, QLineEdit, QListWidget, QProgressBar,
+    QDialog, QHBoxLayout, QHeaderView, QLineEdit, QListWidget, QProgressBar,
     QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
@@ -22,93 +21,6 @@ from .dialogs import Panel, message
 from .jobs import submit
 from .library_text import language
 from .personal import key
-
-
-def registered(settings):
-    try:
-        data = json.loads(settings.value("pc/paths", "[]"))
-        return {k: v for k, v in data.items() if isinstance(k, str) and isinstance(v, str)}
-    except (ValueError, AttributeError, TypeError):
-        return {}
-
-
-def _local_paths(event):
-    if not event.possibleActions() & Qt.CopyAction:
-        return []
-    return [Path(url.toLocalFile()) for url in event.mimeData().urls() if url.isLocalFile()]
-
-
-def accept_copy(event):
-    # Never acknowledge a move. File managers may delete their source on success.
-    event.setDropAction(Qt.CopyAction)
-    event.accept()
-
-
-class Sources(Panel):
-    def __init__(self, manager, paths=()):
-        t = language(manager.lang)
-        super().__init__(manager, t("sources"), 610)
-        self.t = t
-        self.owner = manager
-        self.sources = registered(manager.settings)
-        self.setAcceptDrops(True)
-        self.body.addWidget(label(t("source_help"), "muted", True))
-        top = QHBoxLayout()
-        self.system = Combo()
-        self.system.addItem(t("auto"), "")
-        for name in sorted(pc.FORMATS):
-            self.system.addItem(name, name)
-        top.addWidget(self.system, 1)
-        top.addWidget(button(t("browse"), self.files))
-        top.addWidget(button(t("add_folder"), self.folder))
-        self.body.addLayout(top)
-        self.list = QListWidget()
-        self.list.setSelectionMode(QListWidget.ExtendedSelection)
-        self.body.addWidget(self.list, 1)
-        self.body.addWidget(button(t("unlink"), self.unlink, "link"), 0, Qt.AlignLeft)
-        self.actions(t("apply_pc"))
-        self.add(paths)
-
-    def files(self):
-        self.add(QFileDialog.getOpenFileNames(self, self.t("browse"))[0])
-
-    def folder(self):
-        path = QFileDialog.getExistingDirectory(self, self.t("add_folder"))
-        if path:
-            self.add([path])
-
-    def dragEnterEvent(self, event):
-        if _local_paths(event):
-            accept_copy(event)
-
-    def dropEvent(self, event):
-        if paths := _local_paths(event):
-            accept_copy(event)
-            self.add(paths)
-
-    def unlink(self):
-        for item in self.list.selectedItems():
-            self.sources.pop(item.data(Qt.UserRole), None)
-        self.add([])
-
-    def add(self, paths):
-        for raw in paths:
-            try:
-                p = pc.validate_source(Path(raw), self.owner.vault)
-                self.sources[str(p)] = self.system.currentData()
-            except (tx.TransferError, OSError) as exc:
-                self.owner.failure(exc)
-                break
-        self.list.clear()
-        for path, system in self.sources.items():
-            self.list.addItem(f"{system or '◇'}    {path}")
-            item = self.list.item(self.list.count()-1)
-            item.setData(Qt.UserRole, path)
-            item.setToolTip(path)
-
-    def accept(self):
-        self.owner.settings.setValue("pc/paths", json.dumps(self.sources, ensure_ascii=False))
-        super().accept()
 
 
 def _table(headers, stretch=0):
@@ -282,7 +194,10 @@ class Exchange(Work):
         self.failed_only = None
         self.items = []
         t = self.t
-        self.body.addWidget(label(t("sync_tip"), "muted", True))
+        batch = paths is not None
+        action = t("select_passed" if batch else "select_safe")
+        self.selection_hint = label(t("passed_tip") if batch else t("sync_tip", action=action), "muted", True)
+        self.body.addWidget(self.selection_hint)
         row = QHBoxLayout()
         self.query = QLineEdit(placeholderText=t("search"))
         self.query.setClearButtonEnabled(True)
@@ -291,10 +206,16 @@ class Exchange(Work):
         self.scope = Combo()
         self.scope.currentIndexChanged.connect(self.filter)
         row.addWidget(self.scope)
-        row.addWidget(button(t("select_safe"), self.suggest))
+        self.select_button = button(action, self.suggest)
+        hint = t("passed_tip") if batch else t("select_tip", pc=t("pc"), card=t("card"))
+        self.select_button.setToolTip(f"<qt>{escape(hint)}</qt>")
+        self.select_button.setAccessibleDescription(hint)
+        row.addWidget(self.select_button)
         row.addWidget(button(t("clear_all"), self.clear, "link"))
         self.body.addLayout(row)
         self.tree = _table([t("rom"), t("system"), t("state"), "SD / PC", t("direction")])
+        # Keep content-based column sizing bounded even for a large SD card.
+        self.tree.header().setResizeContentsPrecision(64)
         self.tree.currentItemChanged.connect(self.details)
         self.tree.itemChanged.connect(self.update_selection)
         self.body.addWidget(self.tree, 1)
@@ -363,6 +284,7 @@ class Exchange(Work):
             for state, n in counts.items():
                 self.scope.addItem(self.t(state) + f"  {n}", state)
         with QSignalBlocker(self.tree):
+            rows = []
             for i, job in enumerate(jobs):
                 item = QTreeWidgetItem([job.title, job.system, self.t(job.state), "", "—"])
                 item.setData(0, Qt.UserRole, i)
@@ -371,11 +293,11 @@ class Exchange(Work):
                 flags = Qt.ItemIsEnabled | Qt.ItemIsSelectable
                 if job.actions:
                     flags |= Qt.ItemIsUserCheckable
-                    item.setCheckState(0, Qt.Unchecked)
+                    auto = self.initial and self.paths is not None and job.safe
+                    self._set_action(item, i, job.actions[0] if auto else previously_chosen.get(job, ""))
                 item.setFlags(flags)
-                self.tree.addTopLevelItem(item)
-                auto = self.initial and self.paths is not None and job.safe and job.actions
-                self.mark(i, job.actions[0] if auto else previously_chosen.get(job, ""))
+                rows.append(item)
+            self.tree.addTopLevelItems(rows)
         self.initial = False
         self.filter()
         self.update_selection()
@@ -390,34 +312,47 @@ class Exchange(Work):
             self.tree.topLevelItem(i).setHidden(bool((state and job.state != state) or
                 needle not in f"{job.title} {job.target} {job.system}".casefold()))
 
-    def mark(self, i, action):
+    def _set_action(self, item, i, action):
         job = self.items[i]
-        item = self.tree.topLevelItem(i)
-        if not job.actions:
+        item.setCheckState(0, Qt.Checked if action else Qt.Unchecked)
+        if action:
+            self.decision[i] = action
+        else:
+            self.decision.pop(i, None)
+        if len(job.actions) > 1 or not item.text(3):
+            item.setText(3, pretty_size(job.cost(action or job.actions[0])))
+        item.setText(4, "SD → PC" if action == "backup" else "PC → SD" if action else "—")
+
+    def mark(self, i, action):
+        if not self.items[i].actions:
             return
         with QSignalBlocker(self.tree):
-            item.setCheckState(0, Qt.Checked if action else Qt.Unchecked)
-            if action:
-                self.decision[i] = action
-            else:
-                self.decision.pop(i, None)
-            item.setText(3, pretty_size(job.cost(action or job.actions[0])))
-            item.setText(4, "SD → PC" if action == "backup" else "PC → SD" if action else "—")
+            self._set_action(self.tree.topLevelItem(i), i, action)
+
+    def _mark_many(self, changes):
+        if not changes:
+            return
+        # Blocking just the widget still leaves the view resizing columns on
+        # every model change. Only cell values change, so notify one rectangle.
+        model = self.tree.model()
+        with QSignalBlocker(self.tree):
+            with QSignalBlocker(model):
+                for i, action in changes.items():
+                    self._set_action(self.tree.topLevelItem(i), i, action)
+            model.dataChanged.emit(model.index(min(changes), 0), model.index(max(changes), 4),
+                                   [Qt.CheckStateRole, Qt.DisplayRole])
+        self.update_selection()
+        self.details()
 
     def suggest(self):
         if not self.tree.isEnabled():
             return
-        for i, job in enumerate(self.items):
-            if job.safe and job.actions and not self.tree.topLevelItem(i).isHidden():
-                self.mark(i, job.actions[0])
-        self.update_selection()
-        self.details()
+        self._mark_many({i: job.actions[0] for i, job in enumerate(self.items)
+                         if i not in self.decision and job.safe and job.actions
+                         and not self.tree.topLevelItem(i).isHidden()})
 
     def clear(self):
-        for i in list(self.decision):
-            self.mark(i, "")
-        self.update_selection()
-        self.details()
+        self._mark_many(dict.fromkeys(self.decision, ""))
 
     def choose(self, *_):
         item = self.tree.currentItem()

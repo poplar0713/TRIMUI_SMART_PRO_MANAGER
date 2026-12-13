@@ -72,3 +72,20 @@ TEXT = {
 }
 
 TEXT = columns("art", TEXT)
+
+# Online suggestions marked for review require a successful preview before selection.
+COVER_HELP = {
+    "ko": "여러 기종을 함께 검색하려면 ‘{all}’을 선택하세요. 미리보기 아래에서 지역과 버전을 확인하세요. ‘{review}’ 표지는 일괄 선택에서 제외되므로 미리본 뒤 직접 체크하세요.",
+    "en": "Choose {all} to search across platforms. Check the region and edition below the preview. Bulk selection skips covers marked “{review}”. Preview these covers and check them individually.",
+    "zh": "选择“{all}”可跨平台搜索。在预览下方确认地区和版本。批量选择会跳过标为“{review}”的封面，请预览后逐一勾选。",
+    "ja": "「{all}」で複数の機種を検索できます。プレビューの下で地域と版を確認します。「{review}」のカバーは一括選択から外れるため、プレビューして個別に選びます。",
+    "es": "Elige «{all}» para buscar en varias plataformas. Revisa la región y la edición debajo de la vista previa. La selección en bloque omite las portadas con la etiqueta «{review}». Previsualízalas y márcalas una a una.",
+    "ru": "Для общего поиска выберите «{all}». Под изображением проверьте регион и версию. При массовом выборе пропускаются обложки с пометкой «{review}». Просмотрите их и отметьте по отдельности.",
+    "pt": "Escolha “{all}” para pesquisar em várias plataformas. Confira a região e a edição abaixo da prévia. A seleção em lote ignora as capas marcadas com “{review}”. Visualize essas capas e marque cada uma manualmente.",
+    "vi": "Chọn “{all}” để tìm trên nhiều hệ máy. Kiểm tra khu vực và phiên bản dưới hình xem trước. Khi chọn hàng loạt, các bìa ghi “{review}” sẽ được bỏ qua. Hãy xem trước rồi chọn từng bìa.",
+    "th": "เลือก “{all}” เพื่อค้นหาหลายระบบ ตรวจสอบภูมิภาคและรุ่นใต้ภาพตัวอย่าง การเลือกพร้อมกันจะข้ามปกที่ระบุว่า “{review}” ให้ดูภาพตัวอย่างแล้วเลือกทีละปก",
+    "ar": "اختر «{all}» للبحث عبر المنصات. تحقّق من المنطقة والإصدار أسفل المعاينة. يتخطى التحديد الجماعي الأغلفة التي تحمل علامة «{review}». عاينها ثم حدّد كل غلاف على حدة.",
+    "fr": "Choisissez « {all} » pour chercher sur plusieurs plateformes. Vérifiez la région et l’édition sous l’aperçu. La sélection groupée ignore les jaquettes marquées « {review} ». Affichez leur aperçu et cochez-les une par une.",
+    "de": "Wähle „{all}“ für eine systemübergreifende Suche. Prüfe Region und Ausgabe unter der Vorschau. Die Sammelauswahl überspringt Cover mit dem Hinweis „{review}“. Sieh sie dir in der Vorschau an und wähle sie einzeln aus.",
+    "cs": "Volbou „{all}“ prohledáte více systémů. Pod náhledem ověřte oblast a verzi. Hromadný výběr přeskočí obaly označené „{review}“. Prohlédněte si je v náhledu a pak je zaškrtněte jednotlivě.",
+}

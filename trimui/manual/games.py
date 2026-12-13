@@ -111,8 +111,8 @@ TOPICS = {
             "원본 카드를 보관하고 PC에 만든 전체 백업으로 새 카드를 준비하세요.",
             (
                 ("숨긴 파일까지 복사", "파일 탐색기에서 숨긴 항목 표시를 켜세요. 카드 안의 모든 파일과 폴더를 PC의 빈 폴더에 복사하고 오류가 없는지 확인하세요."),
-                ("저장 데이터 확인", "RetroArch/.retroarch/ 아래의 saves와 states, .config/ppsspp/PSP/ 아래의 SAVEDATA와 PPSSPP_STATE를 확인하세요. 일부 게임은 Roms 안에도 저장합니다."),
-                ("새 카드 준비", "원본을 분리하고 충분한 용량의 빈 FAT32 카드에 백업 폴더 안의 내용물을 복사하세요. 카드를 열었을 때 Roms, Emus, RetroArch가 바로 보여야 합니다."),
+                ("저장 데이터 확인", "RetroArch는 RetroArch/.retroarch/ 아래의 saves와 states, DraStic은 Emus/NDS/drastic/ 아래의 backup과 savestates, PPSSPP는 .config/ppsspp/PSP/ 아래의 SAVEDATA와 PPSSPP_STATE를 확인하세요. Roms 안에 저장하는 게임도 있습니다."),
+                ("새 카드 준비", "원본을 분리하고 충분한 용량의 빈 FAT32 카드에 백업 폴더 안의 내용물을 복사하세요. 카드를 열었을 때 Roms, Emus, RetroArch가 바로 보여야 합니다. FAT32는 파일 하나의 크기가 4 GiB 미만이어야 합니다."),
                 ("이어 하기 확인", "새 카드를 안전하게 꺼내 전원이 꺼진 본체에 넣으세요. 게임을 실행해 Continue로 기존 진행 상황이 열리는지 확인하세요."),
             ),
             "포맷하면 해당 카드의 데이터가 지워집니다. 새 카드에서 저장이 보이지 않으면 덮어쓰지 말고 원본과 경로를 비교하세요.",
@@ -122,8 +122,8 @@ TOPICS = {
             "Keep the original microSD intact and use a full backup on your PC to set up the new card.",
             (
                 ("Include hidden files", "Enable hidden items in File Explorer. Copy everything on the card to an empty folder on the PC and check for errors."),
-                ("Check your saves", "Look for saves and states under RetroArch/.retroarch/ and for SAVEDATA and PPSSPP_STATE under .config/ppsspp/PSP/. Some games also save under Roms."),
-                ("Prepare the new card", "Disconnect the original card. Copy the contents of the backup folder to an empty FAT32 card with enough space. Roms, Emus and RetroArch should appear at the top level."),
+                ("Check your saves", "Check saves and states under RetroArch/.retroarch/, backup and savestates under Emus/NDS/drastic/, and SAVEDATA and PPSSPP_STATE under .config/ppsspp/PSP/. Some games also save under Roms."),
+                ("Prepare the new card", "Disconnect the original card. Copy the contents of the backup folder to an empty FAT32 card with enough space. Roms, Emus and RetroArch should appear at the top level. On FAT32, each file must be smaller than 4 GiB."),
                 ("Test your progress", "Eject the new card and insert it with the console powered off. Start a game and use Continue to check your progress."),
             ),
             "Formatting erases the card. If progress is missing, compare the paths with the original before writing any new saves.",
@@ -133,8 +133,8 @@ TOPICS = {
             "保留原卡，先在电脑上完整备份，再用备份准备新卡。",
             (
                 ("复制隐藏文件", "在文件资源管理器中显示隐藏的项目。将卡上的全部内容复制到电脑的空文件夹中，确认复制时没有报错。"),
-                ("检查存档", "查看 RetroArch/.retroarch/ 下的 saves 和 states，以及 .config/ppsspp/PSP/ 下的 SAVEDATA 和 PPSSPP_STATE。部分游戏也会把存档放在 Roms 下。"),
-                ("准备新卡", "断开原卡，将备份文件夹里的内容复制到空间足够的 FAT32 空卡。打开卡的根目录就应能看到 Roms、Emus 和 RetroArch。"),
+                ("检查存档", "检查 RetroArch/.retroarch/ 下的 saves 和 states、Emus/NDS/drastic/ 下的 backup 和 savestates，以及 .config/ppsspp/PSP/ 下的 SAVEDATA 和 PPSSPP_STATE。部分游戏也会在 Roms 中存档。"),
+                ("准备新卡", "断开原卡，将备份文件夹里的内容复制到空间足够的 FAT32 空卡。打开卡的根目录就应能看到 Roms、Emus 和 RetroArch。FAT32 卡上的每个文件都必须小于 4 GiB。"),
                 ("验证进度", "安全弹出新卡，关机后插入游戏机。开机启动游戏，选择 Continue 检查进度。"),
             ),
             "格式化会清除卡上的数据。如果看不到存档，请先对照原卡检查路径，避免覆盖原有进度。",
@@ -144,8 +144,8 @@ TOPICS = {
             "元のカードはそのまま残し、PC に作ったバックアップから新しいカードに移行します。",
             (
                 ("隠しファイルもコピーする", "エクスプローラーで隠しファイルを表示します。カードの中身をすべて PC の空のフォルダーにコピーし、エラーがないか確認します。"),
-                ("セーブデータを確認する", "RetroArch/.retroarch/ 内の saves と states、.config/ppsspp/PSP/ 内の SAVEDATA と PPSSPP_STATE を確認します。Roms 内に保存するゲームもあります。"),
-                ("新しいカードにコピーする", "元のカードを取り外し、容量に余裕のある空の FAT32 カードにバックアップフォルダーの中身をコピーします。カードの直下に Roms、Emus、RetroArch が並ぶようにします。"),
+                ("セーブデータを確認する", "RetroArch/.retroarch/ 内の saves と states、Emus/NDS/drastic/ 内の backup と savestates、.config/ppsspp/PSP/ 内の SAVEDATA と PPSSPP_STATE を確認します。Roms 内に保存するゲームもあります。"),
+                ("新しいカードにコピーする", "元のカードを取り外し、容量に余裕のある空の FAT32 カードにバックアップフォルダーの中身をコピーします。カードの直下に Roms、Emus、RetroArch が並ぶようにします。FAT32 では各ファイルのサイズが 4 GiB 未満である必要があります。"),
                 ("続きから遊べるか試す", "新しいカードを安全に取り外し、電源を切った本体に挿します。ゲームを起動し、Continue で進み具合を確認します。"),
             ),
             "フォーマットするとカードのデータは消えます。セーブが見つからない場合は、上書きする前に元のカードと保存先を比べてください。",
@@ -155,8 +155,8 @@ TOPICS = {
             "Conserva intacta la tarjeta original y prepara la nueva a partir de una copia completa en el PC.",
             (
                 ("Incluye los archivos ocultos", "Activa la vista de elementos ocultos en el Explorador de archivos. Copia todo el contenido de la tarjeta a una carpeta vacía del PC y comprueba que no haya errores."),
-                ("Comprueba las partidas", "Busca saves y states en RetroArch/.retroarch/ y las carpetas SAVEDATA y PPSSPP_STATE en .config/ppsspp/PSP/. Algunos juegos también guardan datos en Roms."),
-                ("Prepara la nueva tarjeta", "Retira la original y copia el contenido de la carpeta de respaldo a una tarjeta FAT32 vacía con espacio suficiente. Al abrirla deberías ver Roms, Emus y RetroArch en la raíz."),
+                ("Comprueba las partidas", "Revisa saves y states en RetroArch/.retroarch/, backup y savestates en Emus/NDS/drastic/ y SAVEDATA y PPSSPP_STATE en .config/ppsspp/PSP/. Algunos juegos también guardan partidas en Roms."),
+                ("Prepara la nueva tarjeta", "Retira la original y copia el contenido de la carpeta de respaldo a una tarjeta FAT32 vacía con espacio suficiente. Al abrirla deberías ver Roms, Emus y RetroArch en la raíz. En FAT32, cada archivo debe ocupar menos de 4 GiB."),
                 ("Prueba una partida", "Expulsa la nueva tarjeta e insértala con la consola apagada. Abre un juego y elige Continue para comprobar tu progreso."),
             ),
             "Formatear borra los datos de la tarjeta. Si falta alguna partida, compara las rutas con las de la original antes de volver a guardar.",
@@ -324,7 +324,7 @@ TOPICS = {
             "여러 장짜리 게임을 PCSX ReARMed로 시작할 때는 디스크 목록을 만들어 두면 편리합니다.",
             (
                 ("CUE와 BIN 모으기", "디스크별 .cue와 각 파일이 참조하는 모든 .bin을 같은 폴더에 두세요. 한 장짜리 게임은 .cue를 실행하세요."),
-                ("여러 장을 한 목록으로", "같은 폴더에 일반 텍스트 파일을 만들고 실제 .cue 파일 이름을 디스크 순서대로 한 줄에 하나씩 적으세요. Sky.m3u로 저장하고 이 파일로 게임을 시작하세요."),
+                ("여러 장을 한 목록으로", "같은 폴더에 Sky.m3u를 만들고 실제 .cue 파일명을 디스크 순서대로 한 줄에 하나씩 적으세요. 파일명 끝에 .txt가 붙지 않았는지 확인하세요. 목록에 안 뜨면 PS1 실행기의 extlist에 m3u가 있는지 확인한 뒤 지원하는 실행기에서 Sky.m3u를 여세요."),
                 ("다음 디스크 넣기", "게임에서 교체를 요청하면 Quick Menu → Disc Control → Eject Disc를 선택하세요. Current Disc Index에서 다음 디스크를 고르고 Insert Disc를 누른 뒤 게임으로 돌아가세요."),
             ),
             "기존에 .cue로 시작했다면 실행 파일 이름이 바뀌면서 저장을 찾지 못할 수 있습니다. .m3u로 전환하기 전에 저장 데이터를 백업하세요.",
@@ -334,7 +334,7 @@ TOPICS = {
             "For a multi-disc game in PCSX ReARMed, prepare a playlist before starting.",
             (
                 ("Keep CUE and BIN together", "Put each .cue file and every .bin file it references in the same folder. For a single disc, launch the .cue file."),
-                ("Make a playlist", "In a plain text file in that folder, list the exact .cue filenames in disc order, one per line. Save it as Sky.m3u and start the game from this file."),
+                ("Make a playlist", "Create Sky.m3u in that folder with one exact .cue filename per line in disc order. Check that the name does not end in .txt. Open Sky.m3u with a compatible launcher. If it is missing from the list, check for m3u in the PS1 launcher’s extlist."),
                 ("Insert the next disc", "When the game asks, choose Quick Menu → Disc Control → Eject Disc. Pick the next disc under Current Disc Index, choose Insert Disc and resume play."),
             ),
             "If you previously launched a .cue file, changing the launch filename may hide your existing saves. Back them up before switching to .m3u.",
@@ -344,7 +344,7 @@ TOPICS = {
             "在 PCSX ReARMed 中玩多碟游戏时，建议先创建播放列表。",
             (
                 ("放好 CUE 和 BIN 文件", "将每张光盘的 .cue 文件及其引用的全部 .bin 文件放在同一文件夹内。单碟游戏直接启动 .cue 文件即可。"),
-                ("创建多碟列表", "在该文件夹中新建纯文本文件，按光盘顺序逐行填写完整的 .cue 文件名，每行一个。保存为 Sky.m3u，以后用这个文件启动游戏。"),
+                ("创建多碟列表", "在同一文件夹创建 Sky.m3u，按光盘顺序逐行写入完整的 .cue 文件名。确保文件名末尾没有 .txt。用支持该格式的启动器打开 Sky.m3u。如果列表中找不到它，请查看 PS1 启动器的 extlist 是否包含 m3u。"),
                 ("插入下一张光盘", "游戏提示换盘时，选择 Quick Menu → Disc Control → Eject Disc。在 Current Disc Index 中选择下一张光盘，再选 Insert Disc 并返回游戏。"),
             ),
             "如果之前通过 .cue 启动，改用不同的文件名可能会导致游戏找不到原存档。切换到 .m3u 前请先备份存档。",
@@ -354,7 +354,7 @@ TOPICS = {
             "PCSX ReARMed で複数枚組のゲームを始めるときは、先にプレイリストを作っておくと便利です。",
             (
                 ("CUE と BIN をまとめる", "各ディスクの .cue と、そこから参照するすべての .bin を同じフォルダーに置きます。1 枚だけなら .cue を起動します。"),
-                ("プレイリストを作る", "同じフォルダーにテキストファイルを作り、各 .cue の正確なファイル名をディスク順に 1 行ずつ記入します。Sky.m3u として保存し、このファイルからゲームを起動します。"),
+                ("プレイリストを作る", "同じフォルダーに Sky.m3u を作り、各 .cue の正確なファイル名をディスク順に 1 行ずつ書きます。末尾に .txt が付いていないことを確認し、対応するランチャーで開きます。一覧にない場合は PS1 の extlist に m3u があるか確認します。"),
                 ("次のディスクに交換する", "交換を求められたら Quick Menu → Disc Control → Eject Disc を選びます。Current Disc Index で次のディスクを選び、Insert Disc で挿入してゲームに戻ります。"),
             ),
             "これまで .cue から起動していた場合、起動ファイル名が変わるとセーブが見つからないことがあります。.m3u に切り替える前にバックアップしてください。",
@@ -364,7 +364,7 @@ TOPICS = {
             "Si el juego tiene varios discos, prepara una lista antes de empezar a jugar en PCSX ReARMed.",
             (
                 ("Reúne los archivos CUE y BIN", "Coloca cada archivo .cue y todos los .bin a los que hace referencia en la misma carpeta. Si solo hay un disco, abre el .cue."),
-                ("Crea una lista", "En esa carpeta, crea un archivo de texto sin formato y escribe los nombres exactos de los archivos .cue en orden, uno por línea. Guárdalo como Sky.m3u e inicia el juego desde ese archivo."),
+                ("Crea una lista", "Crea Sky.m3u en esa carpeta con los nombres exactos de los archivos .cue en orden, uno por línea. Comprueba que el nombre no termine en .txt. Abre Sky.m3u con un lanzador compatible. Si no aparece, busca m3u en el campo extlist del lanzador de PS1."),
                 ("Inserta el siguiente disco", "Cuando el juego lo pida, elige Quick Menu → Disc Control → Eject Disc. Selecciona el siguiente disco en Current Disc Index, elige Insert Disc y vuelve al juego."),
             ),
             "Si antes usabas un archivo .cue, al cambiar el nombre del archivo de inicio el juego podría dejar de encontrar las partidas. Haz una copia antes de pasar a .m3u.",

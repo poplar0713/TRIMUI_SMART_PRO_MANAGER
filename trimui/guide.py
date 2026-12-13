@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
 from . import manual
 from .controls import Controls
 from .design import INK, LILAC, button, console, icon, label
+from .guide_images import StepImage, examples
 from .reading import TextSize
 from .translations import columns
 from .i18n import LANGUAGES, translator
@@ -46,6 +47,14 @@ _TEXT = {
     "press": ("그림의 버튼을 눌러 기능을 확인하세요.", "Select a button on the diagram to see what it does.",
               "点击图中的按键即可查看功能。", "図のボタンを押すと機能を確認できます。", "Pulsa un botón del dibujo para ver su función."),
     "tip": ("참고", "Note", "提示", "ヒント", "Consejo"),
+    "example_screen": ("실행 화면 예시", "Sample screen", "示例界面", "画面例", "Pantalla de ejemplo"),
+    "example_diagram": ("조작 예시", "Illustration", "操作示意图", "操作イメージ", "Ilustración"),
+    "view_image": ("크게 보기", "Enlarge", "查看大图", "拡大表示", "Ampliar"),
+    "zoom_in": ("확대", "Zoom in", "放大", "拡大", "Acercar"),
+    "zoom_out": ("축소", "Zoom out", "缩小", "縮小", "Alejar"),
+    "actual_size": ("원본 크기", "Actual size", "原始大小", "原寸大", "Tamaño real"),
+    "fit_image": ("창에 맞춤", "Fit to window", "适应窗口", "全体表示", "Ajustar a la ventana"),
+    "mark_control": ("강조 표시", "Highlight", "突出显示", "強調表示", "Resaltar"),
 }
 
 _TEXT = columns("guide", _TEXT)
@@ -240,6 +249,7 @@ class Guide(QWidget):
         self.controls.setMaximumWidth(455)
         self.flow.addWidget(self.controls, 0, Qt.AlignHCenter)
         self.steps = []
+        self.images = []
         most = max(len(version[2]) for book in BOOKS.values()
                    for languages in book.TOPICS.values() for version in languages.values())
         for i in range(most):
@@ -260,6 +270,9 @@ class Guide(QWidget):
             content = _reading_line("color:#e5eafa;")
             lines.addWidget(name)
             lines.addWidget(content)
+            preview = StepImage(self.t)
+            self.images.append(preview)
+            lines.addWidget(preview)
             row.addLayout(lines, 1)
             self.flow.addWidget(step)
             self.steps.append((step, name, content))
@@ -431,6 +444,12 @@ class Guide(QWidget):
             if 0 <= target < len(self.matches):
                 self.select_topic(self.matches[target])
 
+    def images_ready(self):
+        expected = examples(self.book, self.lang, self.current)
+        loaded = {i: image.example for i, image in enumerate(self.images, 1)
+                  if not image.isHidden() and not image.pixmap.isNull()}
+        return bool(expected) and loaded == expected
+
     def render_topic(self):
         title, intro, steps, tip = self.book_data.TOPICS[self.current][self.lang]
         words = self.search.text().split()
@@ -459,8 +478,10 @@ class Guide(QWidget):
         self.intro.setText(paragraph(intro))
         self.controls.setVisible(self.current == "keys")
         self.instruction.setVisible(self.current == "keys")
+        samples = examples(self.book, self.lang, self.current)
         for i, (step, name, content) in enumerate(self.steps):
             step.setVisible(i < len(steps))
+            self.images[i].set_example(samples.get(i + 1), steps[i][0] if i < len(steps) else "")
             if i < len(steps):
                 name.setText(marked(steps[i][0]))
                 content.setText(paragraph(steps[i][1]))

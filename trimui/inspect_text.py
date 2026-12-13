@@ -33,18 +33,37 @@ def tr(lang, key):
     return _TEXT[key][list(LANGUAGES).index(lang)]
 
 
-HELP = {
-    "ko": "게임 식별 및 BIOS 검사에서 기종을 고르고 Libretro 목록을 받거나 DAT 파일을 불러오세요. 파일을 선택하면 PC에서 체크섬을 대조합니다. BIOS 탭에서 필요한 파일과 경로를 확인하세요. 표지 찾기에서 모든 기종을 선택하면 여러 기종을 함께 검색합니다. 불확실한 후보는 미리본 뒤 직접 선택하세요.",
-    "en": "In Game ID & BIOS, select a system and download its Libretro catalogue or import a DAT. Choose a file to compare checksums locally. The BIOS tab lists required files and paths. In Find missing covers, select All systems to search across platforms. Preview uncertain matches before selecting them.",
-    "zh": "在“游戏识别与 BIOS 检查”中选择平台，下载 Libretro 目录或导入 DAT。选择游戏文件后会在本地核对校验和。BIOS 页列出所需文件和路径。查找封面时选择“全部平台”即可批量搜索。不确定的结果请先预览再选择。",
-    "ja": "「ゲームの識別と BIOS 検査」で機種を選び、Libretro のカタログを取得するか DAT を読み込みます。ファイルを選ぶと PC 上でチェックサムを照合します。BIOS タブで必要なファイルとパスを確認できます。カバー検索で「すべての機種」を選ぶと一括検索できます。候補が不確かな場合はプレビューしてから選んでください。",
-    "es": "En Identificación de juegos y BIOS, elige una plataforma y descarga su catálogo de Libretro o importa un DAT. Selecciona un archivo para comparar sus sumas de comprobación en el PC. La pestaña BIOS indica los archivos necesarios y sus rutas. Al buscar portadas, elige Todas las plataformas y revisa la vista previa de las coincidencias dudosas antes de marcarlas.",
-    "ru": "В разделе «Определение игр и BIOS» выберите платформу и скачайте каталог Libretro или импортируйте DAT. Выберите файл для локальной проверки контрольных сумм. На вкладке BIOS указаны нужные файлы и пути. Для общего поиска обложек выберите «Все платформы». Сначала просмотрите сомнительные варианты.",
-    "pt": "Em Identificação de jogos e BIOS, selecione uma plataforma e baixe o catálogo do Libretro ou importe um DAT. Escolha um arquivo para comparar as somas de verificação no PC. A aba BIOS mostra os arquivos necessários e os caminhos. Ao buscar capas, selecione todas as plataformas e confira as sugestões incertas antes de marcá-las.",
-    "vi": "Trong Nhận diện trò chơi và BIOS, chọn hệ máy, tải danh mục Libretro hoặc nhập DAT. Chọn tệp để so sánh mã kiểm tra trên PC. Thẻ BIOS liệt kê các tệp cần thiết và đường dẫn. Khi tìm bìa, chọn tất cả hệ máy để tìm cùng lúc. Xem trước các kết quả chưa chắc chắn rồi mới chọn.",
-    "th": "ในหน้าระบุเกมและตรวจ BIOS ให้เลือกระบบแล้วดาวน์โหลดแค็ตตาล็อก Libretro หรือนำเข้า DAT เลือกไฟล์เพื่อเทียบค่าตรวจสอบบนพีซี แท็บ BIOS แสดงไฟล์ที่จำเป็นและเส้นทาง เมื่อต้องการค้นหาปกพร้อมกันให้เลือกทุกระบบ ดูตัวอย่างปกที่ไม่แน่ใจก่อนเลือก",
-    "ar": "في شاشة تحديد الألعاب وفحص BIOS، اختر منصة ونزّل فهرس Libretro أو استورد ملف DAT. اختر ملف لعبة لمقارنة البصمات محليًا. تعرض علامة BIOS الملفات اللازمة ومساراتها. عند البحث عن الأغلفة، اختر كل المنصات للبحث فيها معًا. عاين النتائج غير المؤكدة قبل تحديدها.",
-    "fr": "Dans Identification des jeux et BIOS, choisissez une console et téléchargez son catalogue Libretro ou importez un fichier DAT. Choisissez un jeu pour comparer les sommes de contrôle sur le PC. L’onglet BIOS indique les fichiers nécessaires et leurs chemins. Pour les couvertures, recherchez sur toutes les consoles et prévisualisez les résultats incertains avant de les cocher.",
-    "de": "Wähle in Spielerkennung und BIOS eine Plattform und lade den Libretro-Katalog oder importiere eine DAT-Datei. Wähle ein Spiel zum lokalen Prüfsummenvergleich. Der Reiter BIOS zeigt benötigte Dateien und Pfade. Bei der Coversuche kannst du alle Plattformen gemeinsam durchsuchen. Sieh dir unsichere Treffer vor der Auswahl in der Vorschau an.",
-    "cs": "V části Rozpoznání her a kontrola BIOSu vyberte platformu a stáhněte katalog Libretro nebo importujte soubor DAT. Výběrem hry porovnáte kontrolní součty v počítači. Karta BIOS uvádí potřebné soubory a cesty. Při hledání obalů můžete zvolit všechny platformy najednou. Nejasné shody před výběrem zkontrolujte v náhledu.",
+# Use the actual action labels in the offline instructions.
+_ID_STEPS = {
+    "ko": "기종을 고른 뒤 ‘{online}’를 눌러 Libretro 목록을 내려받으세요. 보유한 DAT나 XML 파일은 ‘{import}’로 불러올 수 있습니다. ‘{scan}’을 눌러 게임을 고르면 PC에서 체크섬을 대조합니다. 일치하는 항목이 없어도 파일이 손상됐다고 단정할 수는 없습니다.",
+    "en": "Choose a system. Use {online} for Libretro or {import} for a DAT or XML file. Select {scan} to compare checksums on your PC. A missing match alone does not mean the file is damaged.",
+    "zh": "选择平台，点击“{online}”获取 Libretro 目录，或用“{import}”导入 DAT 或 XML 文件。点击“{scan}”在电脑上比对校验和。未找到匹配项并不代表文件损坏。",
+    "ja": "機種を選び、「{online}」で Libretro の一覧を取得するか、「{import}」で DAT または XML を読み込みます。「{scan}」で PC 上のチェックサムを照合します。一致する項目がなくても、ファイルが破損しているとは限りません。",
+    "es": "Elige una plataforma. Usa «{online}» para obtener el catálogo de Libretro o «{import}» para abrir un DAT o XML. Pulsa «{scan}» para comparar las sumas de comprobación en el PC. La ausencia de coincidencias no implica que el archivo esté dañado.",
+    "ru": "Выберите платформу. Нажмите «{online}» для каталога Libretro или «{import}» для файла DAT или XML. Нажмите «{scan}», чтобы сравнить контрольные суммы на ПК. Отсутствие совпадения само по себе не означает, что файл повреждён.",
+    "pt": "Escolha a plataforma. Use “{online}” para obter o catálogo do Libretro ou “{import}” para abrir um DAT ou XML. Clique em “{scan}” para comparar as somas de verificação no PC. A falta de correspondência não significa que o arquivo esteja danificado.",
+    "vi": "Chọn hệ máy. Dùng “{online}” để tải danh mục Libretro hoặc “{import}” để mở tệp DAT hoặc XML. Bấm “{scan}” để đối chiếu mã kiểm tra trên PC. Không tìm thấy trò chơi trong danh mục chưa hẳn là do tệp bị hỏng.",
+    "th": "เลือกเครื่องเกมแล้วกด “{online}” เพื่อรับรายการจาก Libretro หรือ “{import}” เพื่อเปิดไฟล์ DAT หรือ XML กด “{scan}” เพื่อเทียบค่าตรวจสอบบนพีซี หากไม่พบข้อมูลที่ตรงกัน ไฟล์อาจยังใช้งานได้",
+    "ar": "اختر المنصة، ثم «{online}» للحصول على فهرس Libretro أو «{import}» لفتح ملف DAT أو XML. اضغط على «{scan}» لمقارنة بصمات الملفات على الكمبيوتر. عدم وجود تطابق لا يعني بالضرورة أن الملف تالف.",
+    "fr": "Choisissez une plateforme. Utilisez « {online} » pour obtenir le catalogue Libretro ou « {import} » pour ouvrir un fichier DAT ou XML. Cliquez sur « {scan} » pour comparer les sommes de contrôle sur le PC. Une absence de correspondance ne prouve pas que le fichier est endommagé.",
+    "de": "Wähle ein System. Mit „{online}“ holst du den Libretro-Katalog, mit „{import}“ öffnest du eine DAT- oder XML-Datei. Klicke auf „{scan}“, um die Prüfsummen auf dem PC zu vergleichen. Ein fehlender Treffer bedeutet nicht zwingend, dass die Datei beschädigt ist.",
+    "cs": "Vyberte systém. Volbou „{online}“ získáte katalog Libretro, volbou „{import}“ otevřete soubor DAT nebo XML. Po kliknutí na „{scan}“ se v počítači porovnají kontrolní součty. Chybějící shoda sama o sobě neznamená, že je soubor poškozený.",
+}
+HELP = {lang: text.format_map({key: tr(lang, key) for key in ("online", "import", "scan")})
+        for lang, text in _ID_STEPS.items()}
+
+BIOS_HELP = {
+    "ko": "SD 카드를 연결하고 BIOS 탭을 여세요. 필수 파일이 없거나 해시가 다르면 해당 항목을 눌러 경로와 MD5를 확인하세요. 앱은 BIOS를 읽기만 합니다.",
+    "en": "Connect the SD card and open the BIOS tab. Select any missing required file or hash mismatch to see the path and MD5. This check only reads the files.",
+    "zh": "连接 SD 卡并打开 BIOS 页。若缺少必需文件或校验值不匹配，请点击相应条目查看路径和 MD5。检查不会修改文件。",
+    "ja": "SD カードを接続し、BIOS タブを開きます。必須ファイルがない場合やハッシュが一致しない場合は、該当項目でパスと MD5 を確認します。ファイルは変更されません。",
+    "es": "Conecta la tarjeta SD y abre la pestaña BIOS. Si falta un archivo obligatorio o el hash no coincide, pulsa en la entrada para ver la ruta y el MD5. La comprobación es de solo lectura.",
+    "ru": "Подключите SD-карту и откройте вкладку BIOS. Если обязательный файл отсутствует или хеш не совпадает, выберите строку, чтобы увидеть путь и MD5. Проверка не изменяет файлы.",
+    "pt": "Conecte o cartão SD e abra a aba BIOS. Se faltar um arquivo obrigatório ou o hash for diferente, clique no item para conferir o caminho e o MD5. A verificação não altera os arquivos.",
+    "vi": "Kết nối thẻ SD rồi mở thẻ BIOS. Nếu thiếu tệp bắt buộc hoặc mã băm không khớp, chọn mục đó để xem đường dẫn và MD5. Ứng dụng chỉ đọc tệp khi kiểm tra.",
+    "th": "เชื่อมต่อการ์ด SD แล้วเปิดแท็บ BIOS หากไฟล์ที่จำเป็นหายไปหรือค่าแฮชไม่ตรงกัน ให้เลือกรายการเพื่อดูเส้นทางและค่า MD5 การตรวจสอบจะไม่แก้ไขไฟล์",
+    "ar": "وصّل بطاقة SD وافتح تبويب BIOS. إذا كان ملف مطلوب مفقودًا أو لم تتطابق بصمته، اختر السطر لعرض المسار وقيمة MD5. لا يغيّر الفحص الملفات.",
+    "fr": "Connectez la carte SD et ouvrez l’onglet BIOS. Si un fichier requis manque ou si son empreinte diffère, cliquez sur la ligne pour consulter le chemin et le MD5. Le contrôle ne modifie aucun fichier.",
+    "de": "Schließe die SD-Karte an und öffne den Reiter BIOS. Fehlt eine erforderliche Datei oder stimmt ihr Hash nicht überein, wähle den Eintrag für Pfad und MD5. Die Prüfung ändert keine Dateien.",
+    "cs": "Připojte SD kartu a otevřete kartu BIOS. Pokud chybí povinný soubor nebo nesouhlasí otisk, vyberte řádek a zkontrolujte cestu a MD5. Kontrola soubory nemění.",
 }

@@ -312,7 +312,7 @@ class ManagerTests(unittest.TestCase):
             self.assertEqual(g.search.selectedText(), "no-matches")
             self.connect_card()
             for key, topic in (("games", "find_game"), ("dashboard", "history"),
-                               ("emulators", "by_emulator"), ("backups", "backup")):
+                               ("emulators", "by_emulator"), ("backups", "library_folders")):
                 w.nav[key].click()
                 w.context_help()
                 self.assertEqual(g.current, topic)
@@ -326,6 +326,11 @@ class ManagerTests(unittest.TestCase):
                 self.assertEqual(w.page, key)
                 w.nav["guide"].click()
                 self.assertEqual(g.current, topic)
+            with patch.object(w, "exchange") as compare:
+                g.select_topic("sync_games")
+                g.jump.click()
+                compare.assert_called_once_with()
+                self.assertEqual(w.page, "guide")
             g.select_topic("app_update")
             g.jump.click()
             self.assertIsNotNone(w.updates.dialog)

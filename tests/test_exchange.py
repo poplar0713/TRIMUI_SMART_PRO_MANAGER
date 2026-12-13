@@ -7,11 +7,14 @@ from unittest.mock import Mock, patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtCore import QSettings, Qt, QUrl
+from PySide6.QtWidgets import QPushButton
 
 from main import application
 from tests.test_window import spin_until
-from trimui import exchange, library_text
+from trimui import exchange, library_text, sync_ops, transfer
+from trimui.folders import LibraryFolders, registered
 from trimui.i18n import LANGUAGES
+from trimui.library import Game
 from trimui.window import Manager
 
 
@@ -69,7 +72,7 @@ class ExchangeTests(unittest.TestCase):
     def test_offline_folders_then_preview_and_install(self):
         w = self.w
         w.navigate("backups")
-        d = exchange.Sources(w, [self.pc])
+        d = LibraryFolders(w, [self.pc])
         d.accept()
         w.read_vault()
         self.idle()
@@ -118,15 +121,115 @@ class ExchangeTests(unittest.TestCase):
             d = self.loaded(exchange.Exchange(self.w, [self.pc]))
             self.assertEqual(len(d.items), 2)
             self.assertEqual(d.t("sync"), library_text.language(code)("sync"))
+            self.assertEqual(d.select_button.text(), d.t("select_passed"))
+            self.assertEqual(d.select_button.accessibleDescription(), d.t("passed_tip"))
             d.clear()
             self.assertFalse(d.apply.isEnabled())
-            d.suggest()
+            d.select_button.click()
             self.assertEqual(len(d.selected()), 2)
             self.assertTrue(d.apply.isEnabled())
             d.reject()
             d.deleteLater()
             self.app.processEvents()
         self.assertEqual(list((self.card / "Roms/GBA").iterdir()), [])
+
+    def test_sync_label_explains_both_states_in_each_language(self):
+        self.connect()
+        for code in LANGUAGES:
+            with self.subTest(lang=code):
+                self.w.languages.setCurrentIndex(self.w.languages.findData(code))
+                d = self.loaded(exchange.Exchange(self.w))
+                self.assertEqual(d.select_button.text(), d.t("select_safe"))
+                self.assertNotEqual(d.select_button.text(), d.t("select_passed"))
+                self.assertIn(d.select_button.text(), d.selection_hint.text())
+                if code == "ko":
+                    self.assertEqual(d.select_button.text(), "PC 동기화")
+                for state in ("pc", "card"):
+                    self.assertIn(d.t(state), d.select_button.accessibleDescription())
+                    self.assertIn(d.t(state), d.select_button.toolTip())
+                d.reject()
+                d.deleteLater()
+                self.app.processEvents()
+
+    def test_recommend_large_card_is_one_preview_and_never_transfers(self):
+        self.connect()
+        games = []
+        for i in range(500):
+            title = f"Sunrise {i:03d}"
+            rom = f"Roms/GBA/{title}.gba"
+            games.append(Game(title, "GBA", rom, None, (rom,), (), 4096, True))
+        with patch("trimui.library.scan", return_value=games):
+            d = self.loaded(exchange.Exchange(self.w))
+        self.addCleanup(d.reject)
+        self.assertFalse(d.selected())
+        recommend = next(b for b in d.findChildren(QPushButton) if b.text() == d.t("select_safe"))
+        model = d.tree.model()
+        notifications = []
+        model.dataChanged.connect(lambda *_: notifications.append(1))
+
+        def click(expected=1):
+            # Avoid a separate round of painting and column sizing for each game.
+            notifications.clear()
+            recommend.click()
+            self.assertEqual(len(notifications), expected)
+
+        # Enough PC space for everything except one game.
+        d.pc_free = 499 * 4096 + transfer._SPACE_MARGIN
+        with patch.object(sync_ops, "apply") as apply:
+            d.query.setText("sunrise 00")
+            click()
+            self.assertEqual(d.selected(), [(j, "backup") for j in d.items[:10]])
+            self.assertTrue(d.apply.isEnabled())
+            self.assertEqual(d.direction.currentData(), "backup")
+            d.query.clear()
+            with patch.object(sync_ops, "preview", wraps=sync_ops.preview) as preview:
+                click()
+                self.assertEqual(preview.call_count, 1)
+            self.assertEqual(d.selected(), [(j, "backup") for j in d.items])
+            self.assertEqual(len(d.selected()), 500)
+            last = d.tree.topLevelItem(499)
+            self.assertEqual(last.checkState(0), Qt.Checked)
+            self.assertEqual(last.text(4), "SD → PC")
+            self.assertFalse(d.apply.isEnabled())
+            self.assertIn(d.t("err_space"), d.summary.text())
+            first = model.index(0, 0)
+            model.setData(first, Qt.Unchecked, Qt.CheckStateRole)
+            self.assertEqual(len(d.selected()), 499)
+            self.assertTrue(d.apply.isEnabled())
+            self.assertEqual(d.direction.currentData(), "")
+            click()
+            click(expected=0)
+            self.assertEqual(len(d.selected()), 500)
+            self.assertFalse(d.apply.isEnabled())
+            notifications.clear()
+            d.clear()
+            self.assertEqual(len(notifications), 1)
+            self.assertEqual(last.checkState(0), Qt.Unchecked)
+            self.assertEqual(last.text(4), "—")
+            self.assertFalse(d.selected())
+            self.assertFalse(d.apply.isEnabled())
+            self.assertEqual(d.direction.currentData(), "")
+            self.assertFalse(d.changed)
+            apply.assert_not_called()
+        self.assertFalse(self.vault.exists())
+
+    def test_recommend_keeps_conflicting_targets_blocked_and_skips_review(self):
+        self.connect()
+        jobs = []
+        for title, state in [("Dawn", "pc"), ("DAWN", "pc"), ("Sunset", "review")]:
+            target = f"Roms/GBA/{title}.gba"
+            jobs.append(sync_ops.Job(title, "GBA", state, target, ("install",), sizes=((target, 4096),)))
+        with patch.object(sync_ops, "prepare", return_value=jobs):
+            d = self.loaded(exchange.Exchange(self.w))
+        self.addCleanup(d.reject)
+        d.suggest()
+        self.assertEqual(d.selected(), [(jobs[0], "install"), (jobs[1], "install")])
+        self.assertIn(d.t("conflict"), d.summary.text())
+        self.assertFalse(d.apply.isEnabled())
+        model = d.tree.model()
+        model.setData(model.index(1, 0), Qt.Unchecked, Qt.CheckStateRole)
+        self.assertTrue(d.apply.isEnabled())
+        self.assertEqual(d.selected(), [(jobs[0], "install")])
 
     def test_drop_never_confirms_a_move_to_the_source(self):
         event = Mock()

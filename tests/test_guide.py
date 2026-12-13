@@ -1,5 +1,6 @@
 """Exercise both guides offline, with no external documents or card."""
 import os
+from pathlib import Path
 import unittest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -9,7 +10,9 @@ from PySide6.QtTest import QTest
 
 from main import application
 from trimui.guide import BOOKS, Guide, _TEXT
+from trimui.guide_images import Example, ImageViewer, bundled_paths, examples
 from trimui.i18n import LANGUAGES
+from trimui.library_text import language
 from trimui.manual import ORDER, manager
 
 
@@ -28,7 +31,7 @@ class GuideTests(unittest.TestCase):
 
     def test_complete_translations_and_steps(self):
         self.assertEqual(len(ORDER), 19)
-        self.assertEqual(len(manager.ORDER), 20)
+        self.assertEqual(len(manager.ORDER), 22)
         self.assertCountEqual(manager.ORDER, manager.DESTINATIONS)
         self.assertTrue(set(manager.ORDER).isdisjoint(ORDER))
         for strings in _TEXT.values():
@@ -49,6 +52,34 @@ class GuideTests(unittest.TestCase):
                         self.assertTrue(text.strip())
                         self.assertNotIn("PDF", text)
 
+    def test_folder_and_sync_help_tracks_the_current_controls(self):
+        controls = {
+            "library_folders": ("pc_library", "manage_folders", "folder", "default_vault", "save_folders",
+                                "change", "add_files", "add_folder", "unlink", "pc_games", "open", "cancel"),
+            "sync_games": ("select_safe", "sync", "card", "pc", "clear_all", "backup", "install",
+                           "restore", "different", "skip", "confirm_jobs", "proceed"),
+        }
+        g = self.guide
+        g.tabs["app"].click()
+        for lang in LANGUAGES:
+            t = language(lang)
+            g.set_language(lang)
+            for topic, keys in controls.items():
+                with self.subTest(lang=lang, topic=topic):
+                    title, intro, steps, tip = manager.TOPICS[topic][lang]
+                    body = " ".join((title, intro, *(part for step in steps for part in step), tip))
+                    self.assertNotIn("{", body)
+                    for key in keys:
+                        self.assertIn(t(key), body)
+                    if topic == "sync_games":
+                        self.assertIn("SD → PC", body)
+                        self.assertIn("PC → SD", body)
+            for label, topic in (("manage_folders", "library_folders"), ("select_safe", "sync_games"),
+                                 ("different", "sync_games")):
+                with self.subTest(lang=lang, label=label):
+                    g.search.setText(t(label))
+                    self.assertIn(topic, g.matches)
+
     def test_every_topic_is_readable_at_minimum_size(self):
         for tab, book in BOOKS.items():
             self.guide.tabs[tab].click()
@@ -65,6 +96,15 @@ class GuideTests(unittest.TestCase):
                         self.app.processEvents()
                     self.assertEqual(g.contents.currentItem().data(Qt.UserRole), key)
                     self.assertEqual(g.current, key)
+                    self.assertTrue(g.images_ready())
+                    for preview in g.images:
+                        if not preview.isVisible():
+                            self.assertTrue(preview.pixmap.isNull())
+                            continue
+                        self.assertEqual(preview.example.lang, lang)
+                        self.assertIn(g.t("view_image"), preview.accessibleName())
+                        self.assertGreater(preview.width(), 200)
+                        self.assertFalse(preview.grab().isNull())
                     self.assertIn(book.TOPICS[key][lang][0], g.contents.currentItem().text())
                     self.assertEqual(g.scroll.verticalScrollBar().value(), 0)
                     self.assertEqual(g.controls.isVisible(), key == "keys")
@@ -77,6 +117,83 @@ class GuideTests(unittest.TestCase):
                         if line.isVisible():
                             self.assertGreaterEqual(line.height() + 2, line.heightForWidth(line.width()))
                     self.assertLessEqual(g.tip.geometry().bottom(), g.article.height())
+
+    def test_guide_samples_are_localized_and_packaged_without_recursive_captures(self):
+        paths = set(bundled_paths())
+        self.assertTrue(paths)
+        self.assertFalse(any(path.name.endswith("-guide.png") for path in paths))
+        for lang in LANGUAGES:
+            for tab, book in BOOKS.items():
+                for topic in book.ORDER:
+                    with self.subTest(lang=lang, topic=topic):
+                        samples = examples(tab, lang, topic)
+                        self.assertTrue(samples)
+                        self.assertEqual(samples.keys(), examples(tab, "ko", topic).keys())
+                        for number, sample in samples.items():
+                            self.assertIn(number, range(1, len(book.TOPICS[topic][lang][2]) + 1))
+                            if tab == "console":
+                                self.assertIsNone(sample.focus)
+                                continue
+                            self.assertIn(sample.source, paths)
+                            self.assertTrue(sample.source.name.startswith(lang + "-"))
+                            x, y, width, height = sample.focus
+                            self.assertTrue(0 <= x < x + width <= 1)
+                            self.assertTrue(0 <= y < y + height <= 1)
+
+    def test_previews_enlarge_without_starting_an_action(self):
+        g = self.guide
+        jumps = []
+        g.open_screen.connect(jumps.append)
+        g.switch_book("app", topic="sync_games")
+        self.app.processEvents()
+        preview = g.images[0]
+        self.assertEqual(preview.example.source.name, "ko-sync.png")
+        self.assertEqual(g.images[4].example.source.name, "ko-sync-confirm.png")
+        QTest.mouseClick(preview, Qt.LeftButton)
+        self.app.processEvents()
+        viewer = preview.findChild(ImageViewer)
+        self.assertIsNotNone(viewer)
+        self.assertTrue(viewer.isVisible())
+        self.assertTrue(viewer.canvas.marked)
+        viewer.mark.click()
+        self.assertFalse(viewer.canvas.marked)
+        viewer.resize(560, 360)
+        self.app.processEvents()
+        self.assertEqual(viewer.canvas.verticalScrollBar().maximum(), 0)
+        viewer.percent.click()
+        self.assertAlmostEqual(viewer.canvas.transform().m11(), 1)
+        viewer.larger.click()
+        self.assertGreater(viewer.canvas.transform().m11(), 1)
+        self.assertGreater(viewer.canvas.horizontalScrollBar().maximum(), 0)
+        viewer.smaller.click()
+        viewer.fit_button.click()
+        self.app.processEvents()
+        self.assertEqual(viewer.canvas.horizontalScrollBar().maximum(), 0)
+        QTest.keyClick(viewer, Qt.Key_Escape)
+        self.app.processEvents()
+        self.assertEqual(g.current, "sync_games")
+        self.assertEqual(jumps, [])
+
+    def test_rtl_preview_diagram_and_missing_file(self):
+        g = self.guide
+        g.switch_book("app", topic="library_folders")
+        g.set_language("ar")
+        preview = g.images[0]
+        self.assertEqual(preview.example.source.name, "ar-folders.png")
+        self.assertLess(preview.example.focus[0], .5)
+        preview.set_example(Example("ar", Path("missing-example.png")), "test")
+        self.assertTrue(preview.isHidden())
+        self.assertFalse(g.images_ready())
+        self.assertTrue(g.steps[0][2].text())
+        g.switch_book("console", topic="usb")
+        self.assertTrue(g.images_ready())
+        QTest.keyClick(preview, Qt.Key_Return)
+        self.app.processEvents()
+        viewer = preview.findChild(ImageViewer)
+        self.assertTrue(viewer.isRightToLeft())
+        self.assertFalse(viewer.canvas.isRightToLeft())
+        self.assertFalse(viewer.canvas.marked)
+        viewer.reject()
 
     def test_search_move_clear_and_translation(self):
         g = self.guide

@@ -35,26 +35,42 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. &nbsp; ·
 
 ## 한국어
 
-업데이트 확인이 바로 실패하는 구버전이라면 앱을 종료하고 위 링크에서 EXE를 직접 내려받아 교체하세요.
-
-**v1.7.2** · 게임기를 연결하지 않아도 PC에서 게임을 정리할 수 있습니다. 연결한 뒤 필요한 게임만 골라 옮기세요.
+**v1.7.3** · 동기화 화면에서 여러 게임을 한꺼번에 선택할 때 앱이 멈추던 문제를 고쳤습니다. **폴더 관리**에서 백업 위치와 게임 원본 경로를 함께 설정할 수 있습니다. 사용 가이드에는 확대해서 볼 수 있는 앱 화면과 게임기 조작 그림을 추가했습니다.
 
 <details>
 <summary>PC 라이브러리 · 동기화 · BIOS · Wi-Fi 전송</summary>
 
-**PC 라이브러리**  ‘PC 라이브러리 → 폴더 추가’에서 기종을 고르거나 자동 감지를 사용하세요. 게임 파일이나 폴더를 추가하고 ‘PC에 저장’을 누르세요. 원본은 그대로 유지됩니다. 게임을 열면 표지와 메모를 편집할 수 있습니다.
+게임기를 연결하지 않아도 PC에서 게임을 정리할 수 있습니다. 연결한 뒤 필요한 게임만 골라 옮기세요.
 
-**동기화**  카드를 연결하고 ‘동기화’에서 게임별 전송 방향과 세이브 차이를 확인하세요. ‘변경 내용 확인’을 누른 뒤 ‘선택한 작업 실행’으로 확정합니다. 동기화로 게임이 삭제되지는 않습니다.
+**PC 라이브러리**  화면 상단에서 현재 백업 경로를 확인하세요. **폴더 열기**를 누르면 탐색기가 열립니다. 백업 위치와 게임 원본은 **폴더 관리**에서 설정하세요.
+
+- **백업 폴더**  **폴더 변경**을 눌러 저장 위치를 고르세요. **기본값으로** 버튼을 누르면 처음 경로로 돌아갑니다. 기존 백업은 원래 폴더에 남습니다.
+- **PC 게임 원본**  기종을 선택하거나 자동 감지를 사용하세요. **파일 추가** 또는 **폴더 추가**를 누르거나 항목을 끌어 놓으세요. **목록에서만 제외**를 눌러도 원본은 그대로입니다.
+
+원본을 등록해도 백업은 생성되지 않습니다. 두 폴더는 서로 겹치지 않게 지정한 뒤 **설정 저장**을 누르세요. 이전 백업이 보이지 않으면 예전 백업 폴더를 다시 지정하고 저장하세요. 게임을 열면 표지와 메모를 편집할 수 있습니다.
+
+![폴더 관리](docs/screenshots/ko-folders.png)
+
+**동기화**
+
+1. 카드를 연결하고 왼쪽 **동기화**를 여세요. 게임을 직접 체크하거나 **PC 동기화**를 누르세요. 이 버튼은 현재 목록에 보이는 ‘PC에만 있음’ 또는 ‘게임기에만 있음’ 상태의 게임을 기존 선택에 추가합니다. 아직 전송은 시작되지 않습니다.
+2. `SD → PC`는 게임과 감지된 세이브를 PC에 백업합니다. `PC → SD`는 게임을 설치하거나 백업을 복원합니다. 동기화로 게임이 삭제되지는 않습니다.
+3. **세이브 다름**이 표시되면 해당 행을 눌러 전송 방향을 직접 고르세요. 카드의 세이브를 교체할 때는 앱이 현재 게임과 세이브를 PC에 먼저 백업합니다.
+4. 필터로 숨긴 게임도 선택한 상태로 남습니다. PC와 카드의 여유 공간을 확인하고 **변경 내용 확인**에서 전체 목록을 검토하세요. **선택한 작업 실행**을 누르면 전송이 시작됩니다.
 
 ![동기화](docs/screenshots/ko-sync.png)
 
-**여러 게임 추가**  ‘게임 목록’에 파일이나 폴더를 끌어 놓거나 ‘… → 여러 게임 추가’를 선택하세요. 기종이 불분명한 항목은 직접 지정하고 검사 결과와 전체 필요 용량을 확인하세요.
+**여러 게임 추가**  ‘게임 목록’에 파일이나 폴더를 끌어 놓거나 ‘… → 여러 게임 추가’를 선택하세요. 기종이 불분명한 항목은 직접 지정하고 검사 결과와 전체 필요 용량을 확인하세요. 첫 검사에서 추가 확인이 필요 없는 게임은 자동 선택됩니다. 설치하지 않을 게임은 체크를 해제하세요.
 
 **백업 검사**  ‘PC 라이브러리 → … → 백업 검사’에서 카드 없이도 사본을 SHA-256으로 다시 검사할 수 있습니다. 누락되거나 손상된 파일과 마지막 검사 날짜를 확인하세요.
 
-**정리 추천**  ‘공간 확보’에서 ‘정리 추천’을 누르면 부족한 용량에 맞춰 게임을 제안합니다. ‘클리어 우선’도 선택할 수 있습니다. 백업 후 제거할 게임을 확인하고 승인하세요. 최근 30일 내 플레이한 게임과 날짜를 알 수 없는 게임은 추천에서 제외합니다.
+**정리 추천**
+
+**공간 확보**에서 **정리 추천**을 누르면 필요한 용량에 맞춰 오래 플레이하지 않은 게임을 고릅니다. **클리어 우선**도 선택할 수 있습니다. 즐겨찾기와 최근 30일 안에 플레이한 게임은 제외됩니다. **+ 날짜 기록 없음**을 켜면 플레이 날짜를 모르는 게임도 포함됩니다. 기록이 없어도 실제로 플레이했을 수 있으니 백업 후 제거할 게임을 꼭 확인하세요.
 
 **관리 도구 → 게임 식별 및 BIOS 검사**  게임 식별 및 BIOS 검사에서 기종을 고르고 Libretro 목록을 받거나 DAT 파일을 불러오세요. 파일을 선택하면 PC에서 체크섬을 대조합니다. BIOS 탭에서 필요한 파일과 경로를 확인하세요. 표지 찾기에서 모든 기종을 선택하면 여러 기종을 함께 검색합니다. 불확실한 후보는 미리본 뒤 직접 선택하세요.
+
+DAT에 일치하는 항목이 없어도 게임 파일이 손상되었다고 단정할 수 없습니다. BIOS 검사는 연결된 카드에서 지원하는 코어의 파일을 읽기만 하며, 실행 여부는 게임기에서 확인하세요.
 
 ![관리 도구 → 게임 식별 및 BIOS 검사](docs/screenshots/ko-bios.png)
 
@@ -126,7 +142,7 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 ### 2. 게임을 PC에 백업하고 공간 확보하기
 
 - 게임 표지를 클릭해 포함된 파일을 확인하세요. **목록에 없는 저장 데이터는 백업되지 않습니다.** 따로 저장한 파일은 직접 보관하세요.
-- 게임을 카드에도 남겨 두려면 **PC에 백업**을 누르세요. 기본 저장 위치는 `%USERPROFILE%\TRIMUI Backups`이며 **PC 라이브러리 → 폴더 변경**에서 바꿀 수 있습니다.
+- 게임을 카드에도 남겨 두려면 **PC에 백업**을 누르세요. 기본 저장 위치는 `%USERPROFILE%\TRIMUI Backups`입니다. **PC 라이브러리 → 폴더 관리 → 폴더 변경**에서 새 경로를 선택하고 **설정 저장**을 누르세요.
 - 공간을 확보하려면 **백업 후 게임기에서 제거**를 선택하고 확인하세요. 앱이 원본과 PC 사본의 SHA-256 해시가 일치하는지 확인한 뒤 기기에서 제거합니다. 다른 게임과 공유하는 파일은 카드에 남습니다.
 - PC에 따로 보관한 세이브 파일을 불러오려면 **저장 데이터 가져오기**를 누르고 저장 위치를 확인하세요.
 
@@ -169,6 +185,7 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 - **PC 앱** 탭에서는 게임 추가, 백업 후 공간 확보, 게임과 저장 데이터 복원 등을 단계별로 안내합니다. 본문 아래 버튼으로 관련 화면을 열 수 있습니다.
 - 게임 목록, 에뮬레이터, 대시보드, PC 라이브러리 화면에서 **F1**을 누르면 해당 화면의 앱 가이드가 열립니다.
 - **Ctrl+F**로 현재 탭의 제목과 본문을 검색하세요. **이전**과 **다음**으로 결과를 넘길 수 있습니다. 탭을 바꿨다가 돌아오면 검색어와 읽던 위치가 유지됩니다.
+- **크게 보기**를 누르면 PC 앱의 실행 화면이나 게임기 조작 그림이 열립니다. 민트색 테두리가 조작할 위치입니다. **Ctrl+1**로 원본 크기로 보고, **Ctrl+0**으로 창에 맞추세요. **Esc**로 가이드에 돌아옵니다.
 
 <details>
 <summary>화면 보기 · 게임기 사용 가이드</summary>
@@ -291,26 +308,42 @@ SD 카드만으로는 설치된 버전을 확인할 수 없습니다. 펌웨어 
 
 ## English
 
-If update checks fail immediately in an older build, close the app and replace the EXE using the link above.
-
-**v1.7.2** · Organize games on your PC while the handheld is disconnected. Plug it in to transfer just the games you choose.
+**v1.7.3** · Fixed a freeze when selecting many games at once in Sync. Use **Manage folders** to set your backup location and game sources in one place. You can now zoom in on app screenshots and handheld diagrams in the guides.
 
 <details>
 <summary>PC library · Sync · BIOS · Wi-Fi transfer</summary>
 
-**PC library**  Open PC library → Add folder. Choose a system or leave it on Auto, add files or folders and select Save on PC. Originals stay in place. Open a game to edit its cover or notes.
+Organize games on your PC while the handheld is disconnected. Plug it in to transfer just the games you choose.
 
-**Sync**  Connect the card and open Sync. Choose a direction for each game and check any save differences. Select Review changes, then Apply selection. Sync doesn’t remove games.
+**PC library**  The current backup path appears at the top. Select **Open folder** to view it in File Explorer or **Manage folders** to set up your library.
+
+- **Backup folder**  Select **Change folder** to choose a destination or **Use default** to return to the original path. Existing backups stay where they are.
+- **Game files on this PC**  Choose a system or use automatic detection. Select **Add files** or **Add folder**, or drag items into the list. **Remove from list only** leaves the originals untouched.
+
+Adding a game links to the original file without creating a backup. Keep game files and backups in separate folders, neither inside the other. Select **Save settings**. To see older backups, switch back to their folder and save your settings. Open any game in the library to edit its cover or notes.
+
+![Manage folders](docs/screenshots/en-folders.png)
+
+**Sync**
+
+1. Connect the card and open **Sync** in the sidebar. Check games individually or click **PC sync** to add the visible **PC only** and **Device only** entries to your selection. This button only selects games.
+2. `SD → PC` backs up the game and its detected saves. `PC → SD` installs a game or restores a backup. Sync never removes games.
+3. If you see **Saves differ**, select the row and choose the direction. Before replacing a save on the card, the app backs up the current game and saves to the PC.
+4. Filters can hide selected games without clearing them. Check free space on both drives. Click **Review changes** to review the full list, then **Apply selection** to start transferring.
 
 ![Sync](docs/screenshots/en-sync.png)
 
-**Add multiple games**  Drop files or folders onto Games, or use … → Add multiple games. Choose a system for uncertain matches and check the results and total space required.
+**Add multiple games**  Drop files or folders onto Games, or use … → Add multiple games. Choose a system for uncertain matches and check the results and total space required. Games that need no further review are preselected. Uncheck any you want to skip.
 
 **Verify backups**  Open PC library → … → Verify backups to recheck copies against their SHA-256 hashes without the card. Look for missing or damaged files and check the date of the last scan.
 
-**Suggest games**  In Free up space, choose Suggest games to cover the shortfall. You can enable Finished first. Review and approve the games to back up and remove. Suggestions skip games played in the last 30 days and games with no known play date.
+**Suggest games**
+
+In **Free up space**, use **Suggest games** to find older games that cover the space you need. You can enable **Finished first**. Suggestions skip favorites and games played in the last 30 days. **+ Date unavailable** includes games with no recorded play date. You may have played them, so review the list before approving backup and removal.
 
 **Tools → Game ID & BIOS**  In Game ID & BIOS, select a system and download its Libretro catalogue or import a DAT. Choose a file to compare checksums locally. The BIOS tab lists required files and paths. In Find missing covers, select All systems to search across platforms. Preview uncertain matches before selecting them.
+
+A missing DAT match alone does not mean a game is damaged. The read-only BIOS check needs a connected card and covers supported cores. Test the game on the handheld to confirm it runs.
 
 ![Tools → Game ID & BIOS](docs/screenshots/en-bios.png)
 
@@ -381,7 +414,7 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **
 ### 2. Back up a game or free up space
 
 - Click a game to review its files. **Only listed saves are included.** Back up any others separately.
-- **Back up to PC** keeps the game on the card. The default folder is `%USERPROFILE%\TRIMUI Backups`. To use another folder, go to **PC library → Change folder**.
+- **Back up to PC** keeps the game on the card. The default destination is `%USERPROFILE%\TRIMUI Backups`. To change it, go to **PC library → Manage folders → Change folder**, choose a location and select **Save settings**.
 - To free up space, choose **Back up and remove from device**. The app verifies the copy using SHA-256 before removing files. Shared files stay on the card.
 - To load a separate save file from your PC, choose **Import a save** and check the destination.
 
@@ -424,6 +457,7 @@ Open **User guide** and choose **Handheld** or **PC app**. Both guides work offl
 - **PC app** walks you through adding games, freeing up space with backups and restoring games and saves. The button below each topic opens the relevant screen.
 - Press **F1** in Games, Emulators, Dashboard or PC library to open help for that screen.
 - Press **Ctrl+F** to search titles and instructions in the current tab. Use **Previous** and **Next** to browse matches. Each tab remembers your search and reading position when you switch.
+- Select **Enlarge** to see the full app screenshot or handheld diagram. The mint outline marks the control. Press **Ctrl+1** for actual size, **Ctrl+0** to fit the window and **Esc** to return.
 
 <details>
 <summary>View screenshot · Handheld guide</summary>
@@ -548,26 +582,42 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## 简体中文
 
-如果旧版应用一检查更新就报错，请退出应用，从上方链接重新下载并替换 EXE。
-
-**v1.7.2** · 未连接掌机时也能在电脑上整理游戏。连接后只需传输选中的游戏。
+**v1.7.3** · 修复了同步时批量选择大量游戏可能导致应用卡死的问题。现在可在「管理文件夹」中统一设置备份位置和游戏来源。两份指南都支持放大查看应用截图或掌机操作示意图。
 
 <details>
 <summary>电脑游戏库 · 同步 · BIOS · Wi-Fi 传输</summary>
 
-**电脑游戏库**  打开“电脑游戏库 → 添加文件夹”，选择平台或保留自动识别。添加文件或文件夹后点击“保存到电脑”。原文件保留在原处。打开游戏即可编辑封面和笔记。
+未连接掌机时也能在电脑上整理游戏。连接后只需传输选中的游戏。
 
-**同步**  连接存储卡，打开“同步”，逐个选择游戏的传输方向并核对存档差异。点击“确认更改”，再选择“执行所选操作”。同步不会删除游戏。
+**电脑游戏库**  顶部显示当前备份路径。点击「打开文件夹」可在资源管理器中查看，点击「管理文件夹」可设置游戏库。
+
+- **备份文件夹**  点击「更改文件夹」选择保存位置，或点击「恢复默认」恢复默认路径。已有备份仍保留在原文件夹中。
+- **电脑上的游戏文件**  选择平台或使用自动识别。点击「添加文件」或「添加文件夹」，也可以直接拖入列表。「仅从列表移除」不会删除原文件。
+
+请将备份和游戏原文件放在两个互不包含的文件夹中，然后点击「保存设置」。打开游戏即可编辑封面和笔记。添加游戏只会记录原文件的位置，不会创建备份。找不到旧备份时，请重新选择原备份文件夹并点击「保存设置」。
+
+![管理文件夹](docs/screenshots/zh-folders.png)
+
+**同步**
+
+1. 连接存储卡，打开侧栏的「同步」。可以逐项勾选，也可以点击「与电脑同步」，将当前显示的「仅电脑」和「仅掌机」条目加入已选项。此时尚未传输。
+2. `SD → PC` 将游戏和检测到的存档备份到电脑。`PC → SD` 安装游戏或恢复备份。同步不会删除游戏。
+3. 看到「存档不同」时，请选中该行并手动指定方向。替换卡上的存档前，应用会先将当前游戏和存档备份到电脑。
+4. 筛选后，隐藏的已选项仍会保留。请检查电脑和卡上的可用空间，点击「确认更改」核对完整列表，最后点击「执行所选操作」开始传输。
 
 ![同步](docs/screenshots/zh-sync.png)
 
-**批量添加游戏**  将文件或文件夹拖入“游戏库”，或选择“⋯ → 批量添加游戏”。手动指定无法确定的平台，然后检查结果和所需总空间。
+**批量添加游戏**  将文件或文件夹拖入“游戏库”，或选择“⋯ → 批量添加游戏”。手动指定无法确定的平台，然后检查结果和所需总空间。首次检查后，无需进一步确认的游戏会自动勾选。请取消勾选不想安装的游戏。
 
 **验证备份**  无需连接存储卡，打开“电脑游戏库 → ⋯ → 验证备份”即可重新比对 SHA-256。查看缺失或损坏的文件及上次检查日期。
 
-**推荐清理**  在“腾出空间”中选择“推荐清理”，根据空间缺口获取建议。可开启“优先已通关”。确认列表后再备份并移除游戏。不推荐最近30天玩过或游玩日期未知的游戏。
+**推荐清理**
+
+在「腾出空间」中点击「推荐清理」，根据所需空间选择较久没玩的游戏。可开启「优先已通关」。收藏的游戏和最近 30 天玩过的游戏不在推荐之列。勾选「+ 无日期记录」可包含没有游玩日期的游戏。没有日期并不代表从未玩过，确认备份并移除前请仔细核对。
 
 **管理工具 → 游戏识别与 BIOS 检查**  在“游戏识别与 BIOS 检查”中选择平台，下载 Libretro 目录或导入 DAT。选择游戏文件后会在本地核对校验和。BIOS 页列出所需文件和路径。查找封面时选择“全部平台”即可批量搜索。不确定的结果请先预览再选择。
+
+DAT 中没有匹配项并不代表游戏文件已损坏。BIOS 检查需要连接存储卡，只读取受支持核心的相关文件。请在掌机上试运行游戏。
 
 ![管理工具 → 游戏识别与 BIOS 检查](docs/screenshots/zh-bios.png)
 
@@ -639,7 +689,7 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 ### 2. 备份游戏，腾出空间
 
 - 点击游戏封面，核对文件列表。**只有列出的存档会随游戏一起备份。** 请另行保管其他目录中的存档。
-- 选择「备份到电脑」可保留卡上的游戏。默认备份目录为 `%USERPROFILE%\TRIMUI Backups`，可在「电脑游戏库 → 更改文件夹」中修改。
+- 选择「备份到电脑」可保留卡上的游戏。默认备份路径为 `%USERPROFILE%\TRIMUI Backups`。如需修改，请在「电脑游戏库 → 管理文件夹 → 更改文件夹」中选择新路径，然后点击「保存设置」。
 - 选择「备份后从游戏机移除」并确认。应用会先用 SHA-256 校验备份，校验通过后才移除游戏。共享文件会保留在卡上。
 - 如果电脑上已有单独的存档文件，点击「导入存档」，选择文件并确认存档位置。
 
@@ -682,6 +732,7 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 - **电脑应用**分步介绍如何添加游戏、通过备份腾出空间，以及恢复游戏和存档。点击正文下方的按钮即可打开相关页面。
 - 在游戏库、模拟器、数据看板或电脑游戏库页面按 **F1**，可直接打开当前页面的使用说明。
 - 按 **Ctrl+F** 可搜索当前标签页的标题和正文。用**上一节**和**下一节**切换搜索结果。切换标签页时，两份指南会分别保留搜索词和阅读位置。
+- 点击**查看大图**可打开完整的应用截图或掌机操作示意图。薄荷绿色边框标出了操作位置。按 **Ctrl+1** 查看原始大小，按 **Ctrl+0** 适应窗口，按 **Esc** 返回。
 
 <details>
 <summary>查看截图 · 掌机指南</summary>
@@ -804,26 +855,42 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## 日本語
 
-旧版で更新の確認に失敗する場合は、アプリを終了し、上のリンクから EXE をダウンロードして差し替えてください。
-
-**v1.7.2** · 本体を接続せずに PC でゲームを整理できます。接続後、選んだゲームだけを転送しましょう。
+**v1.7.3** · 同期画面で多数のゲームを一度に選択するとアプリが応答しなくなる問題を修正しました。「フォルダー管理」でバックアップ先とゲームファイルの場所をまとめて設定できます。ガイドには、拡大できるアプリの画面例と本体の操作図を追加しました。
 
 <details>
 <summary>PCライブラリ · 同期 · BIOS · Wi-Fi 転送</summary>
 
-**PCライブラリ**  「PCライブラリ → フォルダーを追加」で機種を選ぶか、自動のままにします。ファイルやフォルダーを追加し「PC に保存」を選びます。元のファイルは移動しません。ゲームを開くとカバーやメモを編集できます。
+本体を接続せずに PC でゲームを整理できます。接続後、選んだゲームだけを転送しましょう。
 
-**同期**  カードを接続し「同期」でゲームごとに転送方向を選び、セーブの違いを確認します。「変更を確認」から「選択した操作を実行」に進みます。同期でゲームは削除されません。
+**PCライブラリ**  画面上部に現在のバックアップ先が表示されます。「フォルダーを開く」でエクスプローラーを開き、「フォルダー管理」でライブラリを設定できます。
+
+- **バックアップ先**  「保存先を変更」で保存先を選びます。「既定に戻す」で初期設定に戻せます。以前のバックアップは元の場所に残ります。
+- **PC 上のゲームファイル**  機種を選ぶか、自動判定を使います。「ファイルを追加」「フォルダーを追加」のほか、一覧へのドラッグでも登録できます。「リストからのみ削除」を押しても元のファイルは残ります。
+
+バックアップ先とゲームのフォルダーは、一方がもう一方の中に入らないように選び、「設定を保存」を押します。ゲームを開くとカバーやメモを編集できます。登録だけではバックアップは作成されません。以前のバックアップが見つからない場合は、元の保存先を選び直して「設定を保存」を押します。
+
+![フォルダー管理](docs/screenshots/ja-folders.png)
+
+**同期**
+
+1. カードを接続し、サイドバーの「同期」を開きます。個別にチェックするか、「PCと同期」を押して表示中の「PCのみ」「本体のみ」のゲームを選択に追加します。この時点では転送されません。
+2. `SD → PC` はゲームと検出したセーブを PC にバックアップします。`PC → SD` はゲームの追加またはバックアップの復元です。同期でゲームは削除されません。
+3. 「セーブに差分あり」の場合は、その行を選んで転送方向を指定します。カードのセーブを置き換える前に、現在のゲームとセーブが PC にバックアップされます。
+4. 絞り込みで非表示になった項目も選択されたままです。PC とカードの空き容量を調べ、「変更を確認」で全項目を確認してから「選択した操作を実行」で転送を始めます。
 
 ![同期](docs/screenshots/ja-sync.png)
 
-**ゲームを一括追加**  「ゲーム一覧」にファイルやフォルダーをドロップするか、「… → ゲームを一括追加」を選びます。判定できない機種は手動で指定し、検査結果と必要な容量の合計を確認します。
+**ゲームを一括追加**  「ゲーム一覧」にファイルやフォルダーをドロップするか、「… → ゲームを一括追加」を選びます。判定できない機種は手動で指定し、検査結果と必要な容量の合計を確認します。初回の検査で追加確認が不要だったゲームは選択済みです。追加しないゲームはチェックを外してください。
 
 **バックアップを検証**  「PCライブラリ → … → バックアップを検証」でカードを接続せずに SHA-256 を再照合できます。不足や破損のあるファイルと前回の検証日を確認してください。
 
-**整理候補**  「空きを増やす」で「整理候補」を選ぶと、不足分を補う候補が表示されます。「クリア済み優先」も選べます。対象を確認してからバックアップと削除を承認します。過去30日以内に遊んだゲームと日付不明のゲームは候補から除きます。
+**整理候補**
+
+「空きを増やす」の「整理候補」で必要な空き容量に合わせて候補を選びます。「クリア済み優先」も選べます。お気に入りと過去30日以内に遊んだゲームは対象外です。「+ 日時不明」をオンにするとプレイ日の記録がないゲームも含まれます。実際には遊んだ可能性があるので、バックアップと削除を承認する前に確認してください。
 
 **管理ツール → ゲームの識別と BIOS 検査**  「ゲームの識別と BIOS 検査」で機種を選び、Libretro のカタログを取得するか DAT を読み込みます。ファイルを選ぶと PC 上でチェックサムを照合します。BIOS タブで必要なファイルとパスを確認できます。カバー検索で「すべての機種」を選ぶと一括検索できます。候補が不確かな場合はプレビューしてから選んでください。
+
+DAT に一致する項目がなくても、ファイルが破損しているとは限りません。BIOS 検査では、接続したカードから対応コアのファイルを読み取るだけです。実際に動くかは本体で確認してください。
 
 ![管理ツール → ゲームの識別と BIOS 検査](docs/screenshots/ja-bios.png)
 
@@ -895,7 +962,7 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 ### 2. ゲームをバックアップして空き容量を増やす
 
 - ゲームのカバーをクリックし、対象ファイルを確認します。**一覧にないセーブデータはバックアップされません。** 別の場所にあるセーブデータは個別に保管してください。
-- 本体にもゲームを残す場合は「PC にバックアップ」を選びます。初期の保存先は `%USERPROFILE%\TRIMUI Backups` です。「PCライブラリ → 保存先を変更」で別のフォルダーを選べます。
+- 本体にもゲームを残す場合は「PC にバックアップ」を選びます。初期の保存先は `%USERPROFILE%\TRIMUI Backups` です。「PCライブラリ → フォルダー管理 → 保存先を変更」で新しいフォルダーを選び、「設定を保存」を押します。
 - 「バックアップして本体から削除」を選んで確定すると、SHA-256 でコピーと元ファイルの一致を確認してから本体のゲームを削除します。共用ファイルは本体に残ります。
 - PC に保管してあるセーブファイルを使うには、「セーブを取り込む」でファイルを選び、保存先を確認します。
 
@@ -938,6 +1005,7 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 - **PC アプリ**ではゲームの追加、バックアップによる空き容量の確保、ゲームやセーブデータの復元手順を確認できます。本文下のボタンから操作画面に移動できます。
 - ゲーム一覧、エミュレーター、ダッシュボード、PCライブラリの各画面で **F1** を押すと、その画面の説明が開きます。
 - **Ctrl+F** で現在のタブの見出しと本文を検索できます。**前へ**と**次へ**で該当する項目を順に読めます。タブを切り替えても、検索語と読んでいた位置はそれぞれのタブに残ります。
+- **拡大表示** を押すとアプリの画面全体や本体の操作図を確認できます。ミント色の枠が操作する位置です。**Ctrl+1** で原寸大、**Ctrl+0** で全体表示、**Esc** でガイドに戻ります。
 
 <details>
 <summary>画面を見る · 本体のガイド</summary>
@@ -1060,26 +1128,42 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## Español
 
-Si tu versión falla al buscar actualizaciones, cierra la aplicación y sustituye el EXE por el del enlace de arriba.
-
-**v1.7.2** · Organiza los juegos en el PC sin conectar la consola. Cuando la conectes, transfiere solo los que elijas.
+**v1.7.3** · Se corrigió un bloqueo al seleccionar muchos juegos a la vez en Sincronizar. En **Gestionar carpetas** puedes configurar el destino de las copias y el origen de los juegos. Las guías incluyen capturas y esquemas que puedes ampliar.
 
 <details>
 <summary>Biblioteca del PC · Sincronizar · BIOS · Transferencia Wi-Fi</summary>
 
-**Biblioteca del PC**  Abre Biblioteca del PC → Añadir carpeta. Elige una plataforma o deja la detección automática. Añade archivos o carpetas y pulsa Guardar en el PC. Los originales se quedan donde están. Abre un juego para editar la portada y las notas.
+Organiza los juegos en el PC sin conectar la consola. Cuando la conectes, transfiere solo los que elijas.
 
-**Sincronizar**  Conecta la tarjeta y abre Sincronizar. Elige el sentido de la copia para cada juego y compara las partidas. Pulsa Revisar cambios y luego Aplicar selección. La sincronización conserva todos los juegos.
+**Biblioteca del PC**  La ruta de las copias aparece arriba. Pulsa **Abrir carpeta** para verla en el Explorador de archivos o **Gestionar carpetas** para configurar la biblioteca.
+
+- **Carpeta de copias**  Pulsa **Cambiar carpeta** para elegir el destino o **Usar predeterminada** para recuperar la ruta inicial. Las copias anteriores siguen en su carpeta.
+- **Archivos de juegos del PC**  Elige una plataforma o usa la detección automática. Pulsa **Añadir archivos** o **Añadir carpeta**, o arrastra los elementos a la lista. **Quitar solo de la lista** conserva los originales.
+
+Usa carpetas separadas para las copias y los juegos sin poner una dentro de la otra. Pulsa **Guardar ajustes**. Abre un juego para editar la portada y las notas. Al añadir un archivo solo se guarda su ubicación. Para ver copias anteriores, vuelve a elegir su carpeta y pulsa **Guardar ajustes**.
+
+![Gestionar carpetas](docs/screenshots/es-folders.png)
+
+**Sincronizar**
+
+1. Conecta la tarjeta y abre **Sincronizar** en la barra lateral. Marca los juegos manualmente o pulsa **Sincronizar con el PC** para añadir a la selección los que veas con el estado «Solo en el PC» o «Solo en consola». El botón solo selecciona juegos.
+2. `SD → PC` guarda una copia del juego y las partidas detectadas. `PC → SD` instala un juego o restaura una copia. La sincronización no elimina juegos.
+3. Si aparece **Partidas distintas**, selecciona la fila y elige el sentido de la copia. Antes de sustituir una partida de la tarjeta, la aplicación guarda en el PC una copia del juego y las partidas actuales.
+4. Los filtros mantienen seleccionados los juegos ocultos. Comprueba el espacio libre en ambos dispositivos. Pulsa **Revisar cambios** para ver la lista completa y **Aplicar selección** para iniciar la transferencia.
 
 ![Sincronizar](docs/screenshots/es-sync.png)
 
-**Añadir varios juegos**  Arrastra archivos o carpetas a Juegos o usa … → Añadir varios juegos. Asigna una plataforma a los títulos dudosos y comprueba los resultados y el espacio total necesario.
+**Añadir varios juegos**  Arrastra archivos o carpetas a Juegos o usa … → Añadir varios juegos. Asigna una plataforma a los títulos dudosos y comprueba los resultados y el espacio total necesario. Los juegos que no requieren más comprobaciones se marcan automáticamente. Desmarca los que quieras omitir.
 
 **Verificar copias**  En Biblioteca del PC → … → Verificar copias puedes cotejar los valores SHA-256 sin conectar la tarjeta. Consulta los archivos que faltan o están dañados y la fecha de la última revisión.
 
-**Sugerir juegos**  En Liberar espacio, pulsa Sugerir juegos para cubrir el espacio que falta. Puedes activar Terminados primero. Revisa y confirma los juegos que vas a guardar en el PC y retirar de la tarjeta. Se omiten los juegos de los últimos 30 días y los que no tienen fecha.
+**Sugerir juegos**
+
+En **Liberar espacio**, pulsa **Sugerir juegos** para cubrir el espacio que falta. Puedes activar **Terminados primero**. Se excluyen los favoritos y los juegos usados en los últimos 30 días. **+ Sin fecha** incluye los que no tienen fecha registrada. Puede que hayas jugado a ellos, así que revisa la lista antes de confirmar la copia y la eliminación.
 
 **Herramientas → Identificación de juegos y BIOS**  En Identificación de juegos y BIOS, elige una plataforma y descarga su catálogo de Libretro o importa un DAT. Selecciona un archivo para comparar sus sumas de comprobación en el PC. La pestaña BIOS indica los archivos necesarios y sus rutas. Al buscar portadas, elige Todas las plataformas y revisa la vista previa de las coincidencias dudosas antes de marcarlas.
+
+Que el DAT no tenga una coincidencia no implica que el juego esté dañado. La comprobación de BIOS solo lee los archivos de los núcleos compatibles en la tarjeta conectada. Prueba el juego en la consola.
 
 ![Herramientas → Identificación de juegos y BIOS](docs/screenshots/es-bios.png)
 
@@ -1150,7 +1234,7 @@ Las **actualizaciones desde la aplicación** están disponibles a partir de la v
 ### 2. Haz una copia o libera espacio
 
 - Selecciona un juego y revisa sus archivos. **Solo se incluyen las partidas de la lista.** Guarda las demás por separado.
-- **Crear copia en el PC** conserva el juego en la tarjeta. La carpeta predeterminada es `%USERPROFILE%\TRIMUI Backups`. Puedes elegir otra en **Biblioteca del PC → Cambiar carpeta**.
+- **Crear copia en el PC** conserva el juego en la tarjeta. La carpeta predeterminada es `%USERPROFILE%\TRIMUI Backups`. Para cambiarla, elige un destino en **Biblioteca del PC → Gestionar carpetas → Cambiar carpeta** y pulsa **Guardar ajustes**.
 - Para liberar espacio, elige **Copiar al PC y retirar de la consola**. La aplicación verifica la copia con SHA-256 antes de retirar los archivos. Los archivos compartidos se quedan en la tarjeta.
 - Si tienes una partida guardada en un archivo aparte, pulsa **Importar partida** y comprueba el destino.
 
@@ -1193,6 +1277,7 @@ Abre **Guía de uso** y elige **Consola** o **Aplicación**. Ambas guías están
 - **Aplicación** explica paso a paso cómo añadir juegos, liberar espacio con copias de seguridad y restaurar juegos y partidas. El botón al final de cada tema abre la pantalla correspondiente.
 - Pulsa **F1** en Juegos, Emuladores, Panel de actividad o Biblioteca del PC para abrir la ayuda de esa pantalla.
 - Pulsa **Ctrl+F** para buscar en los títulos y el texto de la pestaña actual. Usa **Anterior** y **Siguiente** para recorrer los resultados. Cada pestaña conserva la búsqueda y el punto de lectura al cambiar de una a otra.
+- Pulsa **Ampliar** para ver la captura completa de la aplicación o el esquema de la consola. El marco verde menta señala el control. Usa **Ctrl+1** para ver el tamaño real, **Ctrl+0** para ajustar a la ventana y **Esc** para volver.
 
 <details>
 <summary>Ver captura · Guía de la consola</summary>
@@ -1321,26 +1406,44 @@ No se guardan tus credenciales. Usa USB para juegos con varios archivos, copias 
 
 **[Скачать TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Запустите файл двойным щелчком. Устанавливать программу или Python не нужно. Если проверка обновлений не работает, закройте приложение и замените EXE вручную.
+Запустите файл двойным щелчком. Устанавливать программу или Python не нужно.
 
-**v1.7.2** · Упорядочивайте игры на ПК без подключения консоли. Подключите её и перенесите только нужные игры.
+**v1.7.3** · Исправлено зависание при выборе большого числа игр для синхронизации. В разделе «Управление папками» можно указать папку резервных копий и расположение исходных файлов игр. Снимки экрана и схемы в руководствах можно увеличивать.
 
 <details>
 <summary>Игры на ПК · Синхронизация · BIOS · Передача по Wi-Fi</summary>
 
-**Игры на ПК**  Откройте «Игры на ПК → Добавить папку». Выберите платформу или оставьте автоопределение. Добавьте файлы или папки и нажмите «Сохранить на ПК». Исходные файлы останутся на месте. Откройте игру, чтобы изменить обложку или заметки.
+Упорядочивайте игры на ПК без подключения консоли. Подключите её и перенесите только нужные игры.
 
-**Синхронизация**  Подключите карту и откройте раздел «Синхронизация». Выберите направление для каждой игры и сравните сохранения. Нажмите «Проверить изменения», затем «Выполнить выбранное». Игры не удаляются.
+**Игры на ПК**  Путь к резервным копиям указан вверху. Нажмите «Открыть папку», чтобы посмотреть файлы в Проводнике, или «Управление папками», чтобы настроить библиотеку.
+
+- **Папка копий**  Нажмите «Сменить папку», чтобы выбрать место для копий. Кнопка «По умолчанию» вернёт исходный путь. Прежние копии останутся на месте.
+- **Файлы игр на ПК**  Выберите платформу или оставьте автоопределение. Нажмите «Добавить файлы» или «Добавить папку» либо перетащите файлы и папки в список. Команда «Убрать из списка» сохраняет оригиналы на диске.
+
+Выберите отдельные папки для игр и копий, не вкладывая их друг в друга. Нажмите «Сохранить настройки». Откройте игру, чтобы изменить обложку или заметки. Добавление игр сохраняет только пути к файлам. Чтобы увидеть старые копии, снова выберите прежнюю папку и нажмите «Сохранить настройки».
+
+![Управление папками](docs/screenshots/ru-folders.png)
+
+**Синхронизация**
+
+1. Подключите карту и откройте «Синхронизация» на боковой панели. Отметьте игры вручную или нажмите «Синхронизация с ПК». К выбранным играм добавятся видимые строки «Только на ПК» и «Только на консоли». Передача ещё не начнётся.
+2. `SD → PC` создаёт на ПК копию игры и найденных сохранений. `PC → SD` устанавливает игру или восстанавливает копию. Синхронизация не удаляет игры.
+3. Если указано «Сохранения отличаются», выберите строку и задайте направление вручную. Перед заменой сохранения на карте приложение делает на ПК копию игры и текущих сохранений.
+4. Скрытые фильтром игры остаются выбранными. Проверьте свободное место на ПК и карте. Нажмите «Проверить изменения», проверьте весь список и запустите передачу кнопкой «Выполнить выбранное».
 
 ![Синхронизация](docs/screenshots/ru-sync.png)
 
-**Добавить игры**  Перетащите файлы или папки в раздел «Игры» либо выберите «… → Добавить игры». При необходимости укажите платформу вручную. Проверьте результаты и объём, необходимый для всех игр.
+**Добавить игры**  Перетащите файлы или папки в раздел «Игры» либо выберите «… → Добавить игры». При необходимости укажите платформу вручную. Проверьте результаты и объём, необходимый для всех игр. Игры, не требующие дополнительной проверки, уже отмечены. Снимите отметки с тех, которые не хотите устанавливать.
 
 **Проверить копии**  В разделе «Игры на ПК → … → Проверить копии» можно сверить хеши SHA-256 без карты. Проверьте список отсутствующих и повреждённых файлов и дату последней проверки.
 
-**Подобрать игры**  В разделе «Освободить место» нажмите «Подобрать игры», чтобы освободить нужный объём. Можно включить «Сначала пройденные». Проверьте и подтвердите список игр для копирования на ПК и удаления с карты. Не предлагаем игры без даты запуска и сыгранные за последние 30 дней.
+**Подобрать игры**
+
+В разделе «Освободить место» нажмите «Подобрать игры». При желании включите «Сначала пройденные». Избранное и игры, запущенные за последние 30 дней, исключены. Флажок «+ Дата неизвестна» добавляет в подборку игры без даты запуска. Возможно, вы в них играли. Перед копированием и удалением проверьте список.
 
 **Инструменты → Определение игр и BIOS**  В разделе «Определение игр и BIOS» выберите платформу и скачайте каталог Libretro или импортируйте DAT. Выберите файл для локальной проверки контрольных сумм. На вкладке BIOS указаны нужные файлы и пути. Для общего поиска обложек выберите «Все платформы». Сначала просмотрите сомнительные варианты.
+
+Отсутствие совпадения в DAT само по себе не означает, что игра повреждена. Проверка BIOS только читает файлы поддерживаемых ядер на подключённой карте. Проверьте запуск на консоли.
 
 ![Инструменты → Определение игр и BIOS](docs/screenshots/ru-bios.png)
 
@@ -1385,9 +1488,11 @@ No se guardan tus credenciales. Usa USB para juegos con varios archivos, copias 
 
 > **Примечание** Мало места? Прочитайте «Освободить место». О кнопках и настройках Smart Pro расскажет вкладка «Консоль».
 
+Нажмите **Увеличить**, чтобы открыть снимок окна приложения или схему управления консолью. Нужный элемент выделен мятной рамкой. Нажмите **Ctrl+1** для исходного размера, **Ctrl+0** для подгонки по окну и **Esc** для возврата.
+
 ![Консоль](docs/screenshots/ru-guide.png)
 
-![Приложение](docs/screenshots/ru-app-guide.png)
+![Инструкция по освобождению места после резервного копирования и кнопка перехода в раздел «Игры»](docs/screenshots/ru-app-guide.png)
 
 </details>
 
@@ -1454,7 +1559,7 @@ No se guardan tus credenciales. Usa USB para juegos con varios archivos, copias 
 
 **Создание копии на ПК** — Игра останется на карте. Для каждой копии на ПК создаётся отдельная папка.
 
-1. **Выберите папку** Откройте «Игры на ПК» и сверьте путь. Нажмите «Сменить папку» и выберите другой диск, не карту.
+1. **Выберите папку** Откройте «Игры на ПК → Управление папками → Сменить папку». Выберите папку на ПК за пределами карты и нажмите «Сохранить настройки».
 2. **Проверьте сохранения** В разделе «Игры» нажмите обложку. Копируются только сохранения из списка. Остальные скопируйте отдельно.
 3. **Создайте копию** Нажмите «Создать копию на ПК». После передачи сверьте название и дату в разделе «Игры на ПК».
 
@@ -1643,26 +1748,44 @@ Confira o espaço no console, guarde jogos no PC e restaure as partidas quando q
 
 **[Baixar TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Clique duas vezes no arquivo para abrir o app. Não é preciso instalar o app nem o Python. Se a busca por atualizações falhar, feche o app e substitua o EXE manualmente.
+Clique duas vezes no arquivo para abrir o app. Não é preciso instalar o app nem o Python.
 
-**v1.7.2** · Organize seus jogos no PC mesmo com o aparelho desconectado. Ao conectar, transfira apenas os jogos que escolher.
+**v1.7.3** · Corrigimos o travamento ao selecionar muitos jogos de uma vez para sincronizar. Em **Gerenciar pastas**, configure o destino dos backups e a origem dos jogos. Agora você pode ampliar as capturas de tela e as ilustrações nos guias.
 
 <details>
 <summary>Biblioteca do PC · Sincronizar · BIOS · Transferência Wi-Fi</summary>
 
-**Biblioteca do PC**  Abra Biblioteca do PC → Adicionar pasta. Escolha uma plataforma ou mantenha a detecção automática. Adicione arquivos ou pastas e clique em Salvar no PC. Os originais ficam onde estão. Abra um jogo para editar a capa ou as notas.
+Organize seus jogos no PC mesmo com o aparelho desconectado. Ao conectar, transfira apenas os jogos que escolher.
 
-**Sincronizar**  Conecte o cartão e abra Sincronizar. Escolha o sentido da cópia para cada jogo e compare os saves. Clique em Revisar alterações e depois em Aplicar seleção. A sincronização não exclui jogos.
+**Biblioteca do PC**  O caminho dos backups aparece no alto da tela. Clique em **Abrir pasta** para ver os arquivos no Explorador ou em **Gerenciar pastas** para configurar a biblioteca.
+
+- **Pasta de backups**  Clique em **Alterar pasta** para escolher o destino ou em **Usar padrão** para voltar ao caminho inicial. Os backups anteriores permanecem na pasta de origem.
+- **Arquivos de jogos no PC**  Escolha a plataforma ou mantenha a detecção automática. Use **Adicionar arquivos** ou **Adicionar pasta**. Você também pode arrastar os itens para a lista. **Remover só da lista** mantém os originais no PC.
+
+Use pastas separadas para os backups e os jogos, sem colocar uma dentro da outra. Clique em **Salvar configurações**. Abra um jogo para editar a capa e as notas. Adicionar um jogo só registra o caminho do arquivo. Para ver os backups anteriores, selecione a pasta antiga e clique em **Salvar configurações**.
+
+![Gerenciar pastas](docs/screenshots/pt-folders.png)
+
+**Sincronizar**
+
+1. Conecte o cartão e abra **Sincronizar** na barra lateral. Marque os jogos manualmente ou clique em **Sincronizar com o PC** para acrescentar à seleção os jogos visíveis com o status **Só no PC** ou **Só no aparelho**. A transferência ainda não começa.
+2. `SD → PC` faz backup do jogo e dos saves encontrados. `PC → SD` instala o jogo ou restaura o backup. A sincronização não exclui jogos.
+3. Se aparecer **Saves diferentes**, selecione a linha e escolha o sentido da cópia. Antes de substituir um save no cartão, o aplicativo faz backup do jogo e dos saves atuais no PC.
+4. Os jogos ocultos pelos filtros continuam selecionados. Confira o espaço livre no PC e no cartão. Clique em **Revisar alterações** para ver a lista completa e em **Aplicar seleção** para iniciar a transferência.
 
 ![Sincronizar](docs/screenshots/pt-sync.png)
 
-**Adicionar jogos**  Arraste arquivos ou pastas para Jogos ou use … → Adicionar jogos. Defina a plataforma quando houver dúvida e confira os resultados e o espaço total necessário.
+**Adicionar jogos**  Arraste arquivos ou pastas para Jogos ou use … → Adicionar jogos. Defina a plataforma quando houver dúvida e confira os resultados e o espaço total necessário. Os jogos que não precisam de outra verificação já vêm marcados. Desmarque os que quiser pular.
 
 **Verificar backups**  Em Biblioteca do PC → … → Verificar backups, confira os hashes SHA-256 mesmo sem o cartão. Veja os arquivos ausentes ou danificados e a data da última verificação.
 
-**Sugerir jogos**  Em Liberar espaço, clique em Sugerir jogos para liberar o espaço que falta. Você pode ativar Concluídos primeiro. Confira e confirme os jogos que serão copiados para o PC e removidos do cartão. As sugestões excluem jogos sem data ou jogados nos últimos 30 dias.
+**Sugerir jogos**
+
+Em **Liberar espaço**, clique em **Sugerir jogos** para liberar o espaço necessário. Se quiser, ative **Concluídos primeiro**. Os favoritos e os jogos usados nos últimos 30 dias ficam de fora. **+ Sem data** inclui os jogos sem data registrada. Você pode já ter jogado esses títulos, por isso confira a lista antes de confirmar o backup e a remoção.
 
 **Ferramentas → Identificação de jogos e BIOS**  Em Identificação de jogos e BIOS, selecione uma plataforma e baixe o catálogo do Libretro ou importe um DAT. Escolha um arquivo para comparar as somas de verificação no PC. A aba BIOS mostra os arquivos necessários e os caminhos. Ao buscar capas, selecione todas as plataformas e confira as sugestões incertas antes de marcá-las.
+
+Um jogo sem correspondência no DAT pode estar em boas condições. A verificação de BIOS apenas lê os arquivos dos núcleos compatíveis no cartão conectado. Teste o jogo no aparelho.
 
 ![Ferramentas → Identificação de jogos e BIOS](docs/screenshots/pt-bios.png)
 
@@ -1707,9 +1830,11 @@ As telas mostram uma biblioteca de exemplo.
 
 > **Observação** Se o cartão estiver cheio, veja Liberar espaço. Para conhecer os botões do Smart Pro, consulte a aba Console.
 
+Selecione **Ampliar** para ver a captura completa do aplicativo ou a ilustração do console. A borda verde-menta indica o controle. Use **Ctrl+1** para ver o tamanho real, **Ctrl+0** para ajustar à janela e **Esc** para voltar.
+
 ![Console](docs/screenshots/pt-guide.png)
 
-![App para PC](docs/screenshots/pt-app-guide.png)
+![Guia para liberar espaço após o backup e botão para abrir Jogos](docs/screenshots/pt-app-guide.png)
 
 </details>
 
@@ -1776,7 +1901,7 @@ As telas mostram uma biblioteca de exemplo.
 
 **Backup no PC** — Mantenha o jogo no cartão e guarde uma cópia em uma pasta própria no PC.
 
-1. **Confira o destino** Em Biblioteca do PC, use Alterar pasta para escolher outra unidade que não a do cartão.
+1. **Confira o destino** Acesse **Biblioteca do PC → Gerenciar pastas → Alterar pasta**. Escolha uma pasta no PC, fora do cartão, e clique em **Salvar configurações**.
 2. **Revise as partidas** Em Jogos, clique na capa e confira os arquivos. Salve separadamente qualquer partida que não esteja na lista.
 3. **Faça o backup** Clique em Fazer backup no PC. Ao terminar, confira o título e a data em Biblioteca do PC.
 
@@ -1965,26 +2090,44 @@ Xem dung lượng còn lại, chuyển trò chơi sang PC rồi khôi phục c�
 
 **[Tải xuống TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Nhấp đúp vào tệp để mở ứng dụng. Không cần cài đặt ứng dụng hay Python. Nếu không kiểm tra được bản cập nhật, hãy đóng ứng dụng rồi tải lại và thay tệp EXE.
+Nhấp đúp vào tệp để mở ứng dụng. Không cần cài đặt ứng dụng hay Python.
 
-**v1.7.2** · Bạn có thể sắp xếp trò chơi trên PC khi chưa kết nối máy chơi game. Khi kết nối, chỉ cần chép những trò bạn chọn.
+**v1.7.3** · Đã khắc phục lỗi ứng dụng bị treo khi chọn nhiều trò chơi cùng lúc để đồng bộ. Trong **Quản lý thư mục**, bạn có thể đặt nơi lưu bản sao lưu và chọn thư mục chứa trò chơi gốc. Bạn có thể phóng to ảnh chụp màn hình và hình minh họa trong hướng dẫn.
 
 <details>
 <summary>Thư viện PC · Đồng bộ · BIOS · Truyền qua Wi-Fi</summary>
 
-**Thư viện PC**  Mở Thư viện PC → Thêm thư mục. Chọn hệ máy hoặc để tự động nhận diện, thêm tệp hay thư mục rồi bấm Lưu trên PC. Tệp gốc vẫn ở chỗ cũ. Mở trò chơi để sửa ảnh bìa và ghi chú.
+Bạn có thể sắp xếp trò chơi trên PC khi chưa kết nối máy chơi game. Khi kết nối, chỉ cần chép những trò bạn chọn.
 
-**Đồng bộ**  Kết nối thẻ và mở Đồng bộ. Chọn hướng sao chép cho từng trò và so sánh dữ liệu lưu. Bấm Xem thay đổi rồi Thực hiện mục đã chọn. Thao tác đồng bộ không xóa trò chơi.
+**Thư viện PC**  Đường dẫn sao lưu hiện ở đầu màn hình. Bấm **Mở thư mục** để xem trong File Explorer hoặc **Quản lý thư mục** để thiết lập thư viện.
+
+- **Thư mục sao lưu**  Bấm **Đổi thư mục** để chọn nơi lưu hoặc **Dùng mặc định** để trở về đường dẫn ban đầu. Các bản sao lưu trước đó vẫn ở vị trí cũ.
+- **Tệp trò chơi trên PC**  Chọn hệ máy hoặc để ứng dụng tự nhận diện. Bấm **Thêm tệp** hoặc **Thêm thư mục**, hoặc kéo thả vào danh sách. Tùy chọn **Chỉ bỏ khỏi danh sách** giữ nguyên tệp gốc.
+
+Chọn hai thư mục riêng cho bản sao lưu và trò chơi, không đặt thư mục này bên trong thư mục kia. Bấm **Lưu cài đặt**. Mở trò chơi để sửa ảnh bìa và ghi chú. Khi thêm trò chơi, ứng dụng chỉ ghi lại đường dẫn. Để xem các bản sao lưu trước đây, chọn lại thư mục cũ rồi bấm **Lưu cài đặt**.
+
+![Quản lý thư mục](docs/screenshots/vi-folders.png)
+
+**Đồng bộ**
+
+1. Kết nối thẻ rồi mở **Đồng bộ** ở thanh bên. Đánh dấu từng trò hoặc bấm **Đồng bộ với PC** để chọn thêm các trò đang hiển thị với trạng thái **Chỉ trên PC** hoặc **Chỉ trên máy chơi game**. Lúc này ứng dụng chưa chuyển tệp.
+2. `SD → PC` sao lưu trò chơi và dữ liệu lưu tìm thấy vào PC. `PC → SD` cài trò chơi hoặc khôi phục bản sao lưu. Đồng bộ không xóa trò chơi.
+3. Nếu thấy **Dữ liệu lưu khác nhau**, chọn dòng đó và tự chọn hướng sao chép. Trước khi thay thế dữ liệu lưu trên thẻ, ứng dụng sao lưu trò chơi và dữ liệu lưu hiện tại vào PC.
+4. Các trò bị bộ lọc ẩn vẫn được chọn. Kiểm tra dung lượng trống trên cả PC và thẻ. Bấm **Xem thay đổi** để xem toàn bộ danh sách, rồi bấm **Thực hiện mục đã chọn** để bắt đầu chuyển.
 
 ![Đồng bộ](docs/screenshots/vi-sync.png)
 
-**Thêm nhiều trò chơi**  Thả tệp hoặc thư mục vào Trò chơi hoặc chọn … → Thêm nhiều trò chơi. Tự chọn hệ máy cho các trò chưa xác định, sau đó kiểm tra kết quả và tổng dung lượng cần thiết.
+**Thêm nhiều trò chơi**  Thả tệp hoặc thư mục vào Trò chơi hoặc chọn … → Thêm nhiều trò chơi. Tự chọn hệ máy cho các trò chưa xác định, sau đó kiểm tra kết quả và tổng dung lượng cần thiết. Các trò không cần kiểm tra thêm được chọn sẵn. Bỏ chọn những trò bạn không muốn cài.
 
 **Kiểm tra bản sao lưu**  Mở Thư viện PC → … → Kiểm tra bản sao lưu để đối chiếu mã SHA-256 ngay cả khi chưa cắm thẻ. Kiểm tra các tệp bị thiếu hoặc hỏng và ngày kiểm tra gần nhất.
 
-**Gợi ý trò chơi**  Trong Dọn bộ nhớ, chọn Gợi ý trò chơi để tìm đủ chỗ trống. Bạn có thể bật Ưu tiên đã hoàn thành. Xem lại và xác nhận danh sách trò chơi cần sao lưu rồi gỡ khỏi thẻ. Bỏ qua trò chơi trong 30 ngày qua hoặc không rõ ngày chơi.
+**Gợi ý trò chơi**
+
+Trong **Dọn bộ nhớ**, bấm **Gợi ý trò chơi** để tìm đủ chỗ trống. Bạn có thể bật **Ưu tiên đã hoàn thành**. Ứng dụng bỏ qua trò yêu thích và các trò đã chơi trong 30 ngày qua. **+ Không rõ ngày** cho phép gợi ý cả các trò không ghi ngày chơi. Có thể bạn đã chơi chúng, nên hãy xem lại danh sách trước khi sao lưu rồi gỡ khỏi thẻ.
 
 **Công cụ → Nhận diện trò chơi và BIOS**  Trong Nhận diện trò chơi và BIOS, chọn hệ máy, tải danh mục Libretro hoặc nhập DAT. Chọn tệp để so sánh mã kiểm tra trên PC. Thẻ BIOS liệt kê các tệp cần thiết và đường dẫn. Khi tìm bìa, chọn tất cả hệ máy để tìm cùng lúc. Xem trước các kết quả chưa chắc chắn rồi mới chọn.
+
+Không tìm thấy trong DAT chưa có nghĩa là tệp trò chơi bị hỏng. Kiểm tra BIOS chỉ đọc các tệp của lõi được hỗ trợ trên thẻ đã kết nối. Hãy chạy thử trò chơi trên máy.
 
 ![Công cụ → Nhận diện trò chơi và BIOS](docs/screenshots/vi-bios.png)
 
@@ -2029,9 +2172,11 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 > **Lưu ý** Nếu thiếu chỗ, hãy xem mục Dọn bộ nhớ. Muốn tìm hiểu nút và cài đặt Smart Pro, chọn thẻ Máy chơi game.
 
+Chọn **Xem ảnh lớn** để xem toàn bộ ảnh chụp ứng dụng hoặc hình minh họa thao tác trên máy chơi game. Khung xanh bạc hà chỉ vị trí cần thao tác. Nhấn **Ctrl+1** để xem kích thước gốc, **Ctrl+0** để vừa cửa sổ và **Esc** để quay lại.
+
 ![Máy chơi game](docs/screenshots/vi-guide.png)
 
-![Ứng dụng PC](docs/screenshots/vi-app-guide.png)
+![Hướng dẫn sao lưu để giải phóng dung lượng và nút mở danh sách Trò chơi](docs/screenshots/vi-app-guide.png)
 
 </details>
 
@@ -2098,7 +2243,7 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 **Sao lưu lên PC** — Giữ trò chơi trên thẻ và tạo một bản sao trong thư mục riêng trên PC.
 
-1. **Xem nơi lưu** Mở Thư viện PC và dùng Đổi thư mục để chọn ổ đĩa khác với thẻ.
+1. **Xem nơi lưu** Mở **Thư viện PC → Quản lý thư mục → Đổi thư mục**. Chọn thư mục trên PC nằm ngoài thẻ rồi bấm **Lưu cài đặt**.
 2. **Kiểm tra bản lưu** Trong Trò chơi, bấm ảnh bìa và kiểm tra danh sách tệp. Hãy tự sao lưu riêng những bản lưu ngoài danh sách.
 3. **Tạo bản sao** Bấm Sao lưu lên PC. Khi truyền xong, xem lại tên và ngày trong Thư viện PC.
 
@@ -2287,26 +2432,44 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 **[ดาวน์โหลด TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-ดับเบิลคลิกไฟล์เพื่อเปิดแอปได้เลย ไม่ต้องติดตั้งแอปหรือ Python หากตรวจสอบอัปเดตไม่ได้ ให้ปิดแอปแล้วดาวน์โหลดไฟล์ EXE มาแทนไฟล์เดิม
+ดับเบิลคลิกไฟล์เพื่อเปิดแอปได้เลย ไม่ต้องติดตั้งแอปหรือ Python
 
-**v1.7.2** · จัดเกมบนพีซีได้โดยไม่ต้องเชื่อมต่อเครื่องเกม เมื่อเชื่อมต่อแล้วให้โอนเฉพาะเกมที่เลือก
+**v1.7.3** · แก้ปัญหาแอปค้างเมื่อเลือกเกมจำนวนมากพร้อมกันเพื่อซิงค์แล้ว กำหนดตำแหน่งเก็บข้อมูลสำรองและที่อยู่ไฟล์เกมต้นฉบับได้ใน “จัดการโฟลเดอร์” คู่มือมีภาพหน้าจอและภาพประกอบที่กดขยายได้
 
 <details>
 <summary>คลังเกมบนพีซี · ซิงค์ · BIOS · โอนผ่าน Wi-Fi</summary>
 
-**คลังเกมบนพีซี**  เปิด คลังเกมบนพีซี → เพิ่มโฟลเดอร์ เลือกระบบหรือให้ตรวจหาอัตโนมัติ เพิ่มไฟล์หรือโฟลเดอร์แล้วกด บันทึกบนพีซี ไฟล์ต้นฉบับจะอยู่ที่เดิม เปิดเกมเพื่อแก้ไขปกและบันทึกย่อ
+จัดเกมบนพีซีได้โดยไม่ต้องเชื่อมต่อเครื่องเกม เมื่อเชื่อมต่อแล้วให้โอนเฉพาะเกมที่เลือก
 
-**ซิงค์**  เชื่อมต่อการ์ดแล้วเปิด ซิงค์ เลือกทิศทางการโอนแต่ละเกมและเปรียบเทียบไฟล์เซฟ กด ตรวจสอบการเปลี่ยนแปลง แล้วเลือก ดำเนินการตามที่เลือก การซิงค์จะไม่ลบเกม
+**คลังเกมบนพีซี**  ตำแหน่งเก็บข้อมูลสำรองจะแสดงที่ด้านบน กด “เปิดโฟลเดอร์” เพื่อดูไฟล์ใน File Explorer หรือ “จัดการโฟลเดอร์” เพื่อตั้งค่าคลังเกม
+
+- **โฟลเดอร์สำรอง**  กด “เปลี่ยนโฟลเดอร์” เพื่อเลือกที่เก็บ หรือ “ใช้ค่าเริ่มต้น” เพื่อกลับไปใช้ตำแหน่งเริ่มต้น ข้อมูลสำรองเดิมจะยังอยู่ที่เดิม
+- **ไฟล์เกมบนพีซี**  เลือกระบบหรือให้แอปตรวจหาอัตโนมัติ กด “เพิ่มไฟล์” หรือ “เพิ่มโฟลเดอร์” หรือลากมาวางในรายการ เมื่อกด “นำออกจากรายการเท่านั้น” ไฟล์ต้นฉบับจะยังอยู่ที่เดิม
+
+แยกโฟลเดอร์สำรองกับโฟลเดอร์เกมออกจากกันโดยไม่วางซ้อนกัน แล้วกด “บันทึกการตั้งค่า” เปิดเกมเพื่อแก้ไขปกและบันทึกย่อ การเพิ่มเกมจะบันทึกเฉพาะตำแหน่งไฟล์ หากต้องการดูข้อมูลสำรองเก่า ให้เลือกโฟลเดอร์เดิมแล้วกด “บันทึกการตั้งค่า”
+
+![จัดการโฟลเดอร์](docs/screenshots/th-folders.png)
+
+**ซิงค์**
+
+1. เชื่อมต่อการ์ดแล้วเปิด “ซิงค์” ในแถบด้านข้าง ติ๊กเลือกทีละเกมหรือกด “ซิงค์กับพีซี” เพื่อเลือกเกมที่แสดงสถานะ “เฉพาะบนพีซี” หรือ “เฉพาะบนเครื่องเกม” ในรายการปัจจุบันเพิ่ม ขั้นตอนนี้ยังไม่เริ่มโอน
+2. `SD → PC` ใช้สำรองเกมและไฟล์เซฟที่ตรวจพบไปยังพีซี ส่วน `PC → SD` ใช้ติดตั้งเกมหรือกู้คืนข้อมูลสำรอง การซิงค์จะไม่ลบเกม
+3. หากเห็น “เซฟต่างกัน” ให้เลือกแถวนั้นแล้วกำหนดทิศทางการโอนเอง ก่อนแทนที่ไฟล์เซฟในการ์ด แอปจะสำรองเกมและไฟล์เซฟปัจจุบันไว้ในพีซี
+4. เกมที่เลือกไว้ยังคงถูกเลือกแม้ตัวกรองจะซ่อนไว้ ตรวจพื้นที่ว่างทั้งในพีซีและการ์ด กด “ตรวจสอบการเปลี่ยนแปลง” เพื่อดูรายการทั้งหมด แล้วกด “ดำเนินการตามที่เลือก” เพื่อเริ่มโอน
 
 ![ซิงค์](docs/screenshots/th-sync.png)
 
-**เพิ่มหลายเกม**  ลากไฟล์หรือโฟลเดอร์ไปวางใน เกม หรือเลือก … → เพิ่มหลายเกม ระบุระบบเองเมื่อผลไม่ชัดเจน แล้วตรวจสอบผลและพื้นที่ทั้งหมดที่ต้องใช้
+**เพิ่มหลายเกม**  ลากไฟล์หรือโฟลเดอร์ไปวางใน เกม หรือเลือก … → เพิ่มหลายเกม ระบุระบบเองเมื่อผลไม่ชัดเจน แล้วตรวจสอบผลและพื้นที่ทั้งหมดที่ต้องใช้ เกมที่ไม่ต้องตรวจสอบเพิ่มเติมจะถูกเลือกไว้แล้ว เอาเครื่องหมายออกจากเกมที่ไม่ต้องการติดตั้ง
 
 **ตรวจสอบข้อมูลสำรอง**  เปิด คลังเกมบนพีซี → … → ตรวจสอบข้อมูลสำรอง เพื่อเทียบค่า SHA-256 ได้แม้ไม่ได้เสียบการ์ด ดูไฟล์ที่หายไปหรือเสียหายและวันที่ตรวจสอบครั้งล่าสุด
 
-**แนะนำเกม**  ในหน้า เพิ่มพื้นที่ว่าง เลือก แนะนำเกม เพื่อหาพื้นที่ให้เพียงพอ เปิด เกมที่จบแล้วก่อน ได้ตามต้องการ ตรวจสอบและยืนยันรายชื่อเกมที่จะสำรองแล้วนำออกจากการ์ด ข้ามเกมที่เล่นในช่วง 30 วันที่ผ่านมาและเกมที่ไม่ทราบวันที่เล่น
+**แนะนำเกม**
+
+ใน “เพิ่มพื้นที่ว่าง” กด “แนะนำเกม” เพื่อหาพื้นที่ให้พอ จะเปิด “เกมที่จบแล้วก่อน” ด้วยก็ได้ ระบบจะข้ามเกมโปรดและเกมที่เล่นในช่วง 30 วันที่ผ่านมา เปิด “+ ไม่มีวันที่” เพื่อรวมเกมที่ไม่มีวันที่เล่น คุณอาจเคยเล่นเกมเหล่านี้แล้ว โปรดตรวจรายการก่อนยืนยันการสำรองและนำเกมออก
 
 **เครื่องมือ → ระบุเกมและตรวจ BIOS**  ในหน้าระบุเกมและตรวจ BIOS ให้เลือกระบบแล้วดาวน์โหลดแค็ตตาล็อก Libretro หรือนำเข้า DAT เลือกไฟล์เพื่อเทียบค่าตรวจสอบบนพีซี แท็บ BIOS แสดงไฟล์ที่จำเป็นและเส้นทาง เมื่อต้องการค้นหาปกพร้อมกันให้เลือกทุกระบบ ดูตัวอย่างปกที่ไม่แน่ใจก่อนเลือก
+
+แม้ไม่พบข้อมูลตรงกันใน DAT ไฟล์เกมก็อาจใช้งานได้ การตรวจ BIOS จะอ่านเฉพาะไฟล์ของคอร์ที่รองรับในการ์ดที่เชื่อมต่ออยู่ ลองเปิดเกมบนเครื่องเกมเพื่อยืนยัน
 
 ![เครื่องมือ → ระบุเกมและตรวจ BIOS](docs/screenshots/th-bios.png)
 
@@ -2351,9 +2514,11 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 > **หมายเหตุ** พื้นที่ไม่พอให้ดูหัวข้อเพิ่มพื้นที่ว่าง หากต้องการดูปุ่มและการตั้งค่า Smart Pro ให้เปิดแท็บเครื่องเกม
 
+กด **ดูภาพขยาย** เพื่อดูภาพหน้าจอแอปแบบเต็มหรือภาพประกอบวิธีใช้เครื่องเกม กรอบสีเขียวมิ้นต์ระบุตำแหน่งที่ต้องกด ใช้ **Ctrl+1** เพื่อดูขนาดจริง **Ctrl+0** เพื่อปรับให้พอดีกับหน้าต่าง และ **Esc** เพื่อกลับไปที่คู่มือ
+
 ![เครื่องเกม](docs/screenshots/th-guide.png)
 
-![แอปพีซี](docs/screenshots/th-app-guide.png)
+![วิธีสำรองข้อมูลเพื่อเพิ่มพื้นที่ว่างและปุ่มเปิดรายการเกม](docs/screenshots/th-app-guide.png)
 
 </details>
 
@@ -2420,7 +2585,7 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 **สำรองลงพีซี** — เก็บเกมบนการ์ดและทำสำเนาลงพีซี แต่ละครั้งจะแยกโฟลเดอร์กัน
 
-1. **ตรวจปลายทาง** เปิด “คลังเกมบนพีซี” ดูตำแหน่งแล้วกด “เปลี่ยนโฟลเดอร์” เลือกไดรฟ์อื่นที่ไม่ใช่การ์ด
+1. **ตรวจปลายทาง** ไปที่ “คลังเกมบนพีซี → จัดการโฟลเดอร์ → เปลี่ยนโฟลเดอร์” เลือกโฟลเดอร์บนพีซีนอกการ์ด แล้วกด “บันทึกการตั้งค่า”
 2. **ตรวจเซฟ** กดปกในหน้าเกมแล้วตรวจรายการ แอปจะสำรองเฉพาะเซฟในรายการ ให้สำรองที่เหลือแยกเอง
 3. **สำรอง** กด “สำรองลงพีซี” เมื่อเสร็จแล้วตรวจชื่อและวันที่ในคลังเกมบนพีซี
 
@@ -2611,26 +2776,44 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 **[تنزيل TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-انقر مرتين على الملف لتشغيل التطبيق دون تثبيت برامج إضافية. إذا تعذّر البحث عن تحديثات، فأغلق التطبيق واستبدل ملف EXE يدويًا.
+انقر مرتين على الملف لتشغيل التطبيق دون تثبيت برامج إضافية.
 
-**v1.7.2** · رتّب ألعابك على الكمبيوتر دون توصيل جهاز الألعاب، ثم وصّله لنقل الألعاب التي تختارها فقط.
+**v1.7.3** · أصلحنا مشكلة توقّف التطبيق عن الاستجابة عند تحديد عدد كبير من الألعاب للمزامنة دفعة واحدة. يمكنك ضبط موقع النسخ الاحتياطية ومصادر الألعاب معًا في «إدارة المجلدات». ويمكنك تكبير لقطات الشاشة والرسوم التوضيحية في الدليلين.
 
 <details>
 <summary>مكتبة الكمبيوتر · مزامنة · BIOS · النقل عبر Wi-Fi</summary>
 
-**مكتبة الكمبيوتر**  افتح «مكتبة الكمبيوتر ← إضافة مجلد». اختر المنصة أو اترك التعرّف التلقائي، وأضف ملفات أو مجلدات ثم اضغط «حفظ على الكمبيوتر». تبقى الملفات الأصلية في مكانها. افتح اللعبة لتعديل الغلاف والملاحظات.
+رتّب ألعابك على الكمبيوتر دون توصيل جهاز الألعاب، ثم وصّله لنقل الألعاب التي تختارها فقط.
 
-**مزامنة**  وصّل البطاقة وافتح «مزامنة». حدّد اتجاه النقل لكل لعبة وقارن ملفات الحفظ. اختر «مراجعة التغييرات» ثم «تنفيذ المحدد». لا تُحذف الألعاب أثناء المزامنة.
+**مكتبة الكمبيوتر**  يظهر مسار النسخ الاحتياطية في الأعلى. اضغط «فتح المجلد» لعرض الملفات في مستكشف الملفات أو «إدارة المجلدات» لإعداد المكتبة.
+
+- **مجلد النسخ الاحتياطية**  اضغط «تغيير المجلد» لاختيار مكان الحفظ أو «استخدام الافتراضي» للعودة إلى المسار الأصلي. تبقى النسخ السابقة في مكانها.
+- **ملفات الألعاب على الكمبيوتر**  اختر المنصة أو اترك التطبيق يتعرّف عليها تلقائيًا. اضغط «إضافة ملفات» أو «إضافة مجلد»، أو اسحب العناصر إلى القائمة. يحتفظ خيار «إزالة من القائمة فقط» بالملفات الأصلية في مكانها.
+
+اختر مجلدين منفصلين للألعاب والنسخ الاحتياطية، وتجنّب وضع أحدهما داخل الآخر. اضغط «حفظ الإعدادات». افتح اللعبة لتعديل الغلاف والملاحظات. إضافة لعبة تسجّل مسار ملفها فقط. لعرض النسخ الاحتياطية القديمة، اختر المجلد السابق مجددًا واضغط «حفظ الإعدادات».
+
+![إدارة المجلدات](docs/screenshots/ar-folders.png)
+
+**مزامنة**
+
+1. وصّل البطاقة وافتح «مزامنة» من الشريط الجانبي. حدّد الألعاب يدويًا أو اضغط «مزامنة مع الكمبيوتر» لإضافة الألعاب الظاهرة بحالة «على الكمبيوتر فقط» أو «على الجهاز فقط» إلى التحديد الحالي. لا يبدأ النقل في هذه الخطوة.
+2. ينشئ `SD → PC` نسخة احتياطية من اللعبة وملفات الحفظ المكتشفة على الكمبيوتر. يثبّت `PC → SD` اللعبة أو يستعيد نسخة احتياطية. لا تحذف المزامنة أي لعبة.
+3. إذا ظهرت «ملفات حفظ مختلفة»، فاختر الصف وحدّد اتجاه النقل يدويًا. قبل استبدال ملف حفظ على البطاقة، ينسخ التطبيق اللعبة وملفات الحفظ الحالية احتياطيًا إلى الكمبيوتر.
+4. تبقى الألعاب محدّدة حتى عند إخفائها باستخدام المرشّحات. تحقّق من المساحة المتاحة على الكمبيوتر والبطاقة. اضغط «مراجعة التغييرات» لمراجعة القائمة كاملة، ثم «تنفيذ المحدد» لبدء النقل.
 
 ![مزامنة](docs/screenshots/ar-sync.png)
 
-**إضافة عدة ألعاب**  اسحب الملفات أو المجلدات إلى «الألعاب» أو اختر «… ← إضافة عدة ألعاب». حدّد المنصة يدويًا عند الشك ثم راجع النتائج والمساحة الإجمالية المطلوبة.
+**إضافة عدة ألعاب**  اسحب الملفات أو المجلدات إلى «الألعاب» أو اختر «… ← إضافة عدة ألعاب». حدّد المنصة يدويًا عند الشك ثم راجع النتائج والمساحة الإجمالية المطلوبة. يحدّد التطبيق تلقائيًا الألعاب التي لا تحتاج إلى مراجعة إضافية. ألغِ تحديد الألعاب التي تريد تخطّيها.
 
 **فحص النسخ الاحتياطية**  افتح «مكتبة الكمبيوتر ← … ← فحص النسخ الاحتياطية» لمقارنة بصمات SHA-256 حتى دون توصيل البطاقة. راجع الملفات المفقودة أو التالفة وتاريخ آخر فحص.
 
-**اقتراح ألعاب**  في «تحرير مساحة» اختر «اقتراح ألعاب» لتوفير المساحة الناقصة. يمكنك تفعيل «المكتملة أولًا». راجع قائمة الألعاب المراد نسخها احتياطيًا وإزالتها من البطاقة ثم أكّد اختيارك. تُستبعد الألعاب التي لُعبت خلال آخر 30 يومًا أو بلا تاريخ معروف.
+**اقتراح ألعاب**
+
+من «تحرير مساحة» اضغط «اقتراح ألعاب» لتوفير المساحة المطلوبة. يمكنك تفعيل «المكتملة أولًا». تُستبعد الألعاب المفضلة وما لعبته خلال آخر 30 يومًا. فعّل «+ التاريخ غير متاح» لإدراج الألعاب التي لا يُعرف تاريخ تشغيلها. ربما لعبتها من قبل، لذا راجع القائمة قبل تأكيد النسخ الاحتياطي والإزالة.
 
 **الأدوات ← تحديد الألعاب وفحص BIOS**  في شاشة تحديد الألعاب وفحص BIOS، اختر منصة ونزّل فهرس Libretro أو استورد ملف DAT. اختر ملف لعبة لمقارنة البصمات محليًا. تعرض علامة BIOS الملفات اللازمة ومساراتها. عند البحث عن الأغلفة، اختر كل المنصات للبحث فيها معًا. عاين النتائج غير المؤكدة قبل تحديدها.
+
+عدم وجود تطابق في DAT لا يعني بالضرورة أن ملف اللعبة تالف. يقتصر فحص BIOS على قراءة ملفات أنوية المحاكاة المدعومة من البطاقة المتصلة. جرّب تشغيل اللعبة على الجهاز.
 
 ![الأدوات ← تحديد الألعاب وفحص BIOS](docs/screenshots/ar-bios.png)
 
@@ -2675,9 +2858,11 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 > **ملاحظة** إذا ضاقت المساحة راجع «تحرير مساحة». لشرح أزرار الجهاز وإعداداته افتح تبويب «جهاز الألعاب».
 
+اختر **عرض مكبّر** لرؤية لقطة شاشة التطبيق كاملة أو الرسم التوضيحي للجهاز. يبيّن الإطار الأخضر موضع عنصر التحكم. اضغط على **Ctrl+1** للحجم الأصلي، و**Ctrl+0** لملاءمة النافذة، و**Esc** للعودة.
+
 ![جهاز الألعاب](docs/screenshots/ar-guide.png)
 
-![التطبيق](docs/screenshots/ar-app-guide.png)
+![خطوات إخلاء مساحة بعد النسخ الاحتياطي وزر فتح قائمة الألعاب](docs/screenshots/ar-app-guide.png)
 
 </details>
 
@@ -2744,7 +2929,7 @@ Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
 
 **نسخ احتياطي إلى الكمبيوتر** — احتفظ باللعبة على البطاقة وأنشئ نسخة على الكمبيوتر في مجلد مستقل لكل عملية.
 
-1. **الوجهة** افتح «مكتبة الكمبيوتر» ثم «تغيير المجلد» واختر مكانًا على محرك أقراص مختلف عن البطاقة.
+1. **الوجهة** افتح «مكتبة الكمبيوتر ← إدارة المجلدات ← تغيير المجلد». اختر مجلدًا على الكمبيوتر خارج البطاقة، ثم اضغط «حفظ الإعدادات».
 2. **ملفات الحفظ** انقر الغلاف في «الألعاب» وراجع القائمة. تُنسخ الملفات المدرجة فقط، فانسخ الباقي على حدة.
 3. **النسخ** اضغط «نسخ احتياطي إلى الكمبيوتر». بعد النقل راجع اسم اللعبة والتاريخ في «مكتبة الكمبيوتر».
 
@@ -2935,26 +3120,44 @@ Consultez l’espace libre, déplacez des jeux sur le PC et remettez-les sur la 
 
 **[Télécharger TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Double-cliquez sur le fichier pour lancer l’application. Aucune installation n’est nécessaire. Si la recherche de mises à jour échoue, fermez l’application et remplacez le fichier EXE par celui du lien ci-dessus.
+Double-cliquez sur le fichier pour lancer l’application. Aucune installation n’est nécessaire.
 
-**v1.7.2** · Organisez vos jeux sur le PC sans brancher la console. Une fois celle-ci connectée, transférez uniquement les jeux de votre choix.
+**v1.7.3** · Correction d’un blocage lors de la sélection simultanée de nombreux jeux à synchroniser. Dans **Gérer les dossiers**, choisissez l’emplacement des copies et les sources des jeux. Vous pouvez désormais agrandir les captures d’écran et les schémas des guides.
 
 <details>
 <summary>Bibliothèque PC · Synchroniser · BIOS · Transfert Wi-Fi</summary>
 
-**Bibliothèque PC**  Ouvrez Bibliothèque PC → Ajouter un dossier. Choisissez une console ou gardez la détection automatique. Ajoutez des fichiers ou des dossiers et cliquez sur Enregistrer sur le PC. Les originaux restent en place. Ouvrez un jeu pour modifier sa jaquette ou vos notes.
+Organisez vos jeux sur le PC sans brancher la console. Une fois celle-ci connectée, transférez uniquement les jeux de votre choix.
 
-**Synchroniser**  Connectez la carte et ouvrez Synchroniser. Choisissez le sens du transfert pour chaque jeu et comparez les sauvegardes. Cliquez sur Vérifier les changements puis sur Appliquer la sélection. La synchronisation ne supprime aucun jeu.
+**Bibliothèque PC**  Le chemin des copies apparaît en haut. Cliquez sur **Ouvrir le dossier** pour l’afficher dans l’Explorateur de fichiers ou sur **Gérer les dossiers** pour configurer la bibliothèque.
+
+- **Dossier des copies**  Cliquez sur **Changer de dossier** pour choisir la destination ou sur **Par défaut** pour rétablir le chemin initial. Les anciennes copies restent à leur emplacement.
+- **Fichiers de jeux sur ce PC**  Choisissez une console ou gardez la détection automatique. Utilisez **Ajouter des fichiers** ou **Ajouter un dossier**. Vous pouvez aussi faire glisser les éléments dans la liste. **Retirer de la liste uniquement** préserve les originaux.
+
+Choisissez des dossiers distincts pour les copies et les jeux, sans placer l’un dans l’autre. Cliquez sur **Enregistrer les réglages**. Ouvrez un jeu pour modifier sa jaquette ou vos notes. L’ajout d’un jeu enregistre uniquement son emplacement. Pour retrouver vos anciennes copies, sélectionnez à nouveau le dossier précédent et cliquez sur **Enregistrer les réglages**.
+
+![Gérer les dossiers](docs/screenshots/fr-folders.png)
+
+**Synchroniser**
+
+1. Connectez la carte et ouvrez **Synchroniser** dans la barre latérale. Cochez les jeux un à un ou cliquez sur **Synchroniser avec le PC** pour ajouter à la sélection les jeux affichés avec la mention « Sur PC uniquement » ou « Sur console uniquement ». Le transfert ne démarre pas encore.
+2. `SD → PC` copie le jeu et les sauvegardes détectées sur le PC. `PC → SD` installe un jeu ou restaure une copie. La synchronisation ne supprime aucun jeu.
+3. Si vous voyez **Sauvegardes différentes**, sélectionnez la ligne et choisissez le sens du transfert. Avant de remplacer une sauvegarde sur la carte, l’application copie le jeu et les sauvegardes actuelles sur le PC.
+4. Les jeux masqués par les filtres restent sélectionnés. Vérifiez l’espace libre sur le PC et la carte. Cliquez sur **Vérifier les changements** pour vérifier toute la liste, puis sur **Appliquer la sélection** pour lancer le transfert.
 
 ![Synchroniser](docs/screenshots/fr-sync.png)
 
-**Ajouter des jeux**  Déposez les fichiers ou dossiers dans Jeux ou choisissez … → Ajouter des jeux. Précisez la console en cas de doute. Vérifiez les résultats et l’espace total requis.
+**Ajouter des jeux**  Déposez les fichiers ou dossiers dans Jeux ou choisissez … → Ajouter des jeux. Précisez la console en cas de doute. Vérifiez les résultats et l’espace total requis. Les jeux qui ne nécessitent aucune autre vérification sont présélectionnés. Décochez ceux que vous souhaitez ignorer.
 
 **Vérifier les sauvegardes**  Ouvrez Bibliothèque PC → … → Vérifier les sauvegardes pour comparer les empreintes SHA-256 même sans la carte. Vérifiez les fichiers manquants ou endommagés et la date du dernier contrôle.
 
-**Suggérer des jeux**  Dans Libérer de la place, cliquez sur Suggérer des jeux pour libérer l’espace manquant. Vous pouvez activer Jeux terminés en premier. Vérifiez et confirmez les jeux à sauvegarder avant de les retirer de la carte. Les jeux lancés depuis moins de 30 jours ou sans date sont exclus.
+**Suggérer des jeux**
+
+Dans **Libérer de la place**, cliquez sur **Suggérer des jeux** pour récupérer l’espace nécessaire. Vous pouvez activer **Jeux terminés en premier**. Les favoris et les jeux lancés dans les 30 derniers jours sont exclus. **+ Date inconnue** ajoute les jeux sans date enregistrée. Vous y avez peut-être déjà joué, alors vérifiez la liste avant de confirmer la copie puis la suppression.
 
 **Outils → Identification des jeux et BIOS**  Dans Identification des jeux et BIOS, choisissez une console et téléchargez son catalogue Libretro ou importez un fichier DAT. Choisissez un jeu pour comparer les sommes de contrôle sur le PC. L’onglet BIOS indique les fichiers nécessaires et leurs chemins. Pour les couvertures, recherchez sur toutes les consoles et prévisualisez les résultats incertains avant de les cocher.
+
+L’absence de correspondance dans le DAT ne suffit pas à conclure que le fichier est endommagé. Le contrôle du BIOS lit uniquement les fichiers des cœurs pris en charge sur la carte connectée. Essayez le jeu sur la console.
 
 ![Outils → Identification des jeux et BIOS](docs/screenshots/fr-bios.png)
 
@@ -2999,9 +3202,11 @@ Les captures montrent une bibliothèque de démonstration.
 
 > **À savoir** Manque de place ? Consultez « Libérer de la place ». Pour les boutons et les réglages de la Smart Pro, ouvrez Console.
 
+Cliquez sur **Agrandir** pour voir la capture complète de l’application ou le schéma de la console. Le cadre vert menthe indique la commande à utiliser. Appuyez sur **Ctrl+1** pour la taille réelle, **Ctrl+0** pour ajuster à la fenêtre et **Échap** pour revenir au guide.
+
 ![Console](docs/screenshots/fr-guide.png)
 
-![Application PC](docs/screenshots/fr-app-guide.png)
+![Étapes pour libérer de l’espace après une sauvegarde et bouton pour ouvrir les jeux](docs/screenshots/fr-app-guide.png)
 
 </details>
 
@@ -3068,7 +3273,7 @@ Les captures montrent une bibliothèque de démonstration.
 
 **Copier sur le PC** — Créez une copie dans un dossier distinct sur le PC, en gardant le jeu sur la carte.
 
-1. **Vérifier la destination** Ouvrez Bibliothèque PC pour voir le chemin. Avec Changer de dossier, choisissez un lecteur distinct de la carte.
+1. **Vérifier la destination** Ouvrez **Bibliothèque PC → Gérer les dossiers → Changer de dossier**. Choisissez un dossier sur le PC, en dehors de la carte, puis cliquez sur **Enregistrer les réglages**.
 2. **Vérifier les sauvegardes** Dans Jeux, cliquez sur la jaquette et vérifiez les fichiers. Seules les sauvegardes listées seront copiées. Copiez les autres séparément.
 3. **Copier** Cliquez sur Copier sur le PC. Après le transfert, vérifiez le titre et la date dans Bibliothèque PC.
 
@@ -3257,26 +3462,44 @@ Prüfe den freien Platz, verschiebe Spiele auf den PC und hole sie mit ihren Spi
 
 **[Herunterladen TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Starte die Datei per Doppelklick. Du brauchst weder die App noch Python zu installieren. Wenn die Update-Suche fehlschlägt, schließe die App und ersetze die bisherige EXE durch den neuen Download.
+Starte die Datei per Doppelklick. Du brauchst weder die App noch Python zu installieren.
 
-**v1.7.2** · Ordne deine Spiele auf dem PC, auch wenn die Konsole nicht angeschlossen ist. Verbinde sie, um nur die ausgewählten Spiele zu übertragen.
+**v1.7.3** · Die App reagiert jetzt auch dann, wenn du viele Spiele gleichzeitig zum Abgleich auswählst. Unter „Ordner verwalten“ legst du den Sicherungsordner und die Spielquellen fest. Screenshots und Abbildungen in den Anleitungen kannst du vergrößern.
 
 <details>
 <summary>PC-Bibliothek · Abgleichen · BIOS · WLAN-Transfer</summary>
 
-**PC-Bibliothek**  Öffne „PC-Bibliothek → Ordner hinzufügen“. Wähle eine Plattform oder nutze die automatische Erkennung. Füge Dateien oder Ordner hinzu und klicke auf „Auf PC speichern“. Die Originale bleiben am Speicherort. Öffne ein Spiel, um Cover und Notizen zu bearbeiten.
+Ordne deine Spiele auf dem PC, auch wenn die Konsole nicht angeschlossen ist. Verbinde sie, um nur die ausgewählten Spiele zu übertragen.
 
-**Abgleichen**  Verbinde die Karte und öffne „Abgleichen“. Wähle die Kopierrichtung für jedes Spiel und vergleiche die Spielstände. Wähle „Änderungen prüfen“ und dann „Auswahl ausführen“. Beim Abgleich werden keine Spiele gelöscht.
+**PC-Bibliothek**  Oben siehst du den aktuellen Sicherungspfad. Mit „Ordner öffnen“ öffnest du ihn im Explorer. Unter „Ordner verwalten“ richtest du die Bibliothek ein.
+
+- **Sicherungsordner**  Mit „Ordner wechseln“ wählst du das Ziel. Mit „Standardordner“ kehrst du zum ursprünglichen Pfad zurück. Vorhandene Sicherungen bleiben an ihrem bisherigen Speicherort.
+- **Spieldateien auf dem PC**  Wähle eine Plattform oder nutze die automatische Erkennung. Klicke auf „Dateien hinzufügen“ oder „Ordner hinzufügen“ oder ziehe die Einträge in die Liste. „Nur aus Liste entfernen“ lässt die Originale unberührt.
+
+Lege Spiele und Sicherungen in getrennten Ordnern ab, die nicht ineinander liegen. Klicke auf „Einstellungen speichern“. Öffne ein Spiel, um Cover und Notizen zu bearbeiten. Beim Hinzufügen wird nur der Pfad zum Original gespeichert. Wenn ältere Sicherungen fehlen, wähle wieder den bisherigen Ordner und klicke auf **Einstellungen speichern**.
+
+![Ordner verwalten](docs/screenshots/de-folders.png)
+
+**Abgleichen**
+
+1. Schließe die Karte an und öffne **Abgleichen** in der Seitenleiste. Markiere einzelne Spiele oder klicke auf **Mit PC synchronisieren**. Damit ergänzt du deine Auswahl um die sichtbaren Spiele mit dem Status „Nur auf PC“ oder „Nur auf Gerät“. Die Übertragung startet noch nicht.
+2. `SD → PC` sichert das Spiel und die erkannten Spielstände auf dem PC. `PC → SD` installiert ein Spiel oder stellt eine Sicherung wieder her. Beim Abgleich werden keine Spiele gelöscht.
+3. Bei **Spielstände weichen ab** klickst du auf die Zeile und wählst die Richtung selbst. Vor dem Ersetzen eines Spielstands auf der Karte sichert die App das Spiel und die aktuellen Spielstände auf dem PC.
+4. Auch ausgeblendete Spiele bleiben ausgewählt. Prüfe den freien Platz auf PC und Karte. Wähle **Änderungen prüfen**, kontrolliere die gesamte Liste und starte die Übertragung mit **Auswahl ausführen**.
 
 ![Abgleichen](docs/screenshots/de-sync.png)
 
-**Spiele hinzufügen**  Ziehe Dateien oder Ordner auf „Spiele“ oder wähle „… → Spiele hinzufügen“. Lege die Plattform bei unklaren Treffern selbst fest und prüfe das Ergebnis und den gesamten Platzbedarf.
+**Spiele hinzufügen**  Ziehe Dateien oder Ordner auf „Spiele“ oder wähle „… → Spiele hinzufügen“. Lege die Plattform bei unklaren Treffern selbst fest und prüfe das Ergebnis und den gesamten Platzbedarf. Spiele, die keine weitere Prüfung benötigen, sind bereits markiert. Entferne das Häkchen bei Spielen, die du überspringen möchtest.
 
 **Backups prüfen**  Über „PC-Bibliothek → … → Backups prüfen“ kannst du SHA-256-Prüfsummen auch ohne Karte vergleichen. Prüfe, ob Dateien fehlen oder beschädigt sind und wann die letzte Prüfung stattfand.
 
-**Spiele vorschlagen**  Wähle unter „Platz schaffen“ die Option „Spiele vorschlagen“, um den fehlenden Platz freizugeben. Aktiviere bei Bedarf „Durchgespielte zuerst“. Prüfe und bestätige die Spiele, die gesichert und von der Karte entfernt werden sollen. Ohne Spieldatum oder in den letzten 30 Tagen gespielt? Diese Spiele werden ausgelassen.
+**Spiele vorschlagen**
+
+Wähle unter **Platz schaffen** die Option **Spiele vorschlagen**. Bei Bedarf kannst du **Durchgespielte zuerst** aktivieren. Favoriten und in den letzten 30 Tagen gespielte Titel bleiben außen vor. Mit **+ Datum unbekannt** werden auch Spiele ohne erfasstes Spieldatum berücksichtigt. Du hast sie vielleicht schon gespielt. Prüfe die Liste vor dem Sichern und Entfernen.
 
 **Werkzeuge → Spielerkennung und BIOS**  Wähle in Spielerkennung und BIOS eine Plattform und lade den Libretro-Katalog oder importiere eine DAT-Datei. Wähle ein Spiel zum lokalen Prüfsummenvergleich. Der Reiter BIOS zeigt benötigte Dateien und Pfade. Bei der Coversuche kannst du alle Plattformen gemeinsam durchsuchen. Sieh dir unsichere Treffer vor der Auswahl in der Vorschau an.
+
+Ein fehlender DAT-Treffer allein bedeutet nicht, dass die Spieldatei beschädigt ist. Die BIOS-Prüfung liest nur Dateien unterstützter Kerne auf der angeschlossenen Karte. Prüfe am Gerät, ob das Spiel startet.
 
 ![Werkzeuge → Spielerkennung und BIOS](docs/screenshots/de-bios.png)
 
@@ -3321,9 +3544,11 @@ Die Bilder zeigen eine Beispielbibliothek.
 
 > **Hinweis** Zu wenig Platz? Lies „Platz schaffen“. Tasten und Geräteeinstellungen findest du im Reiter Gerät.
 
+Wähle **Vergrößern**, um den ganzen Screenshot der App oder die Abbildung zur Konsole zu sehen. Der mintgrüne Rahmen markiert das Bedienelement. Mit **Strg+1** siehst du die Originalgröße, mit **Strg+0** passt du das Bild ans Fenster an und mit **Esc** kehrst du zurück.
+
 ![Gerät](docs/screenshots/de-guide.png)
 
-![PC-App](docs/screenshots/de-app-guide.png)
+![Anleitung zum Freigeben von Speicherplatz nach dem Sichern und Schaltfläche zum Öffnen der Spieleliste](docs/screenshots/de-app-guide.png)
 
 </details>
 
@@ -3390,7 +3615,7 @@ Die Bilder zeigen eine Beispielbibliothek.
 
 **Auf PC sichern** — Jede Sicherung erhält einen eigenen PC-Ordner. Das Spiel bleibt auf der Karte.
 
-1. **Ziel prüfen** Öffne PC-Bibliothek für den aktuellen Pfad. Wähle über Ordner wechseln ein anderes Laufwerk als die Karte.
+1. **Ziel prüfen** Öffne „PC-Bibliothek → Ordner verwalten → Ordner wechseln“. Wähle einen Ordner auf dem PC außerhalb der SD-Karte und klicke auf „Einstellungen speichern“.
 2. **Spielstände prüfen** Klicke unter Spiele auf das Cover und prüfe die Liste. Nur aufgeführte Spielstände werden kopiert. Sichere andere separat.
 3. **Kopie anlegen** Wähle „Auf PC sichern“. Prüfe anschließend unter PC-Bibliothek Titel und Datum.
 
@@ -3579,26 +3804,44 @@ Zkontrolujte volné místo na konzoli. Hry můžete přesunout na PC a později 
 
 **[Stáhnout TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
-Dvojím kliknutím na soubor aplikaci spustíte. Aplikaci ani Python nemusíte instalovat. Pokud kontrola aktualizací selže, zavřete aplikaci a nahraďte původní soubor EXE novým.
+Dvojím kliknutím na soubor aplikaci spustíte. Aplikaci ani Python nemusíte instalovat.
 
-**v1.7.2** · Hry můžete uspořádat na počítači i bez připojené konzole. Po připojení přeneste jen vybrané hry.
+**v1.7.3** · Opravili jsme zamrzání aplikace při výběru velkého počtu her k synchronizaci. V nabídce **Správa složek** nastavíte umístění záloh i zdrojové složky her. Snímky obrazovky a schémata v obou návodech můžete zvětšit.
 
 <details>
 <summary>Knihovna na PC · Synchronizovat · BIOS · Přenos přes Wi-Fi</summary>
 
-**Knihovna na PC**  Otevřete Knihovna na PC → Přidat složku. Zvolte platformu nebo ponechte automatické rozpoznání. Přidejte soubory či složky a stiskněte Uložit na PC. Originály zůstanou na místě. Po otevření hry můžete upravit obal a poznámky.
+Hry můžete uspořádat na počítači i bez připojené konzole. Po připojení přeneste jen vybrané hry.
 
-**Synchronizovat**  Připojte kartu a zvolte Synchronizovat. U každé hry nastavte směr přenosu a porovnejte uložené pozice. Klikněte na Zkontrolovat změny a poté na Použít výběr. Synchronizace hry nemaže.
+**Knihovna na PC**  V horní části okna uvidíte cestu k zálohám. Tlačítkem **Otevřít složku** zobrazíte soubory v Průzkumníku. Knihovnu nastavíte v nabídce **Správa složek**.
+
+- **Složka záloh**  Tlačítkem **Změnit složku** zvolte cílovou složku. Tlačítkem **Použít výchozí** obnovíte původní cestu. Starší zálohy zůstanou na místě.
+- **Herní soubory na PC**  Zvolte platformu nebo ponechte automatické rozpoznání. Klikněte na **Přidat soubory** či **Přidat složku** nebo přetáhněte položky do seznamu. Volba **Odebrat jen ze seznamu** zachová původní soubory.
+
+Pro hry a zálohy vyberte dvě samostatné složky, které nejsou vnořené jedna do druhé. Klikněte na **Uložit nastavení**. Po otevření hry můžete upravit obal a poznámky. Přidáním hry se uloží pouze cesta k původnímu souboru. Chcete-li zobrazit starší zálohy, znovu vyberte předchozí složku a klikněte na **Uložit nastavení**.
+
+![Správa složek](docs/screenshots/cs-folders.png)
+
+**Synchronizovat**
+
+1. Připojte kartu a na postranním panelu zvolte **Synchronizovat**. Hry zaškrtněte jednotlivě nebo kliknutím na **Synchronizovat s PC** přidejte k výběru zobrazené hry se stavem „Jen na PC“ či „Jen na zařízení“. Přenos se ještě nespustí.
+2. `SD → PC` zálohuje hru a nalezené pozice na PC. `PC → SD` nainstaluje hru nebo obnoví zálohu. Synchronizace hry nemaže.
+3. Pokud uvidíte stav „Uložené pozice se liší“, vyberte řádek a zvolte směr přenosu ručně. Než aplikace nahradí uloženou pozici na kartě, zálohuje hru a současné pozice na PC.
+4. Hry skryté filtrem zůstanou vybrané. Zkontrolujte volné místo na PC i na kartě. Klikněte na **Zkontrolovat změny**, projděte celý seznam a tlačítkem **Použít výběr** zahajte přenos.
 
 ![Synchronizovat](docs/screenshots/cs-sync.png)
 
-**Přidat více her**  Přetáhněte soubory nebo složky do části Hry nebo zvolte … → Přidat více her. U nejasných her vyberte platformu ručně a zkontrolujte výsledky i celkové nároky na místo.
+**Přidat více her**  Přetáhněte soubory nebo složky do části Hry nebo zvolte … → Přidat více her. U nejasných her vyberte platformu ručně a zkontrolujte výsledky i celkové nároky na místo. Hry, které nevyžadují další kontrolu, jsou předem zaškrtnuté. Zrušte zaškrtnutí u her, které chcete přeskočit.
 
 **Ověřit zálohy**  V nabídce Knihovna na PC → … → Ověřit zálohy můžete i bez karty porovnat otisky SHA-256. Podívejte se, zda některé soubory chybí nebo jsou poškozené a kdy proběhla poslední kontrola.
 
-**Doporučit hry**  V nabídce Uvolnit místo zvolte Doporučit hry a uvolněte potřebné místo. Můžete zapnout volbu Nejdříve dohrané. Zkontrolujte a potvrďte seznam her, které chcete zálohovat a odebrat z karty. Hry hrané v posledních 30 dnech nebo bez známého data se nenabízejí.
+**Doporučit hry**
+
+V nabídce **Uvolnit místo** zvolte **Doporučit hry**. Můžete zapnout **Nejdříve dohrané**. Oblíbené hry a hry hrané v posledních 30 dnech se nenabízejí. Volba **+ Neznámé datum** zahrne i hry bez záznamu o datu hraní. Možná jste je už hráli, proto seznam před zálohováním a odebráním zkontrolujte.
 
 **Nástroje → Rozpoznání her a kontrola BIOSu**  V části Rozpoznání her a kontrola BIOSu vyberte platformu a stáhněte katalog Libretro nebo importujte soubor DAT. Výběrem hry porovnáte kontrolní součty v počítači. Karta BIOS uvádí potřebné soubory a cesty. Při hledání obalů můžete zvolit všechny platformy najednou. Nejasné shody před výběrem zkontrolujte v náhledu.
+
+Chybějící shoda v DAT sama o sobě neznamená, že je hra poškozená. Kontrola BIOSu pouze čte soubory podporovaných jader na připojené kartě. Spuštění hry ověřte na konzoli.
 
 ![Nástroje → Rozpoznání her a kontrola BIOSu](docs/screenshots/cs-bios.png)
 
@@ -3643,9 +3886,11 @@ Na snímcích obrazovky je ukázková knihovna.
 
 > **Poznámka** Málo místa? Začněte tématem Uvolnit místo. Tlačítka a nastavení Smart Pro popisuje karta Konzole.
 
+Zvolte **Zvětšit obrázek**. Otevře se celý snímek aplikace nebo schéma ovládání konzole. Zelený rámeček označuje ovládací prvek. Pomocí **Ctrl+1** zobrazíte skutečnou velikost, pomocí **Ctrl+0** přizpůsobíte obrázek oknu a klávesou **Esc** se vrátíte do návodu.
+
 ![Konzole](docs/screenshots/cs-guide.png)
 
-![Aplikace pro PC](docs/screenshots/cs-app-guide.png)
+![Postup uvolnění místa po zálohování a tlačítko pro otevření seznamu her](docs/screenshots/cs-app-guide.png)
 
 </details>
 
@@ -3712,7 +3957,7 @@ Na snímcích obrazovky je ukázková knihovna.
 
 **Záloha na PC** — Hra zůstane na kartě. Každá záloha na PC dostane vlastní složku.
 
-1. **Vyberte složku** V Knihovně na PC ověřte cestu. Tlačítkem Změnit složku vyberte jinou jednotku než kartu.
+1. **Vyberte složku** Otevřete nabídku **Knihovna na PC → Správa složek → Změnit složku**. Vyberte složku v počítači mimo kartu a klikněte na **Uložit nastavení**.
 2. **Ověřte uložené pozice** V části Hry klikněte na obal. Kopírují se pouze vypsané pozice. Ostatní zálohujte zvlášť.
 3. **Vytvořte zálohu** Zvolte Zálohovat na PC. Po přenosu v Knihovně na PC ověřte název a datum.
 

@@ -234,7 +234,15 @@
     "previous": "Précédent",
     "next": "Suivant",
     "press": "Sélectionnez un bouton du schéma pour voir sa fonction.",
-    "tip": "À savoir"
+    "tip": "À savoir",
+    "example_screen": "Exemple d’écran",
+    "example_diagram": "Illustration",
+    "view_image": "Agrandir",
+    "zoom_in": "Zoom avant",
+    "zoom_out": "Zoom arrière",
+    "actual_size": "Taille réelle",
+    "fit_image": "Ajuster à la fenêtre",
+    "mark_control": "Surbrillance"
   },
   "controls": {
     "A": "Par défaut, confirme un choix ou lance un jeu.",
@@ -670,11 +678,11 @@
         ],
         [
           "Vérifier les sauvegardes",
-          "Vérifiez RetroArch/.retroarch/ et les dossiers SAVEDATA et PPSSPP_STATE sous .config/ppsspp/PSP/. Certains jeux sauvegardent dans Roms."
+          "Vérifiez les dossiers saves et states dans RetroArch/.retroarch/, backup et savestates dans Emus/NDS/drastic/, ainsi que SAVEDATA et PPSSPP_STATE dans .config/ppsspp/PSP/. Certains jeux enregistrent aussi dans Roms."
         ],
         [
           "Préparer la carte",
-          "Déconnectez l’originale. Copiez le contenu du dossier sur une carte FAT32 vide de capacité suffisante. Roms, Emus et RetroArch doivent être à la racine."
+          "Déconnectez l’originale. Copiez le contenu du dossier sur une carte FAT32 vide de capacité suffisante. Roms, Emus et RetroArch doivent être à la racine. Sur une carte FAT32, chaque fichier doit faire moins de 4 Gio."
         ],
         [
           "Tester la partie",
@@ -750,7 +758,7 @@
         ],
         [
           "Créer la liste",
-          "Dans ce dossier, créez un fichier texte avec les noms exacts des .cue dans l’ordre des disques, un par ligne. Enregistrez-le sous Sky.m3u et lancez-le."
+          "Dans le même dossier, créez Sky.m3u avec les noms exacts des fichiers .cue dans l’ordre des disques, un par ligne. Vérifiez que le nom ne se termine pas par .txt. Ouvrez Sky.m3u avec un lanceur compatible. Si le fichier manque dans la liste, cherchez m3u dans le champ extlist du lanceur PS1."
         ],
         [
           "Changer de disque",
@@ -765,7 +773,7 @@
       [
         [
           "Se connecter",
-          "Activez le Wi-Fi dans Settings → Wi-Fi. Choisissez votre réseau, entrez son mot de passe et vérifiez l’icône de connexion."
+          "Activez le Wi-Fi dans Settings → Wi-Fi. Choisissez votre réseau, entrez son mot de passe et vérifiez l’icône de connexion. Depuis la version 1.1.0 du micrologiciel officiel, vous pouvez consulter l’adresse IP de la console connectée dans Settings → Device Information."
         ],
         [
           "Régler l’heure",
@@ -795,7 +803,7 @@
           "Sur la seconde console, sélectionnez la salle de l’hôte dans Netplay avec A. Après la connexion, choisissez le mode deux joueurs."
         ]
       ],
-      "Si la salle est absente, vérifiez si vous utilisez un réseau invité. Il peut bloquer les échanges entre appareils."
+      "Si la salle est absente, vérifiez si vous utilisez un réseau invité. Il peut bloquer les échanges entre appareils. Sans routeur, activez le point d’accès de la console hôte et connectez-y l’autre console."
     ],
     "streaming": [
       "Streaming et médias",
@@ -856,7 +864,7 @@
           "Copiez toute la carte sur le PC, chargez la console et suivez les étapes officielles de la version. Si vous utilisez CrossMix, vérifiez d’abord la compatibilité."
         ]
       ],
-      "Une fois la mise à jour lancée, laissez la console allumée et la carte en place jusqu’à la fin du redémarrage."
+      "La mise à jour du micrologiciel officiel nécessite une carte FAT32. Si votre carte de jeux utilise un autre format, conservez-la intacte et utilisez une autre carte FAT32 vide. Une fois la mise à jour lancée, laissez la console allumée et la carte en place jusqu’à la fin du redémarrage."
     ],
     "trouble": [
       "Dépannage",
@@ -901,6 +909,56 @@
         ]
       ],
       "Manque de place ? Consultez « Libérer de la place ». Pour les boutons et les réglages de la Smart Pro, ouvrez Console."
+    ],
+    "library_folders": [
+      "{pc_library} · {manage_folders}",
+      "Vérifiez le chemin en haut de « {pc_library} ». Cliquez sur « {open} » pour l’afficher dans l’Explorateur ou sur « {manage_folders} » pour régler les deux emplacements.",
+      [
+        [
+          "{folder}",
+          "Cliquez sur « {change} » et choisissez un dossier sur le PC. Le bouton « {default_vault} » rétablit TRIMUI Backups dans votre dossier utilisateur."
+        ],
+        [
+          "{pc_games}",
+          "Choisissez la plateforme ou laissez la détection automatique. Utilisez « {add_files} » ou « {add_folder} », ou déposez les éléments ici. Ajouter un chemin ne crée pas de copie de sauvegarde."
+        ],
+        [
+          "{unlink}",
+          "Sélectionnez un chemin et cliquez sur ce bouton pour le retirer de la bibliothèque. Les fichiers d’origine restent sur le PC."
+        ],
+        [
+          "{save_folders}",
+          "Appliquez les deux réglages pour actualiser la liste. Cliquez sur « {cancel} » pour conserver les réglages précédents."
+        ]
+      ],
+      "Gardez les originaux et les copies dans deux dossiers distincts hors de la carte SD. Les anciennes copies et l’historique des parties restent en place. Pour les revoir, sélectionnez l’ancien dossier et enregistrez."
+    ],
+    "sync_games": [
+      "Synchroniser jeux et sauvegardes",
+      "Connectez la carte et ouvrez « {sync} » dans le menu latéral pour comparer les jeux. Pour n’en transférer qu’un, cochez sa case.",
+      [
+        [
+          "{select_safe}",
+          "Ajoute à la sélection les jeux affichés portant la mention « {pc} » ou « {card} ». Le transfert ne démarre pas encore. Les filtres conservent la sélection. Cliquez sur « {clear_all} » pour repartir de zéro."
+        ],
+        [
+          "SD → PC",
+          "Pour conserver votre progression sur la carte, sélectionnez le jeu et choisissez « {backup} » sous la liste. Le PC reçoit une nouvelle copie du jeu et des parties détectées. Les originaux restent sur la carte."
+        ],
+        [
+          "PC → SD",
+          "Choisissez « {install} » pour un fichier du PC et « {restore} » pour une copie de sauvegarde. Pour une version plus ancienne, retrouvez la copie par date dans « {pc_library} »."
+        ],
+        [
+          "{different}",
+          "L’application ne détermine pas quelle partie est la plus récente. En cas de doute, choisissez « {skip} ». Avant tout remplacement, le jeu actuel est copié sur le PC. Les sauvegardes partagées restent intactes sur la carte."
+        ],
+        [
+          "{confirm_jobs}",
+          "Vérifiez l’espace libre sur le PC et la carte. Si deux opérations écrivent dans le même fichier, n’en gardez qu’une. Dans la fenêtre de confirmation, vérifiez les actions et les chemins de destination avant de cliquer sur « {proceed} »."
+        ]
+      ],
+      "La synchronisation ne supprime aucun jeu. L’annulation conserve les transferts terminés. Laissez la carte connectée jusqu’à la fin du transfert du jeu en cours."
     ],
     "connect_card": [
       "Connecter la carte",

@@ -10,11 +10,12 @@ from PySide6.QtCore import QSettings, QSize, QStandardPaths, Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication, QFileDialog, QHBoxLayout, QLineEdit, QMainWindow,
-    QMenu, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
+    QMenu, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from . import library, observations, personal, snapshots, transfer, pc_library
-from .exchange import Audit, Exchange, Sources, registered, audit_key, _local_paths, accept_copy
+from .exchange import Audit, Exchange, audit_key
+from .folders import FolderPath, LibraryFolders, registered, local_paths, accept_copy
 from .library_text import language
 from .organizer import Collections, Editor, apply_note
 from .toolbox import SaveHistory, Tools, Trends
@@ -104,7 +105,7 @@ class Manager(QMainWindow):
         if self.lang not in LANGUAGES:
             self.lang = "ko"
         self.t = translator(self.lang)
-        self.vault = Path(self.settings.value("vault", str(Path.home() / "TRIMUI Backups")))
+        self.vault = Path(self.settings.value("vault", str(pc_library.DEFAULT_VAULT)))
         self.root = self.token = self.manual = self.disk = None
         self.failed_card = None
         self.guide = self.progress = None
@@ -229,14 +230,23 @@ class Manager(QMainWindow):
         self.action.setIconSize(QSize(20, 20))
         top.addWidget(self.action)
         body.addLayout(top)
-        self.location = QWidget()
+        self.location = QWidget(objectName="vaultRow")
+        self.location.setStyleSheet("""
+            QWidget#vaultRow {background:#1a1e2c; border:1px solid #32394e; border-radius:9px;}
+            QWidget#vaultRow QLabel {background:transparent;}
+        """)
         loc = QHBoxLayout(self.location)
-        loc.setContentsMargins(0, 0, 10, 0)
-        self.path = label("", "muted")
-        self.path.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
-        self.change_folder = button("", self.choose_vault, "link")
+        loc.setContentsMargins(14, 3, 14, 3)
+        loc.setSpacing(11)
+        drive = label()
+        drive.setPixmap(icon("drive", MINT).pixmap(21, 21))
+        loc.addWidget(drive)
+        self.folder_title = label("", "badge")
+        loc.addWidget(self.folder_title)
+        self.path = FolderPath()
+        self.open_vault = button("", lambda: self.open_folder(self.vault), "link")
         loc.addWidget(self.path, 1)
-        loc.addWidget(self.change_folder)
+        loc.addWidget(self.open_vault)
         body.addWidget(self.location)
         self.pc_warning = button("", self.show_pc_errors, "link", "alert")
         body.addWidget(self.pc_warning)
@@ -301,7 +311,7 @@ class Manager(QMainWindow):
             return
         topic = {
             "games": "find_game" if self.root else "connect_card",
-            "backups": "restore" if self.copies else "backup",
+            "backups": "restore" if any(entry.backup for entry in self.copies) else "library_folders",
             "emulators": "by_emulator",
             "dashboard": "history",
             "toolbox": "tools_overview",
@@ -312,6 +322,8 @@ class Manager(QMainWindow):
     def open_guide_screen(self, key):
         if key == "update":
             self.updates.open_panel()
+        elif key == "sync":
+            self.exchange()
         else:
             self.navigate(key)
 
@@ -359,7 +371,8 @@ class Manager(QMainWindow):
         self.info.setToolTip(t("emu_info"))
         self.info.setAccessibleName(t("emu_info"))
         self.select.setText(t("select"))
-        self.change_folder.setText(t("change"))
+        self.folder_title.setText(t("folder"))
+        self.open_vault.setText(t("open"))
         if self.guide:
             self.guide.set_language(self.lang)
         self.dashboard.localize()
@@ -400,13 +413,12 @@ class Manager(QMainWindow):
         self.stack.setCurrentWidget(self.library_page)
         pc = key == "backups"
         self.back.setVisible(bool(group))
-        self.action.setText(" " + self.lt("add_folder" if pc else "add"))
+        self.action.setText(" " + self.lt("manage_folders" if pc else "add"))
         self.action.setIcon(icon("folder" if pc else "plus", "#171426"))
         self.more.setToolTip(self.lt("audit" if pc else "batch"))
         self.more.setAccessibleName(self.more.toolTip())
         self.location.setVisible(pc)
-        self.path.setText(str(self.vault))
-        self.path.setToolTip(str(self.vault))
+        self.path.show_path(self.vault)
         if not same:
             self.search.clear()
             self.system.setCurrentIndex(-1)
@@ -481,6 +493,7 @@ class Manager(QMainWindow):
                        (not code or code in self.platforms) and
                        (not self.group or any(code in self.platforms for code in codes)))
         self.action.setVisible(pc or can_add)
+        self.action.setEnabled(not (pc and self.capturing))
         self.tools.setVisible(bool(items))
         self.count.setVisible(bool(items))
         text = self.search.text().casefold().strip()
@@ -542,10 +555,11 @@ class Manager(QMainWindow):
         self.headline.setText(t(title))
         self.explanation.setVisible(bool(info))
         self.explanation.setText(self.lt("source_help") if pc and not items else t(info) if info else "")
-        self.prompt.setVisible(bool(prompt))
         if pc and not items and not self.vault_busy:
-            self.headline.setText(self.lt("pc_library"))
+            self.headline.setText(self.lt("pc_empty"))
             prompt = "add_folder"
+        self.prompt.setVisible(bool(prompt))
+        self.prompt.setEnabled(not (pc and self.capturing))
         self.prompt.setText(self.lt(prompt) if prompt else "")
         self.prompt_key = prompt
 
@@ -554,7 +568,11 @@ class Manager(QMainWindow):
             self.select_card()
         elif self.prompt_key == "games":
             self.navigate("games")
-        elif self.prompt_key in ("add", "add_folder"):
+        elif self.prompt_key == "add_folder":
+            folder = QFileDialog.getExistingDirectory(self, self.lt("add_folder"))
+            if folder:
+                self.manage_folders([Path(folder)])
+        elif self.prompt_key == "add":
             self.page_action()
         else:
             self.search.clear()
@@ -661,7 +679,6 @@ class Manager(QMainWindow):
                 if self.capturing:
                     self.status.setText(self.t("working"))
                     self.updates.button.setEnabled(False)
-                    self.change_folder.setEnabled(False)
                 submit(partial(scan_card, root, token, self.activity_path,
                                self.vault if self.capturing else None), self.scanned)
             self.toolbox.localize()
@@ -684,7 +701,6 @@ class Manager(QMainWindow):
         if self.closed:
             return
         self.updates.button.setEnabled(True)
-        self.change_folder.setEnabled(True)
         if error:
             self.failed_card = (self.root, self.token)
             self.token = self.root = self.disk = None
@@ -823,21 +839,6 @@ class Manager(QMainWindow):
             if error:
                 self.failure(error)
 
-    def choose_vault(self):
-        selected = QFileDialog.getExistingDirectory(self, self.t("folder"), str(self.vault))
-        if selected:
-            path = Path(selected).resolve()
-            if self.root and (path.is_relative_to(self.root) or self.root.is_relative_to(path)):
-                self.failure(transfer.TransferError("unsafe", path))
-                return
-            self.vault = path
-            self.settings.setValue("vault", str(path))
-            self.path.setText(str(path))
-            self.path.setToolTip(str(path))
-            self.copies = []
-            self.read_vault()
-            self.filter()
-
     def pc_status(self, entry, on_card):
         if not self.root or self.scan_busy:
             return entry.date or "PC"
@@ -897,9 +898,20 @@ class Manager(QMainWindow):
         if choice:
             actions[choice-1][1]()
 
-    def sources(self, paths=()):
-        if self.run_dialog(Sources(self, paths)):
-            self.read_vault()
+    def manage_folders(self, paths=()):
+        if self.progress or self.capturing or self.updates.busy:
+            return
+        if not self.run_dialog(LibraryFolders(self, paths)):
+            return
+        self.vault = Path(self.settings.value("vault"))
+        self.path.show_path(self.vault)
+        self.copies = []
+        self.pc_data, self.pc_shelf, self.pc_issues = None, personal.Shelf(), []
+        self.search.clear()
+        self.system.setCurrentIndex(0)
+        self.scope.setCurrentIndex(0)
+        self.read_vault()
+        self.filter()
 
     def show_pc_errors(self):
         message(self, self.lt("unreadable"), "\n".join(self.pc_issues[:8]), True)
@@ -910,8 +922,6 @@ class Manager(QMainWindow):
         t = self.lt
         menu = QMenu(self)
         if self.page == "backups":
-            menu.addAction(t("sources"), lambda: self.sources())
-            menu.addAction(t("open"), lambda: self.open_folder(self.vault))
             menu.addAction(t("organize"), self.pc_collections).setEnabled(bool(self.pc_data))
             menu.addSeparator()
             menu.addAction(t("audit"), lambda: self.run_dialog(Audit(self)))
@@ -942,17 +952,17 @@ class Manager(QMainWindow):
             self.exchange([Path(folder)])
 
     def dragEnterEvent(self, event):
-        if self.page in ("games", "backups") and _local_paths(event):
+        if self.page in ("games", "backups") and local_paths(event):
             accept_copy(event)
 
     def dropEvent(self, event):
-        paths = _local_paths(event)
+        paths = local_paths(event)
         if not paths or self.progress or self.capturing or self.updates.busy:
             return
         accept_copy(event)
         if self.page == "backups" or not self.root:
             self.navigate("backups")
-            self.sources(paths)
+            self.manage_folders(paths)
         elif self.page == "games":
             self.exchange(paths)
 
@@ -974,8 +984,7 @@ class Manager(QMainWindow):
     def open_folder(self, path):
         try:
             if path == self.vault:
-                if self.root and path.is_relative_to(self.root):
-                    raise transfer.TransferError("unsafe", path)
+                pc_library.validate_vault(path, registered(self.settings), self.root)
                 path.mkdir(parents=True, exist_ok=True)
             if not path.is_dir() or not QDesktopServices.openUrl(QUrl.fromLocalFile(str(path))):
                 raise OSError(str(path))
@@ -984,7 +993,7 @@ class Manager(QMainWindow):
 
     def page_action(self):
         if self.page == "backups":
-            self.sources()
+            self.manage_folders()
         elif self.root and self.platforms:
             root, token = self.root, self.token
             current = self.system.currentData()

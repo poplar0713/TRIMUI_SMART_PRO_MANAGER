@@ -234,7 +234,15 @@
     "previous": "Zpět",
     "next": "Další",
     "press": "Kliknutím na tlačítko na obrázku zjistíte, k čemu slouží.",
-    "tip": "Poznámka"
+    "tip": "Poznámka",
+    "example_screen": "Ukázka obrazovky",
+    "example_diagram": "Nákres",
+    "view_image": "Zvětšit obrázek",
+    "zoom_in": "Přiblížit",
+    "zoom_out": "Oddálit",
+    "actual_size": "Skutečná velikost",
+    "fit_image": "Přizpůsobit oknu",
+    "mark_control": "Zvýraznit"
   },
   "controls": {
     "A": "Ve výchozím nastavení potvrdí volbu nebo spustí hru.",
@@ -670,11 +678,11 @@
         ],
         [
           "Uložené hry",
-          "Zkontrolujte RetroArch/.retroarch/ a složky SAVEDATA a PPSSPP_STATE v .config/ppsspp/PSP/. Některé hry ukládají i do Roms."
+          "Zkontrolujte složky saves a states v RetroArch/.retroarch/, backup a savestates v Emus/NDS/drastic/ a SAVEDATA a PPSSPP_STATE v .config/ppsspp/PSP/. Některé hry ukládají data i do Roms."
         ],
         [
           "Nová karta",
-          "Odpojte původní kartu. Obsah zálohy přeneste na dostatečně velkou prázdnou kartu FAT32. Roms, Emus a RetroArch musí být v kořeni."
+          "Odpojte původní kartu. Obsah zálohy přeneste na dostatečně velkou prázdnou kartu FAT32. Roms, Emus a RetroArch musí být v kořeni. Na kartě FAT32 musí být každý soubor menší než 4 GiB."
         ],
         [
           "Ověření",
@@ -750,7 +758,7 @@
         ],
         [
           "Seznam disků",
-          "V téže složce vytvořte textový soubor s přesnými názvy .cue v pořadí disků, každý na vlastní řádek. Uložte ho jako Sky.m3u a spouštějte tento soubor."
+          "Ve stejné složce vytvořte Sky.m3u a zapište přesné názvy souborů .cue v pořadí disků, každý na vlastní řádek. Zkontrolujte, že název nekončí na .txt. Otevřete Sky.m3u v kompatibilním spouštěči. Pokud soubor nevidíte, ověřte, zda pole extlist spouštěče PS1 obsahuje m3u."
         ],
         [
           "Další disk",
@@ -765,7 +773,7 @@
       [
         [
           "Připojení k síti",
-          "V Settings → Wi-Fi zapněte Wi-Fi. Vyberte síť, zadejte heslo a ověřte ikonu připojení."
+          "V Settings → Wi-Fi zapněte Wi-Fi. Vyberte síť, zadejte heslo a ověřte ikonu připojení. Od verze 1.1.0 původního firmwaru najdete IP adresu připojené konzole v Settings → Device Information."
         ],
         [
           "Hodiny",
@@ -795,7 +803,7 @@
           "Na druhé konzoli vyberte v Netplay místnost hostitele a stiskněte A. Po připojení zvolte režim pro dva hráče."
         ]
       ],
-      "Chybí-li místnost, zkontrolujte síť. Wi-Fi pro hosty může blokovat spojení mezi zařízeními."
+      "Chybí-li místnost, zkontrolujte síť. Wi-Fi pro hosty může blokovat spojení mezi zařízeními. Pokud nemáte směrovač, zapněte hotspot na hostitelské konzoli a připojte k němu druhou konzoli."
     ],
     "streaming": [
       "Streamování a média",
@@ -856,7 +864,7 @@
           "Zálohujte celou kartu na PC a nabijte konzoli. Používáte-li CrossMix, ověřte kompatibilitu. Řiďte se oficiálním postupem dané verze."
         ]
       ],
-      "Po zahájení aktualizace konzoli nevypínejte ani nevyjímejte kartu až do dokončení restartu."
+      "K aktualizaci původního firmwaru potřebujete kartu FAT32. Pokud má karta s hrami jiný formát, ponechte ji beze změn a použijte jinou prázdnou kartu FAT32. Po zahájení aktualizace konzoli nevypínejte ani nevyjímejte kartu až do dokončení restartu."
     ],
     "trouble": [
       "Řešení potíží",
@@ -901,6 +909,56 @@
         ]
       ],
       "Málo místa? Začněte tématem Uvolnit místo. Tlačítka a nastavení Smart Pro popisuje karta Konzole."
+    ],
+    "library_folders": [
+      "{pc_library} · {manage_folders}",
+      "V horní části obrazovky „{pc_library}“ najdete cestu k zálohám. Tlačítkem „{open}“ otevřete složku v Průzkumníku. Volbou „{manage_folders}“ nastavíte obě umístění.",
+      [
+        [
+          "{folder}",
+          "Klikněte na „{change}“ a vyberte složku v počítači. Tlačítko „{default_vault}“ obnoví cestu ke složce TRIMUI Backups v uživatelské složce."
+        ],
+        [
+          "{pc_games}",
+          "Vyberte platformu nebo ponechte automatické rozpoznání. Použijte „{add_files}“ či „{add_folder}“ nebo položky přetáhněte do okna. Přidáním cesty nevznikne záloha."
+        ],
+        [
+          "{unlink}",
+          "Označte cestu a tímto tlačítkem ji odeberte z knihovny. Původní soubory zůstanou v počítači."
+        ],
+        [
+          "{save_folders}",
+          "Použijte obě nastavení a obnovte seznam. Volba „{cancel}“ ponechá původní nastavení."
+        ]
+      ],
+      "Originály a zálohy uložte do oddělených složek mimo kartu SD. Změna cílové složky nepřesune starší zálohy ani historii uložených pozic. Pro jejich zobrazení znovu vyberte původní složku a nastavení uložte."
+    ],
+    "sync_games": [
+      "Synchronizace her a pozic",
+      "Připojte kartu a v postranní nabídce otevřete „{sync}“. Porovnejte hry na kartě a v počítači. Pro přenos jedné hry zaškrtněte její políčko.",
+      [
+        [
+          "{select_safe}",
+          "Do výběru přidá zobrazené hry se stavem „{pc}“ nebo „{card}“. Přenos ještě nezačne. Po změně filtru zůstanou hry vybrané. Chcete-li začít znovu, zvolte „{clear_all}“."
+        ],
+        [
+          "SD → PC",
+          "Chcete-li uchovat postup z karty, vyberte hru a pod seznamem zvolte „{backup}“. V počítači vznikne nová kopie hry a nalezených pozic. Originály zůstanou na kartě."
+        ],
+        [
+          "PC → SD",
+          "Pro soubor z počítače vyberte „{install}“, pro zálohu „{restore}“. Starší zálohu vyhledejte podle data v části „{pc_library}“."
+        ],
+        [
+          "{different}",
+          "Aplikace sama neurčí, která pozice je novější. Pokud si nejste jistí, zvolte „{skip}“. Před nahrazením pozice se aktuální hra zálohuje do počítače. Sdílené pozice na kartě zůstanou zachovány."
+        ],
+        [
+          "{confirm_jobs}",
+          "Zkontrolujte volné místo na počítači a na kartě. Pokud dvě operace zapisují do stejného souboru, vyberte jen jednu. V potvrzovacím okně zkontrolujte všechny akce a cílové cesty a klikněte na „{proceed}“."
+        ]
+      ],
+      "Synchronizace hry nemaže. Zrušení nevrátí zpět dokončené přenosy. Nechte kartu připojenou, dokud neskončí přenos právě zpracovávané hry."
     ],
     "connect_card": [
       "Připojení karty",

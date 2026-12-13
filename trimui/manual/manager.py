@@ -5,6 +5,7 @@ from .manager_files import TOPICS as FILES
 from .manager_extras import TOPICS as EXTRAS
 from .manager_tools import TOPICS as TOOLS
 from .manager_wireless import TOPICS as CONNECTIONS
+from .manager_exchange import TOPICS as PC_LIBRARY
 from .manager_library import revise
 
 
@@ -62,11 +63,11 @@ WORKSPACE = {
 }
 
 TOPICS = {"workspace": WORKSPACE, **BASICS, **FILES, **EXTRAS, **TOOLS, **CONNECTIONS}
-TOPICS = revise(chapters("manager", TOPICS))
+TOPICS = {**revise(chapters("manager", TOPICS)), **PC_LIBRARY}
 GROUPS = (
-    ("setup", ("workspace", "connect_card")),
+    ("setup", ("workspace", "connect_card", "library_folders")),
     ("explore", ("find_game", "by_emulator", "history")),
-    ("manage", ("add_game", "backup", "free_space", "restore")),
+    ("manage", ("add_game", "backup", "free_space", "restore", "sync_games")),
     ("save_files", ("restore_saves", "import_save")),
     ("tools", ("tools_overview", "game_notes", "find_art", "manage_card", "save_history",
                "check_firmware", "wifi_transfer")),
@@ -78,6 +79,7 @@ ORDER = tuple(topic for _, topics in GROUPS for topic in topics)
 DESTINATIONS = {
     "workspace": "games", "connect_card": "games", "find_game": "games",
     "by_emulator": "emulators", "history": "dashboard",
+    "library_folders": "backups", "sync_games": "sync",
     "add_game": "games", "backup": "games", "free_space": "games",
     "restore": "backups", "restore_saves": "backups", "import_save": "games",
     "app_update": "update", "troubleshoot": "games",

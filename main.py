@@ -65,7 +65,7 @@ def run():
                 reader.switch_book(name)
                 for topic in book.ORDER:
                     reader.select_topic(topic)
-                    if reader.current != topic or not reader.title.text():
+                    if reader.current != topic or not reader.title.text() or not reader.images_ready():
                         return 1
                 reader.select_topic("keys" if name == "console" else "workspace")
                 app.processEvents()

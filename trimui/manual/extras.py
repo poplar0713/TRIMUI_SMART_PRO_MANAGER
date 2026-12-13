@@ -6,7 +6,7 @@ TOPICS = {
             "무선 연결과 시계",
             "게임기에서 무선 네트워크에 연결하고 현지 시간에 맞춰 시계를 설정하세요.",
             (
-                ("Wi-Fi 연결", "Settings → Wi-Fi에서 Wi-Fi를 켜고 네트워크 이름을 고릅니다. 암호를 입력하고 연결 표시가 뜨는지 확인하세요."),
+                ("Wi-Fi 연결", "Settings → Wi-Fi에서 Wi-Fi를 켜고 네트워크 이름을 고릅니다. 암호를 입력하고 연결 표시가 뜨는지 확인하세요. 순정 1.1.0부터는 Settings → Device Information에서 연결된 게임기의 IP 주소를 확인할 수 있습니다."),
                 ("날짜와 시간", "설정에서 날짜와 시간 항목을 엽니다. 현재 위치의 시간대를 고르고 날짜와 시각이 맞는지 확인하세요."),
                 ("블루투스 연결", "Settings에 Bluetooth가 있으면 이어폰이나 호환 패드를 페어링 모드로 두세요. Bluetooth를 켜고 목록에서 기기 이름을 고릅니다."),
             ),
@@ -16,7 +16,7 @@ TOPICS = {
             "Wi-Fi and time",
             "Connect your handheld to Wi-Fi and set the clock to your local time.",
             (
-                ("Join a network", "Open Settings → Wi-Fi and turn Wi-Fi on. Choose your network, enter its password and check that the connection icon appears."),
+                ("Join a network", "Open Settings → Wi-Fi and turn Wi-Fi on. Choose your network, enter its password and check that the connection icon appears. On stock firmware 1.1.0 or later, find the connected handheld’s IP address under Settings → Device Information."),
                 ("Set the clock", "Find the date and time settings. Select your time zone, then check the date and local time."),
                 ("Pair a Bluetooth device", "If Bluetooth appears in Settings, put your headphones or compatible controller in pairing mode. Turn on Bluetooth and choose the device from the list."),
             ),
@@ -26,7 +26,7 @@ TOPICS = {
             "无线连接与时间",
             "将掌机连上无线网络，再把时钟调到当地时间。",
             (
-                ("连接 Wi-Fi", "在设置（Settings）→ Wi-Fi 中开启无线网络。选择网络名称并输入密码，确认连接图标已出现。"),
+                ("连接 Wi-Fi", "在设置（Settings）→ Wi-Fi 中开启无线网络。选择网络名称并输入密码，确认连接图标已出现。从原厂固件 1.1.0 起，连接后可在设置（Settings）→ 设备信息（Device Information）中查看掌机的 IP 地址。"),
                 ("设置日期和时间", "在设置里找到日期和时间选项。选择所在地的时区，再核对日期和时间。"),
                 ("配对蓝牙设备", "如果设置中有蓝牙（Bluetooth）选项，先让耳机或兼容的手柄进入配对模式。开启蓝牙，在列表里选择设备名称。"),
             ),
@@ -36,7 +36,7 @@ TOPICS = {
             "無線接続と時計",
             "本体を Wi-Fi に接続し、時計を現地の時刻に合わせます。",
             (
-                ("Wi-Fi に接続する", "設定（Settings）→ Wi-Fi で Wi-Fi をオンにします。接続先を選んでパスワードを入力し、接続アイコンが表示されることを確認します。"),
+                ("Wi-Fi に接続する", "設定（Settings）→ Wi-Fi で Wi-Fi をオンにします。接続先を選んでパスワードを入力し、接続アイコンが表示されることを確認します。純正ファームウェア 1.1.0 以降では、接続後に Settings → Device Information で本体の IP アドレスを確認できます。"),
                 ("日時を合わせる", "設定で日付と時刻の項目を開きます。現在地のタイムゾーンを選び、日付と時刻を確認します。"),
                 ("Bluetooth でつなぐ", "設定に Bluetooth がある場合は、イヤホンや対応コントローラーをペアリングモードにします。Bluetooth をオンにして、一覧から機器名を選びます。"),
             ),
@@ -46,7 +46,7 @@ TOPICS = {
             "Wi-Fi y hora",
             "Conecta la consola a una red Wi-Fi y ajusta el reloj a la hora local.",
             (
-                ("Conéctate a la red", "Activa la conexión en Ajustes (Settings) → Wi-Fi. Elige tu red, introduce la contraseña y comprueba que aparezca el icono de conexión."),
+                ("Conéctate a la red", "Activa la conexión en Ajustes (Settings) → Wi-Fi. Elige tu red, introduce la contraseña y comprueba que aparezca el icono de conexión. A partir del firmware oficial 1.1.0, puedes ver la dirección IP de la consola conectada en Settings → Device Information."),
                 ("Ajusta el reloj", "Busca la opción de fecha y hora en los ajustes. Selecciona tu zona horaria y comprueba la fecha y la hora."),
                 ("Vincula un dispositivo", "Si ves Bluetooth en Ajustes, pon los auriculares o un mando compatible en modo de emparejamiento. Activa Bluetooth y elige el dispositivo en la lista."),
             ),
@@ -62,7 +62,7 @@ TOPICS = {
                 ("방 만들기", "한 사람이 먼저 게임을 실행하고 실제 플레이 화면까지 들어갑니다. 이 게임기가 방장 역할을 합니다."),
                 ("참가하기", "다른 게임기의 Netplay 목록에서 열린 방을 고르고 A를 누르세요. 연결되면 게임에서 2인 모드를 선택합니다."),
             ),
-            "방이 보이지 않으면 게스트 Wi-Fi를 쓰고 있는지 확인하세요. 게스트 네트워크는 기기 간 통신을 막을 수 있습니다.",
+            "방이 보이지 않으면 게스트 Wi-Fi를 쓰고 있는지 확인하세요. 게스트 네트워크는 기기 간 통신을 막을 수 있습니다. 공유기가 없다면 방장 게임기에서 핫스팟을 켜고 다른 게임기를 그 핫스팟에 연결할 수도 있습니다.",
         ),
         "en": (
             "Play together",
@@ -72,7 +72,7 @@ TOPICS = {
                 ("Host a game", "One player starts the game and goes past the title screen into gameplay. This handheld hosts the session."),
                 ("Join the session", "On the second handheld, choose the host’s room in the Netplay list and press A. Once connected, select the game’s two-player mode."),
             ),
-            "If the room is missing, check whether you’re on guest Wi-Fi. Guest networks may block connections between devices.",
+            "If the room is missing, check whether you’re on guest Wi-Fi. Guest networks may block connections between devices. Without a router, turn on the host handheld’s hotspot and connect the other handheld to it.",
         ),
         "zh": (
             "双机联机",
@@ -82,7 +82,7 @@ TOPICS = {
                 ("创建房间", "一方先启动游戏，进入实际游玩画面。这台掌机就是主机。"),
                 ("加入房间", "在另一台掌机的 Netplay 列表里选中对方的房间，按 A 加入。连接成功后，在游戏里选择双人模式。"),
             ),
-            "找不到房间时，请确认两台设备是否连到访客网络。访客网络可能会限制设备之间的通信。",
+            "找不到房间时，请确认两台设备是否连到访客网络。访客网络可能会限制设备之间的通信。没有路由器时，可在房主的掌机上开启热点，让另一台掌机连接该热点。",
         ),
         "ja": (
             "2 台で遊ぶ",
@@ -92,7 +92,7 @@ TOPICS = {
                 ("部屋を作る", "片方の本体で先にゲームを起動し、タイトル画面から実際のプレイ画面まで進めます。この本体がホストになります。"),
                 ("部屋に参加する", "もう一方の本体の Netplay 一覧で相手の部屋を選び、A を押します。接続後、ゲーム内で 2 人用モードを選びます。"),
             ),
-            "部屋が見つからないときは、ゲスト用 Wi-Fi に接続していないか確認してください。機器同士の通信が制限されることがあります。",
+            "部屋が見つからないときは、ゲスト用 Wi-Fi に接続していないか確認してください。機器同士の通信が制限されることがあります。ルーターがない場合は、ホスト側の本体でホットスポットを有効にし、もう一方の本体をそこに接続します。",
         ),
         "es": (
             "Jugar en pareja",
@@ -102,7 +102,7 @@ TOPICS = {
                 ("Crear la sala", "En la primera consola, inicia el juego y avanza hasta la pantalla de juego. Esta consola será la anfitriona."),
                 ("Unirse a la partida", "En la segunda consola, elige la sala en la lista de Netplay y pulsa A. Cuando se establezca la conexión, selecciona el modo para dos jugadores en el juego."),
             ),
-            "Si no aparece la sala, comprueba si estás usando una red de invitados. Estas redes pueden impedir que las consolas se comuniquen.",
+            "Si no aparece la sala, comprueba si estás usando una red de invitados. Estas redes pueden impedir que las consolas se comuniquen. Si no tienes router, activa el punto de acceso de la consola anfitriona y conecta la otra consola a esa red.",
         ),
     },
     "streaming": {
@@ -223,7 +223,7 @@ TOPICS = {
                 ("공식 배포 파일 구분", "GitHub의 trimui/firmware_smartpro에서 Releases를 열어 TG5040용 안내를 읽습니다. trimui/assets_smartpro는 카드에 넣는 앱과 실행기 패키지입니다."),
                 ("업데이트 전 준비", "카드 전체를 PC에 백업하고 본체를 충분히 충전한 뒤 해당 버전의 공식 절차를 따르세요. CrossMix를 쓴다면 호환 여부도 먼저 확인하세요."),
             ),
-            "업데이트가 시작되면 재부팅이 끝날 때까지 전원을 끄거나 카드를 빼지 마세요.",
+            "순정 펌웨어 업데이트에는 FAT32 카드가 필요합니다. 게임 카드가 다른 형식이라면 원본은 그대로 두고 별도의 빈 FAT32 카드를 준비하세요. 업데이트가 시작되면 재부팅이 끝날 때까지 전원을 끄거나 카드를 빼지 마세요.",
         ),
         "en": (
             "Firmware version",
@@ -233,7 +233,7 @@ TOPICS = {
                 ("Identify the right package", "On GitHub, open Releases in trimui/firmware_smartpro and read the TG5040 instructions. The separate trimui/assets_smartpro package contains apps and launchers for the card."),
                 ("Prepare for an update", "Back up the entire card to your PC and charge the handheld before following the official steps for that release. If you use CrossMix, check compatibility first."),
             ),
-            "Once the update starts, leave the handheld on and the card inserted until the restart finishes.",
+            "Stock firmware updates require a FAT32 card. If your game card uses another format, keep it intact and use a separate empty FAT32 card. Once the update starts, leave the handheld on and the card inserted until the restart finishes.",
         ),
         "zh": (
             "查看固件版本",
@@ -243,7 +243,7 @@ TOPICS = {
                 ("区分官方安装包", "在 GitHub 上打开 trimui/firmware_smartpro 的 Releases 页面，阅读 TG5040 的说明。另一个项目 trimui/assets_smartpro 提供卡上的应用和启动程序。"),
                 ("更新前的准备", "把整张卡备份到电脑，给掌机充足电，再按对应版本的官方说明操作。使用 CrossMix 时，请先确认兼容性。"),
             ),
-            "更新开始后，请等到掌机重启完成。期间请勿关机或拔卡。",
+            "更新原厂固件需要 FAT32 卡。如果游戏卡使用其他格式，请保留原卡，另备一张空白 FAT32 卡。更新开始后，请等到掌机重启完成。期间请勿关机或拔卡。",
         ),
         "ja": (
             "ファームウェア",
@@ -253,7 +253,7 @@ TOPICS = {
                 ("公式の配布物を見分ける", "GitHub の trimui/firmware_smartpro で Releases を開き、TG5040 向けの説明を読みます。trimui/assets_smartpro はカード用のアプリやランチャーの配布先です。"),
                 ("更新の準備", "カード全体を PC にバックアップし、十分に充電してから、そのバージョンの公式手順に従います。CrossMix を使っている場合は先に互換性を確認してください。"),
             ),
-            "更新が始まったら、再起動が完了するまで電源を切ったりカードを抜いたりしないでください。",
+            "純正ファームウェアの更新には FAT32 カードが必要です。ゲーム用カードの形式が異なる場合は、そのまま保管し、別の空の FAT32 カードを用意してください。更新が始まったら、再起動が完了するまで電源を切ったりカードを抜いたりしないでください。",
         ),
         "es": (
             "Versión del firmware",
@@ -263,7 +263,7 @@ TOPICS = {
                 ("Elige el paquete correcto", "En GitHub, abre la sección Releases de trimui/firmware_smartpro y lee las instrucciones para el TG5040. El paquete de trimui/assets_smartpro contiene aplicaciones y lanzadores para la tarjeta."),
                 ("Prepara la actualización", "Copia toda la tarjeta al PC y carga bien la consola antes de seguir las instrucciones oficiales de esa versión. Si usas CrossMix, comprueba primero la compatibilidad."),
             ),
-            "Una vez iniciada la actualización, no apagues la consola ni retires la tarjeta hasta que termine de reiniciarse.",
+            "Para actualizar el firmware oficial necesitas una tarjeta FAT32. Si tu tarjeta de juegos tiene otro formato, consérvala intacta y usa otra tarjeta FAT32 vacía. Una vez iniciada la actualización, no apagues la consola ni retires la tarjeta hasta que termine de reiniciarse.",
         ),
     },
     "trouble": {

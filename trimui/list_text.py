@@ -162,3 +162,26 @@ def list_text(lang, key):
     if key == "reset_name":
         return _RESET.get(lang, _RESET["en"])
     return TEXT.get(lang, TEXT["en"])[key]
+
+# The note editor and stock launcher editor store different names.
+_NAME_STEPS = {
+    "ko": "‘{notes}’에서 바꾼 이름은 이 PC에만 표시됩니다. 게임기에서 보이는 이름을 바꾸려면 ‘{route}’에서 기종과 게임을 고르세요. 이름을 수정하고 ‘{review}’을 누른 다음 ‘{apply}’을 선택하세요.",
+    "en": "A name set in {notes} appears only on this PC. To change a title on the handheld, open {route} and choose the system and game. Edit the title, select {review}, then {apply}.",
+    "zh": "在“{notes}”中设置的名称只在这台电脑上显示。要更改掌机上的名称，请打开“{route}”，选择平台和游戏。编辑名称后，点击“{review}”，再点击“{apply}”。",
+    "ja": "「{notes}」で設定した名前はこの PC にだけ表示されます。本体の表示名は「{route}」で機種とゲームを選んで編集します。「{review}」を押し、「{apply}」を選びます。",
+    "es": "El nombre que pongas en «{notes}» solo se verá en este PC. Para cambiarlo en la consola, abre «{route}» y elige la plataforma y el juego. Edita el título y pulsa «{review}» y luego «{apply}».",
+    "ru": "Название из раздела «{notes}» видно только на этом ПК. Чтобы изменить его на консоли, откройте «{route}» и выберите платформу и игру. Измените название, нажмите «{review}», затем «{apply}».",
+    "pt": "O nome definido em “{notes}” só aparece neste PC. Para alterá-lo no console, abra “{route}” e escolha a plataforma e o jogo. Edite o nome e clique em “{review}” e depois em “{apply}”.",
+    "vi": "Tên đặt trong “{notes}” chỉ hiển thị trên PC này. Để đổi tên trên máy chơi game, mở “{route}” rồi chọn hệ máy và trò chơi. Sửa tên, bấm “{review}” rồi chọn “{apply}”.",
+    "th": "ชื่อที่เปลี่ยนใน “{notes}” จะแสดงบนพีซีเครื่องนี้เท่านั้น หากต้องการเปลี่ยนชื่อบนเครื่องเกม ให้เปิด “{route}” แล้วเลือกระบบและเกม แก้ไขชื่อ กด “{review}” แล้วเลือก “{apply}”",
+    "ar": "يظهر الاسم الذي تختاره في «{notes}» على هذا الكمبيوتر فقط. لتغييره على جهاز الألعاب، افتح «{route}» واختر المنصة واللعبة. عدّل الاسم، ثم اضغط على «{review}» وبعدها «{apply}».",
+    "fr": "Le nom défini dans « {notes} » ne s’affiche que sur ce PC. Pour le modifier sur la console, ouvrez « {route} » et choisissez la plateforme et le jeu. Modifiez le nom et cliquez sur « {review} », puis sur « {apply} ».",
+    "de": "Der Name aus „{notes}“ erscheint nur auf diesem PC. Für die Anzeige auf dem Handheld öffne „{route}“ und wähle System und Spiel. Ändere den Namen und klicke auf „{review}“, dann auf „{apply}“.",
+    "cs": "Název z části „{notes}“ uvidíte jen na tomto PC. Pro změnu názvu na konzoli otevřete „{route}“ a vyberte systém a hru. Upravte název, klikněte na „{review}“ a pak na „{apply}“.",
+}
+
+
+def name_help(lang, t, arrow):
+    route = arrow.join((t("toolbox"), list_text(lang, "title"), list_text(lang, "names")))
+    return _NAME_STEPS[lang].format(notes=t("notebook"), route=route,
+                                    review=list_text(lang, "review"), apply=list_text(lang, "apply"))

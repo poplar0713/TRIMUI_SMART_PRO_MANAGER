@@ -234,7 +234,15 @@
     "previous": "Trước",
     "next": "Tiếp",
     "press": "Chọn một nút trên hình để xem chức năng.",
-    "tip": "Lưu ý"
+    "tip": "Lưu ý",
+    "example_screen": "Màn hình minh họa",
+    "example_diagram": "Hình minh họa",
+    "view_image": "Xem ảnh lớn",
+    "zoom_in": "Phóng to",
+    "zoom_out": "Thu nhỏ",
+    "actual_size": "Kích thước gốc",
+    "fit_image": "Vừa cửa sổ",
+    "mark_control": "Đánh dấu"
   },
   "controls": {
     "A": "Mặc định, xác nhận hoặc mở trò chơi.",
@@ -670,11 +678,11 @@
         ],
         [
           "Kiểm tra bản lưu",
-          "Tìm saves và states trong RetroArch/.retroarch/, SAVEDATA và PPSSPP_STATE trong .config/ppsspp/PSP/. Một số trò lưu ngay trong Roms."
+          "Kiểm tra saves và states trong RetroArch/.retroarch/, backup và savestates trong Emus/NDS/drastic/, SAVEDATA và PPSSPP_STATE trong .config/ppsspp/PSP/. Một số trò chơi còn lưu trong Roms."
         ],
         [
           "Chuẩn bị thẻ mới",
-          "Ngắt thẻ cũ. Chép nội dung bản sao vào thẻ FAT32 trống đủ chỗ. Roms, Emus và RetroArch phải nằm ngay thư mục gốc."
+          "Ngắt thẻ cũ. Chép nội dung bản sao vào thẻ FAT32 trống đủ chỗ. Roms, Emus và RetroArch phải nằm ngay thư mục gốc. Trên thẻ FAT32, mỗi tệp phải nhỏ hơn 4 GiB."
         ],
         [
           "Kiểm tra tiến độ",
@@ -750,7 +758,7 @@
         ],
         [
           "Tạo danh sách",
-          "Ghi đúng tên các tệp .cue theo thứ tự đĩa, mỗi tên một dòng trong tệp văn bản thuần. Lưu thành Sky.m3u tại đó và mở tệp này để chơi."
+          "Tạo Sky.m3u trong cùng thư mục. Ghi chính xác tên từng tệp .cue theo thứ tự đĩa, mỗi dòng một tên. Kiểm tra để tên tệp không có đuôi .txt. Mở Sky.m3u bằng trình khởi chạy tương thích. Nếu không thấy tệp, hãy kiểm tra xem extlist của trình khởi chạy PS1 có m3u không."
         ],
         [
           "Lắp đĩa tiếp theo",
@@ -765,7 +773,7 @@
       [
         [
           "Vào mạng",
-          "Bật Settings → Wi-Fi, chọn mạng, nhập mật khẩu và kiểm tra biểu tượng kết nối."
+          "Bật Settings → Wi-Fi, chọn mạng, nhập mật khẩu và kiểm tra biểu tượng kết nối. Từ firmware gốc 1.1.0, sau khi kết nối, bạn có thể xem địa chỉ IP của máy tại Settings → Device Information."
         ],
         [
           "Chỉnh giờ",
@@ -795,7 +803,7 @@
           "Trên máy thứ hai, chọn phòng trong Netplay rồi nhấn A. Khi đã kết nối, chọn chế độ hai người trong trò."
         ]
       ],
-      "Nếu không thấy phòng, kiểm tra xem có dùng Wi-Fi dành cho khách không. Mạng khách có thể chặn liên lạc giữa hai máy."
+      "Nếu không thấy phòng, kiểm tra xem có dùng Wi-Fi dành cho khách không. Mạng khách có thể chặn liên lạc giữa hai máy. Nếu không có bộ định tuyến, hãy bật điểm phát sóng trên máy chủ phòng và kết nối máy còn lại với điểm phát sóng đó."
     ],
     "streaming": [
       "Truyền hình từ PC",
@@ -856,7 +864,7 @@
           "Sao lưu toàn bộ thẻ vào PC và sạc máy. Làm theo hướng dẫn chính thức của phiên bản. Nếu dùng CrossMix, kiểm tra tương thích trước."
         ]
       ],
-      "Khi bắt đầu cập nhật, giữ máy bật và thẻ trong máy đến khi khởi động lại xong."
+      "Cập nhật firmware gốc cần thẻ FAT32. Nếu thẻ chứa trò chơi dùng định dạng khác, hãy giữ nguyên thẻ đó và chuẩn bị một thẻ FAT32 trống riêng. Khi bắt đầu cập nhật, giữ máy bật và thẻ trong máy đến khi khởi động lại xong."
     ],
     "trouble": [
       "Xử lý sự cố",
@@ -901,6 +909,56 @@
         ]
       ],
       "Nếu thiếu chỗ, hãy xem mục Dọn bộ nhớ. Muốn tìm hiểu nút và cài đặt Smart Pro, chọn thẻ Máy chơi game."
+    ],
+    "library_folders": [
+      "{pc_library} · {manage_folders}",
+      "Xem đường dẫn sao lưu ở đầu mục “{pc_library}”. Chọn “{open}” để mở trong File Explorer hoặc “{manage_folders}” để đặt cả hai vị trí.",
+      [
+        [
+          "{folder}",
+          "Chọn “{change}” và chỉ định thư mục trên PC. “{default_vault}” đưa đường dẫn về TRIMUI Backups trong thư mục người dùng."
+        ],
+        [
+          "{pc_games}",
+          "Chọn hệ máy hoặc giữ chế độ tự động nhận diện. Dùng “{add_files}”, “{add_folder}” hoặc kéo thả vào cửa sổ. Thêm đường dẫn không tạo bản sao lưu."
+        ],
+        [
+          "{unlink}",
+          "Chọn một đường dẫn rồi nhấn nút này để gỡ khỏi thư viện. Tệp gốc vẫn còn trên PC."
+        ],
+        [
+          "{save_folders}",
+          "Áp dụng cả hai cài đặt và làm mới danh sách. Chọn “{cancel}” để giữ cài đặt cũ."
+        ]
+      ],
+      "Đặt tệp gốc và bản sao lưu trong hai thư mục riêng biệt ngoài thẻ SD. Bản sao lưu và lịch sử lưu trò chơi vẫn ở vị trí cũ. Để xem lại, chọn thư mục cũ rồi lưu cài đặt."
+    ],
+    "sync_games": [
+      "Đồng bộ trò chơi và bản lưu",
+      "Kết nối thẻ rồi mở “{sync}” trên thanh bên để so sánh các trò chơi. Để chuyển một trò chơi, đánh dấu ô bên cạnh tên trò chơi đó.",
+      [
+        [
+          "{select_safe}",
+          "Chọn thêm các trò chơi đang hiển thị có trạng thái “{pc}” hoặc “{card}”. Chưa có tệp nào được chuyển. Đổi bộ lọc vẫn giữ lựa chọn cũ. Nhấn “{clear_all}” để chọn lại từ đầu."
+        ],
+        [
+          "SD → PC",
+          "Để giữ tiến độ trên thẻ, chọn trò chơi rồi chọn “{backup}” bên dưới danh sách. PC sẽ lưu một bản sao mới của trò chơi và các bản lưu tìm thấy. Tệp gốc vẫn còn trên thẻ."
+        ],
+        [
+          "PC → SD",
+          "Chọn “{install}” cho tệp gốc trên PC hoặc “{restore}” cho bản sao lưu. Muốn dùng bản cũ hơn, tìm theo ngày trong “{pc_library}”."
+        ],
+        [
+          "{different}",
+          "Ứng dụng không tự xác định bản lưu nào mới hơn. Nếu chưa chắc, hãy chọn “{skip}”. Trước khi thay bản lưu, ứng dụng sao lưu trò chơi hiện tại vào PC và giữ nguyên bản lưu dùng chung trên thẻ."
+        ],
+        [
+          "{confirm_jobs}",
+          "Kiểm tra dung lượng trống trên PC và thẻ. Nếu hai tác vụ cùng ghi vào một tệp, chỉ giữ một tác vụ. Trong cửa sổ xác nhận, xem lại các thao tác và đường dẫn đích rồi chọn “{proceed}”."
+        ]
+      ],
+      "Đồng bộ không xóa trò chơi. Hủy sẽ giữ lại các tệp đã chuyển xong. Hãy giữ kết nối cho đến khi chuyển xong trò chơi hiện tại."
     ],
     "connect_card": [
       "Kết nối thẻ",

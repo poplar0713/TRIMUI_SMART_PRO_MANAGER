@@ -14,6 +14,7 @@ import zlib
 from . import library, transfer as tx
 from .zip_check import _Reader, _Limit
 
+DEFAULT_VAULT = Path.home() / "TRIMUI Backups"
 FORMATS = {code: tuple(ext.split()) for code, ext in library._FORMATS.items()}
 ARCHIVE = re.compile(r"^\d{8}-\d{6}-\d{6}-[a-f0-9]{10}$")
 
@@ -102,11 +103,52 @@ def audit(vault, cancel, report):
     return results
 
 
-def validate_source(path, vault):
+def _overlap(first, second):
+    return first.is_relative_to(second) or second.is_relative_to(first)
+
+
+def _on_card(path):
+    return any(library.is_card(p) for p in (path, *path.parents))
+
+
+def validate_vault(path, sources=(), root=None) -> Path:
+    """Check a proposed backup destination without creating it or opening PC sources."""
+    path = Path(os.path.normpath(path))
+    if not path.is_absolute():
+        raise tx.TransferError("unsafe", path)
+    if root and _overlap(path, Path(root)):
+        raise tx.TransferError("card_folder", path)
+    # A registered game or folder can be on an unplugged drive.
+    for raw in sources:
+        source = Path(os.path.normpath(raw))
+        if _overlap(path, source):
+            raise tx.TransferError("folder_overlap", source)
+    try:
+        path = tx._absolute(path)
+        existing = next((p for p in (path, *path.parents) if p.exists()), None)
+        if not existing or not existing.is_dir():
+            raise tx.TransferError("unsafe", path)
+        if _on_card(existing):
+            raise tx.TransferError("card_folder", path)
+        if not path.name:
+            raise tx.TransferError("unsafe", path)
+    except (OSError, ValueError) as exc:
+        raise tx.TransferError("unsafe", path) from exc
+    return path
+
+
+def validate_source(path, vault, *, explain=False):
     path = tx._absolute(path)
-    tx._separate(path, tx._absolute(vault))
-    if (not path.exists() or path == Path(path.anchor)
-            or any(library.is_card(p) for p in (path, *path.parents))):
+    vault = tx._absolute(vault)
+    if _overlap(path, vault):
+        if explain:
+            raise tx.TransferError("folder_overlap", path)
+        raise tx.TransferError("unsafe", vault)
+    if not path.exists():
+        raise tx.TransferError("unsafe", path)
+    if _on_card(path):
+        raise tx.TransferError("card_folder" if explain else "unsafe", path)
+    if not path.name:
         raise tx.TransferError("unsafe", path)
     return path
 
