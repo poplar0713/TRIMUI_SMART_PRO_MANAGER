@@ -1,4 +1,5 @@
 """Offline guide to the Windows manager. Topic IDs are independent of the UI language."""
+from ..translations import chapters
 from .manager_basics import TOPICS as BASICS
 from .manager_files import TOPICS as FILES
 from .manager_extras import TOPICS as EXTRAS
@@ -60,6 +61,7 @@ WORKSPACE = {
 }
 
 TOPICS = {"workspace": WORKSPACE, **BASICS, **FILES, **EXTRAS, **TOOLS, **CONNECTIONS}
+TOPICS = chapters("manager", TOPICS)
 GROUPS = (
     ("setup", ("workspace", "connect_card")),
     ("explore", ("find_game", "by_emulator", "history")),

@@ -201,6 +201,7 @@ class Install(Panel):
         self.body.addWidget(label(t("art"), "muted"))
         self.art = self.picker(True)
         self.target = label("", "badge")
+        self.target.setLayoutDirection(Qt.LeftToRight)
         self.target.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.body.addWidget(self.target)
         self.check_panel = QFrame(objectName="result")
@@ -342,6 +343,7 @@ class Install(Panel):
 
     def picker(self, cover):
         field = QLineEdit()
+        field.setLayoutDirection(Qt.LeftToRight)
         field.setReadOnly(True)
         field.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
         row = QHBoxLayout()

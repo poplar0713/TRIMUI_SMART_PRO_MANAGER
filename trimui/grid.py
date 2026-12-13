@@ -109,14 +109,19 @@ class Tiles(QStyledItemDelegate):
             box.moveCenter(art.center())
             painter.drawPixmap(box, self.consoles[slot])
         x, y, w = rect.x() + 13, art.bottom() + 7, rect.width() - 26
+
+        def field(left, top, width, height):
+            return QStyle.visualRect(option.direction, rect, QRect(left, top, width, height))
+
         if item.starred:
-            self.line(painter, QRect(x, y, 22, 25), "★", "#ffca85", 17, True)
+            self.line(painter, field(x, y, 22, 25), "★", "#ffca85", 17, True)
         offset = 22 if item.starred else 0
-        self.line(painter, QRect(x+offset, y, w-offset, 25), item.title, "#f3f4fc", 15, True)
-        self.line(painter, QRect(x, y + 29, w - 78, 21), game.system, "#c3adff", 12, True)
+        self.line(painter, field(x+offset, y, w-offset, 25), item.title, "#f3f4fc", 15, True)
+        self.line(painter, field(x, y + 29, w - (98 if game.saves else 78), 21),
+                  game.system, "#c3adff", 12, True)
         if game.saves:
-            self.disk.paint(painter, QRect(x + w - 94, y + 32, 15, 15))
-        self.line(painter, QRect(x + w - 78, y + 29, 78, 21), pretty_size(game.size),
+            self.disk.paint(painter, field(x + w - 94, y + 32, 15, 15))
+        self.line(painter, field(x + w - 78, y + 29, 78, 21), pretty_size(game.size),
                   MUTED, 12, False, Qt.AlignRight)
         if item.backup:
             self.line(painter, QRect(x, y + 51, w, 20), item.date, MUTED, 12)

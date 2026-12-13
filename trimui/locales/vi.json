@@ -1,0 +1,1283 @@
+{
+  "common": {
+    "toolbox": "Công cụ",
+    "organize": "Bộ sưu tập",
+    "organize_hint": "Sắp xếp trò chơi thành từng danh sách trên PC.",
+    "artwork": "Tìm ảnh bìa",
+    "artwork_hint": "Tìm ảnh bìa còn thiếu trên thẻ, PC hoặc mạng.",
+    "storage": "Bộ nhớ",
+    "storage_hint": "Giải phóng dung lượng, tìm lỗi và bản trùng hoặc sao chép thẻ.",
+    "snapshots": "Lịch sử bản lưu",
+    "snapshots_hint": "Sao lưu khi kết nối và khôi phục bản lưu cũ.",
+    "device_info": "Máy và firmware",
+    "device_info_hint": "So sánh phiên bản và xem ghi chú phát hành chính thức.",
+    "wireless": "Truyền qua Wi-Fi",
+    "wireless_hint": "Trao đổi tệp với máy đã bật SFTP.",
+    "shelf_all": "Tất cả",
+    "favorites": "Yêu thích",
+    "missing_art": "Thiếu ảnh bìa",
+    "finished_game": "Đã phá đảo",
+    "notebook": "Ghi chú",
+    "alias": "Tên hiển thị",
+    "memo": "Ghi lại tiến độ chơi.",
+    "rating": "Chưa đánh giá",
+    "pc_only": "Chỉ lưu trên PC này. Tên tệp và danh sách yêu thích trên máy chơi game vẫn giữ nguyên.",
+    "apply_pc": "Lưu trên PC",
+    "group_new": "Tạo bộ sưu tập",
+    "group_name": "Tên bộ sưu tập",
+    "group_rename": "Đổi tên",
+    "group_remove": "Xóa danh sách",
+    "group_question": "Xóa danh sách “{name}”? Mọi tệp trò chơi vẫn được giữ lại.",
+    "group_exists": "Hãy chọn tên khác.",
+    "group_only": "Chỉ mục đã chọn",
+    "period": "Theo kỳ",
+    "period_days": "{n} ngày qua",
+    "period_hint": "Mức tăng kể từ lần quét đầu trên PC này được tính theo ngày phát hiện. Bạn có thể đã chơi trước đó.",
+    "recent_period": "Không phát hiện hoạt động mới trong khoảng thời gian này.",
+    "cleanup": "Dọn bộ nhớ",
+    "auto_save": "Sao lưu các bản lưu đã thay đổi khi kết nối thẻ này",
+    "capture": "Sao lưu ngay",
+    "captured": "Số phiên bản mới đã sao lưu · {n}",
+    "snap_hint": "Lưu từng phiên bản của dữ liệu đã liên kết. Hãy khôi phục đúng trò chơi và ô lưu. Tệp dùng chung chỉ có thể xuất ra PC.",
+    "export_save": "Xuất tệp",
+    "snap_failed": "Lỗi sao lưu tự động",
+    "pc_failed": "Không mở được danh sách và lịch sử trên PC. Hãy kiểm tra quyền truy cập thư mục và dung lượng trống.",
+    "upd_title": "Cập nhật ứng dụng",
+    "upd_check": "Kiểm tra cập nhật",
+    "upd_auto": "Tự kiểm tra cập nhật khi mở ứng dụng",
+    "upd_checking": "Đang kiểm tra cập nhật…",
+    "upd_available": "Có bản cập nhật v{version}.",
+    "upd_current": "Bản đã cài",
+    "upd_latest": "Ứng dụng đã được cập nhật.",
+    "upd_install": "Cập nhật và mở lại",
+    "upd_later": "Để sau",
+    "upd_release": "Xem trên GitHub",
+    "upd_note": "Ứng dụng kiểm tra phiên bản trên GitHub Releases. Trò chơi và bản lưu không được gửi đi. Bạn chọn lúc cài đặt.",
+    "upd_downloading": "Đang tải bản cập nhật…",
+    "upd_verifying": "Đang xác minh bản cập nhật…",
+    "upd_installing": "Đang mở lại ứng dụng…",
+    "upd_network": "Không kiểm tra hoặc tải được bản cập nhật. Hãy kiểm tra mạng và thử lại sau.",
+    "upd_invalid": "Thông tin phiên bản hoặc mã SHA-256 không khớp. Đã dừng cập nhật.",
+    "upd_disk": "Không thể lưu hoặc thay tệp ứng dụng. Hãy kiểm tra dung lượng trống và quyền truy cập thư mục.",
+    "upd_source": "Bạn đang chạy từ mã nguồn. Hãy tải mã mới nhất trên GitHub.",
+    "upd_busy": "Hãy đợi đến khi truyền xong tệp trò chơi.",
+    "upd_manual": "Tải thủ công",
+    "upd_success": "Đã cập nhật lên v{version}.",
+    "upd_failed": "Cập nhật tự động không thành công. Hãy mở lại bản cũ hoặc tải bản mới nhất trên GitHub.",
+    "upd_ready": "Ứng dụng kiểm tra mã SHA-256 của tệp trước khi mở lại. Cài đặt và bản sao lưu được giữ nguyên.",
+    "upd_idle": "Chọn Kiểm tra cập nhật để tìm phiên bản mới.",
+    "upd_sidebar": "Cập nhật",
+    "check_wait": "Đang kiểm tra tệp…",
+    "check_ok": "Định dạng hợp lệ",
+    "check_warn": "Cần xem lại",
+    "check_block": "Không thể chép",
+    "check_note": "Khả năng chạy còn tùy trình giả lập và BIOS. Hãy thử chơi trên máy.",
+    "check_header": "Phần mở rộng khớp với phần đầu tệp trò chơi.",
+    "check_unknown": "Phần mở rộng được hỗ trợ nhưng chưa xác minh được nội dung tệp.",
+    "check_suspect": "Phần đầu tệp hoặc tổng kiểm tra bất thường. Điều này có thể xảy ra với trò chơi tự phát triển. Hãy kiểm tra tệp gốc.",
+    "check_invalid": "Cấu trúc tệp không hợp lệ hoặc tệp bị thiếu dữ liệu.",
+    "check_wrong": "Định dạng không khớp với phần mở rộng. Hãy kiểm tra tệp gốc.",
+    "check_zip_ok": "CRC của ZIP hợp lệ và phần đầu ROM có vẻ đúng.",
+    "check_zip_basic": "Tệp ZIP nguyên vẹn. Chưa xác nhận trò chơi tương thích.",
+    "check_zip_limit": "Không thể kiểm tra hết tệp ZIP do kích thước hoặc phương pháp nén.",
+    "check_zip_broken": "Tệp ZIP trống hoặc hỏng. Hãy kiểm tra tệp gốc.",
+    "check_zip_locked": "Không hỗ trợ ZIP có mật khẩu.",
+    "check_zip_wrong": "ZIP không chứa trò chơi cho hệ máy đã chọn.",
+    "check_zip_unsafe": "ZIP chứa đường dẫn không an toàn.",
+    "check_links": "Đã tìm thấy đủ các tệp đĩa được tham chiếu. Chưa xác minh nội dung.",
+    "check_missing": "Thiếu tệp đĩa. Hãy kiểm tra tên và đường dẫn của “{name}”.",
+    "check_extension": "Phần mở rộng không có trong danh sách của {system}. Hãy kiểm tra hệ máy và tệp.",
+    "check_empty": "Tệp trống.",
+    "check_duplicate": "Tệp trò chơi này đã có trên thẻ.",
+    "check_space": "Thẻ không đủ chỗ. Cần {need}, còn trống {free}.",
+    "check_copy": "Vẫn chép",
+    "check_retry": "Kiểm tra lại",
+    "check_cover": "Không đọc được ảnh bìa. Hãy chọn ảnh khác hoặc bỏ ảnh đã chọn.",
+    "check_cycle": "Tham chiếu đĩa không hợp lệ hoặc tạo vòng lặp. Hãy kiểm tra danh sách tệp.",
+    "check_fat": "Mỗi tệp trên thẻ FAT32 phải nhỏ hơn 4 GiB.",
+    "check_engine": "Không tìm thấy trình khởi chạy mặc định. Hãy kiểm tra xem thẻ đã có trình giả lập chưa.",
+    "check_all": "Tất cả tệp",
+    "emulators": "Trình giả lập",
+    "by_engine": "Theo giả lập",
+    "by_system": "Theo hệ máy",
+    "emu_search": "Tìm trình giả lập hoặc hệ máy",
+    "emu_info": "Chi tiết hệ máy và trình giả lập",
+    "emu_hint": "Nhóm theo cách khởi chạy mặc định trên thẻ. Chọn ⓘ để xem trình giả lập chạy được trò chơi nào.",
+    "emu_empty": "Không có kết quả",
+    "emu_no_games": "Nhóm này chưa có trò chơi",
+    "emu_default": "Trình khởi chạy mặc định",
+    "emu_options": "Tùy chọn khởi chạy khác",
+    "emu_unknown": "Chưa rõ trình khởi chạy mặc định",
+    "emu_formats": "Định dạng trò chơi",
+    "emu_folder": "Thư mục trò chơi",
+    "game_total": "{n} trò chơi",
+    "one_game": "1 trò chơi",
+    "dashboard": "Tổng quan",
+    "search_activity": "Tìm trò chơi",
+    "sources": "Cách tính",
+    "recorded": "Thời gian đã ghi",
+    "measured": "{n} trò · giờ/phút/giây",
+    "most": "Mở nhiều nhất",
+    "last": "Chơi gần nhất",
+    "playtime": "Thời gian",
+    "launches": "Số lần mở",
+    "recent": "Vừa chơi",
+    "added": "Vừa thêm",
+    "at_least": "Ít nhất {n}",
+    "tied": "{n} trò đồng hạng",
+    "missing_time": "Chưa ghi thời gian",
+    "undated": "Không rõ ngày",
+    "no_history": "Chưa có dữ liệu",
+    "stock": "Lịch sử trên máy",
+    "playtime_hint": "Chỉ hiện trò có thời gian do RetroArch ghi lại, theo giờ, phút và giây.",
+    "launches_hint": "Số lần mở tối thiểu xác nhận được trên thẻ và PC. Các trò bằng điểm có cùng thứ hạng.",
+    "recent_hint": "Lịch sử trên máy được ưu tiên. Các trò còn lại được nhóm theo trình giả lập.",
+    "added_hint": "Xếp theo ngày tạo tệp trên thẻ, kể cả trò đã khôi phục hoặc chép lại.",
+    "local_error": "Không lưu được lịch sử trên PC. Chỉ hiển thị dữ liệu trên thẻ.",
+    "source_note": "Chỉ tính trò đã cài. Thời gian của RetroArch có thể gồm cả lúc tạm dừng. Thời gian bị thiếu sẽ để trống.\n\nThẻ không ghi tổng số lần mở. Ứng dụng so sánh danh sách gần đây và mức tăng thời gian. Nhiều lượt chơi giữa hai lần quét có thể chỉ tính là một. Kết nối lại hoặc nhấn F5.\n\nMã băm nhận diện thẻ và trò chơi cùng số lần mở được lưu trên PC này. Ngày không hợp lệ sẽ bị ẩn.",
+    "ignored": "Không khớp {a} · Sai ngày {d} · Không đọc được {s}",
+    "games": "Trò chơi",
+    "backups": "Sao lưu trên PC",
+    "guide": "Hướng dẫn",
+    "connected": "Đã kết nối",
+    "not_connected": "Chưa kết nối",
+    "checking": "Đang tìm máy…",
+    "scanning": "Đang tìm trò chơi…",
+    "loading": "Đang tải bản sao lưu…",
+    "free": "Còn trống {n}",
+    "total": "Tổng cộng {n}",
+    "select": "Chọn ổ đĩa",
+    "choose": "Chọn thư mục gốc của thẻ TRIMUI.",
+    "multiple": "Tìm thấy nhiều thiết bị",
+    "connect": "Kết nối Smart Pro",
+    "how": "Bật chế độ lưu trữ USB trên máy hoặc lắp thẻ microSD vào đầu đọc. Thư viện sẽ tự mở.",
+    "refresh": "Làm mới",
+    "add": "Thêm trò chơi",
+    "search": "Tìm theo tên trò hoặc tên tệp",
+    "all": "Mọi hệ máy",
+    "title": "Theo tên",
+    "size": "Lớn nhất trước",
+    "latest": "Mới nhất trước",
+    "no_games": "Thẻ chưa có trò chơi",
+    "no_backup": "Chưa có bản sao lưu",
+    "backup_hint": "Chọn một mục trong Trò chơi để sao lưu lên PC này.",
+    "empty": "Không tìm thấy trò phù hợp",
+    "reset": "Xóa bộ lọc",
+    "folder": "Thư mục sao lưu",
+    "change": "Đổi thư mục",
+    "open": "Mở thư mục",
+    "close": "Đóng",
+    "cancel": "Hủy",
+    "system": "Hệ máy",
+    "rom": "Tệp trò chơi",
+    "art": "Ảnh bìa (tùy chọn)",
+    "browse": "Chọn tệp",
+    "install": "Chép vào máy",
+    "files": "Tệp đi kèm · {n}",
+    "saves": "Bản lưu · {n}",
+    "saved": "Có dữ liệu lưu",
+    "backup": "Sao lưu lên PC",
+    "archive": "Sao lưu rồi gỡ khỏi máy",
+    "archive_text": "Các tệp dưới đây sẽ được chép sang PC và xác minh trước khi gỡ khỏi máy. Tệp dùng chung vẫn nằm trên máy.",
+    "shared": "Dùng chung · giữ trên máy",
+    "keep_shared": "Các bản lưu dùng chung có sẵn trên máy sẽ được giữ lại.",
+    "locked": "Không thể gỡ vì chưa xác định chắc chắn tất cả các tệp liên quan.",
+    "save_hint": "Chỉ gồm các bản lưu trong danh sách. Hãy kiểm tra thêm các thư mục lưu tùy chỉnh.",
+    "import": "Nhập bản lưu",
+    "choose_save": "Nơi lưu",
+    "auto": "Khớp theo tên tệp",
+    "restore": "Khôi phục trò chơi và bản lưu",
+    "restore_save": "Chỉ khôi phục bản lưu",
+    "replace": "Nếu bản lưu khác nhau, bản hiện tại sẽ được sao lưu lên PC trước khi thay thế. Tệp trò chơi không bị ghi đè.",
+    "working": "Đang truyền tệp",
+    "stay": "Giữ kết nối với máy cho đến khi truyền xong.",
+    "success": "Đã truyền xong",
+    "updated": "Nếu chưa thấy thay đổi, hãy làm mới danh sách trò chơi trên máy.",
+    "error": "Không thể hoàn tất thao tác",
+    "err_card": "Kiểm tra kết nối và đảm bảo đã chọn đúng thẻ.",
+    "err_unsafe": "Kiểm tra đường dẫn và chọn ổ đĩa khác với thẻ để sao lưu.",
+    "err_changed": "Tệp đã thay đổi. Hãy làm mới danh sách rồi thử lại.",
+    "err_space": "Thiếu dung lượng. Hãy dọn chỗ trên ổ đích.",
+    "err_conflict": "Có tệp khác cùng đường dẫn. Hãy kiểm tra tệp hiện có.",
+    "err_corrupt": "Xác minh không thành công. Hãy kiểm tra tệp gốc và bản sao lưu.",
+    "err_shared": "Không thể sửa tệp dùng chung hoặc chưa rõ thuộc trò nào.",
+    "err_format": "Kiểm tra tên và định dạng tệp theo trò chơi hoặc hệ máy đã chọn.",
+    "err_io": "Không đọc hoặc ghi được tệp. Hãy kiểm tra kết nối và quyền truy cập thư mục.",
+    "err_partial": "Quá trình truyền bị gián đoạn hoặc còn tệp tạm. Hãy giữ thư mục dưới đây và kiểm tra bản sao lưu cùng các tệp trên máy."
+  },
+  "guide": {
+    "console": "Máy chơi game",
+    "app": "Ứng dụng PC",
+    "setup": "Bắt đầu",
+    "tools": "Công cụ",
+    "explore": "Trò chơi và hoạt động",
+    "manage": "Quản lý trò chơi",
+    "save_files": "Bản lưu",
+    "support": "Cập nhật và trợ giúp",
+    "basics": "Bắt đầu",
+    "storage": "Trò chơi và bộ nhớ",
+    "play": "Trình giả lập",
+    "connect": "Kết nối",
+    "help": "Hệ thống và trợ giúp",
+    "search_console": "Tìm trong hướng dẫn máy",
+    "search_app": "Tìm trong hướng dẫn ứng dụng",
+    "none": "Không có chủ đề phù hợp",
+    "clear": "Xóa tìm kiếm",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "press": "Chọn một nút trên hình để xem chức năng.",
+    "tip": "Lưu ý"
+  },
+  "controls": {
+    "A": "Mặc định, xác nhận hoặc mở trò chơi.",
+    "B": "Mặc định, quay lại màn hình trước.",
+    "X": "Xem tùy chọn khởi chạy.",
+    "Y": "Chức năng tùy trò. Xem cách điều khiển.",
+    "MENU": "Mở trình đơn giả lập để lưu hoặc thoát.",
+    "SELECT": "Tìm mọi trò chơi từ danh sách hệ máy.",
+    "START": "Xem các hệ máy theo hàng hoặc lưới.",
+    "L1 / R1": "Đổi thẻ trên màn hình chính.",
+    "D-PAD": "Di chuyển trong menu và danh sách trò chơi.",
+    "STICK": "Di chuyển hoặc xoay góc nhìn nếu trò chơi hỗ trợ."
+  },
+  "art": {
+    "heading": "Tìm ảnh bìa còn thiếu",
+    "local": "Ảnh gợi ý có tên tệp tương tự trên thẻ. Hãy kiểm tra tên và phiên bản trò chơi trước khi chọn.",
+    "net": "Chọn hệ máy để lấy danh mục Libretro từ GitHub. Ảnh sẽ được tải khi xem trước hoặc lưu.",
+    "unsupported": "Hệ máy này chưa hỗ trợ tìm trên mạng. Bạn có thể chọn ảnh từ PC.",
+    "web": "Tìm trên Libretro",
+    "box": "Ảnh bìa",
+    "screen": "Ảnh chụp màn hình",
+    "title": "Màn hình tiêu đề",
+    "logo": "Logo",
+    "pc": "Chọn từ PC",
+    "check": "Chọn mọi gợi ý đang hiện",
+    "clear": "Bỏ chọn",
+    "none": "Không có gợi ý",
+    "full": "Mọi trò chơi đều đã có ảnh bìa.",
+    "index": "Đang tìm ảnh trên thẻ…",
+    "fetch": "Đang tải danh mục ảnh…",
+    "preview": "Đang tải ảnh…",
+    "failed": "Không mở được ảnh. Kiểm tra mạng và định dạng. Giới hạn 12 MiB và 32 megapixel.",
+    "offline": "Không lấy được danh mục. Hãy kiểm tra mạng hoặc thử lại sau.",
+    "matches": "Trò tìm thấy trên Libretro · {n}",
+    "save": "Lưu ảnh đã chọn ({n})",
+    "confirm": "Thêm {n} ảnh đã chọn vào thẻ dưới dạng PNG? Các tệp hiện có sẽ được giữ lại. Hãy kiểm tra từng trò và phiên bản.",
+    "busy": "Đang kiểm tra ảnh",
+    "done": "Đã lưu {n} ảnh",
+    "skipped": "Đã bỏ qua {n} mục. Hãy kiểm tra ảnh và kết nối. Ảnh bìa có sẵn và đường dẫn dùng chung sẽ bị bỏ qua."
+  },
+  "storage": {
+    "diagnose": "Kiểm tra thư viện",
+    "migrate": "Sao chép thẻ SD",
+    "cleanup_tip": "Đã loại trừ trò yêu thích và trò không thể gỡ an toàn. Trò thiếu ngày vẫn có thể đã được chơi.",
+    "oldest": "Lâu chưa chơi nhất",
+    "reclaim": "Có thể giải phóng",
+    "need": "Còn thiếu {size}",
+    "picked": "Đã chọn {n} · Trống thêm khoảng {size}",
+    "reset_pick": "Bỏ chọn",
+    "review": "Xem lại",
+    "no_candidates": "Không có trò chơi nào được đề xuất gỡ.",
+    "archived": "Đã sao lưu và gỡ {items}. Hiện còn trống {size}.",
+    "diagnose_tip": "Kiểm tra trò chơi, tham chiếu đĩa, ZIP, ảnh bìa và bản lưu. So sánh trò cùng kích thước bằng SHA-256. Chỉ đọc tệp và có thể mất thời gian.",
+    "scan_now": "Bắt đầu kiểm tra",
+    "clean": "Không thấy lỗi trong các mục đã kiểm tra.",
+    "duplicates": "Nhóm tệp trùng",
+    "duplicates_tip": "Các trò cùng số nhóm có nội dung giống nhau. Ảnh bìa và bản lưu có thể khác.",
+    "unlinked": "Bản lưu chưa khớp",
+    "unlinked_tip": "Chưa xác định được các tệp này thuộc trò nào. Hãy giữ lại vì trò khác có thể cần đến.",
+    "disc": "Lỗi tham chiếu đĩa",
+    "seven": "Chỉ kiểm tra đầu tệp 7z",
+    "file_checks": "Cảnh báo về tệp",
+    "copy_tip": "Chọn thư mục gốc của thẻ SD mới hoặc thư mục trống trên PC. Mọi tệp, kể cả tệp ẩn và cài đặt, sẽ được sao chép và kiểm tra bằng SHA-256.",
+    "copy_note": "Giữ nguyên thẻ gốc, không định dạng hay nhân bản phân vùng. Bỏ qua System Volume Information và $RECYCLE.BIN ở thư mục gốc.",
+    "target": "Chọn thư mục trống",
+    "copy_now": "Chép và xác minh",
+    "err_nonempty": "Thư mục đích không trống. Hãy chọn thư mục trống.",
+    "stopped": "Đã hủy. Tệp gốc và các bản sao lưu đã hoàn tất trên PC được giữ nguyên.",
+    "finishing": "Đang hoàn tất…"
+  },
+  "device": {
+    "device": "Thông tin máy",
+    "storage": "Thẻ SD · Trống {free} trên {total}",
+    "where_version": "Xem kiểu máy và firmware tại Cài đặt → Thông tin thiết bị trên máy. Chỉ dựa vào thẻ SD thì không thể xác định chính xác.",
+    "model": "Tôi dùng TRIMUI SMART PRO (TG5040)",
+    "installed": "Bản đã cài (tùy chọn), ví dụ 1.1.1",
+    "check_fw": "Kiểm tra firmware",
+    "notes": "Ghi chú phát hành ↗",
+    "official": "Tải bản chính thức ↗",
+    "fw_idle": "Nhập phiên bản để so sánh với bản chính thức.",
+    "no_flash": "Ứng dụng không cài đặt firmware.",
+    "new_refresh": "Sau khi thêm hoặc khôi phục trò chơi, bạn có thể làm mới riêng danh sách ROM của hệ máy đó.",
+    "old_refresh": "Sau khi thêm hoặc khôi phục trò chơi, hãy làm mới toàn bộ danh sách ROM trên máy.",
+    "bad_version": "Dùng định dạng như 1.1.1.",
+    "fw_busy": "Đang kiểm tra bản chính thức…",
+    "fw_unavailable": "Không kiểm tra được. Hãy xem trang tải chính thức.",
+    "version_only": "Bản chính thức mới nhất · {version}",
+    "new_version": "Có firmware mới · {version}",
+    "same_version": "Bạn đã nhập đúng phiên bản mới nhất · {version}",
+    "ahead": "Bản đã nhập mới hơn bản chính thức ({version}). Hãy kiểm tra kiểu máy.",
+    "requirements": "Thoát trò chơi và chế độ lưu trữ USB. Nhập IP của máy đã bật SFTP và kết nối cùng Wi-Fi. Máy hỗ trợ SSH có thể chưa hỗ trợ SFTP.",
+    "limitations": "Thử nghiệm · Chép từng tệp trò chơi hoặc bản lưu được hỗ trợ trong /mnt/SDCARD. Dùng USB cho trò nhiều tệp và sao lưu đầy đủ.",
+    "ip_address": "IP của máy",
+    "port": "Cổng",
+    "show_key": "Xem khóa máy chủ",
+    "verify_key": "Đối chiếu dấu vân tay khóa SSH với thông tin máy từ nguồn tin cậy. Ngắt kết nối nếu không thể xác nhận. Ứng dụng không lưu thông tin đăng nhập.",
+    "key_matches": "Dấu vân tay trùng khớp",
+    "username": "Tên đăng nhập",
+    "password": "Mật khẩu",
+    "signin": "Kết nối SFTP",
+    "disconnect": "Ngắt kết nối",
+    "up": "Lên",
+    "filename": "Tìm trong thư mục",
+    "to_pc": "Chép sang PC",
+    "to_device": "Chép vào máy",
+    "file_hint": "Nhấp đúp để mở thư mục. Tệp hiện có không bị ghi đè. Hãy làm mới danh sách trên máy sau khi thêm trò chơi.",
+    "address": "Nhập địa chỉ IPv4 riêng của máy trên mạng nội bộ.",
+    "opening": "Đang kết nối với máy…",
+    "no_ssh": "Không kết nối được. Kiểm tra IP, cổng và cài đặt SSH trên máy.",
+    "no_sftp": "Kiểm tra xem SFTP đã bật và có truy cập được /mnt/SDCARD/Roms trên máy không.",
+    "auth": "Đăng nhập thất bại. Kiểm tra tên, mật khẩu và cách đăng nhập.",
+    "confirm_transfer": "Chép tệp này vào thư mục dưới đây?\n\n{name}\n→ {target}\n\nChỉ tệp này được chép. Hãy kiểm tra lại trên máy.",
+    "copy_file": "Chép",
+    "verifying": "Đang kiểm tra SHA-256…",
+    "verified": "Đã chép và xác minh bằng SHA-256",
+    "unsafe_name": "Tên tệp hoặc đường dẫn không được hỗ trợ.",
+    "stopped": "Đã hủy truyền tệp.",
+    "exists": "Đã có tệp trùng tên. Chưa chép tệp nào.",
+    "filetype": "Kiểm tra loại tệp phù hợp với thư mục. Dùng USB nếu cần kiểm tra thêm.",
+    "verify": "Tệp đã thay đổi hoặc xác minh thất bại. Hãy kiểm tra tệp gốc.",
+    "sync": "Đồng bộ bản lưu",
+    "sync_folder": "Chọn thư mục bản lưu trên PC để so sánh",
+    "comparing": "Đang so sánh bản lưu…",
+    "sync_help": "Chép bản lưu chỉ có ở một bên sang bên còn thiếu. Bỏ qua tệp xung đột, tệp chưa xác minh và thư mục con.",
+    "conflict": "Xung đột",
+    "unchanged": "Giống nhau",
+    "copy_missing": "Chép tệp còn thiếu",
+    "sync_verified": "Đã chép và kiểm tra bản lưu còn thiếu. Tệp xung đột vẫn giữ nguyên.",
+    "sync_partial": "Đồng bộ đã dừng. Các tệp đã chép xong được giữ lại. Hãy so sánh lại hai thư mục."
+  },
+  "platforms": {
+    "ARCADE": [
+      "Máy thùng",
+      "Trò chơi máy thùng từ nhiều hệ máy. Mỗi trò cần bộ ROM khớp với trình giả lập."
+    ],
+    "ATARI2600": [
+      "Atari 2600",
+      "Trò chơi băng dành cho máy gia đình Atari 2600."
+    ],
+    "ATARI7800": [
+      "Atari 7800",
+      "Trò chơi băng dành cho máy gia đình Atari 7800."
+    ],
+    "CPS1": [
+      "Capcom CPS-1",
+      "Trò máy thùng dùng bo mạch Capcom CPS-1. Các phần trong cùng loạt có thể dùng bo khác nhau."
+    ],
+    "CPS2": [
+      "Capcom CPS-2",
+      "Trò máy thùng dùng bo mạch Capcom CPS-2. Các phần trong cùng loạt có thể dùng bo khác nhau."
+    ],
+    "CPS3": [
+      "Capcom CPS-3",
+      "Trò máy thùng dùng bo mạch Capcom CPS-3. Các phần trong cùng loạt có thể dùng bo khác nhau."
+    ],
+    "FBNEO": [
+      "FinalBurn Neo",
+      "Trò máy thùng do FinalBurn Neo giả lập. Chọn bộ ROM đúng phiên bản trình giả lập."
+    ],
+    "MAME": [
+      "MAME",
+      "MAME giả lập nhiều loại máy thùng. Một số trò cần thêm bộ ROM gốc hoặc tệp BIOS riêng."
+    ],
+    "MAME2003PLUS": [
+      "MAME 2003-Plus",
+      "Trò máy thùng dùng bộ ROM cho MAME 2003-Plus. Bộ ROM cho phiên bản MAME khác có thể không tương thích."
+    ],
+    "NEOGEO": [
+      "Neo Geo",
+      "Trò máy thùng Neo Geo của SNK. Một số trò cần thêm BIOS Neo Geo."
+    ],
+    "PGM": [
+      "IGS PGM",
+      "Trò máy thùng dùng bo mạch IGS PGM. Một số trò cần BIOS PGM."
+    ],
+    "FC": [
+      "Famicom / NES",
+      "Trò cho Famicom 8 bit của Nintendo, mang tên NES tại Bắc Mỹ và châu Âu."
+    ],
+    "SFC": [
+      "Super Famicom / SNES",
+      "Trò cho Super Famicom 16 bit của Nintendo, còn gọi là Super Nintendo (SNES)."
+    ],
+    "GB": [
+      "Game Boy",
+      "Trò cho Game Boy màn hình đơn sắc đời đầu của Nintendo. Xem GBC để tìm trò chỉ dành cho Game Boy Color."
+    ],
+    "GBC": [
+      "Game Boy Color",
+      "Trò cho Game Boy Color của Nintendo. Xem GBA để tìm trò Game Boy Advance."
+    ],
+    "GBA": [
+      "Game Boy Advance",
+      "Băng trò chơi cho Game Boy Advance của Nintendo, cũng chơi được trên Game Boy Advance SP."
+    ],
+    "N64": [
+      "Nintendo 64",
+      "Trò chơi băng dành cho máy gia đình Nintendo 64."
+    ],
+    "NDS": [
+      "Nintendo DS",
+      "Trò hai màn hình cho Nintendo DS. Với trò dùng cảm ứng, hãy kiểm tra cài đặt điều khiển của trình giả lập."
+    ],
+    "MD": [
+      "Mega Drive / Genesis",
+      "Trò cho máy 16 bit Mega Drive của Sega, mang tên Genesis ở Bắc Mỹ."
+    ],
+    "MS": [
+      "Master System",
+      "Trò cho Master System, máy gia đình 8 bit của Sega."
+    ],
+    "GG": [
+      "Game Gear",
+      "Băng cho Game Gear, máy cầm tay màn hình màu của Sega."
+    ],
+    "SS": [
+      "Sega Saturn",
+      "Trò đĩa CD cho Sega Saturn. Giữ các tệp rãnh đĩa cùng tệp CUE tham chiếu đến chúng."
+    ],
+    "DC": [
+      "Dreamcast",
+      "Trò đĩa cho Sega Dreamcast. Giữ các tệp rãnh đĩa cùng tệp GDI tham chiếu đến chúng."
+    ],
+    "NGP": [
+      "Neo Geo Pocket",
+      "Trò cho máy cầm tay Neo Geo Pocket và Pocket Color của SNK. Xem NEOGEO để tìm trò máy thùng."
+    ],
+    "PCE": [
+      "PC Engine",
+      "Trò cho PC Engine của NEC, mang tên TurboGrafx-16 ở Bắc Mỹ."
+    ],
+    "PS": [
+      "PlayStation",
+      "Trò đĩa cho PlayStation đời đầu (PS1) của Sony. Hãy giữ đủ các tệp rãnh đĩa được nêu trong tệp CUE."
+    ],
+    "PSP": [
+      "PlayStation Portable",
+      "Trò cho máy cầm tay PlayStation Portable của Sony. Xem PS để tìm trò PlayStation đời đầu."
+    ],
+    "WS": [
+      "WonderSwan",
+      "Trò cho máy cầm tay WonderSwan và WonderSwan Color của Bandai."
+    ],
+    "BEST": [
+      "Bộ sưu tập",
+      "Các bộ sưu tập trong thư mục Best trên thẻ. Trò chơi có thể thuộc nhiều hệ máy và dùng trình giả lập khác nhau."
+    ],
+    "OTHER": [
+      "Hệ máy khác",
+      "Chưa xác định được hệ máy của nhóm này. Kiểm tra cài đặt giả lập trên thẻ trước khi thêm trò chơi."
+    ]
+  },
+  "handheld": {
+    "start": [
+      "Chơi lần đầu",
+      "Hướng dẫn này dùng firmware gốc. Chuẩn bị Smart Pro và thẻ microSD có trò chơi.",
+      [
+        [
+          "Bật máy",
+          "Khi máy đang tắt, lắp thẻ vào khe TF. Giữ POWER ở cạnh trên khoảng ba giây rồi thả khi logo hiện ra."
+        ],
+        [
+          "Chọn trò",
+          "Dùng L1 hoặc R1 đến thẻ Game. Dùng phím hướng và A để chọn hệ máy, sau đó chọn trò rồi nhấn A."
+        ],
+        [
+          "Bắt đầu",
+          "Ở màn hình tiêu đề, nhấn START hoặc nút được chỉ dẫn."
+        ],
+        [
+          "Quay về danh sách",
+          "Lưu tiến độ trong trò chơi, nhấn MENU và chọn Exit hoặc Quit."
+        ]
+      ],
+      "Thiếu hệ máy? Trong Game, mở MENU → Edit, đánh dấu bằng A, nhấn B rồi chọn OK."
+    ],
+    "keys": [
+      "Nút và cổng kết nối",
+      "Chức năng của nút trên màn hình chính có thể khác khi vào trò chơi.",
+      [
+        [
+          "Mặt trước",
+          "Dùng phím hướng để di chuyển, A để chọn, B để quay lại và MENU để xem tùy chọn."
+        ],
+        [
+          "Cạnh trên",
+          "L1 và R1 chuyển thẻ. VOL − và VOL + chỉnh âm lượng."
+        ],
+        [
+          "Hai cổng USB-C",
+          "Cổng DC phía dưới dùng để sạc và truyền tệp với PC. Cổng HOST phía trên hỗ trợ phụ kiện như tay cầm USB tương thích."
+        ],
+        [
+          "Thẻ và tai nghe",
+          "Cạnh dưới có khe TF cho thẻ microSD và giắc tai nghe 3,5 mm bên cạnh."
+        ]
+      ],
+      "Từ firmware gốc 1.1.0, tổ hợp mặc định để mở cài đặt nhanh là MENU + SELECT."
+    ],
+    "language": [
+      "Màn hình và ngôn ngữ",
+      "Bạn vẫn có thể đổi ngôn ngữ nếu chưa đọc được các mục trên máy.",
+      [
+        [
+          "Tìm cài đặt",
+          "Tại màn hình chính, dùng L1 hoặc R1 để đến Settings (设置 hoặc 設定)."
+        ],
+        [
+          "Chọn ngôn ngữ",
+          "Vào System → Language (系统 → 语言) rồi chọn ngôn ngữ. Tiếng Anh là 英语."
+        ],
+        [
+          "Trở lại Game",
+          "Nhấn B và dùng L1 hoặc R1 để tìm Game. Từ bản gốc 1.1.0, nếu thẻ bị ẩn, hãy bật lại trong Homepage."
+        ]
+      ],
+      "Từ bản 1.1.0 có thể đổi vai trò A và B. Hãy xem chỉ dẫn dưới màn hình nếu nút hoạt động ngược."
+    ],
+    "favorites": [
+      "Tìm kiếm và yêu thích",
+      "Tùy chọn trong Game thay đổi tùy theo bạn đang chọn hệ máy hay trò chơi.",
+      [
+        [
+          "Tìm trên mọi hệ máy",
+          "Tại màn hình biểu tượng hệ máy, nhấn SELECT hoặc MENU → Search và nhập một phần tên trò."
+        ],
+        [
+          "Đổi cách xem",
+          "Nhấn START để chuyển giữa dạng hàng và dạng lưới."
+        ],
+        [
+          "Đánh dấu yêu thích",
+          "Chọn trò rồi nhấn MENU → Add to Favorites. Favorites chứa trò yêu thích, còn Recent liệt kê trò vừa chơi."
+        ],
+        [
+          "Chọn cách mở",
+          "Chọn trò và nhấn X để chọn trình khởi chạy nếu có nhiều lựa chọn."
+        ]
+      ],
+      "Muốn bỏ yêu thích, hãy dùng tùy chọn bỏ khỏi Favorites. Delete trong danh sách trò chơi có thể xóa cả tệp."
+    ],
+    "saves": [
+      "Lưu và chơi tiếp",
+      "Bản lưu trong trò giữ tiến độ, còn bản lưu trạng thái ghi lại đúng thời điểm đang chơi.",
+      [
+        [
+          "Lưu trong trò",
+          "Dùng Save hoặc điểm lưu. Lần sau chọn Continue hoặc Load Game."
+        ],
+        [
+          "Lưu trạng thái",
+          "Nhấn MENU và tìm Save hoặc Save State. Chọn ô trống và nhớ số ô."
+        ],
+        [
+          "Nạp trạng thái",
+          "Mở đúng trò bằng cùng trình giả lập. Vào MENU → Load hoặc Load State, kiểm tra số ô và ảnh xem trước rồi xác nhận."
+        ],
+        [
+          "Tiếp tục sau khi tạm dừng",
+          "Resume đưa bạn về ván đang chơi. Restart đưa bạn về đầu."
+        ]
+      ],
+      "Nạp trạng thái sẽ thay tiến độ hiện tại. Hãy lưu vào ô khác trước. Trạng thái có thể không tương thích giữa các bản hoặc trình giả lập."
+    ],
+    "power": [
+      "Nguồn và công tắc FN",
+      "Cho máy ngủ khi nghỉ ngắn. Tắt hẳn trước khi cất máy hoặc tháo thẻ.",
+      [
+        [
+          "Nghỉ một lúc",
+          "Nhấn nhanh POWER để ngủ, nhấn lại để đánh thức. Chế độ ngủ vẫn tiêu hao pin."
+        ],
+        [
+          "Tắt máy",
+          "Lưu rồi thoát trò chơi. Ở màn hình chính, giữ POWER đến khi thấy yêu cầu xác nhận, thả nút rồi chọn OK."
+        ],
+        [
+          "Độ sáng và âm lượng",
+          "Nếu đã bật phím tắt gốc, giữ START rồi nhấn L1 để giảm sáng hoặc R1 để tăng. Dùng VOL − và VOL + để chỉnh âm lượng."
+        ],
+        [
+          "Gán chức năng FN",
+          "Từ bản gốc 1.0.3, vào App → Fnkey Setting để gán tắt tiếng, tắt đèn LED hoặc nhấn liên tục. Thoát và gạt FN ở cạnh dưới để thử."
+        ]
+      ],
+      "FN có thể bật nhiều chức năng cùng lúc. Kiểm tra công tắc nếu máy bỗng mất tiếng hoặc tự nhấn liên tục."
+    ],
+    "usb": [
+      "Kết nối với PC",
+      "Lưu và thoát trò chơi trước khi dùng cáp USB hoặc đầu đọc thẻ.",
+      [
+        [
+          "Dùng cáp USB",
+          "Bật máy có thẻ, mở App → USB Storage. Nối cổng DC phía dưới với PC bằng cáp USB-C truyền dữ liệu."
+        ],
+        [
+          "Dùng đầu đọc",
+          "Tắt hẳn máy. Lấy microSD khỏi khe TF, cắm vào đầu đọc và hủy mọi yêu cầu định dạng."
+        ],
+        [
+          "Ngắt kết nối an toàn",
+          "Chép xong, chọn tháo ổ trên PC và đợi xác nhận. Thoát chế độ USB rồi rút cáp hoặc lắp lại thẻ khi máy đã tắt."
+        ]
+      ],
+      "Nếu chỉ sạc được, hãy kiểm tra cáp có truyền dữ liệu không. USB Storage cũng có thể mang tên USB Card Reader Mode."
+    ],
+    "library": [
+      "Trò chơi và ảnh bìa",
+      "Chép trò chơi vào thư mục đúng hệ máy trên thẻ rồi làm mới danh sách.",
+      [
+        [
+          "Chép trò chơi",
+          "Ví dụ, chép trò GBA vào Roms/GBA/Sky.gba. Tệp .nds thường nằm trong Roms/NDS, còn .iso và .cso cho PSP ở Roms/PSP."
+        ],
+        [
+          "Thêm ảnh bìa",
+          "Đặt tên ảnh PNG giống tên trò trước phần mở rộng, ví dụ Imgs/GBA/Sky.png."
+        ],
+        [
+          "Làm mới danh sách",
+          "Tháo thẻ an toàn và dùng lại trên máy. Từ biểu tượng hệ máy chọn MENU → Refresh Roms, vào GBA rồi mở Sky."
+        ]
+      ],
+      "Nếu thư mục khác, xem config.json của hệ máy trong Emus. rompath chỉ nơi chứa trò, imgpath chỉ nơi chứa ảnh và extlist liệt kê định dạng."
+    ],
+    "card": [
+      "Chuyển thẻ mới",
+      "Giữ nguyên thẻ microSD cũ và dùng bản sao đầy đủ trên PC để tạo thẻ mới.",
+      [
+        [
+          "Chép cả tệp ẩn",
+          "Bật hiện mục ẩn trong File Explorer, chép toàn bộ thẻ vào thư mục trống trên PC và kiểm tra lỗi."
+        ],
+        [
+          "Kiểm tra bản lưu",
+          "Tìm saves và states trong RetroArch/.retroarch/, SAVEDATA và PPSSPP_STATE trong .config/ppsspp/PSP/. Một số trò lưu ngay trong Roms."
+        ],
+        [
+          "Chuẩn bị thẻ mới",
+          "Ngắt thẻ cũ. Chép nội dung bản sao vào thẻ FAT32 trống đủ chỗ. Roms, Emus và RetroArch phải nằm ngay thư mục gốc."
+        ],
+        [
+          "Kiểm tra tiến độ",
+          "Tháo thẻ mới an toàn và lắp khi máy đã tắt. Bật máy, mở trò và chọn Continue."
+        ]
+      ],
+      "Định dạng sẽ xóa dữ liệu trên thẻ. Nếu thiếu tiến độ, đối chiếu đường dẫn trên thẻ cũ trước khi lưu mới."
+    ],
+    "retroarch": [
+      "Cài đặt RetroArch",
+      "Chỉnh hình ảnh và nút cho các trò chạy qua RetroArch.",
+      [
+        [
+          "Mở menu nhanh",
+          "Khi chơi, nhấn MENU rồi chọn Advanced Menu nếu có. Tìm Quick Menu trong RetroArch."
+        ],
+        [
+          "Sửa hình bị kéo giãn",
+          "Thoát Quick Menu và vào Settings → Video → Scaling → Aspect Ratio. Thử Core Provided để dùng tỷ lệ do lõi giả lập đề xuất."
+        ],
+        [
+          "Đổi nút cho một trò",
+          "Sửa Quick Menu → Controls → Port 1 Controls. Quay về Controls, mở Manage Remap Files nếu có rồi chọn Save Game Remap File."
+        ]
+      ],
+      "Với gói thẻ gốc 20250430, bạn cũng có thể giữ B và nhấn MENU để mở RetroArch."
+    ],
+    "psp": [
+      "Trò PSP chạy chậm",
+      "Mỗi lần chỉ đổi một tùy chọn PPSSPP rồi chơi lại cùng cảnh để so sánh.",
+      [
+        [
+          "Tạo cấu hình riêng",
+          "Nhấn MENU khi đang chơi. Chọn Create game config nếu cần rồi mở Settings mà không thoát trò."
+        ],
+        [
+          "Giảm độ phân giải",
+          "Vào Settings → Graphics → Rendering resolution và chọn 1× PSP. Chơi tiếp để kiểm tra chuyển động và âm thanh."
+        ],
+        [
+          "Nếu vẫn chậm",
+          "Trong Graphics, thử đặt Frame skipping thành 1. Chọn lại Off nếu hình giật nhiều."
+        ]
+      ],
+      "Nếu 1× chạy mượt, thử 2× để hình sắc nét hơn. Quay về 1× nếu âm thanh bị ngắt."
+    ],
+    "ds": [
+      "DS và máy thùng",
+      "Với DS hãy chỉnh hai màn hình. Với máy thùng hãy tìm nút thêm xu.",
+      [
+        [
+          "Bố trí màn hình DS",
+          "Trong DraStic, mở MENU → Change Options → Video options. Screen orientation đổi cách xếp, Screen swap đảo hai màn hình."
+        ],
+        [
+          "Tìm nút đổi màn hình",
+          "Xem nút gán cho Configure Controls → Extra Controls → Swap Screens. Chọn Return to game để thử."
+        ],
+        [
+          "Bắt đầu trò máy thùng",
+          "Trong MAME hoặc FBNeo, nhấn SELECT khi thấy INSERT COIN, rồi nhấn START khi CREDIT tăng. Nếu không được, xem Coin và Start tại Quick Menu → Controls."
+        ]
+      ],
+      "Nếu trò máy thùng không mở, hãy giữ nguyên tệp ZIP và tên gốc, rồi kiểm tra bộ ROM có khớp với trình giả lập không."
+    ],
+    "discs": [
+      "Đổi đĩa PS1",
+      "Với trò nhiều đĩa trong PCSX ReARMed, hãy tạo danh sách đĩa trước khi chơi.",
+      [
+        [
+          "Giữ CUE cùng BIN",
+          "Để mỗi tệp .cue cùng thư mục với mọi tệp .bin mà nó tham chiếu. Nếu chỉ có một đĩa, mở .cue."
+        ],
+        [
+          "Tạo danh sách",
+          "Ghi đúng tên các tệp .cue theo thứ tự đĩa, mỗi tên một dòng trong tệp văn bản thuần. Lưu thành Sky.m3u tại đó và mở tệp này để chơi."
+        ],
+        [
+          "Lắp đĩa tiếp theo",
+          "Khi trò yêu cầu, chọn Quick Menu → Disc Control → Eject Disc. Chọn đĩa mới ở Current Disc Index, nhấn Insert Disc và chơi tiếp."
+        ]
+      ],
+      "Đổi từ .cue sang .m3u có thể khiến trò không tìm thấy bản lưu cũ do tên tệp thay đổi. Hãy sao lưu trước."
+    ],
+    "wireless": [
+      "Wi-Fi và giờ",
+      "Kết nối Wi-Fi và đặt đồng hồ theo giờ địa phương.",
+      [
+        [
+          "Vào mạng",
+          "Bật Settings → Wi-Fi, chọn mạng, nhập mật khẩu và kiểm tra biểu tượng kết nối."
+        ],
+        [
+          "Chỉnh giờ",
+          "Trong phần ngày giờ, chọn múi giờ rồi kiểm tra ngày và giờ hiện tại."
+        ],
+        [
+          "Ghép đôi Bluetooth",
+          "Nếu Settings có Bluetooth, đưa tai nghe hoặc tay cầm tương thích vào chế độ ghép đôi. Bật Bluetooth và chọn thiết bị."
+        ]
+      ],
+      "Nếu giờ lệch vài tiếng, hãy kiểm tra múi giờ trước khi chỉnh đồng hồ."
+    ],
+    "multiplayer": [
+      "Chơi cùng nhau",
+      "Hai máy ở gần có thể chơi chung qua Wi-Fi nếu trò hỗ trợ Netplay.",
+      [
+        [
+          "Chuẩn bị cả hai máy",
+          "Kết nối cùng Wi-Fi và bật Netplay trong Settings → System trên cả hai. Dùng cùng bản trò chơi và lõi giả lập."
+        ],
+        [
+          "Tạo phòng",
+          "Người thứ nhất mở trò và qua màn hình tiêu đề để bắt đầu chơi. Máy này sẽ làm chủ phòng."
+        ],
+        [
+          "Tham gia",
+          "Trên máy thứ hai, chọn phòng trong Netplay rồi nhấn A. Khi đã kết nối, chọn chế độ hai người trong trò."
+        ]
+      ],
+      "Nếu không thấy phòng, kiểm tra xem có dùng Wi-Fi dành cho khách không. Mạng khách có thể chặn liên lạc giữa hai máy."
+    ],
+    "streaming": [
+      "Truyền hình từ PC",
+      "Moonlight cho phép chơi trên máy cầm tay trong khi trò chạy trên PC.",
+      [
+        [
+          "Chuẩn bị PC",
+          "Cài và mở Sunshine. Kết nối PC và máy cầm tay vào cùng mạng gia đình."
+        ],
+        [
+          "Ghép nối",
+          "Vào App → Moonlight trên máy, chọn PC. Nhập mã PIN hiện trên máy vào giao diện web Sunshine trên PC, rồi chọn trò hoặc Desktop."
+        ],
+        [
+          "Dừng truyền",
+          "Lưu tiến độ trên PC trước. Trong Moonlight gốc, nhấn đồng thời SELECT và START để ngắt."
+        ],
+        [
+          "Nghe nhạc và xem ảnh",
+          "Nếu App có Music hoặc Picture, hãy mở nhạc hay ảnh từ thẻ mà không cần PC."
+        ]
+      ],
+      "Nếu hình liên tục giật, hãy thử tạm tắt Bluetooth trên máy cầm tay."
+    ],
+    "crossmix": [
+      "Phím tắt CrossMix",
+      "Các phím tắt RetroArch này dành riêng cho CrossMix-OS 1.3.0 tùy chọn.",
+      [
+        [
+          "Xem phiên bản",
+          "Nếu App có System Tools, dùng PC mở System/usr/trimui/crossmix-version.txt trên thẻ để kiểm tra."
+        ],
+        [
+          "Lưu vào ô trống",
+          "Giữ MENU, nhấn trái hoặc phải để chọn ô, kiểm tra ô trống rồi nhấn MENU + R2 để lưu trạng thái."
+        ],
+        [
+          "Nạp trạng thái",
+          "Chọn đúng ô và nhấn MENU + L2. Trạng thái đã lưu sẽ thay cảnh hiện tại."
+        ]
+      ],
+      "Firmware gốc, PPSSPP và DraStic có thể dùng phím khác. Nếu chưa chắc, hãy dùng menu trên màn hình."
+    ],
+    "update": [
+      "Phiên bản firmware",
+      "Xem kiểu máy, phiên bản và ghi chú phát hành trước khi quyết định cập nhật.",
+      [
+        [
+          "Nhận diện máy",
+          "Vào Settings → Device Information để xem phiên bản. Hướng dẫn này dành cho Smart Pro TG5040."
+        ],
+        [
+          "Chọn đúng gói",
+          "Đọc hướng dẫn TG5040 ở mục Releases của trimui/firmware_smartpro trên GitHub. Gói trimui/assets_smartpro chứa ứng dụng và trình khởi chạy trên thẻ."
+        ],
+        [
+          "Chuẩn bị cập nhật",
+          "Sao lưu toàn bộ thẻ vào PC và sạc máy. Làm theo hướng dẫn chính thức của phiên bản. Nếu dùng CrossMix, kiểm tra tương thích trước."
+        ]
+      ],
+      "Khi bắt đầu cập nhật, giữ máy bật và thẻ trong máy đến khi khởi động lại xong."
+    ],
+    "trouble": [
+      "Xử lý sự cố",
+      "Trước tiên hãy xem lỗi xảy ra với một trò hay cả máy.",
+      [
+        [
+          "Thiếu trò hoặc hệ máy",
+          "Chọn MENU → Refresh Roms. Nếu thiếu hệ máy, vào MENU → Edit tại màn hình hệ máy, đánh dấu bằng A, nhấn B rồi xác nhận OK bằng A."
+        ],
+        [
+          "Một trò bị đen màn hình",
+          "Thử trò khác cùng hệ máy. Nếu chạy được, kiểm tra định dạng và BIOS của trò đầu, rồi nhấn X để thử trình khởi chạy khác."
+        ],
+        [
+          "Mất tiến độ",
+          "Sao lưu thẻ trước khi lưu tiếp. Kiểm tra tên tệp và trình giả lập cũ, rồi tìm trong Continue hoặc ô lưu trạng thái ban đầu."
+        ],
+        [
+          "Máy không bật",
+          "Đảm bảo máy không đang cập nhật. Nhấn nhanh POWER để đánh thức. Nếu máy đang tắt, sạc qua cổng DC dưới rồi thử lại."
+        ]
+      ],
+      "Sao lưu riêng trước khi định dạng hoặc đặt lại máy. Nếu sạc không giúp được, hãy liên hệ nơi bán hoặc nhà sản xuất."
+    ]
+  },
+  "manager": {
+    "workspace": [
+      "Làm quen ứng dụng",
+      "Xem dung lượng còn lại, chuyển trò chơi sang PC rồi khôi phục cả trò lẫn bản lưu khi muốn chơi tiếp.",
+      [
+        [
+          "Chọn ngôn ngữ",
+          "Dùng menu ở góc dưới bên trái để đổi ngôn ngữ ứng dụng và cả hai hướng dẫn. Ngôn ngữ trên máy chơi game không đổi."
+        ],
+        [
+          "Quản lý trò chơi",
+          "Trong Trò chơi, chọn ảnh bìa để xem tệp có thể sao lưu. Mở Sao lưu trên PC để đưa trò trở lại máy."
+        ],
+        [
+          "Tìm trợ giúp",
+          "Nhấn F1 để mở hướng dẫn cho màn hình hiện tại. Trong hướng dẫn, nhấn Ctrl+F để tìm trong thẻ đang mở."
+        ]
+      ],
+      "Nếu thiếu chỗ, hãy xem mục Dọn bộ nhớ. Muốn tìm hiểu nút và cài đặt Smart Pro, chọn thẻ Máy chơi game."
+    ],
+    "connect_card": [
+      "Kết nối thẻ",
+      "Khi khởi động, ứng dụng tìm thẻ microSD của Smart Pro đang kết nối với PC.",
+      [
+        [
+          "Kết nối máy",
+          "Lưu và thoát trò chơi. Vào App → USB Storage, cắm cáp USB truyền dữ liệu. Nếu dùng đầu đọc, tắt hẳn máy trước khi tháo thẻ."
+        ],
+        [
+          "Chọn thẻ",
+          "Nếu có nhiều thẻ hoặc ứng dụng không tìm thấy thẻ, bấm Chọn ổ đĩa rồi chọn thư mục gốc chứa cả Roms và Emus."
+        ],
+        [
+          "Kiểm tra dung lượng",
+          "Tìm dòng Đã kết nối ở thanh bên. Xem ký tự ổ đĩa, dung lượng trống và tổng dung lượng. Quét xong, mở Trò chơi để xem ảnh bìa."
+        ],
+        [
+          "Ngắt kết nối",
+          "Đợi truyền xong rồi chọn tháo ổ trong Windows. Chỉ rút cáp hoặc thẻ sau khi Windows báo an toàn."
+        ]
+      ],
+      "Thư mục gốc phải có Roms, Emus và ít nhất một trong hai thư mục RetroArch hoặc Imgs."
+    ],
+    "find_game": [
+      "Tìm trò chơi",
+      "Mở Trò chơi để tìm theo tên hoặc xem trò nào chiếm nhiều dung lượng nhất.",
+      [
+        [
+          "Tìm theo tên",
+          "Nhấn Ctrl+F rồi gõ một phần tên trò hoặc tên tệp. Số phía trên cho biết tổng kết quả."
+        ],
+        [
+          "Lọc và sắp xếp",
+          "Chọn hệ máy trong Mọi hệ máy. Đổi Theo tên thành Lớn nhất trước để xem các trò lớn nhất."
+        ],
+        [
+          "Xem tệp",
+          "Bấm ảnh bìa để xem hệ máy, dung lượng, bản lưu và danh sách tệp. Trỏ vào tên tệp để xem đường dẫn trên thẻ."
+        ]
+      ],
+      "Nếu không thấy kết quả, bấm Xóa bộ lọc để xóa từ khóa và hiện lại mọi hệ máy."
+    ],
+    "by_emulator": [
+      "Theo trình giả lập",
+      "Mở Trình giả lập để xem các hệ máy được hỗ trợ và tìm trò chơi tương ứng.",
+      [
+        [
+          "Tìm trình giả lập",
+          "Chọn Theo giả lập và tìm theo tên. Bấm vào ô để xem trò chơi dùng trình giả lập đó theo mặc định."
+        ],
+        [
+          "Tách theo hệ máy",
+          "Dùng mũi tên quay lại rồi chọn Theo hệ máy để tách các hệ dùng chung trình giả lập."
+        ],
+        [
+          "Xem chi tiết",
+          "Bấm ⓘ để xem giới thiệu hệ máy, thư mục trò chơi, cách khởi chạy và loại tệp ứng dụng tìm thấy trên thẻ."
+        ]
+      ],
+      "Các nhóm dựa vào cấu hình mặc định của thẻ. Bạn vẫn có thể đã chọn trình giả lập khác cho một trò cụ thể trên máy."
+    ],
+    "history": [
+      "Lịch sử chơi",
+      "Tổng quan hiển thị lịch sử các trò hiện có trên thẻ. Bấm vào trò để xem chi tiết.",
+      [
+        [
+          "Thời gian",
+          "Chỉ hiện thời gian do RetroArch ghi lại, có thể bao gồm thời gian tạm dừng."
+        ],
+        [
+          "Số lần mở",
+          "Đây là số lần tối thiểu xác nhận được trên thẻ và PC. Nhiều lần chơi giữa hai lần quét có thể chỉ tính là một."
+        ],
+        [
+          "Vừa chơi",
+          "Danh sách gần đây trên máy được ưu tiên, sau đó là các trò còn lại theo trình giả lập."
+        ],
+        [
+          "Vừa thêm",
+          "Xếp theo ngày tạo tệp trên thẻ, kể cả trò đã khôi phục hoặc chép lại."
+        ]
+      ],
+      "Kết nối lại thẻ hoặc nhấn F5 để cập nhật. Chọn Cách tính nếu muốn biết nguồn số liệu."
+    ],
+    "add_game": [
+      "Thêm trò chơi",
+      "Kiểm tra dung lượng trống ở thanh bên. Hãy thử trò trên máy vì khả năng chạy còn tùy trình giả lập và BIOS.",
+      [
+        [
+          "Chọn hệ máy",
+          "Vào Trò chơi → Thêm trò chơi. Ô Tệp trò chơi hiển thị các phần mở rộng phù hợp với hệ máy đã chọn."
+        ],
+        [
+          "Chọn trò và ảnh",
+          "Bấm Chọn tệp. Ứng dụng tự kiểm tra tệp theo hệ máy. Bạn có thể thêm ảnh bìa PNG, JPG, JPEG, WebP hoặc BMP."
+        ],
+        [
+          "Đọc kết quả",
+          "Nếu không thể chép, sửa lỗi rồi bấm Kiểm tra lại. Khi có cảnh báo, chỉ chọn Vẫn chép nếu chắc chắn tệp đúng hệ máy."
+        ],
+        [
+          "Chép sang thẻ",
+          "Khi định dạng hợp lệ, kiểm tra đường dẫn cạnh mũi tên rồi bấm Chép vào máy. Giữ kết nối cho đến khi chép xong."
+        ]
+      ],
+      "Với trò nhiều rãnh đĩa trên hệ hỗ trợ CUE, chọn tệp .cue. Ứng dụng chép cả các tệp .bin được tham chiếu nên hãy giữ đúng đường dẫn."
+    ],
+    "backup": [
+      "Sao lưu lên PC",
+      "Giữ trò chơi trên thẻ và tạo một bản sao trong thư mục riêng trên PC.",
+      [
+        [
+          "Xem nơi lưu",
+          "Mở Sao lưu trên PC và dùng Đổi thư mục để chọn ổ đĩa khác với thẻ."
+        ],
+        [
+          "Kiểm tra bản lưu",
+          "Trong Trò chơi, bấm ảnh bìa và kiểm tra danh sách tệp. Hãy tự sao lưu riêng những bản lưu ngoài danh sách."
+        ],
+        [
+          "Tạo bản sao",
+          "Bấm Sao lưu lên PC. Khi truyền xong, xem lại tên và ngày trong Sao lưu trên PC."
+        ]
+      ],
+      "Đổi thư mục không di chuyển các bản sao lưu cũ. Hãy chọn lại thư mục trước để xem chúng."
+    ],
+    "free_space": [
+      "Dọn bộ nhớ",
+      "Chuyển một trò ít chơi sang PC để có chỗ thêm trò mới.",
+      [
+        [
+          "Chọn trò",
+          "Trong Trò chơi, chọn Lớn nhất trước rồi bấm ảnh bìa. Kiểm tra đủ bản lưu cần giữ và PC còn đủ dung lượng."
+        ],
+        [
+          "Xác nhận gỡ",
+          "Bấm Sao lưu rồi gỡ khỏi máy. Xem lại tệp và thư mục đích rồi bấm nút đó lần nữa."
+        ],
+        [
+          "Xem dung lượng trống",
+          "Ứng dụng so mã SHA-256 của bản gốc và bản sao trước khi gỡ. Tệp dùng chung vẫn trên thẻ. Xem dung lượng trống ở thanh bên."
+        ]
+      ],
+      "Nếu không xác định chắc chắn được tệp liên quan, chức năng gỡ sẽ bị khóa. Bạn vẫn có thể chọn Sao lưu lên PC cho các tệp trong danh sách."
+    ],
+    "restore": [
+      "Khôi phục trò chơi",
+      "Đưa trò và bản lưu về vị trí ban đầu trên thẻ. Bản sao trên PC vẫn được giữ lại.",
+      [
+        [
+          "Chọn bản sao",
+          "Kết nối thẻ rồi tìm tên trò trong Sao lưu trên PC. Nếu có nhiều bản, hãy xem ngày để chọn đúng bản."
+        ],
+        [
+          "Kiểm tra bản lưu",
+          "Trước khi thay bản lưu, ứng dụng sao lưu trò hiện tại lên PC. Bản lưu dùng chung trên thẻ được giữ nguyên."
+        ],
+        [
+          "Xác nhận",
+          "Bấm Khôi phục trò chơi và bản lưu. Kiểm tra danh sách tệp cùng ổ đích rồi bấm lần nữa."
+        ]
+      ],
+      "Nếu đường dẫn đó có tệp trò chơi khác, quá trình sẽ dừng. Kiểm tra đường dẫn báo lỗi và sao lưu riêng trò đang nằm trên thẻ."
+    ],
+    "restore_saves": [
+      "Khôi phục bản lưu",
+      "Quay lại mốc đã lưu trước đó và giữ nguyên trò chơi trên thẻ.",
+      [
+        [
+          "Chọn bản sao",
+          "Kết nối thẻ, đợi quét xong rồi mở Sao lưu trên PC và chọn bản theo ngày."
+        ],
+        [
+          "Kiểm tra tệp",
+          "Nếu bản sao có dữ liệu lưu, chọn Chỉ khôi phục bản lưu để xem danh sách tệp và ổ đích."
+        ],
+        [
+          "Xác nhận",
+          "Bấm lại Chỉ khôi phục bản lưu. Ứng dụng sao lưu trò hiện tại trước khi thay tệp khác nội dung. Không thể ghi đè bản lưu dùng chung."
+        ]
+      ],
+      "Thẻ phải có đúng tệp trò chơi ở đường dẫn ban đầu. Nếu đã gỡ trò, hãy chọn Khôi phục trò chơi và bản lưu."
+    ],
+    "import_save": [
+      "Nhập bản lưu",
+      "Dùng khi có một tệp lưu riêng trên PC.",
+      [
+        [
+          "Chọn trò và tệp",
+          "Mở trò trong Trò chơi, chọn Nhập bản lưu rồi chọn tệp tương thích với trò và trình giả lập."
+        ],
+        [
+          "Chọn đích",
+          "Chọn bản lưu sẵn có hoặc dùng Khớp theo tên tệp cho .sav, .srm và .state của RetroArch. Xem đường dẫn cạnh mũi tên."
+        ],
+        [
+          "Nhập tệp",
+          "Bấm Nhập bản lưu. Nếu nơi lưu có bản khác, ứng dụng sao lưu trò hiện tại lên PC trước khi thay."
+        ]
+      ],
+      "PSP và NDS cần ô lưu đã có. Nếu chưa có, hãy lưu trên máy rồi kết nối lại. Không chọn được tệp dùng chung."
+    ],
+    "tools_overview": [
+      "Các công cụ",
+      "Chọn Công cụ trên thanh bên. Quét thẻ xong, bạn có thể quản lý trò chơi và bản lưu.",
+      [
+        [
+          "Sắp xếp trò",
+          "Nhóm trò trong Bộ sưu tập. Mở Tìm ảnh bìa để bổ sung ảnh còn thiếu."
+        ],
+        [
+          "Quản lý bộ nhớ",
+          "Mở Bộ nhớ để tìm bản trùng hoặc chuyển sang thẻ mới. Mở Lịch sử bản lưu để tìm phiên bản cũ."
+        ],
+        [
+          "Kết nối máy",
+          "So sánh phiên bản trong Máy và firmware. Nếu máy hỗ trợ SFTP, dùng Truyền qua Wi-Fi để trao đổi tệp."
+        ]
+      ],
+      "Nếu một công cụ chưa dùng được, hãy xem trạng thái kết nối và thông báo cuối màn hình."
+    ],
+    "game_notes": [
+      "Yêu thích và ghi chú",
+      "Trong Trò chơi, mở Tất cả để lọc theo mục yêu thích, hoạt động gần đây, trò đã phá đảo hoặc bộ sưu tập.",
+      [
+        [
+          "Ghi lại tiến độ",
+          "Chọn trò rồi mở Ghi chú. Nhập tên hiển thị, đánh giá, trạng thái phá đảo hoặc tiến độ rồi chọn Lưu trên PC."
+        ],
+        [
+          "Kiểm tra dấu sao",
+          "Yêu thích gồm mục đã đánh dấu trên cả máy và PC. Bỏ sao trên PC không ảnh hưởng danh sách trên máy chơi game."
+        ],
+        [
+          "Tạo bộ sưu tập",
+          "Vào Công cụ → Bộ sưu tập → Tạo bộ sưu tập. Đặt tên, đánh dấu nhiều trò và bấm Lưu trên PC."
+        ],
+        [
+          "Xem tiến độ",
+          "Vào Tổng quan → Theo kỳ rồi chọn khoảng thời gian để xem mức tăng thời gian và số lần mở kể từ lần quét đầu trên PC."
+        ]
+      ],
+      "Ngày hiển thị là ngày PC phát hiện thay đổi. Bạn có thể đã chơi trước đó. Tên hiển thị không làm thay đổi tên tệp gốc."
+    ],
+    "find_art": [
+      "Bổ sung ảnh bìa",
+      "Mở Công cụ → Tìm ảnh bìa hoặc bắt đầu từ chi tiết trò chơi. Ứng dụng tìm ảnh có tên tương tự trên thẻ trước.",
+      [
+        [
+          "Xem trước",
+          "Chọn trò để xem ảnh gợi ý. Dùng Chọn từ PC nếu đã có ảnh riêng."
+        ],
+        [
+          "Tìm trên mạng",
+          "Chọn hệ máy, loại ảnh rồi bấm Tìm trên Libretro. Ứng dụng lấy danh mục từ GitHub và tải ảnh khi xem trước hoặc lưu."
+        ],
+        [
+          "Đối chiếu phiên bản",
+          "Dùng menu dưới ảnh xem trước để đổi ảnh. Kiểm tra khu vực và phiên bản rồi chọn từng ảnh hoặc tất cả gợi ý đang hiện."
+        ],
+        [
+          "Lưu vào thẻ",
+          "Bấm Lưu ảnh đã chọn rồi xem danh sách tệp. Ứng dụng thêm ảnh PNG và giữ nguyên tệp cũ."
+        ]
+      ],
+      "Ảnh tối đa 12 MiB và 32 megapixel. Ảnh được giữ tỷ lệ trong khung 540 × 400 pixel."
+    ],
+    "manage_card": [
+      "Bộ nhớ và chuyển thẻ",
+      "Vào Công cụ → Bộ nhớ để dọn chỗ, kiểm tra tệp hoặc chuyển sang thẻ SD lớn hơn.",
+      [
+        [
+          "Dọn bộ nhớ",
+          "Chọn trò, xem dung lượng có thể giải phóng và bấm Xem lại. Khi bạn đồng ý, ứng dụng kiểm tra bản sao trên PC trước khi gỡ. Trò yêu thích không được đề xuất và tệp dùng chung được giữ lại."
+        ],
+        [
+          "Kiểm tra thư viện",
+          "Bấm Bắt đầu kiểm tra để tìm trò trùng, ZIP hỏng, lỗi tham chiếu đĩa và ảnh bìa thiếu. Trò giống nhau có thể có bản lưu khác nhau."
+        ],
+        [
+          "Sao chép thẻ SD",
+          "Chọn thư mục gốc trống trên thẻ mới hoặc thư mục trống trên PC. Kiểm tra nguồn và đích rồi bấm Chép và xác minh."
+        ]
+      ],
+      "Bản sao gồm cả tệp ẩn và cài đặt. Ứng dụng không định dạng hay sửa phân vùng. Giữ thẻ cũ đến khi thử xong thẻ mới trên máy."
+    ],
+    "save_history": [
+      "Lịch sử bản lưu",
+      "Mở Công cụ → Lịch sử bản lưu để lưu từng phiên bản tệp liên kết với trò trong thư mục sao lưu trên PC.",
+      [
+        [
+          "Bật riêng cho từng thẻ",
+          "Bật sao lưu các bản lưu đã thay đổi khi kết nối thẻ này. Chọn Sao lưu ngay để lưu trạng thái hiện tại."
+        ],
+        [
+          "Khôi phục bản cũ",
+          "Tìm theo tên trò hoặc tên tệp, kiểm tra ngày và ô lưu. Chỉ khôi phục bản lưu khi mã băm trò đang cài trùng khớp và ô gốc còn tồn tại."
+        ],
+        [
+          "Giữ bản riêng",
+          "Với bản lưu dùng chung, bạn chỉ có thể dùng Xuất tệp. Chọn tên mới trên PC để giữ nguyên tệp cũ."
+        ]
+      ],
+      "Muốn giữ cả trò, chọn Sao lưu lên PC trong phần chi tiết. Nếu đổi thư mục sao lưu, chọn lại thư mục trước để xem lịch sử cũ."
+    ],
+    "check_firmware": [
+      "Kiểm tra firmware",
+      "Mở Công cụ → Máy và firmware để xem phiên bản chính thức của TG5040 và dung lượng trống nếu đã kết nối thẻ.",
+      [
+        [
+          "Xác nhận kiểu máy",
+          "Trên máy, vào Settings → Device Information. Chỉ đánh dấu xác nhận nếu đúng là TRIMUI SMART PRO (TG5040)."
+        ],
+        [
+          "So sánh phiên bản",
+          "Nhập ba số cách nhau bằng dấu chấm, ví dụ 1.1.1, rồi bấm Kiểm tra firmware. Để trống nếu chỉ muốn xem bản chính thức mới nhất."
+        ],
+        [
+          "Xem thay đổi",
+          "Đọc ghi chú phát hành và kiểm tra kiểu máy, tệp trên trang tải chính thức. Ứng dụng không cài firmware."
+        ]
+      ],
+      "Chỉ dựa vào thẻ SD không thể biết bản đã cài. Từ firmware 1.1.0, bạn có thể làm mới riêng hệ máy vừa thêm trò."
+    ],
+    "wifi_transfer": [
+      "Truyền qua Wi-Fi",
+      "Tính năng thử nghiệm dùng cùng mạng Wi-Fi. Máy phải hỗ trợ SFTP và đăng nhập bằng mật khẩu. Chỉ có SSH có thể chưa đủ.",
+      [
+        [
+          "Chuẩn bị",
+          "Thoát trò chơi và chế độ lưu trữ USB. Trong Công cụ → Truyền qua Wi-Fi, nhập IPv4 riêng và cổng của máy. Bấm Xem khóa máy chủ."
+        ],
+        [
+          "Xác minh khóa",
+          "So sánh dấu vân tay SHA-256 với thông tin trong cài đặt SSH của máy hoặc do quản trị viên tin cậy cung cấp. Chỉ đăng nhập nếu khớp. Không xác minh được thì ngắt kết nối."
+        ],
+        [
+          "Chép một tệp",
+          "Nhấp đúp để mở thư mục hệ máy trong Roms hoặc thư mục bản lưu. Chép tệp sang PC hoặc máy chơi game. Tệp cũ không bị ghi đè."
+        ],
+        [
+          "Đồng bộ bản lưu",
+          "Trong thư mục bản lưu, chọn Đồng bộ bản lưu và chọn thư mục PC. Xem danh sách rồi chép tệp còn thiếu theo hai chiều. Thư mục con và tệp xung đột được bỏ qua."
+        ]
+      ],
+      "Không lưu thông tin đăng nhập. Dùng USB cho trò nhiều tệp, sao lưu đầy đủ hoặc khi không truy cập được /mnt/SDCARD."
+    ],
+    "app_update": [
+      "Cập nhật ứng dụng",
+      "Cập nhật ứng dụng Windows mà không thay đổi firmware máy chơi game.",
+      [
+        [
+          "Tìm bản mới",
+          "Chọn Cập nhật → Kiểm tra cập nhật. Theo mặc định, bản EXE sẽ kiểm tra khi khởi động. Bạn có thể tắt tại đây."
+        ],
+        [
+          "Cập nhật và mở lại",
+          "Khi đã truyền xong, chọn Cập nhật và mở lại. Ứng dụng kiểm tra SHA-256 rồi khởi động lại, giữ nguyên cài đặt và bản sao lưu."
+        ],
+        [
+          "Nếu cài đặt lỗi",
+          "Kiểm tra mạng và dung lượng trống. Bạn có thể chọn Tải thủ công để lấy EXE mới nhất trên GitHub và chạy trong thư mục cho phép ghi trên PC."
+        ]
+      ],
+      "Nếu chạy từ mã nguồn, bạn chỉ có thể kiểm tra thủ công. Lấy mã nguồn mới nhất từ GitHub để cập nhật."
+    ],
+    "troubleshoot": [
+      "Xử lý sự cố",
+      "Hãy bắt đầu từ dấu hiệu bạn thấy trong ứng dụng.",
+      [
+        [
+          "Không nhận thẻ",
+          "Kiểm tra ổ đĩa trong File Explorer của Windows. Dùng Chọn ổ đĩa để chọn thư mục gốc có Roms, Emus và ít nhất một trong hai thư mục RetroArch hoặc Imgs."
+        ],
+        [
+          "Không thấy trò",
+          "Trong Trò chơi, xóa từ khóa, chọn Mọi hệ máy và nhấn F5. Trong Trình giả lập, bấm ⓘ để kiểm tra thư mục và loại tệp."
+        ],
+        [
+          "Truyền thất bại",
+          "Kiểm tra chỗ trống và quyền ghi trên ổ đích. Lưu bản sao trên ổ khác với thẻ. Nhấn F5 nếu tệp đã thay đổi."
+        ]
+      ],
+      "Nếu truyền bị gián đoạn, hãy giữ thư mục tạm ghi trong thông báo lỗi. Kiểm tra cả bản sao trên PC và tệp trên thẻ trước khi thử lại."
+    ]
+  }
+}

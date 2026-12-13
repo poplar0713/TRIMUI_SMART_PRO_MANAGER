@@ -1,9 +1,11 @@
 """Interface strings. The column order follows LANGUAGES."""
+from .translations import EXTRA, columns
 from .check_text import TEXT as CHECK_TEXT
 from .update_text import TEXT as UPDATE_TEXT
 from .tools_text import TEXT as TOOLS_TEXT
 
-LANGUAGES = {"ko": "한국어", "en": "English", "zh": "简体中文", "ja": "日本語", "es": "Español"}
+LANGUAGES = {"ko": "한국어", "en": "English", "zh": "简体中文", "ja": "日本語", "es": "Español",
+             **EXTRA}
 
 TEXT = {
     **TOOLS_TEXT,
@@ -138,6 +140,9 @@ TEXT = {
     "err_io": ("파일을 읽거나 쓰지 못했습니다. 연결 상태와 폴더 권한을 확인해 주세요.", "Couldn’t read or write files. Check the connection and folder permissions.", "无法读写文件，请检查连接和文件夹权限。", "読み書きできません。接続とフォルダーの権限を確認してください。", "Error de lectura o escritura. Comprueba la conexión y los permisos."),
     "err_partial": ("전송이 중단되었거나 임시 파일이 남았습니다. 아래 폴더를 보존하고 PC 백업과 게임기 파일을 확인해 주세요.", "The transfer was interrupted or temporary files remain. Keep the folder below and check the PC backup and device files.", "传输中断或仍有临时文件。请保留下方文件夹，并检查电脑备份和设备文件。", "転送が中断されたか、一時ファイルが残っています。以下のフォルダーを残し、PC のバックアップと本体のファイルを確認してください。", "Se interrumpió la transferencia o quedaron archivos temporales. Conserva esta carpeta y revisa la copia y la consola."),
 }
+
+
+TEXT = columns("common", TEXT)
 
 
 def translator(lang):

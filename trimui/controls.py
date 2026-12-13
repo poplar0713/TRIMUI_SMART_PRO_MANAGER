@@ -4,6 +4,7 @@ from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import QPushButton, QWidget
 
 from .design import MINT, label
+from .translations import columns
 from .i18n import LANGUAGES
 
 
@@ -60,9 +61,14 @@ _ACTIONS = {
 }
 
 
+_ACTIONS = columns("controls", _ACTIONS)
+
+
 class Controls(QWidget):
     def __init__(self):
         super().__init__()
+        # These are physical positions on the console, even for RTL users.
+        self.setLayoutDirection(Qt.LeftToRight)
         self.setFixedHeight(194)
         self.setMinimumWidth(342)
         self.current = "A"

@@ -1,4 +1,5 @@
 """Storage tools, in the language order used by i18n.LANGUAGES."""
+from .translations import columns
 
 TEXT = {
     "diagnose": ("라이브러리 진단", "Library check", "游戏库检查", "ライブラリの点検", "Revisar biblioteca"),
@@ -91,3 +92,5 @@ TEXT = {
     ),
     "finishing": ("마무리 중…", "Finishing…", "正在完成…", "最終処理中…", "Finalizando…"),
 }
+
+TEXT = columns("storage", TEXT)

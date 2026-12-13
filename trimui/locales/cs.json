@@ -1,0 +1,1283 @@
+{
+  "common": {
+    "toolbox": "Nástroje",
+    "organize": "Moje sbírky",
+    "organize_hint": "Uspořádejte si hry do seznamů na tomto PC.",
+    "artwork": "Najít obaly",
+    "artwork_hint": "Doplňte chybějící obaly z karty, PC nebo internetu.",
+    "storage": "Úložiště",
+    "storage_hint": "Uvolněte místo, najděte duplicity a chyby nebo zkopírujte kartu.",
+    "snapshots": "Historie uložených her",
+    "snapshots_hint": "Zálohujte uložené hry při připojení a obnovujte starší verze.",
+    "device_info": "Konzole a firmware",
+    "device_info_hint": "Porovnejte verze a přečtěte si oficiální přehled změn.",
+    "wireless": "Přenos přes Wi-Fi",
+    "wireless_hint": "Přenášejte soubory přes SFTP mezi PC a konzolí.",
+    "shelf_all": "Všechny hry",
+    "favorites": "Oblíbené",
+    "missing_art": "Bez obalu",
+    "finished_game": "Dohrané",
+    "notebook": "Poznámky",
+    "alias": "Zobrazený název",
+    "memo": "Poznamenejte si, kde jste skončili.",
+    "rating": "Bez hodnocení",
+    "pc_only": "Změny se uloží na tomto PC. Názvy souborů ani oblíbené hry na konzoli se nezmění.",
+    "apply_pc": "Uložit na PC",
+    "group_new": "Nová sbírka",
+    "group_name": "Název sbírky",
+    "group_rename": "Přejmenovat",
+    "group_remove": "Smazat seznam",
+    "group_question": "Smazat seznam „{name}“? Všechny herní soubory zůstanou zachovány.",
+    "group_exists": "Zvolte jiný název.",
+    "group_only": "Jen vybrané",
+    "period": "Za období",
+    "period_days": "Posledních {n} dní",
+    "period_hint": "Od první kontroly na tomto PC se přírůstky počítají podle dne zjištění. Hrát jste mohli dříve.",
+    "recent_period": "V tomto období nebyla zjištěna nová aktivita.",
+    "cleanup": "Uvolnit místo",
+    "auto_save": "Při připojení této karty zálohovat změněné uložené hry",
+    "capture": "Zálohovat nyní",
+    "captured": "Nové verze uložených her · {n}",
+    "snap_hint": "Uchovává různé verze uložených pozic. Obnova je možná do stejné pozice téže hry. Sdílené soubory lze pouze exportovat.",
+    "export_save": "Exportovat soubor",
+    "snap_failed": "Chyba automatické zálohy",
+    "pc_failed": "Místní seznamy a historii nelze otevřít. Zkontrolujte oprávnění ke složce a volné místo.",
+    "upd_title": "Aktualizace aplikace",
+    "upd_check": "Vyhledat aktualizace",
+    "upd_auto": "Automaticky hledat aktualizace při spuštění",
+    "upd_checking": "Hledají se aktualizace…",
+    "upd_available": "Je dostupná aktualizace (v{version}).",
+    "upd_current": "Verze",
+    "upd_latest": "Používáte nejnovější verzi.",
+    "upd_install": "Aktualizovat a restartovat",
+    "upd_later": "Později",
+    "upd_release": "Zobrazit na GitHubu",
+    "upd_note": "Aplikace na GitHub Releases pouze hledá novou verzi. Hry ani uložené pozice neodesílá. O instalaci rozhodujete vy.",
+    "upd_downloading": "Stahuje se aktualizace…",
+    "upd_verifying": "Ověřuje se aktualizace…",
+    "upd_installing": "Aplikace se restartuje…",
+    "upd_network": "Aktualizaci se nepodařilo vyhledat nebo stáhnout. Zkontrolujte připojení k internetu a zkuste to později.",
+    "upd_invalid": "Údaje o verzi nebo otisk SHA-256 nesouhlasí. Aktualizace se zastavila.",
+    "upd_disk": "Soubor aplikace se nepodařilo uložit nebo nahradit. Zkontrolujte volné místo a oprávnění ke složce.",
+    "upd_source": "Aplikace běží ze zdrojového kódu. Pro aktualizaci stáhněte nejnovější kód z GitHubu.",
+    "upd_busy": "Počkejte na dokončení přenosu herních souborů.",
+    "upd_manual": "Stáhnout ručně",
+    "upd_success": "Aktualizováno na v{version}.",
+    "upd_failed": "Automatická aktualizace selhala. Spusťte původní verzi nebo stáhněte nejnovější z GitHubu.",
+    "upd_ready": "Před restartem aplikace ověří otisk SHA-256 souboru. Nastavení i zálohy zůstanou zachovány.",
+    "upd_idle": "Novou verzi vyhledáte tlačítkem „Vyhledat aktualizace“.",
+    "upd_sidebar": "Aktualizace",
+    "check_wait": "Kontrolují se soubory hry…",
+    "check_ok": "Formát je v pořádku",
+    "check_warn": "Nutná kontrola",
+    "check_block": "Nelze kopírovat",
+    "check_note": "Spuštění závisí na emulátoru a BIOSu. Vyzkoušejte hru na konzoli.",
+    "check_header": "Přípona odpovídá hlavičce herního souboru.",
+    "check_unknown": "Přípona je podporována. Obsah souboru se nepodařilo ověřit.",
+    "check_suspect": "Neobvyklá hlavička nebo kontrolní součet. U amatérských her se to stává. Zkontrolujte původní soubor.",
+    "check_invalid": "Struktura souboru je chybná nebo jeho část chybí.",
+    "check_wrong": "Formát neodpovídá příponě. Zkontrolujte původní soubor.",
+    "check_zip_ok": "Kontrola CRC archivu ZIP proběhla úspěšně a hlavička ROM se zdá platná.",
+    "check_zip_basic": "Archiv ZIP je neporušený. Kompatibilita hry není potvrzena.",
+    "check_zip_limit": "Kvůli velikosti nebo způsobu komprese nebylo možné zkontrolovat celý ZIP.",
+    "check_zip_broken": "ZIP je prázdný nebo poškozený. Zkontrolujte původní archiv.",
+    "check_zip_locked": "Archivy ZIP s heslem nejsou podporovány.",
+    "check_zip_wrong": "ZIP neobsahuje žádnou hru pro vybraný systém.",
+    "check_zip_unsafe": "ZIP obsahuje nebezpečnou cestu k souboru.",
+    "check_links": "Všechny odkazované soubory disků byly nalezeny. Obsah nebyl ověřen.",
+    "check_missing": "Chybí soubor disku. Zkontrolujte název a cestu k souboru „{name}“.",
+    "check_extension": "Tato přípona není v seznamu pro {system}. Zkontrolujte systém a soubor.",
+    "check_empty": "Soubor je prázdný.",
+    "check_duplicate": "Tento herní soubor už je na kartě.",
+    "check_space": "Na kartě není dost místa. Je třeba {need}, volné místo je {free}.",
+    "check_copy": "Přesto kopírovat",
+    "check_retry": "Znovu ověřit",
+    "check_cover": "Obrázek obalu nelze načíst. Vyberte jiný, nebo obal odeberte.",
+    "check_cycle": "Odkaz na disk je neplatný nebo se opakuje ve smyčce. Zkontrolujte seznam souborů.",
+    "check_fat": "Na kartě FAT32 musí být každý soubor menší než 4 GiB.",
+    "check_engine": "Výchozí spouštěč nenalezen. Zkontrolujte, zda je na kartě emulátor.",
+    "check_all": "Všechny soubory",
+    "emulators": "Emulátory",
+    "by_engine": "Podle emulátoru",
+    "by_system": "Podle systému",
+    "emu_search": "Hledat emulátor nebo systém",
+    "emu_info": "O systému a emulátoru",
+    "emu_hint": "Skupiny vycházejí z výchozího nastavení karty. Tlačítko ⓘ ukáže, jaké hry emulátor spouští.",
+    "emu_empty": "Žádné výsledky",
+    "emu_no_games": "V této skupině zatím nejsou hry",
+    "emu_default": "Výchozí spouštěč",
+    "emu_options": "Další možnosti spuštění",
+    "emu_unknown": "Výchozí spouštěč není znám",
+    "emu_formats": "Formáty her",
+    "emu_folder": "Složka her",
+    "game_total": "Počet her · {n}",
+    "one_game": "1 hra",
+    "dashboard": "Přehled",
+    "search_activity": "Hledat hry",
+    "sources": "Jak to funguje",
+    "recorded": "Zaznamenaný čas",
+    "measured": "Her · {n} · h/min/s",
+    "most": "Nejvíce spuštění",
+    "last": "Poslední hra",
+    "playtime": "Herní čas",
+    "launches": "Spuštění",
+    "recent": "Nedávné",
+    "added": "Přidané",
+    "at_least": "Alespoň {n}",
+    "tied": "Shodný počet · {n}",
+    "missing_time": "Čas se nezaznamenal",
+    "undated": "Neznámé datum",
+    "no_history": "Zatím bez záznamů",
+    "stock": "Historie konzole",
+    "playtime_hint": "Zobrazeny jsou hry s časem z RetroArchu. Hodnoty uvádějí hodiny, minuty a sekundy.",
+    "launches_hint": "Nejnižší doložený počet spuštění podle karty a PC. Hry se stejným počtem sdílejí pořadí.",
+    "recent_hint": "Nejprve se zobrazí historie konzole a poté ostatní hry podle emulátoru.",
+    "added_hint": "Podle data vytvoření souboru na kartě včetně obnovených a znovu zkopírovaných her.",
+    "local_error": "Místní historii nelze uložit. Zobrazují se jen záznamy z karty.",
+    "source_note": "Počítají se jen nainstalované hry. Čas z RetroArchu může zahrnovat pauzy. Chybějící časy se neodhadují.\n\nKarta neuchovává celkový počet spuštění. Porovnáváme nedávné hry a přírůstky času. Několik herních relací mezi kontrolami se může započítat jako jedno spuštění. Znovu připojte kartu nebo stiskněte F5.\n\nOtisky identifikátorů karty a her i počítadla zůstávají na PC. Neplatná data se nezobrazují.",
+    "ignored": "Nepřiřazené záznamy · {a}   Chybná data · {d}   Nečitelné položky · {s}",
+    "games": "Hry",
+    "backups": "Zálohy na PC",
+    "guide": "Příručka",
+    "connected": "Připojeno",
+    "not_connected": "Odpojeno",
+    "checking": "Hledá se zařízení…",
+    "scanning": "Hledají se hry…",
+    "loading": "Načítají se zálohy…",
+    "free": "Volné místo {n}",
+    "total": "Celkem {n}",
+    "select": "Vybrat jednotku",
+    "choose": "Vyberte kořenovou složku karty TRIMUI.",
+    "multiple": "Nalezeno více zařízení",
+    "connect": "Připojte Smart Pro",
+    "how": "Zapněte na konzoli režim úložiště USB nebo vložte kartu microSD\ndo čtečky. Knihovna se otevře automaticky.",
+    "refresh": "Obnovit seznam",
+    "add": "Přidat hru",
+    "search": "Hledat podle názvu hry nebo souboru",
+    "all": "Všechny systémy",
+    "title": "Podle názvu",
+    "size": "Od největších",
+    "latest": "Od nejnovějších",
+    "no_games": "Na kartě nejsou hry",
+    "no_backup": "Zatím bez záloh",
+    "backup_hint": "V části Hry vyberte hru, kterou chcete zálohovat na tento PC.",
+    "empty": "Nenalezeny žádné hry",
+    "reset": "Zrušit filtry",
+    "folder": "Složka záloh",
+    "change": "Změnit složku",
+    "open": "Otevřít složku",
+    "close": "Zavřít",
+    "cancel": "Zrušit",
+    "system": "Systém",
+    "rom": "Soubor hry",
+    "art": "Obal (volitelný)",
+    "browse": "Vybrat soubor",
+    "install": "Kopírovat na konzoli",
+    "files": "Zahrnuté soubory · {n}",
+    "saves": "Uložené pozice · {n}",
+    "saved": "Obsahuje uložené pozice",
+    "backup": "Zálohovat na PC",
+    "archive": "Zálohovat a odebrat z konzole",
+    "archive_text": "Tyto soubory se před odebráním z konzole zkopírují na PC a ověří. Sdílené soubory zůstanou na konzoli.",
+    "shared": "Sdílený · zůstane na konzoli",
+    "keep_shared": "Stávající sdílené pozice na konzoli zůstanou beze změny.",
+    "locked": "Hru nelze odebrat, protože se nepodařilo bezpečně určit všechny související soubory.",
+    "save_hint": "Zahrnuty jsou jen vypsané pozice. Vlastní složky s uloženými hrami zkontrolujte zvlášť.",
+    "import": "Importovat pozici",
+    "choose_save": "Cíl pro uloženou pozici",
+    "auto": "Podle názvu souboru",
+    "restore": "Obnovit hru i pozice",
+    "restore_save": "Obnovit jen uložené pozice",
+    "replace": "Liší-li se obsah pozice, před nahrazením se aktuální verze zálohuje na PC. Herní soubory se nepřepisují.",
+    "working": "Přenos souborů",
+    "stay": "Do konce přenosu konzoli neodpojujte.",
+    "success": "Přenos dokončen",
+    "updated": "Pokud změny nevidíte, obnovte seznam her na konzoli.",
+    "error": "Operaci nelze dokončit",
+    "err_card": "Zkontrolujte připojení a výběr správné karty.",
+    "err_unsafe": "Zkontrolujte cesty k souborům. Zálohy ukládejte na jinou jednotku než kartu konzole.",
+    "err_changed": "Soubory se změnily. Obnovte seznam a zkuste to znovu.",
+    "err_space": "Nedostatek místa. Uvolněte místo na cílové jednotce.",
+    "err_conflict": "V tomto umístění už je soubor s jiným obsahem. Zkontrolujte ho.",
+    "err_corrupt": "Ověření selhalo. Zkontrolujte originál a zálohu.",
+    "err_shared": "Sdílené soubory ani soubory s nejasným přiřazením nelze měnit.",
+    "err_format": "Zkontrolujte formát a název souboru pro vybranou hru či systém.",
+    "err_io": "Chyba čtení nebo zápisu. Zkontrolujte připojení a oprávnění ke složce.",
+    "err_partial": "Přenos se přerušil nebo zůstaly dočasné soubory. Ponechte níže uvedenou složku a zkontrolujte zálohu na PC i soubory v konzoli."
+  },
+  "guide": {
+    "console": "Konzole",
+    "app": "Aplikace pro PC",
+    "setup": "První kroky",
+    "tools": "Nástroje",
+    "explore": "Hry a aktivita",
+    "manage": "Správa her",
+    "save_files": "Uložené hry",
+    "support": "Aktualizace a pomoc",
+    "basics": "První kroky",
+    "storage": "Hry a úložiště",
+    "play": "Emulátory",
+    "connect": "Připojení",
+    "help": "Systém a pomoc",
+    "search_console": "Hledat v příručce konzole",
+    "search_app": "Hledat v příručce aplikace",
+    "none": "Žádná odpovídající témata",
+    "clear": "Vymazat hledání",
+    "previous": "Zpět",
+    "next": "Další",
+    "press": "Kliknutím na tlačítko na obrázku zjistíte, k čemu slouží.",
+    "tip": "Poznámka"
+  },
+  "controls": {
+    "A": "Ve výchozím nastavení potvrdí volbu nebo spustí hru.",
+    "B": "Ve výchozím nastavení se vrátí na předchozí obrazovku.",
+    "X": "Zobrazí možnosti spuštění hry.",
+    "Y": "Funkce se liší podle hry.",
+    "MENU": "Otevře nabídku pro uložení a konec hry.",
+    "SELECT": "Ze seznamu systémů spustí hledání ve všech hrách.",
+    "START": "Uspořádá systémy do řady nebo mřížky.",
+    "L1 / R1": "Na hlavní obrazovce přepínají mezi kartami.",
+    "D-PAD": "Směrovým křížem procházejte nabídky a seznamy her.",
+    "STICK": "V podporovaných hrách ovládá pohyb nebo kameru."
+  },
+  "art": {
+    "heading": "Najít chybějící obaly",
+    "local": "Návrhy vycházejí z podobnosti názvů souborů na kartě. Před výběrem zkontrolujte hru a vydání.",
+    "net": "Vyberte systém pro načtení katalogu Libretro z GitHubu. Obrázek se stáhne při náhledu nebo uložení.",
+    "unsupported": "Pro tento systém není dostupné hledání online. Můžete vybrat obrázek z PC.",
+    "web": "Hledat v Libretro",
+    "box": "Obal",
+    "screen": "Snímek hry",
+    "title": "Úvodní obrazovka",
+    "logo": "Logo",
+    "pc": "Vybrat z PC",
+    "check": "Vybrat zobrazené shody",
+    "clear": "Zrušit výběr",
+    "none": "Bez návrhu",
+    "full": "Žádné obaly nechybí.",
+    "index": "Hledají se obaly na kartě…",
+    "fetch": "Načítá se katalog…",
+    "preview": "Načítá se obrázek…",
+    "failed": "Obrázek nelze otevřít. Zkontrolujte připojení a formát. Limity jsou 12 MiB a 32 megapixelů.",
+    "offline": "Katalog nelze načíst. Zkontrolujte připojení k internetu nebo to zkuste později.",
+    "matches": "Shody v Libretro · {n}",
+    "save": "Uložit vybrané ({n})",
+    "confirm": "Přidat vybrané obaly ({n}) na kartu jako soubory PNG? Stávající soubory zůstanou zachovány. Zkontrolujte u každé shody hru a vydání.",
+    "busy": "Kontrola obrázků",
+    "done": "Uložené obaly · {n}",
+    "skipped": "Přeskočeno · {n}. Zkontrolujte obrázky a připojení. Stávající obaly a cesty sdílené více hrami se přeskakují."
+  },
+  "storage": {
+    "diagnose": "Kontrola knihovny",
+    "migrate": "Kopírování SD karty",
+    "cleanup_tip": "Oblíbené hry a hry, které nelze bezpečně odebrat, se nezobrazují. I hru bez data jste mohli hrát.",
+    "oldest": "Od nejstaršího spuštění",
+    "reclaim": "Uvolní se",
+    "need": "Ještě chybí {size}",
+    "picked": "Vybráno · {n}   Uvolní se asi {size}",
+    "reset_pick": "Zrušit výběr",
+    "review": "Zkontrolovat výběr",
+    "no_candidates": "K odebrání nelze doporučit žádné hry.",
+    "archived": "Zálohování a odebrání dokončeno. {items}. Volné místo {size}.",
+    "diagnose_tip": "Kontrola her, odkazů na disky, integrity ZIP, obalů a uložených pozic. Hry stejné velikosti se porovnají pomocí SHA-256. Kontrola soubory nemění a může chvíli trvat.",
+    "scan_now": "Spustit kontrolu",
+    "clean": "U kontrolovaných položek nebyly nalezeny problémy.",
+    "duplicates": "Skupiny duplicit",
+    "duplicates_tip": "Soubory se stejným číslem skupiny mají shodný herní obsah. Obaly a uložené pozice se mohou lišit.",
+    "unlinked": "Nepřiřazené pozice",
+    "unlinked_tip": "Tyto soubory se nepodařilo přiřadit ke hře. Ponechte je, mohou je potřebovat jiné hry.",
+    "disc": "Neplatné odkazy na disky",
+    "seven": "7z · pouze hlavička",
+    "file_checks": "Upozornění na soubory",
+    "copy_tip": "Vyberte kořen nové SD karty nebo prázdnou složku na PC. Všechny soubory karty včetně skrytých souborů a nastavení se zkopírují a ověří pomocí SHA-256.",
+    "copy_note": "Původní karta zůstane nedotčená. Oddíly se neformátují ani neklonují. V kořeni disku se vynechají System Volume Information a $RECYCLE.BIN.",
+    "target": "Vybrat prázdnou složku",
+    "copy_now": "Kopírovat a ověřit",
+    "err_nonempty": "Cílová složka není prázdná. Vyberte prázdnou složku.",
+    "stopped": "Zrušeno. Originály i dokončené zálohy na PC zůstaly zachovány.",
+    "finishing": "Dokončuje se…"
+  },
+  "device": {
+    "device": "Informace o konzoli",
+    "storage": "SD karta · volné místo {free} z {total}",
+    "where_version": "Na konzoli v části Nastavení → Informace o zařízení ověřte model a firmware. Samotná SD karta nestačí ke spolehlivému určení.",
+    "model": "Mám TRIMUI SMART PRO (TG5040)",
+    "installed": "Verze, např. 1.1.1 (volitelné)",
+    "check_fw": "Ověřit firmware",
+    "notes": "Přehled změn ↗",
+    "official": "Oficiální stažení ↗",
+    "fw_idle": "Zadejte verzi pro porovnání s oficiálním vydáním.",
+    "no_flash": "Aplikace firmware neinstaluje.",
+    "new_refresh": "Po přidání nebo obnovení her můžete na konzoli obnovit pouze seznam ROM dané platformy.",
+    "old_refresh": "Po přidání nebo obnovení her obnovte na konzoli celý seznam ROM.",
+    "bad_version": "Zadejte verzi ve tvaru 1.1.1.",
+    "fw_busy": "Ověřuje se oficiální vydání…",
+    "fw_unavailable": "Aktualizace nelze ověřit. Navštivte oficiální stránku ke stažení.",
+    "version_only": "Nejnovější oficiální verze · {version}",
+    "new_version": "Nový firmware · {version}",
+    "same_version": "Zadaná verze je aktuální · {version}",
+    "ahead": "Zadaná verze je novější než oficiální vydání ({version}). Ověřte model.",
+    "requirements": "Ukončete hru i režim úložiště USB. Zadejte IP adresu konzole se zapnutým SFTP ve stejné síti Wi-Fi. Podpora SSH nezaručuje dostupnost SFTP.",
+    "limitations": "Zkušební funkce · Podporované soubory her a pozic v /mnt/SDCARD lze přenášet jednotlivě. Pro hry s více soubory a úplné zálohy použijte USB.",
+    "ip_address": "IP konzole",
+    "port": "Port",
+    "show_key": "Zobrazit klíč hostitele",
+    "verify_key": "Porovnejte tento otisk klíče SSH s důvěryhodným údajem pro vaši konzoli. Pokud jej nelze ověřit, odpojte se. Přihlašovací údaje se neukládají.",
+    "key_matches": "Otisky se shodují",
+    "username": "Uživatelské jméno",
+    "password": "Heslo",
+    "signin": "Připojit přes SFTP",
+    "disconnect": "Odpojit",
+    "up": "Nahoru",
+    "filename": "Hledat ve složce",
+    "to_pc": "Na PC",
+    "to_device": "Na konzoli",
+    "file_hint": "Složku otevřete dvojklikem. Stávající soubory se nepřepisují. Po přidání her obnovte jejich seznam na konzoli.",
+    "address": "Zadejte privátní adresu IPv4 konzole ve své síti.",
+    "opening": "Připojování ke konzoli…",
+    "no_ssh": "Připojení se nezdařilo. Zkontrolujte IP adresu, port a nastavení SSH na konzoli.",
+    "no_sftp": "Ověřte, že je na konzoli zapnuté SFTP a složka /mnt/SDCARD/Roms je přístupná.",
+    "auth": "Přihlášení selhalo. Ověřte jméno, heslo a způsob přihlášení.",
+    "confirm_transfer": "Zkopírovat soubor do této složky?\n\n{name}\n→ {target}\n\nZkopíruje se jen tento soubor. Ověřte jeho funkčnost na konzoli.",
+    "copy_file": "Kopírovat",
+    "verifying": "Ověřuje se SHA-256…",
+    "verified": "Zkopírováno a ověřeno pomocí SHA-256",
+    "unsafe_name": "Nepodporovaný název souboru nebo cesta.",
+    "stopped": "Přenos zrušen.",
+    "exists": "Soubor s tímto názvem již existuje. Nic se nezkopírovalo.",
+    "filetype": "Ověřte typ souboru pro tuto složku. Pokud vyžaduje další kontrolu, použijte USB.",
+    "verify": "Soubor se změnil nebo ověření selhalo. Zkontrolujte originál.",
+    "sync": "Synchronizovat",
+    "sync_folder": "Vyberte složku uložených her na PC k porovnání",
+    "comparing": "Porovnávají se pozice…",
+    "sync_help": "Pozice jen v jedné složce se zkopírují do druhé. Konfliktní a neověřené soubory i podsložky se přeskočí.",
+    "conflict": "Konflikt",
+    "unchanged": "Shodné",
+    "copy_missing": "Kopírovat chybějící",
+    "sync_verified": "Chybějící pozice byly zkopírovány a ověřeny. Konfliktní soubory zůstaly beze změny.",
+    "sync_partial": "Synchronizace se zastavila. Dokončené kopie zůstaly zachovány. Porovnejte složky znovu."
+  },
+  "platforms": {
+    "ARCADE": [
+      "Arkádové automaty",
+      "Hry z různých arkádových automatů. Každá vyžaduje sadu ROM pro daný emulátor."
+    ],
+    "ATARI2600": [
+      "Atari 2600",
+      "Hry na kazetách pro domácí konzoli Atari 2600."
+    ],
+    "ATARI7800": [
+      "Atari 7800",
+      "Hry na kazetách pro domácí konzoli Atari 7800."
+    ],
+    "CPS1": [
+      "Capcom CPS-1",
+      "Hry pro arkádovou desku Capcom CPS-1. I hry jedné série mohou používat různé desky."
+    ],
+    "CPS2": [
+      "Capcom CPS-2",
+      "Hry pro arkádovou desku Capcom CPS-2. I hry jedné série mohou používat různé desky."
+    ],
+    "CPS3": [
+      "Capcom CPS-3",
+      "Hry pro arkádovou desku Capcom CPS-3. I hry jedné série mohou používat různé desky."
+    ],
+    "FBNEO": [
+      "FinalBurn Neo",
+      "Arkádové hry pro FinalBurn Neo. Použijte sadu ROM pro svou verzi emulátoru."
+    ],
+    "MAME": [
+      "MAME",
+      "MAME emuluje různé arkádové automaty. Někdy je potřeba základní sada ROM nebo samostatný BIOS."
+    ],
+    "MAME2003PLUS": [
+      "MAME 2003-Plus",
+      "Arkádové hry se sadami ROM pro MAME 2003-Plus. Sady pro jiné verze MAME nemusí fungovat."
+    ],
+    "NEOGEO": [
+      "Neo Geo",
+      "Arkádové hry SNK Neo Geo. Některé vyžadují BIOS Neo Geo."
+    ],
+    "PGM": [
+      "IGS PGM",
+      "Hry pro arkádovou desku IGS PGM. Některé vyžadují BIOS PGM."
+    ],
+    "FC": [
+      "Famicom / NES",
+      "Hry pro osmibitovou konzoli Nintendo Famicom, v Evropě a Severní Americe známou jako NES."
+    ],
+    "SFC": [
+      "Super Famicom / SNES",
+      "Hry pro šestnáctibitovou konzoli Super Famicom známou také jako Super Nintendo Entertainment System (SNES)."
+    ],
+    "GB": [
+      "Game Boy",
+      "Hry pro původní černobílý Nintendo Game Boy. Hry pouze pro Game Boy Color najdete v GBC."
+    ],
+    "GBC": [
+      "Game Boy Color",
+      "Hry pro Nintendo Game Boy Color. Tituly pro Game Boy Advance najdete v GBA."
+    ],
+    "GBA": [
+      "Game Boy Advance",
+      "Hry na kazetách pro Nintendo Game Boy Advance, hratelné i na Game Boy Advance SP."
+    ],
+    "N64": [
+      "Nintendo 64",
+      "Hry na kazetách pro domácí konzoli Nintendo 64."
+    ],
+    "NDS": [
+      "Nintendo DS",
+      "Hry pro dvouobrazovkovou konzoli Nintendo DS. U her s dotykovým ovládáním ověřte nastavení vstupu emulátoru."
+    ],
+    "MD": [
+      "Mega Drive / Genesis",
+      "Hry pro šestnáctibitovou konzoli Sega Mega Drive, v Severní Americe prodávanou jako Genesis."
+    ],
+    "MS": [
+      "Master System",
+      "Hry pro osmibitovou domácí konzoli Sega Master System."
+    ],
+    "GG": [
+      "Game Gear",
+      "Hry na kazetách pro přenosnou konzoli Sega Game Gear s barevným displejem."
+    ],
+    "SS": [
+      "Sega Saturn",
+      "Hry na CD pro Sega Saturn. Soubor CUE ponechte společně se všemi uvedenými stopami."
+    ],
+    "DC": [
+      "Dreamcast",
+      "Diskové hry pro Sega Dreamcast. Soubor GDI ponechte společně se všemi uvedenými stopami."
+    ],
+    "NGP": [
+      "Neo Geo Pocket",
+      "Hry pro přenosné konzole SNK Neo Geo Pocket a Pocket Color. Arkádové hry najdete v NEOGEO."
+    ],
+    "PCE": [
+      "PC Engine",
+      "Hry pro domácí konzoli NEC PC Engine, v Severní Americe známou jako TurboGrafx-16."
+    ],
+    "PS": [
+      "PlayStation",
+      "Diskové hry pro původní Sony PlayStation (PS1). Ponechte všechny stopy uvedené v souboru CUE."
+    ],
+    "PSP": [
+      "PlayStation Portable",
+      "Hry pro přenosnou konzoli Sony PlayStation Portable (PSP). Původní hry pro PlayStation najdete v PS."
+    ],
+    "WS": [
+      "WonderSwan",
+      "Hry pro přenosné konzole Bandai WonderSwan a WonderSwan Color."
+    ],
+    "BEST": [
+      "Sbírky",
+      "Sbírky ze složky Best na kartě. Hry mohou pocházet z různých systémů a používat různé emulátory."
+    ],
+    "OTHER": [
+      "Jiný systém",
+      "Systém není znám. Před přidáním her zkontrolujte nastavení emulátoru na kartě."
+    ]
+  },
+  "handheld": {
+    "start": [
+      "První hra",
+      "Připravte si Smart Pro s původním firmwarem a kartu microSD s hrami.",
+      [
+        [
+          "Zapnutí",
+          "Do vypnuté konzole vložte kartu do slotu TF. Podržte horní tlačítko POWER asi tři sekundy a při zobrazení loga jej pusťte."
+        ],
+        [
+          "Výběr hry",
+          "Pomocí L1 nebo R1 přejděte na Game. Křížem vyberte systém a stiskněte A. Stejně vyberte hru."
+        ],
+        [
+          "Začátek hry",
+          "Na úvodní obrazovce stiskněte START nebo zobrazené tlačítko."
+        ],
+        [
+          "Návrat do seznamu",
+          "Uložte hru. Stiskněte MENU a zvolte Exit nebo Quit."
+        ]
+      ],
+      "Chybí systém? Na kartě Game otevřete MENU → Edit, označte systém tlačítkem A, stiskněte B a potvrďte volbou OK."
+    ],
+    "keys": [
+      "Tlačítka a konektory",
+      "Tlačítky ovládáte nabídky konzole. V jednotlivých hrách mohou mít jiné funkce.",
+      [
+        [
+          "Přední strana",
+          "Křížem se pohybujete, A potvrzuje volbu a B vás vrátí zpět. MENU otevře možnosti dané obrazovky."
+        ],
+        [
+          "Horní hrana",
+          "L1 a R1 přepínají karty hlavní obrazovky. VOL − a VOL + upravují hlasitost."
+        ],
+        [
+          "Dva porty USB-C",
+          "Spodní DC slouží k nabíjení a přenosu dat s PC. Horní HOST je pro příslušenství, například kompatibilní ovladač USB."
+        ],
+        [
+          "Karta a sluchátka",
+          "Kartu microSD vložte do spodního slotu TF. Vedle něj je 3,5mm konektor sluchátek."
+        ]
+      ],
+      "Od verze 1.1.0 původního firmwaru otevře rychlá nastavení ve výchozím stavu kombinace MENU + SELECT."
+    ],
+    "language": [
+      "Nabídky a jazyk",
+      "Jazyk konzole můžete změnit, i když původní nabídce nerozumíte.",
+      [
+        [
+          "Otevřete nastavení",
+          "Pomocí L1 nebo R1 přejděte na Settings. V čínštině hledejte 设置 nebo 設定."
+        ],
+        [
+          "Vyberte jazyk",
+          "V System → Language vyberte English nebo jiný jazyk. V čínštině přejděte na 系统 → 语言 a pro angličtinu zvolte 英语."
+        ],
+        [
+          "Návrat ke hrám",
+          "Stiskněte B a pomocí L1 nebo R1 najděte Game. Skrytou kartu můžete od verze 1.1.0 zapnout v nastavení Homepage."
+        ]
+      ],
+      "Od verze 1.1.0 původního firmwaru lze prohodit A a B. Řiďte se nápovědou dole na obrazovce."
+    ],
+    "favorites": [
+      "Hledání a oblíbené",
+      "Možnosti karty Game se liší podle toho, zda máte označený systém nebo hru.",
+      [
+        [
+          "Hledání ve všech systémech",
+          "Na obrazovce systémů stiskněte SELECT nebo otevřete MENU → Search a zadejte část názvu."
+        ],
+        [
+          "Změna zobrazení",
+          "Stisknutím START zobrazíte systémy v řadě nebo mřížce."
+        ],
+        [
+          "Rychlý přístup",
+          "Označte hru a zvolte MENU → Add to Favorites. Favorites obsahuje oblíbené hry, Recent naposledy hrané."
+        ],
+        [
+          "Výběr spouštěče",
+          "Označte hru a stiskněte X. Je-li k dispozici více spouštěčů, vyberte jeden ze seznamu."
+        ]
+      ],
+      "Pro odebrání z oblíbených použijte volbu odebrání z Favorites. Delete v seznamu her může smazat samotný soubor."
+    ],
+    "saves": [
+      "Uložení a pokračování",
+      "Uložení ve hře uchovává postup. Stav emulátoru zachytí přesný okamžik hry.",
+      [
+        [
+          "Přímo ve hře",
+          "Použijte Save nebo ukládací bod. Při dalším spuštění zvolte Continue nebo Load Game."
+        ],
+        [
+          "Uložení stavu",
+          "Ve hře otevřete MENU → Save nebo Save State. Vyberte volnou pozici a zapamatujte si číslo."
+        ],
+        [
+          "Načtení stavu",
+          "Spusťte tutéž hru ve stejném emulátoru. V MENU → Load nebo Load State před potvrzením ověřte číslo a náhled."
+        ],
+        [
+          "Po přestávce",
+          "Resume pokračuje ve hře. Restart ji spustí od začátku."
+        ]
+      ],
+      "Načtení stavu nahradí současný postup. Nejprve ho uložte do jiné pozice. Stav nemusí fungovat v jiném emulátoru nebo verzi."
+    ],
+    "power": [
+      "Napájení a FN",
+      "Na přestávku použijte spánek. Před uložením konzole či vyjmutím karty konzoli úplně vypněte.",
+      [
+        [
+          "Spánek",
+          "Krátkým stiskem POWER konzoli uspíte nebo probudíte. I ve spánku se baterie vybíjí."
+        ],
+        [
+          "Vypnutí",
+          "Uložte hru a ukončete ji. Na hlavní obrazovce držte POWER do výzvy k vypnutí. Tlačítko pusťte a zvolte OK."
+        ],
+        [
+          "Jas a hlasitost",
+          "Při zapnutých zkratkách podržte START a tlačítkem L1 snižte nebo R1 zvyšte jas. Hlasitost upravíte pomocí VOL − a VOL +."
+        ],
+        [
+          "Nastavení FN",
+          "Od verze 1.0.3 původního firmwaru v App → Fnkey Setting nastavte ztlumení, vypnutí LED nebo rychlou střelbu. Opusťte nastavení a zkuste spodní přepínač FN."
+        ]
+      ],
+      "FN může přepínat více funkcí najednou. Pokud zmizí zvuk nebo začne rychlá střelba, ověřte polohu FN."
+    ],
+    "usb": [
+      "Připojení k PC",
+      "Uložte a ukončete hru. Připravte si kabel USB nebo čtečku karet.",
+      [
+        [
+          "Kabel USB",
+          "Na zapnuté konzoli s kartou otevřete App → USB Storage. Propojte spodní DC s PC datovým kabelem USB-C."
+        ],
+        [
+          "Čtečka karet",
+          "Konzoli úplně vypněte. Přesuňte microSD ze slotu TF do čtečky. Případnou výzvu k formátování odmítněte."
+        ],
+        [
+          "Bezpečné odpojení",
+          "Po kopírování na PC bezpečně vysuňte jednotku. Poté opusťte režim USB a odpojte kabel, nebo vraťte kartu do vypnuté konzole."
+        ]
+      ],
+      "Pokud se konzole jen nabíjí, zkontrolujte podporu datového přenosu kabelem. USB Storage se může jmenovat USB Card Reader Mode."
+    ],
+    "library": [
+      "Hry a obaly",
+      "Zkopírujte hru do složky příslušného systému a obnovte seznam na konzoli.",
+      [
+        [
+          "Herní soubor",
+          "Příkladem pro GBA je Roms/GBA/Sky.gba. Soubory .nds obvykle patří do Roms/NDS a hry PSP ve formátu .iso či .cso do Roms/PSP."
+        ],
+        [
+          "Obal",
+          "Obrázek PNG pojmenujte stejně jako hru, například Imgs/GBA/Sky.png."
+        ],
+        [
+          "Obnovení seznamu",
+          "Bezpečně vysuňte kartu. Na konzoli v Game u ikon systémů zvolte MENU → Refresh Roms. Otevřete GBA a spusťte Sky."
+        ]
+      ],
+      "Při jiném uspořádání ověřte config.json systému v Emus. Hodnota rompath určuje hry, imgpath obaly a extlist přípony."
+    ],
+    "card": [
+      "Přechod na novou kartu",
+      "Původní microSD ponechte beze změny. Novou kartu připravte z úplné zálohy na PC.",
+      [
+        [
+          "Skryté soubory",
+          "V Průzkumníku zapněte skryté položky. Zkopírujte vše z karty do prázdné složky na PC a ověřte, že nedošlo k chybám."
+        ],
+        [
+          "Uložené hry",
+          "Zkontrolujte RetroArch/.retroarch/ a složky SAVEDATA a PPSSPP_STATE v .config/ppsspp/PSP/. Některé hry ukládají i do Roms."
+        ],
+        [
+          "Nová karta",
+          "Odpojte původní kartu. Obsah zálohy přeneste na dostatečně velkou prázdnou kartu FAT32. Roms, Emus a RetroArch musí být v kořeni."
+        ],
+        [
+          "Ověření",
+          "Bezpečně vysuňte novou kartu a vložte ji do vypnuté konzole. Spusťte hru a ověřte postup volbou Continue."
+        ]
+      ],
+      "Formátování smaže data. Pokud postup chybí, porovnejte cesty s původní kartou, než hru znovu uložíte."
+    ],
+    "retroarch": [
+      "Nastavení RetroArchu",
+      "Ve hrách spouštěných přes RetroArch můžete upravit obraz a ovládání.",
+      [
+        [
+          "Rychlá nabídka",
+          "Ve hře stiskněte MENU a případně zvolte Advanced Menu. V RetroArchu najděte Quick Menu."
+        ],
+        [
+          "Poměr stran",
+          "Při roztaženém obrazu opusťte Quick Menu. V Settings → Video → Scaling → Aspect Ratio zkuste Core Provided pro poměr stran podle jádra."
+        ],
+        [
+          "Tlačítka pro danou hru",
+          "Upravte Quick Menu → Controls → Port 1 Controls. Vraťte se do Controls, případně otevřete Manage Remap Files a zvolte Save Game Remap File."
+        ]
+      ],
+      "S původním balíčkem SD 20250430 lze nabídku RetroArchu otevřít i podržením B a stisknutím MENU."
+    ],
+    "psp": [
+      "Pomalé hry pro PSP",
+      "Měňte vždy jedno nastavení PPSSPP a porovnávejte stejnou scénu.",
+      [
+        [
+          "Profil hry",
+          "Ve hře stiskněte MENU. Na obrazovce pauzy případně zvolte Create game config a bez ukončení hry otevřete Settings."
+        ],
+        [
+          "Rozlišení",
+          "V Settings → Graphics → Rendering resolution zvolte 1× PSP. Pokračujte ve hře a posuďte plynulost i zvuk."
+        ],
+        [
+          "Přeskakování snímků",
+          "Pokud je hra stále pomalá, zkuste v Graphics → Frame skipping hodnotu 1. Při trhavém pohybu vraťte Off."
+        ]
+      ],
+      "Běží-li hra plynule na 1×, zkuste pro ostřejší obraz 2×. Při výpadcích zvuku vraťte 1×."
+    ],
+    "ds": [
+      "DS a arkády",
+      "Pro DS nastavte obě obrazovky, pro arkády ověřte tlačítko mince.",
+      [
+        [
+          "Obrazovky DS",
+          "V DraStic otevřete MENU → Change Options → Video options. Screen orientation mění rozmístění a Screen swap obrazovky prohodí."
+        ],
+        [
+          "Přepínací tlačítko",
+          "Ověřte tlačítko v Configure Controls → Extra Controls → Swap Screens. Zvolte Return to game a vyzkoušejte ho."
+        ],
+        [
+          "Spuštění arkády",
+          "V MAME nebo FBNeo při INSERT COIN stiskněte SELECT. Jakmile vzroste CREDIT, stiskněte START. Při potížích ověřte Coin a Start v Quick Menu → Controls."
+        ]
+      ],
+      "Když hra nejde spustit, ZIP nerozbalujte ani nepřejmenovávejte. Ověřte, že sada ROM odpovídá emulátoru."
+    ],
+    "discs": [
+      "Výměna disků PS1",
+      "Pro vícediskovou hru v PCSX ReARMed si předem připravte seznam disků.",
+      [
+        [
+          "CUE a BIN",
+          "Každý .cue uložte do stejné složky se všemi uvedenými .bin. U jednoho disku spouštějte .cue."
+        ],
+        [
+          "Seznam disků",
+          "V téže složce vytvořte textový soubor s přesnými názvy .cue v pořadí disků, každý na vlastní řádek. Uložte ho jako Sky.m3u a spouštějte tento soubor."
+        ],
+        [
+          "Další disk",
+          "Až hra vyzve k výměně, zvolte Quick Menu → Disc Control → Eject Disc. V Current Disc Index vyberte další disk, zvolte Insert Disc a pokračujte."
+        ]
+      ],
+      "Po přechodu z .cue na .m3u se kvůli změně názvu nemusí zobrazit původní pozice. Nejdřív je zálohujte."
+    ],
+    "wireless": [
+      "Wi-Fi a čas",
+      "Připojte konzoli k Wi-Fi a nastavte místní čas.",
+      [
+        [
+          "Připojení k síti",
+          "V Settings → Wi-Fi zapněte Wi-Fi. Vyberte síť, zadejte heslo a ověřte ikonu připojení."
+        ],
+        [
+          "Hodiny",
+          "V nastavení data a času vyberte časové pásmo a ověřte datum i místní čas."
+        ],
+        [
+          "Bluetooth",
+          "Pokud v Settings vidíte Bluetooth, přepněte sluchátka nebo kompatibilní ovladač do režimu párování. Zapněte Bluetooth a vyberte zařízení."
+        ]
+      ],
+      "Liší-li se čas o několik hodin, ověřte nejdřív časové pásmo."
+    ],
+    "multiplayer": [
+      "Hra ve dvou",
+      "S podporou Netplay mohou dvě konzole v dosahu společně hrát přes Wi-Fi.",
+      [
+        [
+          "Obě konzole",
+          "Obě konzole připojte ke stejné Wi-Fi a zapněte Netplay v Settings → System. Použijte shodnou kopii hry a stejné jádro emulátoru."
+        ],
+        [
+          "Založení hry",
+          "První hráč spustí hru a přejde přes úvodní obrazovku až do hry. Jeho konzole se stane hostitelem."
+        ],
+        [
+          "Připojení ke hře",
+          "Na druhé konzoli vyberte v Netplay místnost hostitele a stiskněte A. Po připojení zvolte režim pro dva hráče."
+        ]
+      ],
+      "Chybí-li místnost, zkontrolujte síť. Wi-Fi pro hosty může blokovat spojení mezi zařízeními."
+    ],
+    "streaming": [
+      "Streamování a média",
+      "Přes Moonlight můžete na konzoli hrát hru, která běží na PC.",
+      [
+        [
+          "Příprava PC",
+          "Na PC nainstalujte a spusťte Sunshine. PC i konzoli připojte ke stejné domácí síti."
+        ],
+        [
+          "Spárování",
+          "Na konzoli v App → Moonlight vyberte PC. PIN z konzole zadejte do webového rozhraní Sunshine na PC. Vyberte hru nebo Desktop."
+        ],
+        [
+          "Ukončení přenosu",
+          "Uložte hru na PC. V původním Moonlight ukončete přenos současným stisknutím SELECT a START."
+        ],
+        [
+          "Místní soubory",
+          "Pokud v App vidíte Music nebo Picture, otevřete aplikaci a vyberte skladbu či fotku na kartě. PC není třeba."
+        ]
+      ],
+      "Při výpadcích přenosu zkuste na konzoli na chvíli vypnout Bluetooth."
+    ],
+    "crossmix": [
+      "Zkratky CrossMix",
+      "Tyto výchozí zkratky RetroArchu platí jen pro volitelný systém CrossMix-OS 1.3.0.",
+      [
+        [
+          "Kontrola verze",
+          "Pokud v App vidíte System Tools, na PC ověřte verzi CrossMix v souboru System/usr/trimui/crossmix-version.txt na kartě."
+        ],
+        [
+          "Volná pozice",
+          "Podržte MENU a křížem vlevo či vpravo vyberte pozici. Ověřte, že je prázdná, a uložte stav pomocí MENU + R2."
+        ],
+        [
+          "Načtení stavu",
+          "Vyberte tutéž pozici a stiskněte MENU + L2. Uložený stav nahradí současnou situaci."
+        ]
+      ],
+      "Původní firmware, PPSSPP a DraStic mohou mít jiné zkratky. V případě nejistoty použijte nabídku na obrazovce."
+    ],
+    "update": [
+      "Verze firmwaru",
+      "Před rozhodnutím o aktualizaci ověřte model, aktuální verzi a přehled změn.",
+      [
+        [
+          "Aktuální verze",
+          "Verzi zjistíte v Settings → Device Information. Tato příručka se týká Smart Pro TG5040."
+        ],
+        [
+          "Volba balíčku",
+          "Na GitHubu otevřete Releases v trimui/firmware_smartpro a přečtěte si návod pro TG5040. Samostatný balíček trimui/assets_smartpro obsahuje aplikace a spouštěče pro kartu."
+        ],
+        [
+          "Příprava",
+          "Zálohujte celou kartu na PC a nabijte konzoli. Používáte-li CrossMix, ověřte kompatibilitu. Řiďte se oficiálním postupem dané verze."
+        ]
+      ],
+      "Po zahájení aktualizace konzoli nevypínejte ani nevyjímejte kartu až do dokončení restartu."
+    ],
+    "trouble": [
+      "Řešení potíží",
+      "Zjistěte, zda problém postihuje jednu hru nebo celou konzoli.",
+      [
+        [
+          "Chybí hra nebo systém",
+          "U her zkuste MENU → Refresh Roms. Na obrazovce systémů otevřete MENU → Edit, označte chybějící systém tlačítkem A, stiskněte B a potvrďte OK tlačítkem A."
+        ],
+        [
+          "Černá obrazovka",
+          "Zkuste jinou hru pro stejný systém. Pokud funguje, ověřte formát původní hry a potřebný BIOS. Tlačítkem X v seznamu zkuste jiný spouštěč."
+        ],
+        [
+          "Chybí postup",
+          "Před dalším uložením zálohujte kartu. Ověřte původní název souboru a emulátor. Zkuste Continue nebo původní pozici stavu."
+        ],
+        [
+          "Konzole se nezapne",
+          "Ověřte, že neprobíhá aktualizace. Krátce stiskněte POWER pro probuzení. Je-li konzole vypnutá, nabijte ji přes spodní DC a zkuste to znovu."
+        ]
+      ],
+      "Před formátováním nebo resetem pořiďte samostatnou zálohu. Nepomůže-li nabití, kontaktujte prodejce nebo výrobce."
+    ]
+  },
+  "manager": {
+    "workspace": [
+      "Seznámení s aplikací",
+      "Zkontrolujte volné místo na konzoli. Hry můžete přesunout na PC a později je vrátit i s uloženými pozicemi.",
+      [
+        [
+          "Volba jazyka",
+          "Vlevo dole změňte jazyk aplikace a obou příruček. Jazyk konzole zůstane stejný."
+        ],
+        [
+          "Správa her",
+          "V části Hry kliknutím na obal zobrazíte soubory k zálohování. Pro návrat hry na konzoli otevřete Zálohy na PC."
+        ],
+        [
+          "Nápověda při práci",
+          "V částech Hry, Emulátory, Přehled a Zálohy na PC otevře F1 nápovědu k obrazovce. V příručce vyhledávejte na aktuální kartě pomocí Ctrl+F."
+        ]
+      ],
+      "Málo místa? Začněte tématem Uvolnit místo. Tlačítka a nastavení Smart Pro popisuje karta Konzole."
+    ],
+    "connect_card": [
+      "Připojení karty",
+      "Při spuštění aplikace hledá kartu microSD ze Smart Pro připojenou k PC.",
+      [
+        [
+          "Připojte konzoli",
+          "Uložte a ukončete hru. Na konzoli otevřete App → USB Storage a připojte datový kabel USB. Používáte-li čtečku, před vyjmutím karty konzoli vypněte."
+        ],
+        [
+          "Vyberte kartu",
+          "Při více kartách nebo chybě detekce klikněte v postranním panelu na Vybrat jednotku. Zvolte kořen karty se složkami Roms a Emus."
+        ],
+        [
+          "Ověřte kapacitu",
+          "U stavu Připojeno ověřte písmeno jednotky, volné místo a kapacitu. Po kontrole zobrazíte obaly v části Hry."
+        ],
+        [
+          "Bezpečně odpojte",
+          "Počkejte na dokončení přenosů a ve Windows vysuňte jednotku. Jakmile to Windows povolí, odpojte kabel nebo kartu."
+        ]
+      ],
+      "K rozpoznání karty jsou v kořeni potřeba Roms a Emus a alespoň jedna ze složek RetroArch nebo Imgs."
+    ],
+    "find_game": [
+      "Hledání hry",
+      "V části Hry najdete konkrétní hru i tituly zabírající nejvíce místa.",
+      [
+        [
+          "Hledání podle názvu",
+          "Stiskněte Ctrl+F a zadejte část názvu hry nebo souboru. Číslo nahoře ukazuje počet shod."
+        ],
+        [
+          "Filtry a řazení",
+          "Z nabídky Všechny systémy vyberte systém. Místo Podle názvu zvolte Od největších, aby největší hry byly nahoře."
+        ],
+        [
+          "Kontrola souborů",
+          "Kliknutím na obal zobrazíte systém, velikost, nalezené pozice a soubory. Najeďte na název souboru pro zobrazení cesty."
+        ]
+      ],
+      "Pokud nic nenajdete, tlačítkem Zrušit filtry vymažete hledání a zobrazíte všechny systémy."
+    ],
+    "by_emulator": [
+      "Hry podle emulátoru",
+      "V části Emulátory zjistíte, které systémy jednotlivé emulátory podporují, a najdete jejich hry.",
+      [
+        [
+          "Výběr emulátoru",
+          "Zvolte Podle emulátoru a vyhledejte název. Kliknutím na dlaždici zobrazíte hry, které ho používají jako výchozí."
+        ],
+        [
+          "Rozdělení systémů",
+          "Šipkou vlevo nahoře se vraťte a zvolte Podle systému. I systémy se stejným emulátorem uvidíte zvlášť."
+        ],
+        [
+          "Podrobnosti ⓘ",
+          "Kliknutím na ⓘ na dlaždici zobrazíte popis systému, složku her, možnosti spuštění a formáty z karty."
+        ]
+      ],
+      "Skupiny vycházejí z výchozího nastavení karty. Pro konkrétní hru jste mohli na konzoli vybrat jiný emulátor."
+    ],
+    "history": [
+      "Historie hraní",
+      "Přehled zobrazuje záznamy her právě na kartě. Kliknutím na hru otevřete podrobnosti.",
+      [
+        [
+          "Herní čas",
+          "Zde jsou jen hry s časem z RetroArchu. Do času se mohou započítat i pauzy."
+        ],
+        [
+          "Spuštění",
+          "Uvádí se doložené minimum podle karty a PC. Několik herních relací mezi kontrolami se může počítat jako jediné spuštění."
+        ],
+        [
+          "Nedávné",
+          "Nejprve se ukáže historie konzole, poté ostatní hry podle emulátorů."
+        ],
+        [
+          "Přidané",
+          "Řadí se podle data vytvoření souboru na kartě. Zahrnuty jsou i obnovené nebo znovu zkopírované hry."
+        ]
+      ],
+      "Pro obnovení znovu připojte kartu nebo stiskněte F5. Nečekané hodnoty objasní část Jak to funguje."
+    ],
+    "add_game": [
+      "Přidání hry",
+      "V postranním panelu ověřte volné místo. I po kontrole hru vyzkoušejte na konzoli. Spuštění závisí na emulátoru a BIOSu.",
+      [
+        [
+          "Volba systému",
+          "V části Hry → Přidat hru vyberte systém. Pole Soubor hry zobrazí podporované přípony."
+        ],
+        [
+          "Hra a obal",
+          "Tlačítkem Vybrat soubor zvolte hru. Ověření pro vybraný systém začne automaticky na pozadí. Níže můžete přidat obal PNG, JPG, JPEG, WebP nebo BMP."
+        ],
+        [
+          "Výsledek kontroly",
+          "Při zprávě „Nelze kopírovat“ opravte problém a zvolte Znovu ověřit. Při hlášení „Nutná kontrola“ zvolte Přesto kopírovat pouze při jistotě, že soubor patří k systému."
+        ],
+        [
+          "Kopírování",
+          "Po zprávě „Formát je v pořádku“ ověřte cestu u šipky a zvolte Kopírovat na konzoli. Neodpojujte ji do konce přenosu."
+        ]
+      ],
+      "U hry s více stopami vyberte .cue, pokud jej systém podporuje. Zkopírují se i odkazované soubory .bin. Ponechte je v cestách uvedených v .cue."
+    ],
+    "backup": [
+      "Záloha na PC",
+      "Hra zůstane na kartě. Každá záloha na PC dostane vlastní složku.",
+      [
+        [
+          "Vyberte složku",
+          "V Zálohách na PC ověřte cestu. Tlačítkem Změnit složku vyberte jinou jednotku než kartu."
+        ],
+        [
+          "Ověřte uložené pozice",
+          "V části Hry klikněte na obal. Kopírují se pouze vypsané pozice. Ostatní zálohujte zvlášť."
+        ],
+        [
+          "Vytvořte zálohu",
+          "Zvolte Zálohovat na PC. Po přenosu v Zálohách na PC ověřte název a datum."
+        ]
+      ],
+      "Změnou složky se zálohy nepřesunou. Staré zálohy zobrazíte opětovným výběrem původní složky."
+    ],
+    "free_space": [
+      "Uvolnit místo",
+      "Udělejte místo nové hře přesunem málo hrané hry na PC.",
+      [
+        [
+          "Vyberte hru",
+          "V části Hry zvolte Od největších a klikněte na obal. Ověřte potřebné pozice v seznamu i volné místo na PC."
+        ],
+        [
+          "Potvrďte odebrání",
+          "Zvolte Zálohovat a odebrat z konzole. Ověřte soubory a složku záloh, pak znovu stiskněte stejné tlačítko."
+        ],
+        [
+          "Ověřte volné místo",
+          "Před odebráním se porovnají otisky SHA-256 originálů a kopií. Sdílené soubory zůstanou na kartě. Volné místo uvidíte v postranním panelu."
+        ]
+      ],
+      "Pokud nejsou související soubory jednoznačné, odebrání se zablokuje. Vypsané soubory lze stále uložit volbou Zálohovat na PC."
+    ],
+    "restore": [
+      "Obnovení hry",
+      "Vraťte hru i pozice na původní místa na kartě. Záloha zůstane na PC.",
+      [
+        [
+          "Vyberte zálohu",
+          "Připojte kartu a vyhledejte hru v Zálohách na PC. Máte-li více záloh, vyberte podle data."
+        ],
+        [
+          "Zkontrolujte pozice",
+          "Před nahrazením pozice se aktuální hra zálohuje na PC. Sdílené pozice na kartě zůstanou beze změny."
+        ],
+        [
+          "Ověřte soubory",
+          "Zvolte Obnovit hru i pozice. Ověřte soubory a cílovou jednotku, pak potvrďte stejným tlačítkem."
+        ]
+      ],
+      "Pokud je na stejné cestě jiná hra, obnovení se zastaví. Ověřte cestu v chybě a hru z karty zvlášť zálohujte."
+    ],
+    "restore_saves": [
+      "Obnovení pozic",
+      "Vraťte se k dřívějšímu postupu bez změny hry na kartě.",
+      [
+        [
+          "Výběr zálohy",
+          "Připojte kartu a počkejte na dokončení kontroly. V Zálohách na PC vyberte zálohu podle data."
+        ],
+        [
+          "Kontrola pozic",
+          "Obsahuje-li záloha pozice, zvolte Obnovit jen uložené pozice. Zkontrolujte soubory a cílovou jednotku."
+        ],
+        [
+          "Potvrzení",
+          "Znovu zvolte Obnovit jen uložené pozice. Před nahrazením odlišné pozice se hra zálohuje na PC. Sdílené pozice nelze přepsat."
+        ]
+      ],
+      "Na původní cestě musí být totožný soubor hry. Pokud jste hru odebrali, zvolte Obnovit hru i pozice."
+    ],
+    "import_save": [
+      "Import pozice",
+      "Přeneste samostatný soubor uložené pozice z PC.",
+      [
+        [
+          "Hra a soubor",
+          "V části Hry otevřete hru, zvolte Importovat pozici a vyberte soubor pro danou hru i emulátor."
+        ],
+        [
+          "Umístění",
+          "Vyberte existující pozici nebo pro soubory RetroArchu jako .sav, .srm a .state zvolte Podle názvu souboru. Ověřte cestu u šipky."
+        ],
+        [
+          "Import",
+          "Zvolte Importovat pozici. Je-li v cíli jiná pozice, aplikace před nahrazením zálohuje aktuální hru na PC."
+        ]
+      ],
+      "PSP a NDS vyžadují existující pozici. Pokud chybí, uložte hru na konzoli a znovu ji připojte. Sdílené soubory nelze vybrat."
+    ],
+    "tools_overview": [
+      "Přehled nástrojů",
+      "Vlevo otevřete Nástroje. Po kontrole karty můžete spravovat hry i uložené pozice.",
+      [
+        [
+          "Uspořádání her",
+          "Hry seskupíte v části Moje sbírky. Chybějící obrázky doplníte volbou Najít obaly."
+        ],
+        [
+          "Místo a pozice",
+          "V Úložišti najdete duplicity nebo přejdete na novou kartu. Starší verze pozic nabízí Historie uložených her."
+        ],
+        [
+          "Připojení",
+          "Porovnejte verze v části Konzole a firmware. Podporuje-li konzole SFTP, v části Přenos přes Wi-Fi můžete přenášet soubory."
+        ]
+      ],
+      "Pokud nástroj není dostupný, zkontrolujte připojení a zprávu dole na obrazovce."
+    ],
+    "game_notes": [
+      "Oblíbené a poznámky",
+      "V části Hry otevřete Všechny hry a vyberte oblíbené, nedávné či dohrané hry nebo sbírku.",
+      [
+        [
+          "Poznámky",
+          "Vyberte hru a otevřete Poznámky. Zadejte název, hodnocení, stav dohrání nebo poznámku o postupu a zvolte Uložit na PC."
+        ],
+        [
+          "Hvězdičky",
+          "Oblíbené zahrnují hvězdičky z konzole i PC. Zrušení hvězdičky PC v Poznámkách oblíbené hry na konzoli nemění."
+        ],
+        [
+          "Sbírka",
+          "V části Nástroje → Moje sbírky zvolte Nová sbírka. Pojmenujte seznam, označte hry a zvolte Uložit na PC."
+        ],
+        [
+          "Změny v čase",
+          "V části Přehled vyberte pomocí tlačítka Za období časový rozsah. Zobrazí se přírůstky času a počtu spuštění od první kontroly na PC."
+        ]
+      ],
+      "Datum odpovídá zjištění změn na PC. Hrát jste mohli dříve. Zobrazený název nemění název souboru."
+    ],
+    "find_art": [
+      "Doplnění obalů",
+      "Otevřete Nástroje → Najít obaly. Nejprve se vyhledají podobné názvy na kartě. Začít můžete i u podrobností hry.",
+      [
+        [
+          "Náhled",
+          "Vyberte hru pro náhled obalu. Vlastní obrázek zvolíte přes Vybrat z PC."
+        ],
+        [
+          "Hledání online",
+          "Vyberte systém a druh obrázku. Zvolte Hledat v Libretro. Katalog se stáhne z GitHubu, obrázky při náhledu nebo uložení."
+        ],
+        [
+          "Vydání hry",
+          "Další možnosti najdete pod náhledem. Ověřte oblast a vydání, pak označte obaly jednotlivě nebo všechny zobrazené shody."
+        ],
+        [
+          "Uložení na kartu",
+          "Zvolte Uložit vybrané a ověřte seznam. Obaly se přidají jako PNG. Stávající soubory zůstanou zachovány."
+        ]
+      ],
+      "Limit obrázku je 12 MiB a 32 megapixelů. Uložené obaly mají nejvýše 540 × 400 pixelů se zachováním poměru stran."
+    ],
+    "manage_card": [
+      "Místo a kopie karty",
+      "V části Nástroje → Úložiště uvolníte místo, zkontrolujete soubory nebo přejdete na větší kartu.",
+      [
+        [
+          "Uvolnit místo",
+          "Vyberte hry, ověřte úsporu a zvolte Zkontrolovat výběr. Po potvrzení se zálohy na PC před odebráním ověří. Oblíbené jsou vyloučené a sdílené soubory zůstanou."
+        ],
+        [
+          "Kontrola knihovny",
+          "Volbou Spustit kontrolu najdete duplicity, poškozené ZIP, chybné odkazy na disky a chybějící obaly. Shodné hry mohou mít jiné pozice."
+        ],
+        [
+          "Kopírování SD karty",
+          "Zvolte prázdný kořen nové karty nebo prázdnou složku PC. Zkontrolujte zdroj a cíl a zvolte Kopírovat a ověřit."
+        ]
+      ],
+      "Kopírují se i nastavení a skryté soubory. Zdroj se nemění, neformátuje se ani se nemění oddíly. Originál ponechte, dokud novou kartu nevyzkoušíte na konzoli."
+    ],
+    "save_history": [
+      "Historie uložených her",
+      "V části Nástroje → Historie uložených her můžete uchovávat verze souborů přiřazených ke hrám ve složce záloh na PC.",
+      [
+        [
+          "Automatické zálohy",
+          "Zapněte zálohování změněných pozic při připojení karty. Aktuální stav zachytíte přes Zálohovat nyní. Nastavení zapněte pro každou kartu zvlášť."
+        ],
+        [
+          "Starší verze",
+          "Vyhledejte hru či soubor, ověřte datum a pozici. Pro volbu Obnovit jen uložené pozice musí souhlasit otisk hry a původní pozice musí existovat."
+        ],
+        [
+          "Samostatná kopie",
+          "Sdílené pozice lze získat pouze přes Exportovat soubor. Zvolte na PC nový název, abyste zachovali původní soubory."
+        ]
+      ],
+      "Samotnou hru uložíte v podrobnostech volbou Zálohovat na PC. Po změně složky záloh vyberte znovu tu původní pro zobrazení její historie."
+    ],
+    "check_firmware": [
+      "Kontrola firmwaru",
+      "V části Nástroje → Konzole a firmware zjistíte oficiální verzi pro TG5040 a volné místo na připojené kartě.",
+      [
+        [
+          "Ověřte model",
+          "Na konzoli otevřete Settings → Device information. Políčko zaškrtněte pouze u modelu TRIMUI SMART PRO (TG5040)."
+        ],
+        [
+          "Porovnejte verze",
+          "Zadejte tři čísla oddělená tečkami, třeba 1.1.1, a zvolte Ověřit firmware. S prázdným polem uvidíte jen nejnovější oficiální verzi."
+        ],
+        [
+          "Přečtěte si změny",
+          "Projděte přehled změn a ověřte model i soubory na oficiální stránce ke stažení. Aplikace firmware neinstaluje."
+        ]
+      ],
+      "Samotná karta nestačí k určení nainstalované verze. Od verze 1.1.0 lze obnovit seznam jen pro systém s novými hrami."
+    ],
+    "wifi_transfer": [
+      "Přenos přes Wi-Fi",
+      "Zkušební funkce pro zařízení ve stejné síti Wi-Fi. Konzole musí podporovat SFTP a přihlášení heslem. Samotné SSH nemusí stačit.",
+      [
+        [
+          "Příprava",
+          "Ukončete hru i režim úložiště USB. V části Nástroje → Přenos přes Wi-Fi zadejte privátní adresu IPv4 konzole a port. Zvolte Zobrazit klíč hostitele."
+        ],
+        [
+          "Ověření klíče",
+          "Porovnejte otisk SHA-256 s údajem z nastavení SSH konzole nebo od důvěryhodného správce. Nelze-li otisk ověřit, odpojte se. Přihlaste se jen při shodě."
+        ],
+        [
+          "Jeden soubor",
+          "Dvojklikem otevřete systém v Roms nebo složku pozic. Zkopírujte soubor na PC či konzoli. Stávající soubory se nepřepisují."
+        ],
+        [
+          "Synchronizace",
+          "Ve složce pozic zvolte Synchronizovat a vyberte složku PC. Ověřte seznam a přeneste chybějící soubory oběma směry. Konflikty a podsložky se přeskočí."
+        ]
+      ],
+      "Přihlašovací údaje se neukládají. Pro hry s více soubory, úplné zálohy nebo při nedostupnosti /mnt/SDCARD použijte USB."
+    ],
+    "app_update": [
+      "Aktualizace aplikace",
+      "Aktualizace správce pro Windows nemění firmware konzole.",
+      [
+        [
+          "Vyhledání nové verze",
+          "V postranním panelu otevřete Aktualizace a zvolte Vyhledat aktualizace. Výchozí kontrolu při spuštění EXE lze zde vypnout."
+        ],
+        [
+          "Instalace",
+          "Po přenosu her zvolte Aktualizovat a restartovat. Aplikace ověří otisk SHA-256 a restartuje se. Nastavení i zálohy zůstanou zachovány."
+        ],
+        [
+          "Při potížích",
+          "Ověřte internet a místo na disku. Případně zvolte Stáhnout ručně a spusťte nový EXE z GitHubu ve složce PC s právem zápisu."
+        ]
+      ],
+      "Při spuštění ze zdrojového kódu lze verzi ověřit jen ručně. Pro aktualizaci stáhněte nový kód z GitHubu."
+    ],
+    "troubleshoot": [
+      "Potíže v aplikaci",
+      "Začněte podle projevu potíží ve správci.",
+      [
+        [
+          "Karta se nerozpozná",
+          "Ověřte jednotku v Průzkumníku Windows. Přes Vybrat jednotku zvolte kořen karty s Roms, Emus a alespoň jednou ze složek RetroArch nebo Imgs."
+        ],
+        [
+          "Chybí hra",
+          "V části Hry vymažte hledání, zvolte Všechny systémy a stiskněte F5. V části Emulátory ověřte přes ⓘ složku her a formáty."
+        ],
+        [
+          "Chyba přenosu",
+          "Ověřte volné místo a právo zápisu v cíli. Zálohy ukládejte na jinou jednotku než kartu. Po změně souborů stiskněte F5."
+        ]
+      ],
+      "Po přerušení přenosu ponechte dočasnou složku uvedenou v chybě. Před dalším pokusem ověřte zálohu na PC i soubory na kartě."
+    ]
+  }
+}

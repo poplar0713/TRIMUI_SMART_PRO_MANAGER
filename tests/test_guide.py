@@ -175,7 +175,7 @@ class GuideTests(unittest.TestCase):
                 text = g.controls.description
                 self.assertGreaterEqual(text.height() + 2, text.heightForWidth(text.width()))
             descriptions.add(g.controls.description.text())
-        self.assertEqual(len(descriptions), 5)
+        self.assertEqual(len(descriptions), len(LANGUAGES))
         self.assertEqual(g.controls.current, "START")
         g.set_language("ko")
         self.assertEqual(g.controls.current, "START")

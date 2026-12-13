@@ -1,4 +1,5 @@
 """Cover manager labels in the application's language order."""
+from .translations import columns
 
 TEXT = {
     "heading": ("누락된 표지 찾기", "Find missing covers", "查找缺失的封面", "未設定のカバーを探す", "Buscar portadas que faltan"),
@@ -69,3 +70,5 @@ TEXT = {
         "Se omitieron {n}. Revisa las imágenes y la conexión. Se omiten las portadas existentes y las rutas compartidas.",
     ),
 }
+
+TEXT = columns("art", TEXT)

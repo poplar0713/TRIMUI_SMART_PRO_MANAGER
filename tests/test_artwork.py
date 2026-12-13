@@ -153,7 +153,7 @@ class ArtworkTests(unittest.TestCase):
         return widget
 
     def test_dialog_visible_selection_and_confirmed_save(self):
-        self.assertTrue(all(len(row) == 5 and all(row) for row in TEXT.values()))
+        self.assertTrue(all(len(row) == len(LANGUAGES) and all(row) for row in TEXT.values()))
         with patch.object(art, "_fetch") as fetch:
             for lang in LANGUAGES:
                 widget = self.dialog(lang)
@@ -164,7 +164,7 @@ class ArtworkTests(unittest.TestCase):
                 widget.search.setText("no match")
                 self.assertFalse(widget.save.isEnabled())
                 self.assertFalse(self.dest.exists())
-                if lang != "es":
+                if lang != next(reversed(LANGUAGES)):
                     widget.reject()
             fetch.assert_not_called()
         widget.search.clear()

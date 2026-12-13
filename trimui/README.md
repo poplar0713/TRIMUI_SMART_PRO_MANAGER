@@ -31,9 +31,10 @@ py -3.12 -m venv .venv
 | [jobs.py](jobs.py) · [grid.py](grid.py) | 백그라운드 작업, 진행률 신호, 화면에 보이는 표지의 로딩과 캐시 |
 | [design.py](design.py) · [dialogs.py](dialogs.py) | 공통 스타일과 픽셀 아이콘, 파일 선택과 전송 확인 창 |
 | [i18n.py](i18n.py) · [guide.py](guide.py) | 앱 번역, 게임기와 PC 앱 가이드의 목차·검색·주제 이동 |
-| [manual/](manual/) · [controls.py](controls.py) | 다섯 언어의 사용 설명과 버튼을 눌러 보는 본체 그림 |
+| [translations.py](translations.py) · [locales/](locales/) | 언어별 JSON 파일을 읽어 화면 문구와 가이드에 병합 |
+| [manual/](manual/) · [controls.py](controls.py) | 13개 언어의 사용 설명과 버튼을 눌러 보는 본체 그림 |
 | [releases.py](releases.py) · [update_install.py](update_install.py) | 공개 릴리스 확인과 다운로드 검증, Windows 단일 EXE 교체 및 복구 |
-| [updates.py](updates.py) · [update_text.py](update_text.py) | 시작 시 업데이트 확인, 설치 및 취소 화면, 다섯 언어의 안내 문구 |
+| [updates.py](updates.py) · [update_text.py](update_text.py) | 시작 시 업데이트 확인, 설치 및 취소 화면, 13개 언어의 안내 문구 |
 
 Qt의 `QSettings`에 화면 언어(`language`), PC 백업 경로(`vault`), 업데이트 자동 확인 여부(`updates/auto`)를 저장합니다. 앱 이름이나 조직 이름을 변경하면 기존 설정을 찾지 못할 수 있습니다.
 
@@ -49,7 +50,7 @@ Windows 배포판은 시작할 때 [최신 정식 릴리스](https://docs.github
 
 ## 게임기와 PC 앱 사용 가이드
 
-두 가이드는 [guide.py](guide.py)의 `BOOKS`에서 선택합니다. 각 가이드의 `TOPICS[주제 ID][언어 코드]`는 제목, 소개, 단계별 소제목과 본문 쌍, 참고 문구로 구성됩니다. 주제를 추가할 때는 해당 가이드의 `GROUPS`에 고유한 ID를 한 번만 등록하고 다섯 언어로 같은 단계를 작성하세요.
+두 가이드는 [guide.py](guide.py)의 `BOOKS`에서 선택합니다. 각 가이드의 `TOPICS[주제 ID][언어 코드]`는 제목, 소개, 단계별 소제목과 본문 쌍, 참고 문구로 구성됩니다. 주제를 추가할 때는 해당 가이드의 `GROUPS`에 고유한 ID를 한 번만 등록하고 13개 언어로 같은 단계를 작성하세요.
 
 - **게임기** 탭은 [목차](manual/__init__.py), [기본 조작](manual/basics.py), [게임과 카드](manual/games.py), [연결과 문제 해결](manual/extras.py)로 구성됩니다. 19개 주제 중 `keys`에서 [버튼 그림](controls.py)을 표시합니다.
 - **PC 앱** 탭에는 [목차와 앱 소개](manual/manager.py), [연결과 탐색](manual/manager_basics.py), [게임 관리](manual/manager_files.py), [저장 데이터와 문제 해결](manual/manager_extras.py), [관리 도구](manual/manager_tools.py), [펌웨어와 Wi-Fi](manual/manager_wireless.py)의 20개 주제가 있습니다. `DESTINATIONS`에 주제별 바로가기 대상을 지정합니다. 바로가기는 해당 화면을 열며 파일 전송이나 업데이트 설치를 시작하지 않습니다.
@@ -81,7 +82,7 @@ Windows 배포판은 시작할 때 [최신 정식 릴리스](https://docs.github
 3. `EmulatorBrowser.load()`는 기본 실행 이름을 기준으로 기종을 묶습니다. 일반 모드와 성능 모드는 같은 에뮬레이터로 묶되, 정보 창에는 카드에 적힌 옵션을 그대로 표시합니다. 대체 실행 옵션에 게임을 중복 배정하지 않습니다. 기본 설정이 불분명한 폴더와 `BEST`는 각각 독립된 그룹으로 유지합니다.
 4. 그룹을 열면 기존 게임 목록을 해당 기종들로 제한합니다. 게임 추가 창도 이 그룹의 설치 가능한 폴더만 표시합니다. `Best/`는 별도 모음이므로 게임을 직접 추가할 수 없습니다. 실제로 게임별로 선택한 코어와 기본 실행 설정은 다를 수 있습니다.
 
-기종을 추가할 때는 `platforms.describe()`의 다섯 언어 설명, `machine_icon()`의 기종 코드, `library._FORMATS`와 전송 검증을 함께 확인합니다. 아케이드 롬 세트의 호환성 설명은 [MAME의 롬 세트 안내](https://docs.mamedev.org/usingmame/aboutromsets.html), [Libretro의 MAME 2003-Plus](https://docs.libretro.com/library/mame2003_plus/) 및 [FinalBurn Neo 문서](https://docs.libretro.com/library/fbneo/)를 참고하세요.
+기종을 추가할 때는 `platforms.describe()`의 13개 언어 설명, `machine_icon()`의 기종 코드, `library._FORMATS`와 전송 검증을 함께 확인합니다. 아케이드 롬 세트의 호환성 설명은 [MAME의 롬 세트 안내](https://docs.mamedev.org/usingmame/aboutromsets.html), [Libretro의 MAME 2003-Plus](https://docs.libretro.com/library/mame2003_plus/) 및 [FinalBurn Neo 문서](https://docs.libretro.com/library/fbneo/)를 참고하세요.
 
 ## 대시보드와 실행 이력
 
@@ -152,7 +153,10 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 첫 명령은 전체 테스트를 실행합니다. 나머지 명령은 전송, 게임 추가 전 검사, 이력 집계, 에뮬레이터 분류, 사용 가이드, 앱 업데이트를 각각 검사할 때 씁니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 업데이트 테스트는 실제 배포 파일을 실행하지 않고 연결 실패, 취소, 파일 변조, 재시작 실패와 복구를 검증합니다.
 
 - 기종을 추가하면 [목록 테스트](../tests/test_library.py)에 같은 이름의 다른 게임, 누락된 참조, 공유 세이브 사례를 추가합니다. [전송 테스트](../tests/test_transfer.py)에서는 백업 후 제거와 복원까지 확인합니다.
-- 번역을 수정할 때는 `i18n.TEXT`의 한국어·영어·중국어 간체·일본어·스페인어 순서와 `{n}` 같은 자리표시자를 유지합니다. 가이드의 화면 문구는 `guide._TEXT`, 버튼 설명은 `controls._ACTIONS`에서 관리합니다.
+- 기본 5개 언어의 번역을 수정할 때는 `i18n.TEXT`의 한국어·영어·중국어 간체·일본어·스페인어 순서와 `{n}` 같은 자리표시자를 유지합니다. 가이드의 화면 문구는 `guide._TEXT`, 버튼 설명은 `controls._ACTIONS`에서 관리합니다.
+- 추가 언어는 [locales/](locales/)의 UTF-8 JSON 파일에서 관리합니다. 러시아어(ru), 브라질 포르투갈어(pt), 베트남어(vi), 태국어(th), 아랍어(ar), 프랑스어(fr), 독일어(de), 체코어(cs) 순서는 [translations.py](translations.py)의 `EXTRA`가 정합니다. 언어 설정은 순번 대신 언어 코드로 저장합니다.
+- 새 문구를 추가하면 `common`, `guide`, `controls`, `art`, `device`, `storage` 중 해당 항목에 같은 ID로 번역을 추가합니다. `platforms`에는 기종별 이름과 설명, `handheld`와 `manager`에는 두 가이드의 주제별 번역을 넣습니다. [번역 테스트](../tests/test_locales.py)가 ID와 자리표시자를 비교합니다.
+- 아랍어를 선택하면 화면과 가이드가 오른쪽에서 왼쪽으로 배치됩니다. 본체 그림, 드라이브, 파일 경로, 네트워크 주소의 방향은 유지합니다. 최소 크기의 창에서 언어를 전환해 게임 목록, 읽던 주제, 버튼 배치도 확인하세요.
 - UI가 바뀌면 [사용자 안내](../README.md)의 버튼명과 `docs/screenshots/`의 언어별 화면 캡처도 갱신합니다. 공개용 캡처에는 테스트 데이터를 사용하고 개인 경로나 실제 게임 목록이 노출되지 않는지 확인합니다.
 
 ## Windows 단일 실행 파일 배포
@@ -161,8 +165,10 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 .\build.ps1
 ```
 
-[빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 게임기 19개 주제와 PC 앱 20개 주제, 버튼 그림과 바로가기가 다섯 언어에서 열리는지 검사합니다. 관리 도구와 Paramiko도 번들 안에서 불러옵니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
+[빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 게임기 19개 주제와 PC 앱 20개 주제, 버튼 그림과 바로가기가 13개 언어에서 열리는지 검사합니다. 관리 도구와 Paramiko도 번들 안에서 불러옵니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
 
-기능별로 태그를 만들지 않고 변경 사항과 회귀 테스트를 모아 한 번에 배포합니다. 배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.7.0`이면 릴리스 태그는 `v1.7.0`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
+기능별로 태그를 만들지 않고 변경 사항과 회귀 테스트를 모아 한 번에 배포합니다. 새 버전을 배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.7.0`이면 릴리스 태그는 `v1.7.0`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
 
 배포에 포함되는 라이브러리의 버전을 변경할 때는 [외부 라이브러리 고지](../docs/licenses/README.md)와 번들에 포함되는 라이선스 파일도 함께 확인하세요.
+
+버전 번호를 유지한 채 EXE를 교체하면 같은 버전의 사용자는 자동 업데이트 대상에서 제외됩니다. 릴리스 설명에 수동 다운로드 방법, 빌드에 사용한 커밋과 새 SHA-256을 함께 기록합니다.

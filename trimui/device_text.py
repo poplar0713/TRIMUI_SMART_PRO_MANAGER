@@ -1,4 +1,5 @@
 """Device and wireless transfer strings, in LANGUAGES order."""
+from .translations import columns
 
 from .i18n import LANGUAGES, translator
 
@@ -183,3 +184,5 @@ TEXT = {
         "同步已停止。已完成的副本将保留，请重新比较文件夹。", "同期が中断されました。完了したコピーは残っています。もう一度比較してください。",
         "La sincronización se detuvo. Las copias finalizadas se conservan. Vuelve a comparar las carpetas."),
 }
+
+TEXT = columns("device", TEXT)

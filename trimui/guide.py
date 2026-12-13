@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 from . import manual
 from .controls import Controls
 from .design import LILAC, MUTED, button, console, icon, label
+from .translations import columns
 from .i18n import LANGUAGES, translator
 from .manual import manager
 
@@ -44,6 +45,9 @@ _TEXT = {
               "点击图中的按键即可查看功能。", "図のボタンを押すと機能を確認できます。", "Pulsa un botón del dibujo para ver su función."),
     "tip": ("참고", "Note", "提示", "ヒント", "Consejo"),
 }
+
+_TEXT = columns("guide", _TEXT)
+
 
 _BUTTON = re.compile(r"(?<![A-Za-z0-9])(?:MENU|SELECT|START|POWER|L[12]|R[12]|FN|A|B|X|Y)(?![A-Za-z0-9])")
 
@@ -109,7 +113,7 @@ class Guide(QWidget):
         top.addWidget(switch)
         top.addStretch()
         self.search = QLineEdit()
-        self.search.setMinimumWidth(195)
+        self.search.setMinimumWidth(110)
         self.search.setMaximumWidth(315)
         self.search.setClearButtonEnabled(True)
         self.search.setMaxLength(120)
@@ -239,6 +243,8 @@ class Guide(QWidget):
 
     def set_language(self, lang):
         self.lang = lang if lang in LANGUAGES else "ko"
+        self.setLayoutDirection(Qt.RightToLeft if self.lang == "ar" else Qt.LeftToRight)
+        self.position.setLayoutDirection(Qt.LeftToRight)
         self.column = tuple(LANGUAGES).index(self.lang)
         self.heading.setText(translator(self.lang)("guide"))
         for key, tab in self.tabs.items():
@@ -376,6 +382,14 @@ class Guide(QWidget):
                 name.setText(marked(steps[i][0]))
                 content.setText(marked(steps[i][1]))
         self.tip.setText(f'<b style="color:#75edca">{self.t("tip")}</b>　{marked(tip)}')
+        if self.isRightToLeft():
+            # An initial "USB" or "RetroArch" should not change the direction
+            # of the entire Arabic paragraph.
+            lines = [self.title, self.intro, self.tip]
+            for _, head, body in self.steps[:len(steps)]:
+                lines.extend((head, body))
+            for line in lines:
+                line.setText(f'<div dir="rtl" align="right">{line.text()}</div>')
         self.jump.setVisible(self.book == "app")
         if self.book == "app":
             target = manager.DESTINATIONS[self.current]

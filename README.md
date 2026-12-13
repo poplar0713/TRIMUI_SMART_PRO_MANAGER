@@ -4,9 +4,13 @@
 
 [한국어](#한국어) &nbsp; · &nbsp; [English](#english) &nbsp; · &nbsp; [简体中文](#简体中文) &nbsp; · &nbsp; [日本語](#日本語) &nbsp; · &nbsp; [Español](#español)
 
+[Русский](#guide-ru) · [Português (Brasil)](#guide-pt) · [Tiếng Việt](#guide-vi) · [ไทย](#guide-th) · [العربية](#guide-ar) · [Français](#guide-fr) · [Deutsch](#guide-de) · [Čeština](#guide-cs)
+
 ---
 
 ## 한국어
+
+**v1.7.0에서 언어가 5개만 보이나요?** 앱을 종료하고 위 링크에서 EXE를 다시 받아 기존 파일을 교체하면 13개 언어를 사용할 수 있습니다. 버전 번호가 같아 자동 업데이트에는 표시되지 않습니다.
 
 TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니다. 자주 하지 않는 게임을 PC에 보관해 카드 공간을 확보하고, 다시 하고 싶을 때 저장 데이터와 함께 복원할 수 있습니다.
 
@@ -231,6 +235,8 @@ SD 카드만으로는 설치된 버전을 확인할 수 없습니다. 펌웨어 
 
 ## English
 
+**Only five languages in v1.7.0?** Close the app and replace the EXE with a fresh download from the link above to get all 13 languages. The updater skips builds with the same version number.
+
 [Download TRIMUI Manager for Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe) to manage games and saves on your Smart Pro from your PC.
 
 Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **English** from the menu at the bottom left, initially labeled **한국어**.
@@ -452,6 +458,8 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 ---
 
 ## 简体中文
+
+**v1.7.0 里只有 5 种语言？** 请退出应用，通过上方链接重新下载并替换原来的 EXE，即可使用全部 13 种语言。版本号相同，应用不会提示更新。
 
 [下载 Windows x64 版（单个 EXE）](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)，在电脑上管理 TRIMUI Smart Pro 的游戏和存档。
 
@@ -676,6 +684,8 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## 日本語
 
+**v1.7.0 で言語が5つしか表示されない場合**は、アプリを終了し、上のリンクから EXE を再ダウンロードして差し替えると、全13言語を選べます。バージョン番号が同じため、更新通知は表示されません。
+
 [Windows x64 版をダウンロード](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)して、TRIMUI Smart Pro のゲームとセーブデータを PC で管理できます。
 
 アプリのインストールも Python の準備も不要です。`TRIMUI-Manager.exe` をダブルクリックし、左下の「한국어」メニューから「日本語」を選びます。
@@ -899,6 +909,8 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## Español
 
+**¿Solo ves cinco idiomas en la versión 1.7.0?** Cierra la aplicación, vuelve a descargar el EXE desde el enlace de arriba y sustituye el archivo anterior para tener los 13 idiomas. El actualizador no avisa si el número de versión es el mismo.
+
 [Descarga TRIMUI Manager para Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe) para gestionar los juegos y las partidas de tu Smart Pro desde el PC.
 
 Ejecuta `TRIMUI-Manager.exe` directamente. No necesitas instalar la aplicación ni Python. Abre el menú **한국어** de la esquina inferior izquierda y elige **Español**.
@@ -1116,6 +1128,2346 @@ No se guardan tus credenciales. Usa USB para juegos con varios archivos, copias 
 </details>
 
 [↑ Volver arriba](#trimui-smart-pro-manager)
+
+---
+
+<a name="guide-ru"></a>
+
+## Русский
+
+Узнайте, сколько места на консоли. Переносите игры на ПК и возвращайте их вместе с сохранениями.
+
+**[Скачать TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+
+Запустите файл двойным щелчком. Устанавливать программу или Python не нужно. Если в версии 1.7.0 всего пять языков, закройте программу и замените EXE вручную. При том же номере версии уведомления об обновлении не будет.
+
+Внизу слева выберите язык приложения и обоих руководств. Язык консоли не изменится. Сохранитесь и выйдите из игры. На консоли откройте App → USB Storage и подключите кабель USB для данных. Если используете картридер, полностью выключите консоль перед извлечением карты.
+
+На снимках экрана показана тестовая библиотека.
+
+![Игры](docs/screenshots/ru-library.png)
+
+<details>
+<summary>Подключение карты</summary>
+
+**Подключение карты** — При запуске приложение ищет карту microSD от Smart Pro, подключённую к ПК.
+
+1. **Подключите консоль** Сохранитесь и выйдите из игры. На консоли откройте App → USB Storage и подключите кабель USB для данных. Если используете картридер, полностью выключите консоль перед извлечением карты.
+2. **Выберите карту** Если карт несколько или нужная не найдена, нажмите «Выбрать диск» сбоку. Укажите корень карты, где рядом находятся Roms и Emus.
+3. **Проверьте место** Найдите надпись «Подключено», сверьте букву диска, свободное место и объём. После сканирования откройте «Игры».
+4. **Безопасно отключите** Дождитесь завершения передачи и извлеките диск в Windows. Отключите кабель или выньте карту после разрешения Windows.
+
+> **Примечание** В корне карты должны быть Roms и Emus, а также хотя бы одна из папок RetroArch или Imgs.
+
+</details>
+
+<details>
+<summary>Знакомство с приложением</summary>
+
+**Знакомство с приложением** — Руководство · Консоль / Приложение
+
+1. **Выбор языка** Внизу слева выберите язык приложения и обоих руководств. Язык консоли не изменится.
+2. **Управление играми** В разделе «Игры» нажмите обложку, чтобы увидеть файлы для копирования. Для возврата игры откройте «Копии на ПК».
+3. **Справка** В разделах игр, эмуляторов, статистики и копий клавиша F1 открывает справку по экрану. В руководстве Ctrl+F ищет по текущей вкладке.
+
+> **Примечание** Мало места? Прочитайте «Освободить место». О кнопках и настройках Smart Pro расскажет вкладка «Консоль».
+
+![Консоль](docs/screenshots/ru-guide.png)
+
+![Приложение](docs/screenshots/ru-app-guide.png)
+
+</details>
+
+<details>
+<summary>Поиск игры · Поиск по эмулятору</summary>
+
+**Поиск игры** — В разделе «Игры» можно найти игру или узнать, что занимает больше всего места.
+
+1. **Поиск по имени** Нажмите Ctrl+F и введите часть названия игры или файла. Вверху показано число совпадений.
+2. **Фильтры и сортировка** В меню «Все системы» выберите систему. Смените «По имени» на «По размеру», чтобы увидеть крупные игры первыми.
+3. **Просмотр файлов** Нажмите обложку, чтобы увидеть систему, размер, сохранения и файлы. Наведите курсор на имя файла, чтобы узнать путь.
+
+> **Примечание** Если результатов нет, нажмите «Сбросить фильтры», чтобы очистить поиск и увидеть все системы.
+
+**Поиск по эмулятору** — В разделе «Эмуляторы» видны поддерживаемые системы и их игры.
+
+1. **Выбор эмулятора** Выберите «По эмулятору» и введите название. Нажмите плитку, чтобы увидеть игры с этим эмулятором по умолчанию.
+2. **Разделение систем** Вернитесь стрелкой слева вверху и выберите «По системе». Системы с одним эмулятором будут показаны отдельно.
+3. **Сведения ⓘ** Нажмите ⓘ на плитке, чтобы увидеть описание системы, путь к играм, способы запуска и форматы с карты.
+
+> **Примечание** Группы отражают стандартные настройки карты. Для отдельной игры на консоли мог быть выбран другой эмулятор.
+
+![Эмуляторы](docs/screenshots/ru-emulators.png)
+
+![О системе и эмуляторе](docs/screenshots/ru-emulator-info.png)
+
+</details>
+
+<details>
+<summary>История игр</summary>
+
+**История игр** — «Статистика» показывает записи об играх на карте. Нажмите игру для просмотра подробностей.
+
+1. **Время игры** Видны только игры с учётом времени в RetroArch. Время может включать паузы.
+2. **Запуски** Это подтверждённый минимум по карте и ПК. Несколько сеансов между проверками могут засчитаться как один.
+3. **Недавние** Сначала идёт история консоли. Остальные игры сгруппированы по эмуляторам.
+4. **Новые** Учитывается дата создания файла на карте, в том числе при восстановлении или повторном копировании.
+
+> **Примечание** Для обновления подключите карту заново или нажмите F5. Если значения неожиданны, откройте «Как считаем».
+
+![История игр](docs/screenshots/ru-dashboard.png)
+
+</details>
+
+<details>
+<summary>Добавление игры</summary>
+
+**Добавление игры** — Проверьте свободное место сбоку. Даже после проверки испытайте игру на консоли. Запуск зависит от эмулятора и BIOS.
+
+1. **Выбор системы** Откройте «Игры → Добавить игру» и укажите систему. В поле «Файл игры» видны допустимые расширения.
+2. **Игра и обложка** Нажмите «Выбрать файл». Проверка для выбранной системы начнётся автоматически. Ниже можно добавить обложку PNG, JPG, JPEG, WebP или BMP.
+3. **Результат проверки** При надписи «Копирование невозможно» исправьте причину и нажмите «Повторить». При предупреждении «Требуется проверка» выберите «Всё равно копировать», только если уверены в совместимости.
+4. **Копирование** При надписи «Формат проверен» сверьте путь рядом со стрелкой и нажмите «На консоль». Не отключайте её до конца передачи.
+
+> **Примечание** Для игры с несколькими дорожками выберите .cue, если система его поддерживает. Файлы .bin также копируются. Оставьте их по указанным в .cue путям.
+
+![Добавление игры](docs/screenshots/ru-install.png)
+
+![Результат проверки](docs/screenshots/ru-check.png)
+
+</details>
+
+<details>
+<summary>Создание копии на ПК · Освободить место</summary>
+
+**Создание копии на ПК** — Игра останется на карте. Для каждой копии на ПК создаётся отдельная папка.
+
+1. **Выберите папку** Откройте «Копии на ПК» и сверьте путь. Нажмите «Сменить папку» и выберите другой диск, не карту.
+2. **Проверьте сохранения** В разделе «Игры» нажмите обложку. Копируются только сохранения из списка. Остальные скопируйте отдельно.
+3. **Создайте копию** Нажмите «Создать копию на ПК». После передачи сверьте название и дату в разделе «Копии на ПК».
+
+> **Примечание** Смена папки не перемещает копии. Чтобы увидеть старые копии, снова выберите прежнюю папку.
+
+**Освободить место** — Чтобы добавить новую игру, перенесите на ПК ту, в которую редко играете.
+
+1. **Выберите игру** В разделе «Игры» выберите «По размеру» и нажмите обложку. Убедитесь, что нужные сохранения есть в списке и на ПК хватает места.
+2. **Подтвердите удаление** Нажмите «Создать копию и удалить с консоли». Сверьте файлы и папку копий, затем нажмите ту же кнопку ещё раз.
+3. **Проверьте место** Перед удалением сверяются хеши SHA-256 оригиналов и копий. Общие файлы остаются на карте. Свободное место видно сбоку.
+
+> **Примечание** Если связи файлов неясны, удаление недоступно. Кнопкой «Создать копию на ПК» можно сохранить перечисленные файлы.
+
+![Создание копии на ПК · Освободить место](docs/screenshots/ru-backup.png)
+
+</details>
+
+<details>
+<summary>Восстановление игры · Возврат сохранений</summary>
+
+**Восстановление игры** — Верните игру с сохранениями на прежнее место. Копия останется на ПК.
+
+1. **Выберите копию** Подключите карту. Найдите игру в разделе «Копии на ПК». Если копий несколько, выберите нужную по дате.
+2. **Проверьте сохранения** Перед заменой сохранения текущая игра копируется на ПК. Общие сохранения на карте останутся без изменений.
+3. **Сверьте файлы** Нажмите «Восстановить игру и сохранения». Сверьте файлы и целевой диск, затем подтвердите той же кнопкой.
+
+> **Примечание** Если по тому же пути лежит другой файл игры, восстановление остановится. Проверьте путь в сообщении и отдельно скопируйте игру с карты.
+
+**Возврат сохранений** — Вернитесь к более раннему моменту, сохранив саму игру на карте.
+
+1. **Выбор копии** Подключите карту и дождитесь окончания проверки. В разделе «Копии на ПК» выберите копию по дате.
+2. **Проверка сохранений** При наличии сохранений нажмите «Восстановить только сохранения». Сверьте список файлов и диск.
+3. **Подтверждение** Снова нажмите «Восстановить только сохранения». Перед заменой отличающегося сохранения игра копируется на ПК. Общие сохранения заменить нельзя.
+
+> **Примечание** В исходной папке должен быть тот же файл игры. Если игра удалена, выберите «Восстановить игру и сохранения».
+
+**Импорт сохранения** — Перенесите отдельный файл сохранения с ПК.
+
+1. **Игра и файл** В разделе «Игры» откройте игру, нажмите «Импорт сохранения» и выберите файл для этой игры и эмулятора.
+2. **Место назначения** Выберите имеющуюся ячейку или «По имени файла» для файлов RetroArch, например .sav, .srm и .state. Сверьте путь у стрелки.
+3. **Импорт** Нажмите «Импорт сохранения». Если в ячейке другое сохранение, перед заменой приложение скопирует текущую игру на ПК.
+
+> **Примечание** PSP и NDS требуют готовой ячейки. Если её нет, сохранитесь на консоли и подключитесь снова. Общие файлы выбрать нельзя.
+
+![Восстановление игры · Возврат сохранений](docs/screenshots/ru-restore.png)
+
+</details>
+
+<details>
+<summary>Инструменты · Избранное и заметки</summary>
+
+**Инструменты** — Откройте «Инструменты» слева. После проверки карты можно управлять играми и сохранениями.
+
+1. **Порядок в играх** Объединяйте игры в разделе «Мои коллекции». Добавляйте недостающие изображения через «Поиск обложек».
+2. **Место и сохранения** В разделе «Хранилище» можно найти дубликаты или перейти на новую карту. В «Истории сохранений» доступны прежние версии.
+3. **Подключение** Сравните версии в разделе «Консоль и прошивка». Если консоль поддерживает SFTP, откройте «Передача по Wi-Fi» для обмена файлами.
+
+> **Примечание** Если инструмент недоступен, проверьте подключение и сообщение внизу экрана.
+
+**Избранное и заметки** — В разделе «Игры» откройте «Все игры» и выберите избранное, недавние, пройденные игры или коллекцию.
+
+1. **Заметки** Выберите игру и откройте «Заметки». Укажите имя в списке, оценку, прохождение или заметку и нажмите «Сохранить на ПК».
+2. **Звёзды** В избранном видны отметки консоли и ПК. Снятие звезды ПК в заметках не меняет избранное на консоли.
+3. **Коллекция** В разделе «Инструменты → Мои коллекции» выберите «Новая коллекция». Дайте списку имя, отметьте игры и нажмите «Сохранить на ПК».
+4. **Изменения** Откройте «Статистика → По периодам» и выберите период. Учитывается прирост времени и числа запусков после первой проверки на ПК.
+
+> **Примечание** Дата показывает, когда ПК обнаружил изменения. Вы могли играть раньше. Имя в списке не меняет имя файла.
+
+![Инструменты](docs/screenshots/ru-tools.png)
+
+![Мои коллекции](docs/screenshots/ru-collections.png)
+
+![Заметки](docs/screenshots/ru-notes.png)
+
+</details>
+
+<details>
+<summary>Добавление обложек</summary>
+
+**Добавление обложек** — Откройте «Инструменты → Поиск обложек». Сначала приложение ищет похожие имена файлов на карте. Можно начать и с карточки игры.
+
+1. **Просмотр** Выберите игру, чтобы увидеть предложенную обложку. Нажмите «Выбрать на ПК» для своего изображения.
+2. **Поиск в сети** Укажите систему и тип картинки. Нажмите «Искать в Libretro». Каталог загружается с GitHub, картинки — при просмотре или сохранении.
+3. **Версия игры** Если вариантов несколько, откройте меню под картинкой. Проверьте регион и издание. Отметьте нужные обложки или все видимые совпадения.
+4. **Запись на карту** Нажмите «Сохранить выбранные» и проверьте список. Обложки добавляются в PNG. Имеющиеся файлы не меняются.
+
+> **Примечание** Допустимо до 12 МиБ и 32 Мп. Обложки сохраняются в пределах 540 × 400 пикселей с исходными пропорциями.
+
+![Добавление обложек](docs/screenshots/ru-art.png)
+
+</details>
+
+<details>
+<summary>Место и копия карты</summary>
+
+**Место и копия карты** — Откройте «Инструменты → Хранилище», чтобы освободить место, проверить файлы или перейти на карту большего объёма.
+
+1. **Освободить место** Выберите игры, сверьте объём и нажмите «Проверить выбор». После подтверждения копии на ПК проверяются до удаления с консоли. Избранное не предлагается. Общие файлы остаются.
+2. **Проверка игр** Нажмите «Начать проверку», чтобы найти дубликаты, повреждённые ZIP, ошибки ссылок на диски и недостающие обложки. У одинаковых игр бывают разные сохранения.
+3. **Копия SD-карты** Выберите пустой корень новой карты или пустую папку ПК. Сверьте источник и назначение. Нажмите «Копировать и проверить».
+
+> **Примечание** Копируются и настройки, и скрытые файлы. Исходная карта не меняется. Форматирование и изменение разделов не выполняются. Сохраняйте оригинал до проверки новой карты на консоли.
+
+![Место и копия карты](docs/screenshots/ru-storage.png)
+
+</details>
+
+<details>
+<summary>История сохранений</summary>
+
+**История сохранений** — В разделе «Инструменты → История сохранений» можно хранить версии связанных с играми файлов в папке копий на ПК.
+
+1. **Автокопирование** Включите копирование изменённых сохранений при подключении карты. Для текущих данных нажмите «Создать копию». Каждая карта настраивается отдельно.
+2. **Прежняя версия** Найдите игру или файл, сверьте дату и ячейку. Для команды «Восстановить только сохранения» должны совпадать хеш файла игры и исходная ячейка.
+3. **Отдельная копия** Для общих сохранений доступен только «Экспорт файла». Выберите на ПК новое имя, чтобы сохранить имеющиеся файлы.
+
+> **Примечание** Для копии самой игры нажмите «Создать копию на ПК» в карточке игры. После смены папки вернитесь к прежней, чтобы увидеть её историю.
+
+![История сохранений](docs/screenshots/ru-saves.png)
+
+</details>
+
+<details>
+<summary>Проверка прошивки</summary>
+
+**Проверка прошивки** — Откройте «Инструменты → Консоль и прошивка». Здесь можно узнать официальную версию для TG5040 и свободное место на подключённой карте.
+
+1. **Проверьте модель** На консоли откройте Settings → Device information. Ставьте отметку в приложении, только если у вас TRIMUI SMART PRO (TG5040).
+2. **Сравните версии** Введите три числа через точки, например 1.1.1. Нажмите «Проверить прошивку». Оставьте поле пустым, чтобы увидеть только последнюю официальную версию.
+3. **Изучите изменения** Прочитайте список изменений. Сверьте модель и файлы на официальном сайте загрузки. Приложение прошивку не устанавливает.
+
+> **Примечание** По одной карте установленную версию определить нельзя. С версии 1.1.0 можно обновить список игр только для нужной системы.
+
+![Проверка прошивки](docs/screenshots/ru-device.png)
+
+</details>
+
+<details>
+<summary>Передача по Wi-Fi</summary>
+
+**Передача по Wi-Fi** — Экспериментальная функция для устройств в одной сети Wi-Fi. На консоли нужны SFTP и вход по паролю. Поддержки SSH может оказаться недостаточно.
+
+1. **Подготовка** Выйдите из игры и режима USB-накопителя. Откройте «Инструменты → Передача по Wi-Fi», введите частный IPv4-адрес консоли и порт. Нажмите «Показать ключ хоста».
+2. **Проверка ключа** Сверьте отпечаток SHA-256 с данными из настроек SSH консоли или от доверенного администратора. Если проверить нельзя, отключитесь. Входите только при совпадении.
+3. **Один файл** Двойным щелчком откройте папку системы в Roms или папку сохранений. Скопируйте файл на ПК или консоль. Имеющиеся файлы не заменяются.
+4. **Синхронизация** В папке сохранений нажмите «Синхронизация» и выберите папку ПК. Проверьте список и скопируйте недостающие файлы в обе стороны. Конфликты и вложенные папки пропускаются.
+
+> **Примечание** Данные входа не сохраняются. Используйте USB для игр из нескольких файлов и полных копий, а также если папка /mnt/SDCARD недоступна.
+
+![Передача по Wi-Fi](docs/screenshots/ru-wifi.png)
+
+</details>
+
+<details>
+<summary>Обновление приложения · Проблемы в приложении</summary>
+
+**Обновление приложения** — Обновление приложения для Windows не меняет прошивку консоли.
+
+1. **Поиск версии** Откройте «Обновления» сбоку и нажмите «Проверить обновления». В версии EXE проверка при запуске включена по умолчанию. Здесь её можно выключить.
+2. **Установка** Дождитесь завершения передачи игр. Нажмите «Обновить и перезапустить». Приложение проверит хеш SHA-256 и перезапустится. Настройки и копии останутся на месте.
+3. **Если произошла ошибка** Проверьте интернет и место на диске. Можно нажать «Скачать вручную» и запустить новый EXE с GitHub из папки ПК, доступной для записи.
+
+> **Примечание** При запуске из исходного кода доступна только ручная проверка. Для обновления скачайте свежий код с GitHub.
+
+**Проблемы в приложении** — Найдите подходящее описание неполадки.
+
+1. **Карта не найдена** Проверьте, виден ли диск в Проводнике Windows. Нажмите «Выбрать диск» и укажите корень с папками Roms, Emus и хотя бы одной из папок RetroArch или Imgs.
+2. **Нет игры** В разделе «Игры» очистите поиск, выберите «Все системы» и нажмите F5. В разделе «Эмуляторы» через ⓘ сверьте путь к играм и форматы.
+3. **Ошибка передачи** Проверьте место и право записи на целевом диске. Для копий выберите другой диск, не карту. Если файлы изменились, нажмите F5.
+
+> **Примечание** При обрыве передачи сохраните временную папку из сообщения об ошибке. Перед повторной попыткой проверьте копию на ПК и файлы на карте.
+
+![Обновление приложения · Проблемы в приложении](docs/screenshots/ru-update.png)
+
+</details>
+
+[↑ Наверх](#trimui-smart-pro-manager)
+
+---
+
+<a name="guide-pt"></a>
+
+## Português (Brasil)
+
+Confira o espaço no console, guarde jogos no PC e restaure as partidas quando quiser voltar a jogar.
+
+**[Baixar TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+
+Clique duas vezes no arquivo para abrir o app. Você não precisa instalar o app nem o Python. Se a versão 1.7.0 só mostrar cinco idiomas, feche o app e substitua o EXE manualmente. Como a versão continua a mesma, não haverá aviso de atualização.
+
+O menu no canto inferior esquerdo muda o idioma do app e dos dois guias. O console mantém seu próprio idioma. Salve e saia do jogo, abra App → USB Storage e conecte um cabo USB de dados. Para usar um leitor, desligue o console antes de tirar o cartão.
+
+As telas mostram uma biblioteca de exemplo.
+
+![Jogos](docs/screenshots/pt-library.png)
+
+<details>
+<summary>Conectar o cartão</summary>
+
+**Conectar o cartão** — Ao iniciar, o app procura um microSD do Smart Pro conectado ao PC.
+
+1. **Conecte o console** Salve e saia do jogo, abra App → USB Storage e conecte um cabo USB de dados. Para usar um leitor, desligue o console antes de tirar o cartão.
+2. **Escolha o cartão** Se houver vários cartões ou a detecção falhar, clique em Selecionar unidade e escolha a raiz que contém Roms e Emus.
+3. **Confira o espaço** Verifique se aparece Conectado, a letra da unidade, o espaço livre e o total. Após a leitura, veja as capas em Jogos.
+4. **Desconecte** Aguarde o fim das transferências e ejete a unidade no Windows. Retire o cabo ou o cartão após a confirmação.
+
+> **Observação** Na raiz do cartão deve haver Roms e Emus e pelo menos uma destas pastas, RetroArch ou Imgs.
+
+</details>
+
+<details>
+<summary>Conheça o app</summary>
+
+**Conheça o app** — Guia de uso · Console / App para PC
+
+1. **Escolha o idioma** O menu no canto inferior esquerdo muda o idioma do app e dos dois guias. O console mantém seu próprio idioma.
+2. **Gerencie seus jogos** Em Jogos, clique na capa para conferir os arquivos do backup. Para restaurar, abra Backups no PC.
+3. **Peça ajuda** Pressione F1 na tela atual para abrir as instruções. No guia, Ctrl+F pesquisa na aba aberta.
+
+> **Observação** Se o cartão estiver cheio, veja Liberar espaço. Para conhecer os botões do Smart Pro, consulte a aba Console.
+
+![Console](docs/screenshots/pt-guide.png)
+
+![App para PC](docs/screenshots/pt-app-guide.png)
+
+</details>
+
+<details>
+<summary>Encontrar um jogo · Por emulador</summary>
+
+**Encontrar um jogo** — Use Jogos para procurar um título ou descobrir o que ocupa mais espaço.
+
+1. **Busque pelo nome** Pressione Ctrl+F e digite parte do título ou do nome do arquivo. Veja o total de resultados no alto.
+2. **Filtre e ordene** Escolha um sistema em Todos os sistemas. Troque Por nome por Maiores primeiro para ver os maiores jogos.
+3. **Confira os arquivos** Clique na capa para ver sistema, tamanho, partidas e arquivos. Passe o mouse sobre cada arquivo para ver o caminho.
+
+> **Observação** Se não houver resultados, clique em Limpar filtros.
+
+**Por emulador** — Abra Emuladores para conferir quais sistemas cada emulador atende e encontrar os jogos.
+
+1. **Busque o emulador** Escolha Por emulador e procure pelo nome. Clique no bloco para ver os jogos que usam esse emulador por padrão.
+2. **Separe os sistemas** Volte pela seta e escolha Por sistema. Assim é possível separar sistemas que usam o mesmo emulador.
+3. **Veja os detalhes** Clique em ⓘ para consultar a descrição do sistema, a pasta de jogos, os formatos e as opções de início encontradas no cartão.
+
+> **Observação** O agrupamento segue o padrão do cartão. Um jogo específico pode estar configurado no console para usar outro emulador.
+
+![Emuladores](docs/screenshots/pt-emulators.png)
+
+![Detalhes do sistema e do emulador](docs/screenshots/pt-emulator-info.png)
+
+</details>
+
+<details>
+<summary>Histórico de jogos</summary>
+
+**Histórico de jogos** — O Painel mostra registros dos jogos instalados. Clique em um jogo para ver seus detalhes.
+
+1. **Tempo de jogo** Só aparece o tempo registrado pelo RetroArch, que pode incluir pausas.
+2. **Aberturas** É o mínimo confirmado no cartão e neste PC. Várias sessões podem contar como uma entre duas leituras.
+3. **Recentes** A lista do console vem primeiro. Os demais jogos aparecem por emulador.
+4. **Adicionados** A ordem segue a data de criação do arquivo no cartão, inclusive em restaurações e novas cópias.
+
+> **Observação** Reconecte o cartão ou pressione F5 para atualizar. Consulte Como funciona para entender os valores.
+
+![Histórico de jogos](docs/screenshots/pt-dashboard.png)
+
+</details>
+
+<details>
+<summary>Adicionar jogo</summary>
+
+**Adicionar jogo** — Confira o espaço disponível. Teste o jogo no console, pois ele depende do emulador e da BIOS.
+
+1. **Escolha o sistema** Em Jogos → Adicionar jogo, escolha o sistema. O campo Arquivo do jogo mostra as extensões aceitas.
+2. **Escolha os arquivos** Clique em Escolher arquivo. A verificação começa automaticamente. Se quiser, adicione uma capa PNG, JPG, JPEG, WebP ou BMP.
+3. **Leia o resultado** Se a cópia estiver bloqueada, corrija o problema e clique em Reverificar. Diante de um aviso, só use Copiar mesmo assim se tiver certeza da compatibilidade.
+4. **Copie** Após a verificação, confira o caminho ao lado da seta e clique em Copiar para o console. Aguarde o fim da transferência.
+
+> **Observação** Em jogos com várias faixas e suporte a CUE, escolha o .cue e mantenha os arquivos .bin nos caminhos indicados. O app os copia junto.
+
+![Adicionar jogo](docs/screenshots/pt-install.png)
+
+![Leia o resultado](docs/screenshots/pt-check.png)
+
+</details>
+
+<details>
+<summary>Backup no PC · Liberar espaço</summary>
+
+**Backup no PC** — Mantenha o jogo no cartão e guarde uma cópia em uma pasta própria no PC.
+
+1. **Confira o destino** Em Backups no PC, use Alterar pasta para escolher outra unidade que não a do cartão.
+2. **Revise as partidas** Em Jogos, clique na capa e confira os arquivos. Salve separadamente qualquer partida que não esteja na lista.
+3. **Faça o backup** Clique em Fazer backup no PC. Ao terminar, confira o título e a data em Backups no PC.
+
+> **Observação** Alterar a pasta não move os backups anteriores. Volte à pasta antiga para vê-los.
+
+**Liberar espaço** — Abra espaço para um jogo novo transferindo para o PC um jogo que você usa pouco.
+
+1. **Escolha o jogo** Em Jogos, escolha Maiores primeiro e clique na capa. Confira as partidas listadas e o espaço no PC.
+2. **Confirme a remoção** Clique em Fazer backup e remover do console. Confira os arquivos e o destino, depois clique de novo para confirmar.
+3. **Consulte o espaço** Antes de remover os arquivos, o app compara os códigos SHA-256 dos originais e das cópias. Os compartilhados ficam no cartão. Confira a barra lateral.
+
+> **Observação** Se houver dúvida sobre os arquivos associados, a remoção fica bloqueada. Fazer backup no PC continua disponível para os arquivos listados.
+
+![Backup no PC · Liberar espaço](docs/screenshots/pt-backup.png)
+
+</details>
+
+<details>
+<summary>Restaurar um jogo · Restaurar partidas</summary>
+
+**Restaurar um jogo** — Devolva o jogo e as partidas aos caminhos originais no cartão. A cópia fica no PC.
+
+1. **Escolha a cópia** Conecte o cartão e pesquise o título em Backups no PC. Escolha pela data.
+2. **Confira as partidas** Antes de substituir uma partida, o app faz backup do jogo atual no PC. Partidas compartilhadas que já estão no cartão são mantidas.
+3. **Confirme** Clique em Restaurar jogo e partidas, confira a lista e a unidade e clique de novo para confirmar.
+
+> **Observação** Se outro arquivo de jogo ocupar o mesmo caminho, a restauração para. Confira o caminho indicado e faça um backup separado do jogo no cartão.
+
+**Restaurar partidas** — Volte a um ponto anterior sem tirar o jogo do cartão.
+
+1. **Escolha a cópia** Conecte o cartão, aguarde a leitura e selecione a data em Backups no PC.
+2. **Revise a lista** Se o backup contiver partidas, clique em Restaurar só as partidas e confira os arquivos e o destino.
+3. **Confirme** Clique de novo. Antes da troca, o app guarda o jogo atual no PC. Partidas compartilhadas não podem ser sobrescritas.
+
+> **Observação** O arquivo do jogo deve ser idêntico e estar no caminho original. Se você o removeu, escolha Restaurar jogo e partidas.
+
+**Importar partida** — Importe um arquivo de partida guardado à parte no PC.
+
+1. **Escolha o jogo** Abra o jogo em Jogos, clique em Importar partida e selecione um arquivo compatível com o jogo e o emulador.
+2. **Confira o destino** Selecione uma partida existente ou use Associar pelo nome do arquivo para .sav, .srm e .state do RetroArch. Confira a seta.
+3. **Importe** Clique em Importar partida. Se já houver uma partida diferente, o app faz backup do jogo atual antes da troca.
+
+> **Observação** PSP e NDS exigem um espaço de salvamento existente. Se necessário, salve primeiro no console e reconecte. Arquivos compartilhados não podem ser selecionados.
+
+![Restaurar um jogo · Restaurar partidas](docs/screenshots/pt-restore.png)
+
+</details>
+
+<details>
+<summary>Ferramentas · Favoritos e notas</summary>
+
+**Ferramentas** — Abra Ferramentas no menu lateral. Aguarde a leitura do cartão para gerenciar jogos e partidas.
+
+1. **Organize** Agrupe jogos em Minhas coleções. Use Buscar capas para preencher os espaços sem imagem.
+2. **Gerencie o cartão** Em Armazenamento, procure duplicatas ou copie o cartão. Em Histórico de partidas, encontre versões anteriores.
+3. **Conecte** Compare versões em Console e firmware. Se o console oferecer SFTP, use Transferência Wi-Fi.
+
+> **Observação** Se uma ferramenta estiver indisponível, confira a conexão e a mensagem na parte inferior da tela.
+
+**Favoritos e notas** — Em Jogos, abra Todos os jogos para filtrar por favoritos, atividade recente, jogos concluídos ou uma coleção.
+
+1. **Faça anotações** Selecione o jogo e abra Notas do jogo. Edite o nome exibido, a avaliação, a conclusão e o progresso. Clique em Salvar no PC.
+2. **Veja os favoritos** A lista inclui estrelas do console e do PC. Tirar a estrela do PC não altera os favoritos do console.
+3. **Crie uma coleção** Em Ferramentas → Minhas coleções, clique em Nova coleção, dê um nome, marque os jogos e selecione Salvar no PC.
+4. **Acompanhe o progresso** Em Painel → Por período, escolha o intervalo para ver aumentos de tempo e de aberturas desde a primeira leitura neste PC.
+
+> **Observação** A data mostra quando o PC detectou a mudança, que pode ser posterior à partida. Alterar o nome exibido preserva o nome do arquivo.
+
+![Ferramentas](docs/screenshots/pt-tools.png)
+
+![Minhas coleções](docs/screenshots/pt-collections.png)
+
+![Notas do jogo](docs/screenshots/pt-notes.png)
+
+</details>
+
+<details>
+<summary>Capas ausentes</summary>
+
+**Capas ausentes** — Abra Ferramentas → Buscar capas ou os detalhes de um jogo. O app procura nomes parecidos no cartão.
+
+1. **Veja a prévia** Clique no jogo para conferir a sugestão. Use Escolher no PC para selecionar sua própria imagem.
+2. **Pesquise online** Escolha o sistema e o tipo de imagem e clique em Buscar no Libretro. O catálogo vem do GitHub. Imagens são baixadas ao visualizar ou salvar.
+3. **Confira a edição** Use o menu abaixo da prévia para ver opções. Confira região e edição antes de marcar uma ou todas as sugestões visíveis.
+4. **Salve no cartão** Clique em Salvar seleção e revise os arquivos. O app adiciona capas PNG sem substituir as existentes.
+
+> **Observação** O limite por imagem é 12 MiB e 32 megapixels. A capa mantém as proporções e cabe em 540 × 400 pixels.
+
+![Capas ausentes](docs/screenshots/pt-art.png)
+
+</details>
+
+<details>
+<summary>Espaço e cartão SD</summary>
+
+**Espaço e cartão SD** — Em Ferramentas → Armazenamento, libere espaço, verifique arquivos ou migre para outro cartão.
+
+1. **Libere espaço** Marque os jogos, veja o ganho estimado e clique em Revisar seleção. Após a confirmação, o app verifica os backups antes de remover os jogos. Favoritos ficam fora da lista e arquivos compartilhados ficam no cartão.
+2. **Verifique a biblioteca** Em Verificar biblioteca → Iniciar verificação, procure duplicatas, ZIPs danificados, referências inválidas e capas ausentes. Jogos iguais podem ter partidas diferentes.
+3. **Copie o cartão** Selecione a raiz vazia do cartão novo ou uma pasta vazia no PC. Confira origem e destino e clique em Copiar e verificar.
+
+> **Observação** A cópia inclui ajustes e arquivos ocultos. Não formata nem altera partições. Guarde o original até testar o cartão novo no console.
+
+![Espaço e cartão SD](docs/screenshots/pt-storage.png)
+
+</details>
+
+<details>
+<summary>Histórico de partidas</summary>
+
+**Histórico de partidas** — Em Ferramentas → Histórico de partidas, guarde versões dos arquivos vinculados na pasta de backups do PC.
+
+1. **Ative por cartão** Ative o backup das partidas alteradas ao conectar este cartão. Use Fazer backup agora para guardar as atuais. Configure cada cartão separadamente.
+2. **Restaure uma versão** Procure o jogo ou arquivo e confira data e espaço de salvamento. Para restaurar só as partidas, o jogo precisa ter o mesmo hash e o espaço original ainda deve existir.
+3. **Exporte um arquivo** Partidas compartilhadas só podem ser exportadas. Use Exportar arquivo e escolha um nome novo no PC.
+
+> **Observação** Para guardar também o jogo, abra os detalhes e use Fazer backup no PC. Para consultar o histórico de outra pasta, volte a selecioná-la.
+
+![Histórico de partidas](docs/screenshots/pt-saves.png)
+
+</details>
+
+<details>
+<summary>Firmware do console</summary>
+
+**Firmware do console** — Em Ferramentas → Console e firmware, veja a versão oficial do TG5040 e o espaço livre do cartão conectado.
+
+1. **Confirme o modelo** No console, abra Settings → Device Information. Só marque a caixa do app se for um TRIMUI SMART PRO (TG5040).
+2. **Compare versões** Digite a versão, por exemplo 1.1.1, e clique em Verificar firmware. Deixe em branco para consultar só a versão oficial.
+3. **Leia as notas** Confira as mudanças, o modelo e os arquivos na página oficial. O app não instala firmware.
+
+> **Observação** O cartão por si só não identifica a versão instalada. A partir da versão 1.1.0, é possível atualizar a lista de um único sistema.
+
+![Firmware do console](docs/screenshots/pt-device.png)
+
+</details>
+
+<details>
+<summary>Transferência Wi-Fi</summary>
+
+**Transferência Wi-Fi** — Recurso experimental para aparelhos na mesma rede Wi-Fi. O console precisa oferecer SFTP com senha. Só SSH pode não bastar.
+
+1. **Prepare a conexão** Saia do jogo e do modo USB. Em Ferramentas → Transferência Wi-Fi, informe o IPv4 privado e a porta do console. Clique em Ver chave do servidor.
+2. **Confira a chave** Compare a impressão digital SHA-256 com a dos ajustes SSH do console ou a fornecida por um administrador confiável. Só entre se forem iguais. Na dúvida, desconecte.
+3. **Copie um arquivo** Clique duas vezes nas pastas para abrir um sistema em Roms ou uma pasta de partidas. Copie para o PC ou console. Arquivos existentes são preservados.
+4. **Sincronize** Na pasta de partidas, clique em Sincronizar partidas e escolha a pasta do PC. Revise a lista e copie o que falta nos dois sentidos. Conflitos e subpastas ficam de fora.
+
+> **Observação** Os dados de acesso não são salvos. Use USB para jogos com vários arquivos, backups completos ou se não houver acesso a /mnt/SDCARD.
+
+![Transferência Wi-Fi](docs/screenshots/pt-wifi.png)
+
+</details>
+
+<details>
+<summary>Atualizar o app · Resolver problemas</summary>
+
+**Atualizar o app** — Atualize o app do Windows sem alterar o firmware do console.
+
+1. **Busque atualizações** Abra Atualizações na barra lateral e clique em Buscar atualizações. O EXE faz essa consulta ao iniciar, a menos que você desative a opção.
+2. **Atualize** Ao concluir as transferências, clique em Atualizar e reiniciar. O app verifica o SHA-256 e reinicia mantendo ajustes e backups.
+3. **Se falhar** Confira a conexão e o espaço livre. Use Baixar manualmente para obter o EXE do GitHub e abra-o em uma pasta com permissão de gravação.
+
+> **Observação** Se usar o código-fonte, a consulta é manual. Baixe o código mais recente no GitHub.
+
+**Resolver problemas** — Identifique o sintoma no app antes de tentar novamente.
+
+1. **Cartão não detectado** Confira a unidade no Explorador do Windows. Use Selecionar unidade e escolha a raiz com Roms, Emus e ao menos uma das pastas RetroArch ou Imgs.
+2. **Jogo ausente** Em Jogos, limpe a busca, escolha Todos os sistemas e pressione F5. Em Emuladores, clique em ⓘ para conferir a pasta e os formatos.
+3. **Falha na transferência** Verifique o espaço e as permissões no destino. Mantenha os backups em outra unidade. Se os arquivos mudaram, pressione F5.
+
+> **Observação** Após uma interrupção, preserve a pasta temporária indicada no erro. Confira o backup no PC e os arquivos no cartão antes de tentar novamente.
+
+![Atualizar o app · Resolver problemas](docs/screenshots/pt-update.png)
+
+</details>
+
+[↑ Voltar ao início](#trimui-smart-pro-manager)
+
+---
+
+<a name="guide-vi"></a>
+
+## Tiếng Việt
+
+Xem dung lượng còn lại, chuyển trò chơi sang PC rồi khôi phục cả trò lẫn bản lưu khi muốn chơi tiếp.
+
+**[Tải xuống TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+
+Nhấp đúp vào tệp để mở ứng dụng. Không cần cài đặt ứng dụng hay Python. Nếu bản 1.7.0 chỉ có năm ngôn ngữ, hãy đóng ứng dụng rồi tải lại và thay tệp EXE. Ứng dụng sẽ không báo cập nhật vì số phiên bản vẫn giữ nguyên.
+
+Dùng menu ở góc dưới bên trái để đổi ngôn ngữ ứng dụng và cả hai hướng dẫn. Ngôn ngữ trên máy chơi game không đổi. Lưu và thoát trò chơi. Vào App → USB Storage, cắm cáp USB truyền dữ liệu. Nếu dùng đầu đọc, tắt hẳn máy trước khi tháo thẻ.
+
+Các ảnh chụp màn hình dùng thư viện trò chơi mẫu.
+
+![Trò chơi](docs/screenshots/vi-library.png)
+
+<details>
+<summary>Kết nối thẻ</summary>
+
+**Kết nối thẻ** — Khi khởi động, ứng dụng tìm thẻ microSD của Smart Pro đang kết nối với PC.
+
+1. **Kết nối máy** Lưu và thoát trò chơi. Vào App → USB Storage, cắm cáp USB truyền dữ liệu. Nếu dùng đầu đọc, tắt hẳn máy trước khi tháo thẻ.
+2. **Chọn thẻ** Nếu có nhiều thẻ hoặc ứng dụng không tìm thấy thẻ, bấm Chọn ổ đĩa rồi chọn thư mục gốc chứa cả Roms và Emus.
+3. **Kiểm tra dung lượng** Tìm dòng Đã kết nối ở thanh bên. Xem ký tự ổ đĩa, dung lượng trống và tổng dung lượng. Quét xong, mở Trò chơi để xem ảnh bìa.
+4. **Ngắt kết nối** Đợi truyền xong rồi chọn tháo ổ trong Windows. Chỉ rút cáp hoặc thẻ sau khi Windows báo an toàn.
+
+> **Lưu ý** Thư mục gốc phải có Roms, Emus và ít nhất một trong hai thư mục RetroArch hoặc Imgs.
+
+</details>
+
+<details>
+<summary>Làm quen ứng dụng</summary>
+
+**Làm quen ứng dụng** — Hướng dẫn · Máy chơi game / Ứng dụng PC
+
+1. **Chọn ngôn ngữ** Dùng menu ở góc dưới bên trái để đổi ngôn ngữ ứng dụng và cả hai hướng dẫn. Ngôn ngữ trên máy chơi game không đổi.
+2. **Quản lý trò chơi** Trong Trò chơi, chọn ảnh bìa để xem tệp có thể sao lưu. Mở Sao lưu trên PC để đưa trò trở lại máy.
+3. **Tìm trợ giúp** Nhấn F1 để mở hướng dẫn cho màn hình hiện tại. Trong hướng dẫn, nhấn Ctrl+F để tìm trong thẻ đang mở.
+
+> **Lưu ý** Nếu thiếu chỗ, hãy xem mục Dọn bộ nhớ. Muốn tìm hiểu nút và cài đặt Smart Pro, chọn thẻ Máy chơi game.
+
+![Máy chơi game](docs/screenshots/vi-guide.png)
+
+![Ứng dụng PC](docs/screenshots/vi-app-guide.png)
+
+</details>
+
+<details>
+<summary>Tìm trò chơi · Theo trình giả lập</summary>
+
+**Tìm trò chơi** — Mở Trò chơi để tìm theo tên hoặc xem trò nào chiếm nhiều dung lượng nhất.
+
+1. **Tìm theo tên** Nhấn Ctrl+F rồi gõ một phần tên trò hoặc tên tệp. Số phía trên cho biết tổng kết quả.
+2. **Lọc và sắp xếp** Chọn hệ máy trong Mọi hệ máy. Đổi Theo tên thành Lớn nhất trước để xem các trò lớn nhất.
+3. **Xem tệp** Bấm ảnh bìa để xem hệ máy, dung lượng, bản lưu và danh sách tệp. Trỏ vào tên tệp để xem đường dẫn trên thẻ.
+
+> **Lưu ý** Nếu không thấy kết quả, bấm Xóa bộ lọc để xóa từ khóa và hiện lại mọi hệ máy.
+
+**Theo trình giả lập** — Mở Trình giả lập để xem các hệ máy được hỗ trợ và tìm trò chơi tương ứng.
+
+1. **Tìm trình giả lập** Chọn Theo giả lập và tìm theo tên. Bấm vào ô để xem trò chơi dùng trình giả lập đó theo mặc định.
+2. **Tách theo hệ máy** Dùng mũi tên quay lại rồi chọn Theo hệ máy để tách các hệ dùng chung trình giả lập.
+3. **Xem chi tiết** Bấm ⓘ để xem giới thiệu hệ máy, thư mục trò chơi, cách khởi chạy và loại tệp ứng dụng tìm thấy trên thẻ.
+
+> **Lưu ý** Các nhóm dựa vào cấu hình mặc định của thẻ. Bạn vẫn có thể đã chọn trình giả lập khác cho một trò cụ thể trên máy.
+
+![Trình giả lập](docs/screenshots/vi-emulators.png)
+
+![Chi tiết hệ máy và trình giả lập](docs/screenshots/vi-emulator-info.png)
+
+</details>
+
+<details>
+<summary>Lịch sử chơi</summary>
+
+**Lịch sử chơi** — Tổng quan hiển thị lịch sử các trò hiện có trên thẻ. Bấm vào trò để xem chi tiết.
+
+1. **Thời gian** Chỉ hiện thời gian do RetroArch ghi lại, có thể bao gồm thời gian tạm dừng.
+2. **Số lần mở** Đây là số lần tối thiểu xác nhận được trên thẻ và PC. Nhiều lần chơi giữa hai lần quét có thể chỉ tính là một.
+3. **Vừa chơi** Danh sách gần đây trên máy được ưu tiên, sau đó là các trò còn lại theo trình giả lập.
+4. **Vừa thêm** Xếp theo ngày tạo tệp trên thẻ, kể cả trò đã khôi phục hoặc chép lại.
+
+> **Lưu ý** Kết nối lại thẻ hoặc nhấn F5 để cập nhật. Chọn Cách tính nếu muốn biết nguồn số liệu.
+
+![Lịch sử chơi](docs/screenshots/vi-dashboard.png)
+
+</details>
+
+<details>
+<summary>Thêm trò chơi</summary>
+
+**Thêm trò chơi** — Kiểm tra dung lượng trống ở thanh bên. Hãy thử trò trên máy vì khả năng chạy còn tùy trình giả lập và BIOS.
+
+1. **Chọn hệ máy** Vào Trò chơi → Thêm trò chơi. Ô Tệp trò chơi hiển thị các phần mở rộng phù hợp với hệ máy đã chọn.
+2. **Chọn trò và ảnh** Bấm Chọn tệp. Ứng dụng tự kiểm tra tệp theo hệ máy. Bạn có thể thêm ảnh bìa PNG, JPG, JPEG, WebP hoặc BMP.
+3. **Đọc kết quả** Nếu không thể chép, sửa lỗi rồi bấm Kiểm tra lại. Khi có cảnh báo, chỉ chọn Vẫn chép nếu chắc chắn tệp đúng hệ máy.
+4. **Chép sang thẻ** Khi định dạng hợp lệ, kiểm tra đường dẫn cạnh mũi tên rồi bấm Chép vào máy. Giữ kết nối cho đến khi chép xong.
+
+> **Lưu ý** Với trò nhiều rãnh đĩa trên hệ hỗ trợ CUE, chọn tệp .cue. Ứng dụng chép cả các tệp .bin được tham chiếu nên hãy giữ đúng đường dẫn.
+
+![Thêm trò chơi](docs/screenshots/vi-install.png)
+
+![Đọc kết quả](docs/screenshots/vi-check.png)
+
+</details>
+
+<details>
+<summary>Sao lưu lên PC · Dọn bộ nhớ</summary>
+
+**Sao lưu lên PC** — Giữ trò chơi trên thẻ và tạo một bản sao trong thư mục riêng trên PC.
+
+1. **Xem nơi lưu** Mở Sao lưu trên PC và dùng Đổi thư mục để chọn ổ đĩa khác với thẻ.
+2. **Kiểm tra bản lưu** Trong Trò chơi, bấm ảnh bìa và kiểm tra danh sách tệp. Hãy tự sao lưu riêng những bản lưu ngoài danh sách.
+3. **Tạo bản sao** Bấm Sao lưu lên PC. Khi truyền xong, xem lại tên và ngày trong Sao lưu trên PC.
+
+> **Lưu ý** Đổi thư mục không di chuyển các bản sao lưu cũ. Hãy chọn lại thư mục trước để xem chúng.
+
+**Dọn bộ nhớ** — Chuyển một trò ít chơi sang PC để có chỗ thêm trò mới.
+
+1. **Chọn trò** Trong Trò chơi, chọn Lớn nhất trước rồi bấm ảnh bìa. Kiểm tra đủ bản lưu cần giữ và PC còn đủ dung lượng.
+2. **Xác nhận gỡ** Bấm Sao lưu rồi gỡ khỏi máy. Xem lại tệp và thư mục đích rồi bấm nút đó lần nữa.
+3. **Xem dung lượng trống** Ứng dụng so mã SHA-256 của bản gốc và bản sao trước khi gỡ. Tệp dùng chung vẫn trên thẻ. Xem dung lượng trống ở thanh bên.
+
+> **Lưu ý** Nếu không xác định chắc chắn được tệp liên quan, chức năng gỡ sẽ bị khóa. Bạn vẫn có thể chọn Sao lưu lên PC cho các tệp trong danh sách.
+
+![Sao lưu lên PC · Dọn bộ nhớ](docs/screenshots/vi-backup.png)
+
+</details>
+
+<details>
+<summary>Khôi phục trò chơi · Khôi phục bản lưu</summary>
+
+**Khôi phục trò chơi** — Đưa trò và bản lưu về vị trí ban đầu trên thẻ. Bản sao trên PC vẫn được giữ lại.
+
+1. **Chọn bản sao** Kết nối thẻ rồi tìm tên trò trong Sao lưu trên PC. Nếu có nhiều bản, hãy xem ngày để chọn đúng bản.
+2. **Kiểm tra bản lưu** Trước khi thay bản lưu, ứng dụng sao lưu trò hiện tại lên PC. Bản lưu dùng chung trên thẻ được giữ nguyên.
+3. **Xác nhận** Bấm Khôi phục trò chơi và bản lưu. Kiểm tra danh sách tệp cùng ổ đích rồi bấm lần nữa.
+
+> **Lưu ý** Nếu đường dẫn đó có tệp trò chơi khác, quá trình sẽ dừng. Kiểm tra đường dẫn báo lỗi và sao lưu riêng trò đang nằm trên thẻ.
+
+**Khôi phục bản lưu** — Quay lại mốc đã lưu trước đó và giữ nguyên trò chơi trên thẻ.
+
+1. **Chọn bản sao** Kết nối thẻ, đợi quét xong rồi mở Sao lưu trên PC và chọn bản theo ngày.
+2. **Kiểm tra tệp** Nếu bản sao có dữ liệu lưu, chọn Chỉ khôi phục bản lưu để xem danh sách tệp và ổ đích.
+3. **Xác nhận** Bấm lại Chỉ khôi phục bản lưu. Ứng dụng sao lưu trò hiện tại trước khi thay tệp khác nội dung. Không thể ghi đè bản lưu dùng chung.
+
+> **Lưu ý** Thẻ phải có đúng tệp trò chơi ở đường dẫn ban đầu. Nếu đã gỡ trò, hãy chọn Khôi phục trò chơi và bản lưu.
+
+**Nhập bản lưu** — Dùng khi có một tệp lưu riêng trên PC.
+
+1. **Chọn trò và tệp** Mở trò trong Trò chơi, chọn Nhập bản lưu rồi chọn tệp tương thích với trò và trình giả lập.
+2. **Chọn đích** Chọn bản lưu sẵn có hoặc dùng Khớp theo tên tệp cho .sav, .srm và .state của RetroArch. Xem đường dẫn cạnh mũi tên.
+3. **Nhập tệp** Bấm Nhập bản lưu. Nếu nơi lưu có bản khác, ứng dụng sao lưu trò hiện tại lên PC trước khi thay.
+
+> **Lưu ý** PSP và NDS cần ô lưu đã có. Nếu chưa có, hãy lưu trên máy rồi kết nối lại. Không chọn được tệp dùng chung.
+
+![Khôi phục trò chơi · Khôi phục bản lưu](docs/screenshots/vi-restore.png)
+
+</details>
+
+<details>
+<summary>Các công cụ · Yêu thích và ghi chú</summary>
+
+**Các công cụ** — Chọn Công cụ trên thanh bên. Quét thẻ xong, bạn có thể quản lý trò chơi và bản lưu.
+
+1. **Sắp xếp trò** Nhóm trò trong Bộ sưu tập. Mở Tìm ảnh bìa để bổ sung ảnh còn thiếu.
+2. **Quản lý bộ nhớ** Mở Bộ nhớ để tìm bản trùng hoặc chuyển sang thẻ mới. Mở Lịch sử bản lưu để tìm phiên bản cũ.
+3. **Kết nối máy** So sánh phiên bản trong Máy và firmware. Nếu máy hỗ trợ SFTP, dùng Truyền qua Wi-Fi để trao đổi tệp.
+
+> **Lưu ý** Nếu một công cụ chưa dùng được, hãy xem trạng thái kết nối và thông báo cuối màn hình.
+
+**Yêu thích và ghi chú** — Trong Trò chơi, mở Tất cả để lọc theo mục yêu thích, hoạt động gần đây, trò đã phá đảo hoặc bộ sưu tập.
+
+1. **Ghi lại tiến độ** Chọn trò rồi mở Ghi chú. Nhập tên hiển thị, đánh giá, trạng thái phá đảo hoặc tiến độ rồi chọn Lưu trên PC.
+2. **Kiểm tra dấu sao** Yêu thích gồm mục đã đánh dấu trên cả máy và PC. Bỏ sao trên PC không ảnh hưởng danh sách trên máy chơi game.
+3. **Tạo bộ sưu tập** Vào Công cụ → Bộ sưu tập → Tạo bộ sưu tập. Đặt tên, đánh dấu nhiều trò và bấm Lưu trên PC.
+4. **Xem tiến độ** Vào Tổng quan → Theo kỳ rồi chọn khoảng thời gian để xem mức tăng thời gian và số lần mở kể từ lần quét đầu trên PC.
+
+> **Lưu ý** Ngày hiển thị là ngày PC phát hiện thay đổi. Bạn có thể đã chơi trước đó. Tên hiển thị không làm thay đổi tên tệp gốc.
+
+![Công cụ](docs/screenshots/vi-tools.png)
+
+![Bộ sưu tập](docs/screenshots/vi-collections.png)
+
+![Ghi chú](docs/screenshots/vi-notes.png)
+
+</details>
+
+<details>
+<summary>Bổ sung ảnh bìa</summary>
+
+**Bổ sung ảnh bìa** — Mở Công cụ → Tìm ảnh bìa hoặc bắt đầu từ chi tiết trò chơi. Ứng dụng tìm ảnh có tên tương tự trên thẻ trước.
+
+1. **Xem trước** Chọn trò để xem ảnh gợi ý. Dùng Chọn từ PC nếu đã có ảnh riêng.
+2. **Tìm trên mạng** Chọn hệ máy, loại ảnh rồi bấm Tìm trên Libretro. Ứng dụng lấy danh mục từ GitHub và tải ảnh khi xem trước hoặc lưu.
+3. **Đối chiếu phiên bản** Dùng menu dưới ảnh xem trước để đổi ảnh. Kiểm tra khu vực và phiên bản rồi chọn từng ảnh hoặc tất cả gợi ý đang hiện.
+4. **Lưu vào thẻ** Bấm Lưu ảnh đã chọn rồi xem danh sách tệp. Ứng dụng thêm ảnh PNG và giữ nguyên tệp cũ.
+
+> **Lưu ý** Ảnh tối đa 12 MiB và 32 megapixel. Ảnh được giữ tỷ lệ trong khung 540 × 400 pixel.
+
+![Bổ sung ảnh bìa](docs/screenshots/vi-art.png)
+
+</details>
+
+<details>
+<summary>Bộ nhớ và chuyển thẻ</summary>
+
+**Bộ nhớ và chuyển thẻ** — Vào Công cụ → Bộ nhớ để dọn chỗ, kiểm tra tệp hoặc chuyển sang thẻ SD lớn hơn.
+
+1. **Dọn bộ nhớ** Chọn trò, xem dung lượng có thể giải phóng và bấm Xem lại. Khi bạn đồng ý, ứng dụng kiểm tra bản sao trên PC trước khi gỡ. Trò yêu thích không được đề xuất và tệp dùng chung được giữ lại.
+2. **Kiểm tra thư viện** Bấm Bắt đầu kiểm tra để tìm trò trùng, ZIP hỏng, lỗi tham chiếu đĩa và ảnh bìa thiếu. Trò giống nhau có thể có bản lưu khác nhau.
+3. **Sao chép thẻ SD** Chọn thư mục gốc trống trên thẻ mới hoặc thư mục trống trên PC. Kiểm tra nguồn và đích rồi bấm Chép và xác minh.
+
+> **Lưu ý** Bản sao gồm cả tệp ẩn và cài đặt. Ứng dụng không định dạng hay sửa phân vùng. Giữ thẻ cũ đến khi thử xong thẻ mới trên máy.
+
+![Bộ nhớ và chuyển thẻ](docs/screenshots/vi-storage.png)
+
+</details>
+
+<details>
+<summary>Lịch sử bản lưu</summary>
+
+**Lịch sử bản lưu** — Mở Công cụ → Lịch sử bản lưu để lưu từng phiên bản tệp liên kết với trò trong thư mục sao lưu trên PC.
+
+1. **Bật riêng cho từng thẻ** Bật sao lưu các bản lưu đã thay đổi khi kết nối thẻ này. Chọn Sao lưu ngay để lưu trạng thái hiện tại.
+2. **Khôi phục bản cũ** Tìm theo tên trò hoặc tên tệp, kiểm tra ngày và ô lưu. Chỉ khôi phục bản lưu khi mã băm trò đang cài trùng khớp và ô gốc còn tồn tại.
+3. **Giữ bản riêng** Với bản lưu dùng chung, bạn chỉ có thể dùng Xuất tệp. Chọn tên mới trên PC để giữ nguyên tệp cũ.
+
+> **Lưu ý** Muốn giữ cả trò, chọn Sao lưu lên PC trong phần chi tiết. Nếu đổi thư mục sao lưu, chọn lại thư mục trước để xem lịch sử cũ.
+
+![Lịch sử bản lưu](docs/screenshots/vi-saves.png)
+
+</details>
+
+<details>
+<summary>Kiểm tra firmware</summary>
+
+**Kiểm tra firmware** — Mở Công cụ → Máy và firmware để xem phiên bản chính thức của TG5040 và dung lượng trống nếu đã kết nối thẻ.
+
+1. **Xác nhận kiểu máy** Trên máy, vào Settings → Device Information. Chỉ đánh dấu xác nhận nếu đúng là TRIMUI SMART PRO (TG5040).
+2. **So sánh phiên bản** Nhập ba số cách nhau bằng dấu chấm, ví dụ 1.1.1, rồi bấm Kiểm tra firmware. Để trống nếu chỉ muốn xem bản chính thức mới nhất.
+3. **Xem thay đổi** Đọc ghi chú phát hành và kiểm tra kiểu máy, tệp trên trang tải chính thức. Ứng dụng không cài firmware.
+
+> **Lưu ý** Chỉ dựa vào thẻ SD không thể biết bản đã cài. Từ firmware 1.1.0, bạn có thể làm mới riêng hệ máy vừa thêm trò.
+
+![Kiểm tra firmware](docs/screenshots/vi-device.png)
+
+</details>
+
+<details>
+<summary>Truyền qua Wi-Fi</summary>
+
+**Truyền qua Wi-Fi** — Tính năng thử nghiệm dùng cùng mạng Wi-Fi. Máy phải hỗ trợ SFTP và đăng nhập bằng mật khẩu. Chỉ có SSH có thể chưa đủ.
+
+1. **Chuẩn bị** Thoát trò chơi và chế độ lưu trữ USB. Trong Công cụ → Truyền qua Wi-Fi, nhập IPv4 riêng và cổng của máy. Bấm Xem khóa máy chủ.
+2. **Xác minh khóa** So sánh dấu vân tay SHA-256 với thông tin trong cài đặt SSH của máy hoặc do quản trị viên tin cậy cung cấp. Chỉ đăng nhập nếu khớp. Không xác minh được thì ngắt kết nối.
+3. **Chép một tệp** Nhấp đúp để mở thư mục hệ máy trong Roms hoặc thư mục bản lưu. Chép tệp sang PC hoặc máy chơi game. Tệp cũ không bị ghi đè.
+4. **Đồng bộ bản lưu** Trong thư mục bản lưu, chọn Đồng bộ bản lưu và chọn thư mục PC. Xem danh sách rồi chép tệp còn thiếu theo hai chiều. Thư mục con và tệp xung đột được bỏ qua.
+
+> **Lưu ý** Không lưu thông tin đăng nhập. Dùng USB cho trò nhiều tệp, sao lưu đầy đủ hoặc khi không truy cập được /mnt/SDCARD.
+
+![Truyền qua Wi-Fi](docs/screenshots/vi-wifi.png)
+
+</details>
+
+<details>
+<summary>Cập nhật ứng dụng · Xử lý sự cố</summary>
+
+**Cập nhật ứng dụng** — Cập nhật ứng dụng Windows mà không thay đổi firmware máy chơi game.
+
+1. **Tìm bản mới** Chọn Cập nhật → Kiểm tra cập nhật. Theo mặc định, bản EXE sẽ kiểm tra khi khởi động. Bạn có thể tắt tại đây.
+2. **Cập nhật và mở lại** Khi đã truyền xong, chọn Cập nhật và mở lại. Ứng dụng kiểm tra SHA-256 rồi khởi động lại, giữ nguyên cài đặt và bản sao lưu.
+3. **Nếu cài đặt lỗi** Kiểm tra mạng và dung lượng trống. Bạn có thể chọn Tải thủ công để lấy EXE mới nhất trên GitHub và chạy trong thư mục cho phép ghi trên PC.
+
+> **Lưu ý** Nếu chạy từ mã nguồn, bạn chỉ có thể kiểm tra thủ công. Lấy mã nguồn mới nhất từ GitHub để cập nhật.
+
+**Xử lý sự cố** — Hãy bắt đầu từ dấu hiệu bạn thấy trong ứng dụng.
+
+1. **Không nhận thẻ** Kiểm tra ổ đĩa trong File Explorer của Windows. Dùng Chọn ổ đĩa để chọn thư mục gốc có Roms, Emus và ít nhất một trong hai thư mục RetroArch hoặc Imgs.
+2. **Không thấy trò** Trong Trò chơi, xóa từ khóa, chọn Mọi hệ máy và nhấn F5. Trong Trình giả lập, bấm ⓘ để kiểm tra thư mục và loại tệp.
+3. **Truyền thất bại** Kiểm tra chỗ trống và quyền ghi trên ổ đích. Lưu bản sao trên ổ khác với thẻ. Nhấn F5 nếu tệp đã thay đổi.
+
+> **Lưu ý** Nếu truyền bị gián đoạn, hãy giữ thư mục tạm ghi trong thông báo lỗi. Kiểm tra cả bản sao trên PC và tệp trên thẻ trước khi thử lại.
+
+![Cập nhật ứng dụng · Xử lý sự cố](docs/screenshots/vi-update.png)
+
+</details>
+
+[↑ Về đầu trang](#trimui-smart-pro-manager)
+
+---
+
+<a name="guide-th"></a>
+
+## ไทย
+
+ดูพื้นที่ว่าง ย้ายเกมลงพีซี แล้วกู้คืนพร้อมเซฟเมื่อต้องการเล่นอีกครั้ง
+
+**[ดาวน์โหลด TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+
+ดับเบิลคลิกไฟล์เพื่อเปิดแอปได้เลย ไม่ต้องติดตั้งแอปหรือ Python หากรุ่น 1.7.0 มีให้เลือกเพียง 5 ภาษา ให้ปิดแอปแล้วดาวน์โหลดไฟล์ EXE ใหม่มาแทนไฟล์เดิม แอปจะไม่แจ้งเตือนให้อัปเดตเพราะเลขรุ่นยังเหมือนเดิม
+
+เมนูท้ายแถบด้านข้างเปลี่ยนภาษาแอปและคู่มือทั้งสอง โดยไม่เปลี่ยนภาษาของเครื่องเกม เซฟแล้วออกจากเกม เปิด App → USB Storage และต่อสายข้อมูล USB ถ้าใช้ตัวอ่านการ์ดให้ปิดเครื่องก่อนถอดการ์ด
+
+ภาพหน้าจอใช้ข้อมูลเกมตัวอย่าง
+
+![เกม](docs/screenshots/th-library.png)
+
+<details>
+<summary>เชื่อมต่อการ์ด</summary>
+
+**เชื่อมต่อการ์ด** — เมื่อเปิดแอป ระบบจะค้นหาการ์ด microSD ของ Smart Pro ที่เชื่อมต่อกับพีซี
+
+1. **ต่อเครื่องเกม** เซฟแล้วออกจากเกม เปิด App → USB Storage และต่อสายข้อมูล USB ถ้าใช้ตัวอ่านการ์ดให้ปิดเครื่องก่อนถอดการ์ด
+2. **เลือกการ์ด** ถ้าพบหลายใบหรือไม่พบ ให้กด “เลือกไดรฟ์” แล้วเลือกโฟลเดอร์ระดับบนสุดที่มี Roms และ Emus อยู่ด้วยกัน
+3. **ตรวจพื้นที่** ดูสถานะ “เชื่อมต่อแล้ว” อักษรไดรฟ์ พื้นที่ว่าง และความจุรวม เมื่อสแกนเสร็จ เปิดหน้าเกมเพื่อดูปก
+4. **ถอดอย่างปลอดภัย** รอให้โอนเสร็จ สั่งนำไดรฟ์ออกใน Windows แล้วรอจนแจ้งว่าปลอดภัยจึงถอดสายหรือการ์ด
+
+> **หมายเหตุ** การ์ดต้องมี Roms และ Emus ที่ระดับบนสุด พร้อม RetroArch หรือ Imgs อย่างน้อยหนึ่งโฟลเดอร์
+
+</details>
+
+<details>
+<summary>รู้จักแอป</summary>
+
+**รู้จักแอป** — คู่มือ · เครื่องเกม / แอปพีซี
+
+1. **เลือกภาษา** เมนูท้ายแถบด้านข้างเปลี่ยนภาษาแอปและคู่มือทั้งสอง โดยไม่เปลี่ยนภาษาของเครื่องเกม
+2. **จัดการเกม** ในหน้าเกม กดปกเพื่อดูไฟล์ที่จะสำรอง หากต้องการกู้คืนให้เปิดข้อมูลสำรองในพีซี
+3. **หาคำแนะนำ** กด F1 ในหน้าเกม อีมูเลเตอร์ แดชบอร์ด หรือข้อมูลสำรองในพีซีเพื่อดูวิธีใช้ กด Ctrl+F ในคู่มือเพื่อค้นในแท็บ
+
+> **หมายเหตุ** พื้นที่ไม่พอให้ดูหัวข้อเพิ่มพื้นที่ว่าง หากต้องการดูปุ่มและการตั้งค่า Smart Pro ให้เปิดแท็บเครื่องเกม
+
+![เครื่องเกม](docs/screenshots/th-guide.png)
+
+![แอปพีซี](docs/screenshots/th-app-guide.png)
+
+</details>
+
+<details>
+<summary>ค้นหาเกม · ดูตามอีมูเลเตอร์</summary>
+
+**ค้นหาเกม** — เปิดหน้าเกมเพื่อค้นชื่อหรือดูว่าเกมไหนใช้พื้นที่มากที่สุด
+
+1. **ค้นชื่อ** กด Ctrl+F พิมพ์บางส่วนของชื่อเกมหรือชื่อไฟล์ จำนวนที่พบจะแสดงด้านบน
+2. **กรองและเรียง** เลือกระบบจาก “ทุกระบบ” เปลี่ยน “ตามชื่อ” เป็น “ใหญ่สุดก่อน” เพื่อดูเกมขนาดใหญ่
+3. **ตรวจไฟล์** กดปกเพื่อดูระบบ ขนาด เซฟ และไฟล์ เลื่อนเมาส์เหนือชื่อไฟล์เพื่อดูตำแหน่งบนการ์ด
+
+> **หมายเหตุ** ถ้าไม่พบให้กด “ล้างตัวกรอง” เพื่อล้างคำค้นและแสดงทุกระบบ
+
+**ดูตามอีมูเลเตอร์** — เปิดหน้าอีมูเลเตอร์เพื่อดูระบบที่รองรับและเกมของแต่ละระบบ
+
+1. **ค้นหา** เลือก “ตามอีมูเลเตอร์” ค้นชื่อแล้วกดแผ่นป้ายเพื่อดูเกมที่ใช้อีมูเลเตอร์นั้นเป็นค่าเริ่มต้น
+2. **แยกระบบ** กดลูกศรย้อนกลับด้านบนแล้วเลือก “ตามระบบ” เพื่อแยกแม้แต่ระบบที่ใช้อีมูเลเตอร์เดียวกัน
+3. **ข้อมูล ⓘ** กด ⓘ เพื่อดูคำอธิบายระบบ โฟลเดอร์เกม ตัวเลือกการเปิด และชนิดไฟล์ที่พบในการ์ด
+
+> **หมายเหตุ** กลุ่มอิงค่าเริ่มต้นบนการ์ด คุณอาจเลือกอีมูเลเตอร์อื่นให้บางเกมไว้บนเครื่อง
+
+![อีมูเลเตอร์](docs/screenshots/th-emulators.png)
+
+![ข้อมูลระบบและอีมูเลเตอร์](docs/screenshots/th-emulator-info.png)
+
+</details>
+
+<details>
+<summary>ดูประวัติการเล่น</summary>
+
+**ดูประวัติการเล่น** — แดชบอร์ดแสดงประวัติเกมที่อยู่บนการ์ด กดเกมเพื่อดูรายละเอียด
+
+1. **เวลาเล่น** แสดงเฉพาะเวลาที่ RetroArch บันทึก ซึ่งอาจรวมเวลาที่พักเกม
+2. **จำนวนครั้ง** เป็นจำนวนขั้นต่ำที่ยืนยันได้จากการ์ดและพีซี การเล่นหลายรอบระหว่างสแกนอาจนับเป็นครั้งเดียว
+3. **เล่นล่าสุด** แสดงรายการล่าสุดจากเครื่องเกมก่อน แล้วจัดเกมที่เหลือตามอีมูเลเตอร์
+4. **เพิ่มล่าสุด** เรียงตามวันที่สร้างไฟล์บนการ์ด รวมเกมที่กู้คืนหรือคัดลอกซ้ำ
+
+> **หมายเหตุ** เชื่อมต่อการ์ดใหม่หรือกด F5 เพื่อรีเฟรช เปิด “วิธีคำนวณ” เพื่อดูที่มาของตัวเลข
+
+![ดูประวัติการเล่น](docs/screenshots/th-dashboard.png)
+
+</details>
+
+<details>
+<summary>เพิ่มเกม</summary>
+
+**เพิ่มเกม** — ตรวจพื้นที่ว่างก่อน แม้ไฟล์ผ่านการตรวจ ก็ควรลองเล่นบนเครื่อง เพราะขึ้นอยู่กับอีมูเลเตอร์และ BIOS
+
+1. **เลือกระบบ** เปิด เกม → เพิ่มเกม แล้วเลือกระบบ ช่องไฟล์เกมจะแสดงนามสกุลที่รองรับ
+2. **เลือกเกมและปก** กด “เลือกไฟล์” แอปจะตรวจเกมอัตโนมัติ เพิ่มปก PNG, JPG, JPEG, WebP หรือ BMP ได้
+3. **ดูผล** ถ้าคัดลอกไม่ได้ให้แก้ปัญหาแล้วกด “ตรวจอีกครั้ง” หากขึ้น “ควรตรวจสอบ” เลือก “ยังคงคัดลอก” เฉพาะเมื่อมั่นใจว่าไฟล์ตรงระบบ
+4. **คัดลอก** เมื่อผ่านการตรวจรูปแบบ ให้ตรวจเส้นทางข้างลูกศรแล้วกด “คัดลอกไปยังเครื่องเกม” รอจนโอนเสร็จก่อนถอดสาย
+
+> **หมายเหตุ** เกมหลายแทร็กให้เลือก .cue หากระบบรองรับ แอปจะคัดลอกไฟล์ .bin ที่อ้างถึงด้วย คงไฟล์ไว้ตามตำแหน่งที่ระบุใน .cue
+
+![เพิ่มเกม](docs/screenshots/th-install.png)
+
+![ดูผล](docs/screenshots/th-check.png)
+
+</details>
+
+<details>
+<summary>สำรองลงพีซี · เพิ่มพื้นที่ว่าง</summary>
+
+**สำรองลงพีซี** — เก็บเกมบนการ์ดและทำสำเนาลงพีซี แต่ละครั้งจะแยกโฟลเดอร์กัน
+
+1. **ตรวจปลายทาง** เปิด “ข้อมูลสำรองในพีซี” ดูตำแหน่งแล้วกด “เปลี่ยนโฟลเดอร์” เลือกไดรฟ์อื่นที่ไม่ใช่การ์ด
+2. **ตรวจเซฟ** กดปกในหน้าเกมแล้วตรวจรายการ แอปจะสำรองเฉพาะเซฟในรายการ ให้สำรองที่เหลือแยกเอง
+3. **สำรอง** กด “สำรองลงพีซี” เมื่อเสร็จแล้วตรวจชื่อและวันที่ในข้อมูลสำรองในพีซี
+
+> **หมายเหตุ** การเปลี่ยนโฟลเดอร์ไม่ย้ายข้อมูลสำรองเดิม เลือกโฟลเดอร์เดิมเพื่อดูอีกครั้ง
+
+**เพิ่มพื้นที่ว่าง** — ย้ายเกมที่ไม่ค่อยเล่นลงพีซีเพื่อให้มีที่สำหรับเกมใหม่
+
+1. **เลือกเกม** เรียง “ใหญ่สุดก่อน” แล้วกดปก ตรวจว่ามีเซฟที่ต้องการครบและพีซีมีพื้นที่พอ
+2. **ยืนยันการลบ** กด “สำรองแล้วลบออกจากเครื่องเกม” ตรวจไฟล์และโฟลเดอร์สำรองแล้วกดปุ่มเดิมอีกครั้ง
+3. **ตรวจพื้นที่ว่าง** แอปเทียบค่า SHA-256 ของต้นฉบับกับสำเนาก่อนลบ ไฟล์ที่ใช้ร่วมกันจะอยู่บนการ์ด ดูพื้นที่ว่างที่แถบด้านข้าง
+
+> **หมายเหตุ** ถ้าระบุไฟล์ที่เกี่ยวข้องได้ไม่ครบ แอปจะปิดการลบ แต่ยังกด “สำรองลงพีซี” เพื่อเก็บไฟล์ที่แสดงได้
+
+![สำรองลงพีซี · เพิ่มพื้นที่ว่าง](docs/screenshots/th-backup.png)
+
+</details>
+
+<details>
+<summary>กู้คืนเกม · กู้คืนเฉพาะเซฟ</summary>
+
+**กู้คืนเกม** — นำเกมและเซฟกลับตำแหน่งเดิมบนการ์ด ข้อมูลสำรองยังอยู่บนพีซี
+
+1. **เลือกสำเนา** เชื่อมต่อการ์ดแล้วค้นเกมใน “ข้อมูลสำรองในพีซี” หากมีหลายชุดให้เลือกตามวันที่
+2. **ตรวจเซฟ** ก่อนแทนที่เซฟ แอปจะสำรองเกมปัจจุบันลงพีซี เซฟที่ใช้ร่วมกันบนการ์ดจะคงเดิม
+3. **ยืนยัน** กด “กู้คืนเกมและเซฟ” ตรวจไฟล์กับไดรฟ์ปลายทางแล้วกดปุ่มเดิมเพื่อยืนยัน
+
+> **หมายเหตุ** ถ้ามีไฟล์เกมอื่นที่ตำแหน่งเดียวกัน แอปจะหยุดกู้คืน ตรวจเส้นทางในข้อความผิดพลาดแล้วสำรองเกมบนการ์ดแยกไว้
+
+**กู้คืนเฉพาะเซฟ** — ย้อนกลับไปเล่นจากจุดเดิมโดยคงไฟล์เกมบนการ์ดไว้
+
+1. **เลือกสำเนา** เชื่อมต่อการ์ด รอให้สแกนเสร็จ เปิดข้อมูลสำรองในพีซีแล้วเลือกตามวันที่
+2. **ตรวจเซฟ** ถ้าสำเนามีเซฟ ให้กด “กู้คืนเฉพาะเซฟ” แล้วตรวจไฟล์และไดรฟ์ปลายทาง
+3. **ยืนยัน** กดปุ่มเดิมอีกครั้ง แอปจะสำรองเกมปัจจุบันลงพีซีก่อนแทนที่เซฟที่ต่างกัน โดยไม่เขียนทับเซฟที่ใช้ร่วมกัน
+
+> **หมายเหตุ** ต้องมีไฟล์เกมเดิมที่ตำแหน่งเดิม ถ้าลบเกมแล้วให้เลือก “กู้คืนเกมและเซฟ”
+
+**นำเข้าเซฟ** — ใช้กับไฟล์เซฟเดี่ยวที่เก็บแยกไว้บนพีซี
+
+1. **เลือกเกมและไฟล์** เปิดเกมในหน้าเกม กด “นำเข้าเซฟ” เลือกไฟล์ที่ใช้กับเกมและอีมูเลเตอร์นั้นได้
+2. **เลือกปลายทาง** เลือกเซฟเดิมหรือ “จับคู่ตามชื่อไฟล์” สำหรับ RetroArch เช่น .sav, .srm และ .state ตรวจเส้นทางข้างลูกศร
+3. **นำเข้า** กด “นำเข้าเซฟ” หากเซฟปลายทางต่างกัน แอปจะสำรองเกมปัจจุบันลงพีซีก่อนแทนที่เซฟ
+
+> **หมายเหตุ** PSP และ NDS ต้องมีช่องเซฟเดิม ถ้าไม่มี ให้เซฟบนเครื่องแล้วเชื่อมต่อใหม่ ไฟล์ที่ใช้ร่วมกันจะเลือกไม่ได้
+
+![กู้คืนเกม · กู้คืนเฉพาะเซฟ](docs/screenshots/th-restore.png)
+
+</details>
+
+<details>
+<summary>รู้จักเครื่องมือ · รายการโปรดและบันทึก</summary>
+
+**รู้จักเครื่องมือ** — เปิด “เครื่องมือ” บนแถบด้านข้าง เมื่อสแกนการ์ดเสร็จจะจัดการเกมและเซฟได้
+
+1. **จัดเกม** รวมเกมไว้ใน “คอลเลกชันของฉัน” ใช้ “ค้นหาปกเกม” เพื่อเติมปกที่ขาด
+2. **พื้นที่และเซฟ** เปิด “พื้นที่จัดเก็บ” เพื่อตรวจเกมซ้ำหรือย้ายการ์ด เปิด “ประวัติไฟล์เซฟ” เพื่อดูรุ่นก่อน
+3. **เชื่อมต่อ** เทียบรุ่นใน “เครื่องและเฟิร์มแวร์” ถ้าเครื่องรองรับ SFTP ใช้ “โอนผ่าน Wi-Fi” เพื่อรับส่งไฟล์ได้
+
+> **หมายเหตุ** ถ้าใช้เครื่องมือไม่ได้ ให้ตรวจการเชื่อมต่อและข้อความด้านล่างหน้าจอ
+
+**รายการโปรดและบันทึก** — เปิด “เกมทั้งหมด” ในหน้าเกมเพื่อดูรายการโปรด เกมล่าสุด เกมที่จบ หรือคอลเลกชัน
+
+1. **จดบันทึก** เลือกเกม เปิด “บันทึกเกม” ใส่ชื่อที่แสดง คะแนน สถานะเล่นจบ และความคืบหน้า แล้วกด “บันทึกบนพีซี”
+2. **ดูดาว** รายการโปรดรวมดาวจากเครื่องเกมและพีซี การเอาดาวพีซีออกในบันทึกเกมไม่เปลี่ยนรายการโปรดบนเครื่องเกม
+3. **สร้างกลุ่ม** ในเครื่องมือ เปิด “คอลเลกชันของฉัน” กด “สร้างคอลเลกชัน” ตั้งชื่อ ติ๊กเกมแล้วกด “บันทึกบนพีซี”
+4. **ดูความคืบหน้า** เปิด “สถิติตามช่วงเวลา” ในแดชบอร์ด เลือกช่วงเพื่อดูเวลาและจำนวนครั้งที่เพิ่มขึ้นตั้งแต่สแกนครั้งแรกบนพีซีนี้
+
+> **หมายเหตุ** วันที่คือวันที่พีซีตรวจพบการเปลี่ยนแปลง อาจช้ากว่าวันที่เล่นจริง การเปลี่ยนชื่อที่แสดงไม่เปลี่ยนชื่อไฟล์
+
+![เครื่องมือ](docs/screenshots/th-tools.png)
+
+![คอลเลกชันของฉัน](docs/screenshots/th-collections.png)
+
+![บันทึกเกม](docs/screenshots/th-notes.png)
+
+</details>
+
+<details>
+<summary>เติมปกที่ขาด</summary>
+
+**เติมปกที่ขาด** — ในเครื่องมือ เปิด “ค้นหาปกเกม” เพื่อหาชื่อไฟล์ที่คล้ายกันบนการ์ดก่อน หรือเริ่มจากรายละเอียดเกม
+
+1. **ดูตัวอย่าง** เลือกเกมเพื่อดูปกที่แนะนำ กด “เลือกจากพีซี” ถ้าต้องการใช้ภาพเอง
+2. **ค้นออนไลน์** เลือกระบบและชนิดภาพ กด “ค้นใน Libretro” แอปโหลดรายการจาก GitHub และดาวน์โหลดภาพเมื่อดูตัวอย่างหรือบันทึก
+3. **ตรวจรุ่น** ถ้ามีหลายภาพ เลือกจากเมนูใต้ตัวอย่าง ตรวจภูมิภาคและรุ่น แล้วติ๊กทีละปกหรือทั้งหมดที่แสดง
+4. **บันทึกลงการ์ด** กด “บันทึกที่เลือก” แล้วตรวจไฟล์ แอปเพิ่มภาพ PNG โดยเก็บไฟล์เดิมไว้
+
+> **หมายเหตุ** ภาพต้องไม่เกิน 12 MiB และ 32 ล้านพิกเซล ปกจะถูกย่อให้พอดี 540 × 400 พิกเซลโดยคงสัดส่วน
+
+![เติมปกที่ขาด](docs/screenshots/th-art.png)
+
+</details>
+
+<details>
+<summary>พื้นที่และการย้ายการ์ด</summary>
+
+**พื้นที่และการย้ายการ์ด** — เปิด “พื้นที่จัดเก็บ” ในเครื่องมือเพื่อเพิ่มพื้นที่ ตรวจไฟล์ หรือย้ายลงการ์ดใหญ่ขึ้น
+
+1. **เพิ่มพื้นที่ว่าง** เลือกเกม ดูพื้นที่ที่จะได้คืน กด “ทบทวนที่เลือก” เมื่อยืนยัน แอปจะตรวจสำเนาบนพีซีก่อนลบเกม ไม่รวมเกมโปรดและเก็บไฟล์ที่ใช้ร่วมกันไว้
+2. **ตรวจคลังเกม** กด “เริ่มตรวจ” เพื่อหาเกมซ้ำ ZIP เสีย ลิงก์ดิสก์เสีย และปกที่ขาด เกมเหมือนกันอาจมีเซฟต่างกัน
+3. **คัดลอกการ์ด SD** เลือกระดับบนสุดของการ์ดใหม่ที่ว่างหรือโฟลเดอร์ว่างบนพีซี ตรวจต้นทางและปลายทาง กด “คัดลอกและตรวจสอบ”
+
+> **หมายเหตุ** รวมไฟล์ซ่อนและการตั้งค่า ไม่แก้ต้นฉบับ ไม่ฟอร์แมตหรือเปลี่ยนพาร์ทิชัน เก็บการ์ดเดิมไว้จนทดสอบใบใหม่บนเครื่องแล้ว
+
+![พื้นที่และการย้ายการ์ด](docs/screenshots/th-storage.png)
+
+</details>
+
+<details>
+<summary>ประวัติไฟล์เซฟ</summary>
+
+**ประวัติไฟล์เซฟ** — เปิด “ประวัติไฟล์เซฟ” ในเครื่องมือเพื่อเก็บเซฟของเกมแต่ละรุ่นในโฟลเดอร์สำรองบนพีซี
+
+1. **เปิดการสำรอง** เปิดสำรองเซฟที่เปลี่ยนไปเมื่อเชื่อมต่อการ์ด ตั้งค่าแยกแต่ละใบ กด “สำรองตอนนี้” เพื่อเก็บเซฟปัจจุบัน
+2. **กู้คืนรุ่นก่อน** ค้นชื่อเกมหรือไฟล์ ตรวจวันที่และช่องเซฟ การ “กู้คืนเฉพาะเซฟ” ต้องมีไฟล์เกมค่าแฮชตรงกันและช่องเดิมยังอยู่
+3. **เก็บแยก** เซฟที่ใช้ร่วมกันใช้ได้เฉพาะ “ส่งออกไฟล์” เลือกชื่อใหม่บนพีซีเพื่อรักษาไฟล์เดิม
+
+> **หมายเหตุ** ถ้าต้องการเก็บตัวเกม ให้กด “สำรองลงพีซี” ในรายละเอียดเกม หากเปลี่ยนโฟลเดอร์สำรอง ให้เลือกโฟลเดอร์เดิมเพื่อดูประวัติเก่า
+
+![ประวัติไฟล์เซฟ](docs/screenshots/th-saves.png)
+
+</details>
+
+<details>
+<summary>ตรวจเฟิร์มแวร์</summary>
+
+**ตรวจเฟิร์มแวร์** — เปิด เครื่องมือ → เครื่องและเฟิร์มแวร์ เพื่อดูรุ่นทางการของ TG5040 และพื้นที่ว่างบนการ์ดที่เชื่อมต่อ
+
+1. **ยืนยันรุ่น** เปิด Settings → Device information บนเครื่อง ติ๊กช่องในแอปเฉพาะเมื่อเป็น TRIMUI SMART PRO (TG5040)
+2. **เปรียบเทียบ** ใส่เวอร์ชันสามส่วนคั่นด้วยจุด เช่น 1.1.1 แล้วกด “ตรวจเฟิร์มแวร์” เว้นว่างเพื่อดูเฉพาะรุ่นทางการล่าสุด
+3. **อ่านบันทึก** อ่านการเปลี่ยนแปลง ตรวจรุ่นเครื่องและไฟล์บนหน้าดาวน์โหลดทางการ แอปไม่ติดตั้งเฟิร์มแวร์
+
+> **หมายเหตุ** การ์ด SD อย่างเดียวบอกรุ่นที่ติดตั้งไม่ได้ ตั้งแต่ 1.1.0 รีเฟรชเฉพาะระบบที่เพิ่มเกมได้
+
+![ตรวจเฟิร์มแวร์](docs/screenshots/th-device.png)
+
+</details>
+
+<details>
+<summary>โอนผ่าน Wi-Fi</summary>
+
+**โอนผ่าน Wi-Fi** — คุณสมบัติทดลองนี้ใช้ Wi-Fi เดียวกัน เครื่องเกมต้องมี SFTP และเข้าสู่ระบบด้วยรหัสผ่านได้ รองรับ SSH อย่างเดียวอาจไม่พอ
+
+1. **เตรียมเชื่อมต่อ** ออกจากเกมและโหมดที่เก็บข้อมูล USB เปิด เครื่องมือ → โอนผ่าน Wi-Fi ใส่ IPv4 ส่วนตัวและพอร์ตของเครื่องเกม กด “แสดงคีย์โฮสต์”
+2. **ตรวจคีย์** เทียบลายนิ้วมือ SHA-256 กับค่าใน SSH ของเครื่องหรือจากผู้ดูแลที่ไว้ใจได้ หากตรวจไม่ได้ให้ตัดการเชื่อมต่อ เข้าสู่ระบบเมื่อค่าตรงกันเท่านั้น
+3. **คัดลอกไฟล์** ดับเบิลคลิกโฟลเดอร์ระบบใน Roms หรือโฟลเดอร์เซฟ เลือกคัดลอกไฟล์ลงพีซีหรือเครื่องเกม แอปไม่เขียนทับไฟล์เดิม
+4. **ซิงก์เซฟ** ในโฟลเดอร์เซฟ กด “ซิงก์เซฟ” เลือกโฟลเดอร์บนพีซี ตรวจรายการแล้วคัดลอกไฟล์ที่ขาดทั้งสองทาง ข้ามโฟลเดอร์ย่อยและไฟล์ที่ขัดแย้งกัน
+
+> **หมายเหตุ** แอปไม่เก็บข้อมูลเข้าสู่ระบบ ใช้ USB สำหรับเกมหลายไฟล์ การสำรองทั้งเกม หรือเมื่อเข้า /mnt/SDCARD ไม่ได้
+
+![โอนผ่าน Wi-Fi](docs/screenshots/th-wifi.png)
+
+</details>
+
+<details>
+<summary>อัปเดตแอป · แก้ปัญหาในแอป</summary>
+
+**อัปเดตแอป** — อัปเดตแอป Windows โดยไม่เปลี่ยนเฟิร์มแวร์เครื่องเกม
+
+1. **ตรวจรุ่นใหม่** เปิด “อัปเดต” ในแถบด้านข้างแล้วกด “ตรวจหาอัปเดต” ไฟล์ EXE จะตรวจเมื่อเปิดแอปโดยอัตโนมัติ ปิดได้ที่นี่
+2. **ติดตั้ง** รอให้โอนเกมเสร็จแล้วกด “อัปเดตแล้วเปิดแอปใหม่” แอปตรวจ SHA-256 ก่อนเปิดใหม่และเก็บการตั้งค่ากับข้อมูลสำรองไว้
+3. **ติดตั้งไม่ได้** ตรวจอินเทอร์เน็ตและพื้นที่ว่าง หรือกด “ดาวน์โหลดเอง” เพื่อรับ EXE ล่าสุดจาก GitHub แล้วเปิดจากโฟลเดอร์ที่เขียนได้
+
+> **หมายเหตุ** ถ้าเปิดจากซอร์สโค้ด จะตรวจอัปเดตได้ด้วยตนเองเท่านั้น ให้นำโค้ดล่าสุดจาก GitHub มาใช้อัปเดต
+
+**แก้ปัญหาในแอป** — เริ่มตรวจตามอาการที่เห็นในแอป
+
+1. **ไม่พบการ์ด** ดูไดรฟ์ใน File Explorer ของ Windows กด “เลือกไดรฟ์” แล้วเลือกโฟลเดอร์ระดับบนสุดที่มี Roms และ Emus พร้อม RetroArch หรือ Imgs
+2. **ไม่พบเกม** ในหน้าเกม ล้างคำค้น เลือก “ทุกระบบ” แล้วกด F5 ในหน้าอีมูเลเตอร์กด ⓘ เพื่อตรวจโฟลเดอร์และชนิดไฟล์ที่รองรับ
+3. **โอนไม่สำเร็จ** ตรวจพื้นที่และสิทธิ์เขียนที่ปลายทาง เก็บข้อมูลสำรองบนไดรฟ์อื่นที่ไม่ใช่การ์ด หากไฟล์เปลี่ยนให้กด F5
+
+> **หมายเหตุ** ถ้าโอนขัดข้องให้เก็บโฟลเดอร์ชั่วคราวที่ข้อความผิดพลาดระบุ ตรวจสำเนาบนพีซีและไฟล์ในการ์ดก่อนลองใหม่
+
+![อัปเดตแอป · แก้ปัญหาในแอป](docs/screenshots/th-update.png)
+
+</details>
+
+[↑ กลับไปด้านบน](#trimui-smart-pro-manager)
+
+---
+
+<a name="guide-ar"></a>
+
+## العربية
+
+<div dir="rtl">
+
+اعرف المساحة المتاحة وانقل الألعاب إلى الكمبيوتر أو أعدها مع ملفات حفظها.
+
+**[تنزيل TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+
+انقر مرتين على الملف لتشغيل التطبيق دون تثبيت أي برامج إضافية. إذا وجدت خمس لغات فقط في الإصدار 1.7.0، فأغلق التطبيق ونزّل ملف EXE من جديد واستبدل به الملف القديم. لن يظهر إشعار بالتحديث لأن رقم الإصدار لم يتغيّر.
+
+تغيّر القائمة أسفل الشريط الجانبي لغة التطبيق والدليلين دون تغيير لغة جهاز الألعاب. احفظ واخرج. افتح App ثم USB Storage ووصّل كابل بيانات USB. لاستخدام قارئ بطاقات أطفئ الجهاز قبل نزع البطاقة.
+
+تعرض لقطات الشاشة مكتبة ألعاب تجريبية.
+
+![الألعاب](docs/screenshots/ar-library.png)
+
+<details>
+<summary>توصيل البطاقة</summary>
+
+**توصيل البطاقة** — عند فتح التطبيق يبحث عن بطاقة Smart Pro المتصلة بالكمبيوتر.
+
+1. **توصيل الجهاز** احفظ واخرج. افتح App ثم USB Storage ووصّل كابل بيانات USB. لاستخدام قارئ بطاقات أطفئ الجهاز قبل نزع البطاقة.
+2. **اختيار البطاقة** إذا ظهرت عدة بطاقات أو لم تظهر بطاقتك، اضغط «اختيار محرك الأقراص» واختر المجلد الجذري الذي يضم Roms وEmus.
+3. **مراجعة المساحة** ابحث عن «متصل» وتحقق من حرف محرك الأقراص والمساحة المتاحة والإجمالية. بعد الفحص افتح «الألعاب».
+4. **الفصل بأمان** انتظر انتهاء النقل، ثم أخرج القرص من Windows وانتظر رسالة السماح قبل فصل الكابل أو نزع البطاقة.
+
+> **ملاحظة** يتطلب التعرف على البطاقة وجود Roms وEmus في الجذر ومعهما RetroArch أو Imgs على الأقل.
+
+</details>
+
+<details>
+<summary>جولة في التطبيق</summary>
+
+**جولة في التطبيق** — دليل الاستخدام · جهاز الألعاب / التطبيق
+
+1. **اللغة** تغيّر القائمة أسفل الشريط الجانبي لغة التطبيق والدليلين دون تغيير لغة جهاز الألعاب.
+2. **الألعاب** في «الألعاب» انقر على غلاف لمراجعة ملفات النسخ الاحتياطي. للاستعادة افتح «نسخ الكمبيوتر».
+3. **المساعدة** اضغط F1 في الألعاب أو المحاكيات أو لوحة المعلومات أو نسخ الكمبيوتر لشرح الشاشة. ابحث في تبويب الدليل عبر Ctrl+F.
+
+> **ملاحظة** إذا ضاقت المساحة راجع «تحرير مساحة». لشرح أزرار الجهاز وإعداداته افتح تبويب «جهاز الألعاب».
+
+![جهاز الألعاب](docs/screenshots/ar-guide.png)
+
+![التطبيق](docs/screenshots/ar-app-guide.png)
+
+</details>
+
+<details>
+<summary>البحث عن لعبة · التصفح حسب المحاكي</summary>
+
+**البحث عن لعبة** — افتح «الألعاب» للبحث بالاسم أو لمعرفة أكبر الألعاب حجمًا.
+
+1. **البحث** اضغط Ctrl+F واكتب جزءًا من العنوان أو اسم الملف. يظهر عدد النتائج في الأعلى.
+2. **التصفية والترتيب** اختر منصة من «كل المنصات». بدّل «حسب الاسم» إلى «الأكبر أولًا» لترتيب الألعاب بالحجم.
+3. **مراجعة الملفات** انقر الغلاف لمعرفة المنصة والحجم والحفظ والملفات. مرّر المؤشر فوق اسم الملف لعرض مساره.
+
+> **ملاحظة** إذا لم تجد اللعبة اضغط «مسح عوامل التصفية» لمسح البحث وعرض كل المنصات.
+
+**التصفح حسب المحاكي** — افتح «المحاكيات» لمعرفة منصات كل محاكي وألعابه.
+
+1. **البحث عن محاكي** اختر «حسب المحاكي» وابحث بالاسم. انقر بطاقته لعرض الألعاب المرتبطة به افتراضيًا.
+2. **فصل المنصات** انقر سهم الرجوع بالأعلى واختر «حسب المنصة» لفصل المنصات حتى إن استخدمت المحاكي نفسه.
+3. **لوحة المعلومات ⓘ** انقر ⓘ لعرض وصف المنصة ومجلد الألعاب وخيارات التشغيل والصيغ المكتشفة على البطاقة.
+
+> **ملاحظة** تتبع المجموعات إعدادات البطاقة الافتراضية وقد تختار محاكيًا آخر للعبة معينة على الجهاز.
+
+![المحاكيات](docs/screenshots/ar-emulators.png)
+
+![تفاصيل المنصة والمحاكي](docs/screenshots/ar-emulator-info.png)
+
+</details>
+
+<details>
+<summary>سجل اللعب</summary>
+
+**سجل اللعب** — تعرض «لوحة المعلومات» سجلات الألعاب الموجودة على البطاقة. انقر على لعبة لعرض التفاصيل.
+
+1. **وقت اللعب** يظهر ما سجّله RetroArch فقط، وقد يشمل الوقت فترات التوقف المؤقت.
+2. **مرات التشغيل** هذه أقل أعداد مؤكدة من البطاقة والكمبيوتر. قد تُحسب عدة جلسات بين فحصين كمرة واحدة.
+3. **لُعبت مؤخرًا** يظهر سجل الجهاز أولًا ثم الألعاب الأخرى حسب المحاكي.
+4. **أُضيفت مؤخرًا** الترتيب حسب تاريخ إنشاء الملف على البطاقة، ويشمل الألعاب المستعادة أو المنسوخة مجددًا.
+
+> **ملاحظة** أعد توصيل البطاقة أو اضغط F5 للتحديث. افتح «طريقة الحساب» لفهم الأرقام.
+
+![سجل اللعب](docs/screenshots/ar-dashboard.png)
+
+</details>
+
+<details>
+<summary>إضافة لعبة</summary>
+
+**إضافة لعبة** — راجع المساحة أولًا. جرّب اللعبة على الجهاز بعد النسخ لأن التشغيل يعتمد على المحاكي وBIOS.
+
+1. **اختيار المنصة** من «الألعاب» اختر «إضافة لعبة» وحدّد المنصة. يعرض حقل ملف اللعبة الامتدادات المقبولة.
+2. **اللعبة والغلاف** اضغط «اختيار ملف» ليبدأ الفحص التلقائي. يمكنك إضافة غلاف PNG أو JPG أو JPEG أو WebP أو BMP.
+3. **مراجعة النتيجة** عند تعذر النسخ أصلح المشكلة واضغط «إعادة الفحص». إذا لزم التدقيق فلا تختر «نسخ على أي حال» إلا إذا تأكدت من توافق الملف.
+4. **النسخ** بعد اجتياز فحص التنسيق راجع المسار بجانب السهم واضغط «نسخ إلى الجهاز». انتظر اكتمال النقل قبل الفصل.
+
+> **ملاحظة** للألعاب متعددة المسارات اختر ملف .cue إن دعمته المنصة. ينسخ التطبيق ملفات .bin المشار إليها أيضًا، فأبقها في مساراتها المحددة.
+
+![إضافة لعبة](docs/screenshots/ar-install.png)
+
+![مراجعة النتيجة](docs/screenshots/ar-check.png)
+
+</details>
+
+<details>
+<summary>نسخ احتياطي إلى الكمبيوتر · تحرير مساحة</summary>
+
+**نسخ احتياطي إلى الكمبيوتر** — احتفظ باللعبة على البطاقة وأنشئ نسخة على الكمبيوتر في مجلد مستقل لكل عملية.
+
+1. **الوجهة** افتح «نسخ الكمبيوتر» ثم «تغيير المجلد» واختر مكانًا على محرك أقراص مختلف عن البطاقة.
+2. **ملفات الحفظ** انقر الغلاف في «الألعاب» وراجع القائمة. تُنسخ الملفات المدرجة فقط، فانسخ الباقي على حدة.
+3. **النسخ** اضغط «نسخ احتياطي إلى الكمبيوتر». بعد النقل راجع اسم اللعبة والتاريخ في «نسخ الكمبيوتر».
+
+> **ملاحظة** لا ينقل تغيير المجلد النسخ القديمة. اختر المجلد السابق لعرضها من جديد.
+
+**تحرير مساحة** — انقل لعبة نادرًا ما تلعبها إلى الكمبيوتر لإفساح المجال للعبة جديدة.
+
+1. **اختيار اللعبة** رتّب «الألعاب» باختيار «الأكبر أولًا» وانقر الغلاف. راجع ملفات الحفظ والمساحة على الكمبيوتر.
+2. **تأكيد الإزالة** اضغط «نسخ احتياطي وإزالة من الجهاز». راجع الملفات ومجلد النسخ ثم اضغط الزر نفسه للتأكيد.
+3. **المساحة المتاحة** يقارن التطبيق بصمات SHA-256 للأصول والنسخ قبل إزالة الملفات. تبقى الملفات المشتركة على البطاقة. راجع المساحة في الشريط الجانبي.
+
+> **ملاحظة** إذا تعذّر تحديد الملفات المرتبطة تُعطّل الإزالة. يظل بإمكانك نسخ الملفات الظاهرة احتياطيًا إلى الكمبيوتر.
+
+![نسخ احتياطي إلى الكمبيوتر · تحرير مساحة](docs/screenshots/ar-backup.png)
+
+</details>
+
+<details>
+<summary>استعادة لعبة · استعادة ملفات الحفظ فقط</summary>
+
+**استعادة لعبة** — أعد اللعبة وملفات حفظها إلى مواقعها الأصلية، مع إبقاء النسخة على الكمبيوتر.
+
+1. **اختيار النسخة** وصّل البطاقة وابحث عن اللعبة في «نسخ الكمبيوتر». اختر النسخة حسب التاريخ.
+2. **مراجعة الحفظ** قبل استبدال ملف حفظ ينسخ التطبيق اللعبة الحالية احتياطيًا إلى الكمبيوتر. يحتفظ بملفات الحفظ المشتركة الموجودة على البطاقة.
+3. **التأكيد** اضغط «استعادة اللعبة وملفات الحفظ» وراجع الملفات ومحرك الأقراص ثم اضغط الزر مجددًا للتأكيد.
+
+> **ملاحظة** تتوقف الاستعادة إذا شغل ملف لعبة مختلف المسار نفسه. راجع مسار الخطأ وانسخ اللعبة على البطاقة احتياطيًا على حدة.
+
+**استعادة ملفات الحفظ فقط** — عد إلى نقطة سابقة دون تغيير ملف اللعبة على البطاقة.
+
+1. **اختيار النسخة** وصّل البطاقة وانتظر اكتمال الفحص. افتح «نسخ الكمبيوتر» واختر نسخة حسب التاريخ.
+2. **مراجعة الملفات** إن تضمنت النسخة ملفات حفظ فاختر «استعادة ملفات الحفظ فقط» وراجع الملفات ومحرك الأقراص الوجهة.
+3. **التأكيد** اضغط الزر نفسه مجددًا. ينسخ التطبيق اللعبة الحالية احتياطيًا قبل استبدال أي حفظ مختلف، ولا يستبدل ملفات الحفظ المشتركة.
+
+> **ملاحظة** يجب أن يكون ملف اللعبة نفسه في مساره الأصلي. إذا أزلته اختر «استعادة اللعبة وملفات الحفظ».
+
+**استيراد ملف حفظ** — استورد ملف حفظ منفردًا من الكمبيوتر.
+
+1. **اختيار اللعبة والملف** افتح اللعبة في «الألعاب» واختر «استيراد ملف حفظ» ثم ملفًا متوافقًا مع اللعبة والمحاكي.
+2. **تحديد الوجهة** اختر حفظًا موجودًا أو «مطابقة باسم الملف» لملفات RetroArch مثل .sav و.srm و.state. راجع المسار بجوار السهم.
+3. **الاستيراد** اضغط «استيراد ملف حفظ». قبل استبدال حفظ مختلف في الوجهة ينسخ التطبيق اللعبة الحالية احتياطيًا إلى الكمبيوتر.
+
+> **ملاحظة** تتطلب PSP وNDS خانة موجودة. إذا لم تظهر فاحفظ على الجهاز وأعد التوصيل. لا يمكن اختيار الملفات المشتركة.
+
+![استعادة لعبة · استعادة ملفات الحفظ فقط](docs/screenshots/ar-restore.png)
+
+</details>
+
+<details>
+<summary>جولة في الأدوات · المفضلة والملاحظات</summary>
+
+**جولة في الأدوات** — افتح «الأدوات» من الشريط الجانبي. بعد فحص البطاقة يمكنك إدارة الألعاب وملفات الحفظ.
+
+1. **تنظيم الألعاب** اجمع الألعاب في «مجموعاتي» واستخدم «البحث عن أغلفة» لإضافة الصور الناقصة.
+2. **المساحة والحفظ** افتح «التخزين» لفحص التكرار أو النقل إلى بطاقة أخرى. راجع «سجل الحفظ» للنسخ السابقة.
+3. **الاتصال** قارن الإصدارات في «الجهاز والبرنامج الثابت». إذا كان جهازك يدعم SFTP فتبادل الملفات عبر «النقل عبر Wi-Fi».
+
+> **ملاحظة** إذا كانت أداة غير متاحة فتحقق من الاتصال والرسالة أسفل الشاشة.
+
+**المفضلة والملاحظات** — من «الألعاب» افتح «كل الألعاب» لعرض المفضلة أو الألعاب الأخيرة أو المكتملة أو مجموعة معينة.
+
+1. **التدوين** اختر لعبة ثم «ملاحظات اللعبة». أدخل اسم عرض وتقييمًا وحالة الإكمال وملاحظات التقدم ثم اختر «حفظ على الكمبيوتر».
+2. **النجوم** تشمل «المفضلة» نجوم الجهاز والكمبيوتر. إلغاء نجمة الكمبيوتر من الملاحظات لا يغيّر مفضلة الجهاز.
+3. **إنشاء مجموعة** من «الأدوات» افتح «مجموعاتي» ثم «مجموعة جديدة». سمّها وحدّد الألعاب واضغط «حفظ على الكمبيوتر».
+4. **متابعة التقدم** افتح «الإحصاءات» في «لوحة المعلومات» واختر فترة لعرض الزيادة في الوقت ومرات التشغيل منذ أول فحص على هذا الكمبيوتر.
+
+> **ملاحظة** يعرض التاريخ يوم رصد التغييرات وقد يختلف عن يوم اللعب. لا يغيّر اسم العرض اسم الملف.
+
+![الأدوات](docs/screenshots/ar-tools.png)
+
+![مجموعاتي](docs/screenshots/ar-collections.png)
+
+![ملاحظات اللعبة](docs/screenshots/ar-notes.png)
+
+</details>
+
+<details>
+<summary>إضافة الأغلفة الناقصة</summary>
+
+**إضافة الأغلفة الناقصة** — من «الأدوات» افتح «البحث عن أغلفة» لمقارنة أسماء الملفات على البطاقة، أو ابدأ من تفاصيل اللعبة.
+
+1. **المعاينة** حدّد اللعبة لمعاينة الغلاف المقترح. لاستخدام صورتك اضغط «اختيار من الكمبيوتر».
+2. **البحث عبر الإنترنت** اختر المنصة ونوع الصورة ثم «بحث في Libretro». يجلب التطبيق الفهرس من GitHub وينزّل الصورة عند المعاينة أو الحفظ.
+3. **اختيار الإصدار** عند تعدد الصور استخدم القائمة أسفل المعاينة. تحقق من المنطقة والإصدار ثم حدّد صورًا منفردة أو كل الاقتراحات الظاهرة.
+4. **الحفظ على البطاقة** اختر «حفظ المحدد» وراجع الملفات. يضيف التطبيق صور PNG ويحافظ على الملفات الموجودة.
+
+> **ملاحظة** الحد الأقصى للصورة 12 MiB و32 ميغابكسل. تُحفظ الأبعاد ضمن 540 × 400 بكسل مع الحفاظ على النسب.
+
+![إضافة الأغلفة الناقصة](docs/screenshots/ar-art.png)
+
+</details>
+
+<details>
+<summary>المساحة ونسخ البطاقة</summary>
+
+**المساحة ونسخ البطاقة** — افتح «التخزين» في «الأدوات» لتحرير مساحة أو فحص الملفات أو نقلها إلى بطاقة أكبر.
+
+1. **تحرير مساحة** حدّد الألعاب وراجع المساحة المتوقعة واضغط «مراجعة التحديد». بعد التأكيد تُفحص النسخ على الكمبيوتر قبل الإزالة. تُستثنى المفضلة وتبقى الملفات المشتركة.
+2. **فحص المكتبة** اضغط «بدء الفحص» لكشف التكرار وتلف ZIP ومراجع الأقراص المعطلة والأغلفة الناقصة. قد تختلف ملفات حفظ الألعاب المتطابقة.
+3. **نسخ بطاقة SD** اختر جذر بطاقة جديدة فارغة أو مجلدًا فارغًا على الكمبيوتر. راجع المصدر والوجهة ثم اضغط «نسخ وتحقّق».
+
+> **ملاحظة** يشمل النسخ الملفات المخفية والإعدادات دون تهيئة أو تغيير الأقسام. احتفظ بالبطاقة الأصلية حتى تجرّب الجديدة على الجهاز.
+
+![المساحة ونسخ البطاقة](docs/screenshots/ar-storage.png)
+
+</details>
+
+<details>
+<summary>سجل الحفظ</summary>
+
+**سجل الحفظ** — افتح «سجل الحفظ» في «الأدوات» للاحتفاظ بإصدارات ملفات الحفظ في مجلد النسخ على الكمبيوتر.
+
+1. **تفعيل النسخ** فعّل نسخ ملفات الحفظ المتغيرة عند توصيل البطاقة. اضغط «نسخ احتياطي الآن» لحفظ النسخة الحالية. اضبط كل بطاقة على حدة.
+2. **استعادة إصدار سابق** ابحث باسم اللعبة أو الملف وراجع التاريخ والخانة. تتطلب «استعادة ملفات الحفظ فقط» تطابق بصمة ملف اللعبة ووجود الخانة الأصلية.
+3. **نسخة مستقلة** للملفات المشتركة استخدم «تصدير الملف» فقط. اختر اسمًا جديدًا على الكمبيوتر لتجنّب استبدال ملف موجود.
+
+> **ملاحظة** لحفظ اللعبة نفسها اضغط «نسخ احتياطي إلى الكمبيوتر» في تفاصيلها. لعرض سجل مجلد سابق اختره من جديد.
+
+![سجل الحفظ](docs/screenshots/ar-saves.png)
+
+</details>
+
+<details>
+<summary>فحص البرنامج الثابت</summary>
+
+**فحص البرنامج الثابت** — من «الأدوات» افتح «الجهاز والبرنامج الثابت» لفحص إصدار TG5040 الرسمي والمساحة المتاحة على البطاقة المتصلة.
+
+1. **تأكيد الطراز** افتح Settings ثم Device information على الجهاز. علّم المربع في التطبيق فقط إذا كان جهازك TRIMUI SMART PRO (TG5040).
+2. **مقارنة الإصدارات** أدخل ثلاثة أرقام مفصولة بنقاط مثل 1.1.1 ثم اضغط «فحص البرنامج الثابت». اترك الحقل فارغًا لعرض أحدث إصدار رسمي فقط.
+3. **ملاحظات الإصدار** اقرأ التغييرات وراجع الطراز والملفات في «التنزيلات الرسمية». لا يثبّت التطبيق البرنامج الثابت.
+
+> **ملاحظة** لا تكفي البطاقة لتحديد الإصدار المثبّت. من الإصدار 1.1.0 يمكن تحديث قائمة المنصة التي أضفت ألعابًا إليها فقط.
+
+![فحص البرنامج الثابت](docs/screenshots/ar-device.png)
+
+</details>
+
+<details>
+<summary>النقل عبر Wi-Fi</summary>
+
+**النقل عبر Wi-Fi** — ميزة تجريبية تتطلب شبكة Wi-Fi واحدة ودعم SFTP والدخول بكلمة مرور على الجهاز. قد لا يكفي SSH وحده.
+
+1. **التجهيز** أغلق اللعبة ووضع تخزين USB. من «الأدوات» افتح «النقل عبر Wi-Fi»، وأدخل عنوان IPv4 الخاص بالجهاز ومنفذه ثم اضغط «عرض مفتاح المضيف».
+2. **فحص المفتاح** قارن بصمة SHA-256 بما في إعدادات SSH للجهاز أو بما قدّمه مسؤول موثوق. إن تعذر التحقق فاقطع الاتصال. سجّل الدخول فقط عند التطابق.
+3. **نسخ ملف** انقر مرتين لفتح مجلد منصة داخل Roms أو مجلد حفظ. انسخ ملفًا إلى الكمبيوتر أو الجهاز. لن تُستبدل الملفات الموجودة.
+4. **مزامنة الحفظ** من مجلد الحفظ اضغط «مزامنة الحفظ» واختر مجلد الكمبيوتر. راجع القائمة وانسخ الناقص في الاتجاهين. تُتخطى المجلدات الفرعية والملفات المتعارضة.
+
+> **ملاحظة** لا تُحفظ بيانات الدخول. استخدم USB للألعاب متعددة الملفات والنسخ الكاملة أو عند تعذّر الوصول إلى /mnt/SDCARD.
+
+![النقل عبر Wi-Fi](docs/screenshots/ar-wifi.png)
+
+</details>
+
+<details>
+<summary>تحديث التطبيق · حل مشكلات التطبيق</summary>
+
+**تحديث التطبيق** — حدّث تطبيق Windows دون تغيير البرنامج الثابت للجهاز.
+
+1. **البحث عن إصدار** افتح «التحديثات» في الشريط الجانبي واضغط «التحقق من التحديثات». يفحص ملف EXE تلقائيًا عند التشغيل ويمكنك تعطيل ذلك هنا.
+2. **التثبيت** بعد انتهاء النقل اضغط «تحديث وإعادة التشغيل». يتحقق التطبيق من بصمة SHA-256 للملف ثم يعيد التشغيل مع الاحتفاظ بالإعدادات والنسخ الاحتياطية.
+3. **إذا تعذر التثبيت** راجع اتصال الإنترنت والمساحة المتاحة أو اختر «تنزيل يدوي» لجلب أحدث EXE من GitHub وتشغيله من مجلد قابل للكتابة.
+
+> **ملاحظة** عند التشغيل من الشفرة المصدرية لا يتوفر إلا الفحص اليدوي. نزّل أحدث شفرة من GitHub للتحديث.
+
+**حل مشكلات التطبيق** — ابدأ بالعَرَض الذي يظهر في التطبيق.
+
+1. **البطاقة غير ظاهرة** تأكد من ظهورها في مستكشف Windows. اضغط «اختيار محرك الأقراص» وحدّد جذر البطاقة الذي يحتوي Roms وEmus ومعهما RetroArch أو Imgs.
+2. **لعبة مفقودة** في «الألعاب» امسح البحث واختر «كل المنصات» واضغط F5. في «المحاكيات» افتح ⓘ لمراجعة المجلد والصيغ المدعومة.
+3. **فشل النقل** راجع المساحة وإذن الكتابة في الوجهة. احفظ النسخ على قرص مختلف عن البطاقة. إن تغيّرت الملفات فاضغط F5.
+
+> **ملاحظة** بعد انقطاع النقل احتفظ بالمجلد المؤقت المذكور في الخطأ. راجع النسخة على الكمبيوتر وملفات البطاقة قبل المحاولة مجددًا.
+
+![تحديث التطبيق · حل مشكلات التطبيق](docs/screenshots/ar-update.png)
+
+</details>
+
+[↑ العودة إلى أعلى الصفحة](#trimui-smart-pro-manager)
+
+</div>
+
+---
+
+<a name="guide-fr"></a>
+
+## Français
+
+Consultez l’espace libre, déplacez des jeux sur le PC et remettez-les sur la console avec vos sauvegardes.
+
+**[Télécharger TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+
+Double-cliquez sur le fichier pour lancer l’application. Aucune installation n’est nécessaire, pas même celle de Python. Si la version 1.7.0 ne propose que cinq langues, fermez l’application et remplacez le fichier EXE par celui du lien ci-dessus. Le numéro de version reste le même, vous ne recevrez donc aucune notification de mise à jour.
+
+Le menu en bas à gauche règle la langue de l’application et des deux guides. La console garde sa propre langue. Sauvegardez et quittez le jeu. Ouvrez App → USB Storage sur la console et branchez un câble USB de données. Pour utiliser un lecteur, éteignez complètement la console avant de retirer la carte.
+
+Les captures montrent une bibliothèque de démonstration.
+
+![Jeux](docs/screenshots/fr-library.png)
+
+<details>
+<summary>Connecter la carte</summary>
+
+**Connecter la carte** — Au démarrage, l’application cherche une carte microSD de Smart Pro connectée au PC.
+
+1. **Brancher la console** Sauvegardez et quittez le jeu. Ouvrez App → USB Storage sur la console et branchez un câble USB de données. Pour utiliser un lecteur, éteignez complètement la console avant de retirer la carte.
+2. **Choisir la carte** Si l’application détecte plusieurs cartes ou ne trouve pas la vôtre, cliquez sur Choisir le lecteur à gauche. Sélectionnez la racine contenant Roms et Emus.
+3. **Vérifier la capacité** À gauche, vérifiez la mention « Connectée », la lettre du lecteur, l’espace libre et la capacité totale. Après l’analyse, ouvrez Jeux.
+4. **Déconnecter** Attendez la fin des transferts et éjectez le lecteur dans Windows. Retirez la carte ou débranchez le câble après confirmation.
+
+> **À savoir** La racine doit contenir Roms et Emus, ainsi qu’au moins l’un des dossiers RetroArch ou Imgs.
+
+</details>
+
+<details>
+<summary>Découvrir l’application</summary>
+
+**Découvrir l’application** — Guide · Console / Application PC
+
+1. **Changer de langue** Le menu en bas à gauche règle la langue de l’application et des deux guides. La console garde sa propre langue.
+2. **Gérer les jeux** Dans Jeux, cliquez sur une jaquette pour voir les fichiers à copier. Pour restaurer un jeu, ouvrez Copies sur PC.
+3. **Trouver de l’aide** Depuis Jeux, Émulateurs, Tableau de bord ou Copies sur PC, appuyez sur F1 pour obtenir de l’aide. Dans le guide, Ctrl+F recherche dans l’onglet actif.
+
+> **À savoir** Manque de place ? Consultez « Libérer de la place ». Pour les boutons et les réglages de la Smart Pro, ouvrez Console.
+
+![Console](docs/screenshots/fr-guide.png)
+
+![Application PC](docs/screenshots/fr-app-guide.png)
+
+</details>
+
+<details>
+<summary>Trouver un jeu · Parcourir par émulateur</summary>
+
+**Trouver un jeu** — Ouvrez Jeux pour chercher un titre ou voir lesquels occupent le plus de place.
+
+1. **Recherche** Appuyez sur Ctrl+F et saisissez une partie du titre ou du nom de fichier. Le nombre en haut indique les résultats.
+2. **Filtres et tri** Choisissez un système dans Tous les systèmes. Passez de Par nom à Taille décroissante pour voir les plus gros jeux en premier.
+3. **Fichiers associés** Cliquez sur la jaquette pour voir le système, la taille, les sauvegardes et les fichiers. Survolez un fichier pour lire son chemin.
+
+> **À savoir** Aucun résultat ? Cliquez sur Effacer les filtres pour vider la recherche et réafficher tous les systèmes.
+
+**Parcourir par émulateur** — Dans Émulateurs, consultez les systèmes pris en charge par chaque émulateur et leurs jeux.
+
+1. **Rechercher** Choisissez Par émulateur et saisissez le nom. Cliquez sur une vignette pour voir les jeux associés par défaut.
+2. **Séparer les systèmes** Cliquez sur la flèche de retour en haut à gauche, puis sur Par système pour distinguer les systèmes qui partagent un émulateur.
+3. **Consulter les détails** Le bouton ⓘ d’une vignette décrit le système, son dossier de jeux, les options de lancement et les formats trouvés sur la carte.
+
+> **À savoir** Les groupes suivent les réglages par défaut de la carte. La console peut utiliser un autre émulateur pour un jeu donné.
+
+![Émulateurs](docs/screenshots/fr-emulators.png)
+
+![Détails du système et de l’émulateur](docs/screenshots/fr-emulator-info.png)
+
+</details>
+
+<details>
+<summary>Lire l’historique</summary>
+
+**Lire l’historique** — Le Tableau de bord réunit les données des jeux présents sur la carte. Cliquez sur un jeu pour afficher ses détails.
+
+1. **Temps de jeu** Seuls les jeux dont RetroArch a enregistré la durée sont listés. Les pauses peuvent être incluses.
+2. **Lancements** Ces minimums sont établis à partir de la carte et de ce PC. Plusieurs sessions entre deux analyses peuvent compter pour une seule.
+3. **Jeux récents** La liste récente de la console s’affiche d’abord. Les autres jeux sont regroupés par émulateur.
+4. **Ajouts récents** Le tri suit la date de création des fichiers sur la carte, y compris les jeux restaurés ou recopiés.
+
+> **À savoir** Reconnectez la carte ou appuyez sur F5 pour actualiser. Pour comprendre les résultats, ouvrez Fonctionnement.
+
+![Lire l’historique](docs/screenshots/fr-dashboard.png)
+
+</details>
+
+<details>
+<summary>Ajouter un jeu</summary>
+
+**Ajouter un jeu** — Vérifiez l’espace libre à gauche. Même après validation du format, testez le jeu sur la console. Son fonctionnement dépend de l’émulateur et du BIOS.
+
+1. **Choisir un système** Ouvrez Jeux → Ajouter un jeu et choisissez le système. Le champ Fichier du jeu indique les extensions acceptées.
+2. **Jeu et jaquette** Cliquez sur « Choisir ». Le jeu est vérifié en arrière-plan pour ce système. Ajoutez si vous le souhaitez une image PNG, JPG, JPEG, WebP ou BMP.
+3. **Vérifier le résultat** Si la copie est impossible, corrigez le problème puis cliquez sur Revérifier. En cas d’avertissement, ne cliquez sur Copier quand même que si le jeu convient au système.
+4. **Copier** Après « Format vérifié », contrôlez le chemin près de la flèche et cliquez sur Copier sur la console. Attendez la fin du transfert avant de débrancher.
+
+> **À savoir** Pour un jeu à plusieurs pistes, sélectionnez le .cue si le système l’accepte. Les fichiers .bin seront copiés aussi. Conservez-les aux chemins indiqués dans le .cue.
+
+![Ajouter un jeu](docs/screenshots/fr-install.png)
+
+![Vérifier le résultat](docs/screenshots/fr-check.png)
+
+</details>
+
+<details>
+<summary>Copier sur le PC · Libérer de la place</summary>
+
+**Copier sur le PC** — Créez une copie dans un dossier distinct sur le PC, en gardant le jeu sur la carte.
+
+1. **Vérifier la destination** Ouvrez Copies sur PC pour voir le chemin. Avec Changer de dossier, choisissez un lecteur distinct de la carte.
+2. **Vérifier les sauvegardes** Dans Jeux, cliquez sur la jaquette et vérifiez les fichiers. Seules les sauvegardes listées seront copiées. Copiez les autres séparément.
+3. **Copier** Cliquez sur Copier sur le PC. Après le transfert, vérifiez le titre et la date dans Copies sur PC.
+
+> **À savoir** Changer de dossier ne déplace pas les copies existantes. Sélectionnez l’ancien dossier pour les retrouver.
+
+**Libérer de la place** — Déplacez vers le PC un jeu auquel vous jouez peu pour en ajouter un autre.
+
+1. **Choisir le jeu** Dans Jeux, triez par Taille décroissante et cliquez sur une jaquette. Vérifiez les sauvegardes listées et l’espace libre du PC.
+2. **Confirmer le retrait** Cliquez sur Copier sur le PC et retirer de la console. Vérifiez les fichiers et le dossier des copies, puis cliquez de nouveau sur le même bouton.
+3. **Vérifier l’espace** L’application compare les empreintes SHA-256 avant le retrait. Les fichiers partagés restent sur la carte. L’espace libre s’affiche à gauche.
+
+> **À savoir** Si des fichiers associés restent indéterminés, le retrait est désactivé. Copier sur le PC permet toujours de conserver les fichiers listés.
+
+![Copier sur le PC · Libérer de la place](docs/screenshots/fr-backup.png)
+
+</details>
+
+<details>
+<summary>Restaurer un jeu · Restaurer les sauvegardes</summary>
+
+**Restaurer un jeu** — Le jeu et les sauvegardes retrouvent leurs chemins d’origine sur la carte. La copie reste sur le PC.
+
+1. **Choisir la copie** Connectez la carte et cherchez le titre dans Copies sur PC. Comparez les dates avant d’ouvrir la copie voulue.
+2. **Contrôler les sauvegardes** Avant tout remplacement de sauvegarde, le jeu actuel est copié sur le PC. Les sauvegardes partagées de la carte restent intactes.
+3. **Confirmer les fichiers** Cliquez sur Restaurer le jeu et les sauvegardes. Vérifiez les fichiers et le lecteur de destination. Confirmez avec le même bouton.
+
+> **À savoir** Un autre fichier de jeu au même endroit bloque la restauration. Vérifiez le chemin indiqué et copiez séparément le jeu présent sur la carte.
+
+**Restaurer les sauvegardes** — Revenez à un point antérieur sans retirer le jeu de la carte.
+
+1. **Choisir la copie** Connectez la carte et attendez la fin de l’analyse. Dans Copies sur PC, choisissez une copie selon sa date.
+2. **Vérifier les sauvegardes** Si la copie en contient, cliquez sur Restaurer les sauvegardes seules pour vérifier les fichiers et le lecteur de destination.
+3. **Confirmer** Cliquez de nouveau sur Restaurer les sauvegardes seules. Le jeu actuel est copié sur le PC avant tout remplacement. Les sauvegardes partagées sont protégées.
+
+> **À savoir** Le jeu doit être identique et au même chemin sur la carte. S’il a été retiré, choisissez Restaurer le jeu et les sauvegardes.
+
+**Importer une sauvegarde** — Importez un seul fichier de sauvegarde conservé à part sur le PC.
+
+1. **Choisir le jeu et le fichier** Dans Jeux, ouvrez le titre et cliquez sur Importer une sauvegarde. Choisissez un fichier compatible avec le jeu et son émulateur.
+2. **Choisir l’emplacement** Sélectionnez une sauvegarde existante ou utilisez Associer par nom de fichier pour les fichiers RetroArch .sav, .srm ou .state. Vérifiez le chemin indiqué.
+3. **Importer** Cliquez sur Importer une sauvegarde. Si une autre sauvegarde occupe cet emplacement, le jeu actuel sera copié sur le PC avant remplacement.
+
+> **À savoir** Sur PSP et NDS, il faut un emplacement existant. Au besoin, sauvegardez d’abord sur la console et reconnectez-la. Les fichiers partagés sont exclus.
+
+![Restaurer un jeu · Restaurer les sauvegardes](docs/screenshots/fr-restore.png)
+
+</details>
+
+<details>
+<summary>Découvrir les outils · Favoris et notes</summary>
+
+**Découvrir les outils** — Cliquez sur Outils à gauche. Une fois la carte analysée, gérez les jeux et les sauvegardes.
+
+1. **Organiser** Regroupez des jeux dans Mes collections. Avec Chercher des jaquettes, complétez les images manquantes.
+2. **Stockage et sauvegardes** Stockage permet de repérer les doublons et de copier une carte. Le suivi des sauvegardes donne accès aux versions antérieures.
+3. **Connecter la console** Comparez les versions dans Console et firmware. Si SFTP est disponible sur la console, utilisez Transfert Wi-Fi pour échanger des fichiers.
+
+> **À savoir** Si un outil est indisponible, vérifiez la connexion et le message au bas de l’écran.
+
+**Favoris et notes** — Dans Jeux → Tous les jeux, filtrez par favoris, activité récente, jeux terminés ou collection.
+
+1. **Prendre des notes** Ouvrez Notes de jeu depuis un titre. Indiquez un nom, une note, votre progression ou si vous avez terminé le jeu. Cliquez sur Enregistrer sur le PC.
+2. **Gérer les étoiles** Les favoris incluent les étoiles de la console et du PC. Retirer une étoile PC dans Notes de jeu ne change pas les favoris de la console.
+3. **Créer une collection** Ouvrez Outils → Mes collections → Nouvelle collection. Nommez la liste, cochez les jeux et cliquez sur Enregistrer sur le PC.
+4. **Suivre son activité** Dans Tableau de bord → Évolution, choisissez la période pour voir les hausses du temps de jeu et des lancements depuis la première analyse sur ce PC.
+
+> **À savoir** La date indique quand le PC a détecté le changement. Vous avez pu jouer plus tôt. Le nom affiché ne modifie pas le fichier.
+
+![Outils](docs/screenshots/fr-tools.png)
+
+![Mes collections](docs/screenshots/fr-collections.png)
+
+![Notes de jeu](docs/screenshots/fr-notes.png)
+
+</details>
+
+<details>
+<summary>Ajouter des jaquettes</summary>
+
+**Ajouter des jaquettes** — Ouvrez Outils → Chercher des jaquettes ou la fiche d’un jeu. L’application cherche d’abord sur la carte des images de nom voisin.
+
+1. **Aperçu** Cliquez sur le jeu pour voir la suggestion. Le bouton Choisir sur le PC permet d’utiliser votre propre image.
+2. **Recherche en ligne** Choisissez un système, un type d’image et Chercher sur Libretro. Le catalogue provient de GitHub. Les images sont téléchargées à l’aperçu ou à l’enregistrement.
+3. **Vérifier l’édition** En cas de choix multiple, utilisez le menu sous l’aperçu. Vérifiez région et édition, puis cochez les images voulues ou toutes les suggestions visibles.
+4. **Enregistrer** Cliquez sur Enregistrer la sélection et vérifiez les fichiers. Les PNG sont ajoutés sans écraser les fichiers existants.
+
+> **À savoir** Chaque image est limitée à 12 Mio et 32 mégapixels. Les jaquettes conservent leurs proportions dans un cadre de 540 × 400 pixels.
+
+![Ajouter des jaquettes](docs/screenshots/fr-art.png)
+
+</details>
+
+<details>
+<summary>Stockage et copie de carte</summary>
+
+**Stockage et copie de carte** — Ouvrez Outils → Stockage pour libérer de la place, vérifier vos fichiers ou changer de carte SD.
+
+1. **Libérer de la place** Sélectionnez des jeux, vérifiez le gain et cliquez sur Vérifier la sélection. Après confirmation, les copies PC sont vérifiées avant le retrait. Les favoris sont exclus et les fichiers partagés restent sur la carte.
+2. **Vérifier la bibliothèque** Cliquez sur « Lancer la vérification » pour repérer les doublons, ZIP endommagés, liens de disque rompus et jaquettes absentes. Des jeux identiques peuvent avoir des sauvegardes distinctes.
+3. **Copier la carte SD** Choisissez la racine vide de la nouvelle carte ou un dossier vide du PC. Contrôlez les deux chemins et cliquez sur Copier et vérifier.
+
+> **À savoir** Les réglages et fichiers cachés sont inclus. La copie ne modifie ni la source ni les partitions et ne formate rien. Gardez l’original jusqu’au test de la nouvelle carte sur la console.
+
+![Stockage et copie de carte](docs/screenshots/fr-storage.png)
+
+</details>
+
+<details>
+<summary>Suivi des sauvegardes</summary>
+
+**Suivi des sauvegardes** — Ouvrez Outils → Suivi des sauvegardes pour conserver les versions des sauvegardes associées aux jeux dans le dossier des copies du PC.
+
+1. **Activer la copie automatique** Activez la copie des sauvegardes modifiées à la connexion de cette carte. Cliquez sur Copier maintenant pour les sauvegardes actuelles. Réglez chaque carte séparément.
+2. **Restaurer une version** Cherchez le jeu ou le fichier et vérifiez la date et l’emplacement. Restaurer les sauvegardes seules nécessite le même fichier de jeu, vérifié par empreinte, et l’emplacement d’origine.
+3. **Exporter sur le PC** Les sauvegardes partagées peuvent uniquement être exportées. Choisissez Exporter le fichier et utilisez un nouveau nom pour conserver les fichiers existants.
+
+> **À savoir** Pour conserver le jeu lui-même, cliquez sur Copier sur le PC dans sa fiche. Si vous changez de dossier, sélectionnez l’ancien pour revoir son historique.
+
+![Suivi des sauvegardes](docs/screenshots/fr-saves.png)
+
+</details>
+
+<details>
+<summary>Vérifier le firmware</summary>
+
+**Vérifier le firmware** — Ouvrez Outils → Console et firmware pour consulter la version officielle de la TG5040 et l’espace libre de la carte connectée.
+
+1. **Confirmer le modèle** Sur la console, ouvrez Settings → Device information. Cochez la case uniquement si vous avez une TRIMUI SMART PRO (TG5040).
+2. **Comparer les versions** Saisissez les trois nombres séparés par des points, par exemple 1.1.1, et cliquez sur Vérifier le firmware. Laissez vide pour voir la dernière version seule.
+3. **Lire les notes** Consultez les modifications, puis vérifiez le modèle et les fichiers dans les téléchargements officiels. L’application n’installe aucun firmware.
+
+> **À savoir** La carte seule ne révèle pas la version installée. Dès la version 1.1.0, vous pouvez actualiser la liste du seul système modifié.
+
+![Vérifier le firmware](docs/screenshots/fr-device.png)
+
+</details>
+
+<details>
+<summary>Transfert Wi-Fi</summary>
+
+**Transfert Wi-Fi** — Cette fonction expérimentale exige le même réseau Wi-Fi, SFTP sur la console et une connexion par mot de passe. SSH seul ne suffit pas toujours.
+
+1. **Préparer** Quittez le jeu et le mode stockage USB. Dans Outils → Transfert Wi-Fi, indiquez l’IPv4 privée et le port de la console. Cliquez sur Afficher la clé d’hôte.
+2. **Vérifier la clé** Comparez l’empreinte SHA-256 aux réglages SSH de la console ou à celle fournie par un administrateur fiable. Connectez-vous uniquement si elle correspond. Sinon, déconnectez-vous.
+3. **Copier un fichier** Ouvrez par double-clic le système sous Roms ou un dossier de sauvegardes. Copiez un fichier sur le PC ou la console. Aucun fichier existant ne sera écrasé.
+4. **Synchroniser** Dans un dossier de sauvegardes, cliquez sur Synchroniser et choisissez le dossier du PC. Vérifiez la liste, puis copiez les fichiers manquants dans les deux sens. Les conflits et sous-dossiers sont ignorés.
+
+> **À savoir** Vos identifiants ne sont jamais enregistrés. Utilisez l’USB pour les jeux en plusieurs fichiers, les copies complètes ou si /mnt/SDCARD est inaccessible.
+
+![Transfert Wi-Fi](docs/screenshots/fr-wifi.png)
+
+</details>
+
+<details>
+<summary>Mettre à jour l’application · Dépanner l’application</summary>
+
+**Mettre à jour l’application** — Actualisez l’application Windows sans modifier le firmware de la console.
+
+1. **Vérifier** À gauche, ouvrez Mises à jour → Rechercher une mise à jour. Vous pouvez y désactiver la recherche automatique au démarrage de l’EXE.
+2. **Installer** Après les transferts, cliquez sur Mettre à jour et redémarrer. L’application vérifie l’empreinte SHA-256 du nouveau fichier et redémarre en conservant vos réglages et copies.
+3. **En cas d’échec** Vérifiez Internet et l’espace disponible. Télécharger manuellement permet d’obtenir le dernier EXE sur GitHub. Lancez-le dans un dossier accessible en écriture.
+
+> **À savoir** Avec les sources, seule la recherche manuelle est disponible. Récupérez le code à jour sur GitHub.
+
+**Dépanner l’application** — Repérez le problème rencontré dans l’application.
+
+1. **Carte non détectée** Vérifiez sa présence dans l’Explorateur Windows. Cliquez sur Choisir le lecteur et sélectionnez la racine contenant Roms, Emus et au moins l’un des dossiers RetroArch ou Imgs.
+2. **Jeu absent** Dans Jeux, videz la recherche, sélectionnez Tous les systèmes et appuyez sur F5. Dans Émulateurs, vérifiez les dossiers et formats via ⓘ.
+3. **Échec du transfert** Vérifiez l’espace libre et les droits d’écriture sur la destination. Stockez vos copies sur un lecteur distinct de la carte. Appuyez sur F5 si des fichiers ont changé.
+
+> **À savoir** Après une interruption, conservez tout dossier temporaire indiqué dans le message d’erreur. Vérifiez la copie PC et les fichiers de la carte avant de réessayer.
+
+![Mettre à jour l’application · Dépanner l’application](docs/screenshots/fr-update.png)
+
+</details>
+
+[↑ Haut de page](#trimui-smart-pro-manager)
+
+---
+
+<a name="guide-de"></a>
+
+## Deutsch
+
+Prüfe den freien Platz, verschiebe Spiele auf den PC und hole sie mit ihren Spielständen zurück.
+
+**[Herunterladen TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+
+Starte die Datei per Doppelklick. Du brauchst weder die App noch Python zu installieren. Wenn Version 1.7.0 nur fünf Sprachen anzeigt, schließe die App und ersetze die bisherige EXE durch den neuen Download. Bei gleicher Versionsnummer erscheint kein Update-Hinweis.
+
+Das Menü unten links ändert die Sprache der App und beider Anleitungen. Die Gerätesprache bleibt unverändert. Speichere und beende das Spiel. Öffne App → USB Storage und verbinde das Gerät per USB-Datenkabel. Für einen Kartenleser schalte das Gerät vor der Entnahme ganz aus.
+
+Die Bilder zeigen eine Beispielbibliothek.
+
+![Spiele](docs/screenshots/de-library.png)
+
+<details>
+<summary>Karte verbinden</summary>
+
+**Karte verbinden** — Die App sucht beim Start nach einer mit dem PC verbundenen Smart-Pro-microSD-Karte.
+
+1. **Gerät anschließen** Speichere und beende das Spiel. Öffne App → USB Storage und verbinde das Gerät per USB-Datenkabel. Für einen Kartenleser schalte das Gerät vor der Entnahme ganz aus.
+2. **Karte wählen** Bei mehreren Karten oder fehlender Erkennung klicke links auf Laufwerk wählen. Wähle das Stammverzeichnis mit Roms und Emus.
+3. **Speicher prüfen** Prüfe links den Status „Verbunden“, den Laufwerksbuchstaben und den freien und gesamten Speicherplatz. Öffne nach der Erfassung Spiele.
+4. **Sicher trennen** Warte auf alle Übertragungen. Wirf das Laufwerk in Windows aus und trenne Kabel oder Karte erst nach der Freigabe.
+
+> **Hinweis** Im Stammverzeichnis müssen Roms und Emus sowie mindestens einer der Ordner RetroArch oder Imgs liegen.
+
+</details>
+
+<details>
+<summary>Die App im Überblick</summary>
+
+**Die App im Überblick** — Anleitung · Gerät / PC-App
+
+1. **Sprache wählen** Das Menü unten links ändert die Sprache der App und beider Anleitungen. Die Gerätesprache bleibt unverändert.
+2. **Spiele verwalten** Klicke unter Spiele auf ein Cover, um die zu sichernden Dateien zu sehen. Öffne zum Wiederherstellen PC-Sicherungen.
+3. **Hilfe finden** F1 öffnet in Spiele, Emulatoren, Übersicht oder PC-Sicherungen die passende Anleitung. Strg+F durchsucht den aktuellen Reiter.
+
+> **Hinweis** Zu wenig Platz? Lies „Platz schaffen“. Tasten und Geräteeinstellungen findest du im Reiter Gerät.
+
+![Gerät](docs/screenshots/de-guide.png)
+
+![PC-App](docs/screenshots/de-app-guide.png)
+
+</details>
+
+<details>
+<summary>Spiel finden · Nach Emulator suchen</summary>
+
+**Spiel finden** — Unter Spiele kannst du einen Titel suchen oder die größten Spiele ermitteln.
+
+1. **Suchen** Drücke Strg+F und gib einen Teil des Titels oder Dateinamens ein. Oben steht die Trefferzahl.
+2. **Filtern und sortieren** Wähle unter Alle Systeme ein System aus. Wechsle von Nach Name zu Größte zuerst, um große Spiele zu finden.
+3. **Dateien prüfen** Klicke auf ein Cover für System, Größe, Spielstände und Dateiliste. Fahre mit der Maus über einen Namen, um den Pfad zu sehen.
+
+> **Hinweis** Keine Treffer? Mit Filter zurücksetzen leerst du die Suche und siehst wieder alle Systeme.
+
+**Nach Emulator suchen** — Unter Emulatoren siehst du unterstützte Systeme und ihre Spiele.
+
+1. **Emulator suchen** Wähle Nach Emulator und suche nach dem Namen. Klicke auf eine Kachel, um die standardmäßig zugeordneten Spiele zu sehen.
+2. **Systeme trennen** Klicke oben links auf den Zurück-Pfeil und wähle Nach System. So trennst du auch Systeme mit demselben Emulator.
+3. **Details öffnen** Über ⓘ auf der Kachel findest du eine Systembeschreibung, den Spieleordner und die erkannten Startoptionen und Formate.
+
+> **Hinweis** Die Gruppen folgen den Standardwerten der Karte. Für einzelne Spiele kann am Gerät ein anderer Emulator gewählt sein.
+
+![Emulatoren](docs/screenshots/de-emulators.png)
+
+![Details zu System und Emulator](docs/screenshots/de-emulator-info.png)
+
+</details>
+
+<details>
+<summary>Spielverlauf lesen</summary>
+
+**Spielverlauf lesen** — Die Übersicht zeigt die Spiele auf der Karte. Klicke auf ein Spiel für Details.
+
+1. **Spielzeit** Hier erscheinen Spiele mit erfasster RetroArch-Zeit. Pausen können enthalten sein.
+2. **Starts** Karte und PC liefern bestätigte Mindestzahlen. Mehrere Sitzungen zwischen Erfassungen können als eine zählen.
+3. **Letzte Spiele** Zuerst erscheint der Geräteverlauf. Die übrigen Spiele sind nach Emulator gruppiert.
+4. **Neuzugänge** Maßgeblich ist das Erstellungsdatum auf der Karte. Auch erneut kopierte oder wiederhergestellte Spiele können erscheinen.
+
+> **Hinweis** Verbinde die Karte erneut oder drücke F5. Unter „So funktioniert’s“ erfährst du mehr zu den Zahlen.
+
+![Spielverlauf lesen](docs/screenshots/de-dashboard.png)
+
+</details>
+
+<details>
+<summary>Spiel hinzufügen</summary>
+
+**Spiel hinzufügen** — Prüfe links den freien Platz. Teste das Spiel auch nach erfolgreicher Prüfung am Gerät. Es hängt von Emulator und BIOS ab, ob es läuft.
+
+1. **System wählen** Öffne Spiele → Spiel hinzufügen und wähle das System. Im Feld Spieldatei stehen die unterstützten Endungen.
+2. **Spiel und Cover** Klicke auf Datei wählen. Die App prüft im Hintergrund, ob das Spiel zum System passt. Ergänze bei Bedarf ein Cover als PNG, JPG, JPEG, WebP oder BMP.
+3. **Ergebnis prüfen** Bei „Kopieren nicht möglich“ behebe das Problem und wähle Erneut prüfen. Bei einer Warnung nutze Trotzdem kopieren nur, wenn die Datei sicher zum System passt.
+4. **Kopieren** Prüfe nach „Formatprüfung bestanden“ den Pfad am Pfeil. Wähle „Auf Gerät kopieren“ und lasse das Gerät bis zum Abschluss angeschlossen.
+
+> **Hinweis** Wähle bei mehreren Spuren die .cue-Datei, sofern unterstützt. Die App kopiert die verknüpften .bin-Dateien mit. Belasse sie an den in der .cue-Datei genannten Pfaden.
+
+![Spiel hinzufügen](docs/screenshots/de-install.png)
+
+![Ergebnis prüfen](docs/screenshots/de-check.png)
+
+</details>
+
+<details>
+<summary>Auf PC sichern · Platz schaffen</summary>
+
+**Auf PC sichern** — Jede Sicherung erhält einen eigenen PC-Ordner. Das Spiel bleibt auf der Karte.
+
+1. **Ziel prüfen** Öffne PC-Sicherungen für den aktuellen Pfad. Wähle über Ordner wechseln ein anderes Laufwerk als die Karte.
+2. **Spielstände prüfen** Klicke unter Spiele auf das Cover und prüfe die Liste. Nur aufgeführte Spielstände werden kopiert. Sichere andere separat.
+3. **Kopie anlegen** Wähle „Auf PC sichern“. Prüfe anschließend unter PC-Sicherungen Titel und Datum.
+
+> **Hinweis** Ein Ordnerwechsel verschiebt keine Sicherungen. Wähle den bisherigen Ordner, um sie wieder anzuzeigen.
+
+**Platz schaffen** — Verschiebe ein selten gespieltes Spiel auf den PC, um Platz für ein neues zu schaffen.
+
+1. **Spiel wählen** Sortiere unter Spiele nach Größte zuerst und klicke auf ein Cover. Prüfe die aufgeführten Spielstände und den freien Platz auf dem PC.
+2. **Entfernen bestätigen** Klicke auf Sichern und vom Gerät entfernen. Prüfe Dateien und Zielordner und bestätige mit derselben Schaltfläche.
+3. **Platz prüfen** Die App vergleicht vor dem Entfernen die SHA-256-Prüfsummen. Gemeinsame Dateien bleiben auf der Karte. Links siehst du den freien Platz.
+
+> **Hinweis** Sind zugehörige Dateien unklar, ist das Entfernen gesperrt. Mit „Auf PC sichern“ kannst du die aufgelisteten Dateien dennoch kopieren.
+
+![Auf PC sichern · Platz schaffen](docs/screenshots/de-backup.png)
+
+</details>
+
+<details>
+<summary>Spiel wiederherstellen · Spielstände wiederherstellen</summary>
+
+**Spiel wiederherstellen** — Spiel und Spielstände kehren an ihre ursprünglichen Orte auf der Karte zurück. Die Kopie bleibt auf dem PC.
+
+1. **Sicherung wählen** Verbinde die Karte und suche den Titel unter PC-Sicherungen. Vergleiche die Daten und öffne die gewünschte Kopie.
+2. **Spielstände prüfen** Vor dem Ersetzen eines Spielstands sichert die App das aktuelle Spiel auf dem PC. Gemeinsame Spielstände auf der Karte bleiben erhalten.
+3. **Dateien bestätigen** Wähle Spiel und Spielstände wiederherstellen. Prüfe Dateien und Ziellaufwerk und bestätige mit derselben Schaltfläche.
+
+> **Hinweis** Bei abweichender Spieldatei am selben Pfad stoppt die Wiederherstellung. Prüfe den angezeigten Pfad und sichere das Spiel auf der Karte separat.
+
+**Spielstände wiederherstellen** — Kehre zu einem früheren Spielstand zurück. Das Spiel bleibt auf der Karte.
+
+1. **Sicherung wählen** Verbinde die Karte und warte auf die Erfassung. Wähle unter PC-Sicherungen eine Kopie anhand des Datums.
+2. **Spielstände prüfen** Sind Spielstände enthalten, wähle Nur Spielstände wiederherstellen. Prüfe Dateien und Ziellaufwerk.
+3. **Bestätigen** Wähle erneut „Nur Spielstände wiederherstellen“. Vor dem Ersetzen sichert die App das aktuelle Spiel auf dem PC. Gemeinsame Spielstände sind geschützt.
+
+> **Hinweis** Die identische Spieldatei muss am ursprünglichen Pfad liegen. Fehlt sie, wähle Spiel und Spielstände wiederherstellen.
+
+**Spielstand importieren** — Importiere eine einzelne, separat auf dem PC gespeicherte Spielstanddatei.
+
+1. **Spiel und Datei wählen** Öffne unter Spiele den Titel und wähle Spielstand importieren. Die Datei muss zum Spiel und zum Emulator passen.
+2. **Ziel wählen** Wähle einen vorhandenen Spielstand oder für RetroArch-Dateien wie .sav, .srm und .state die Option Nach Dateinamen zuordnen. Prüfe den Pfad am Pfeil.
+3. **Importieren** Wähle Spielstand importieren. Vor dem Ersetzen eines abweichenden Spielstands sichert die App das aktuelle Spiel auf dem PC.
+
+> **Hinweis** Für PSP und NDS muss ein Speicherplatz vorhanden sein. Speichere ggf. zuerst am Gerät und verbinde es erneut. Gemeinsame Dateien sind nicht auswählbar.
+
+![Spiel wiederherstellen · Spielstände wiederherstellen](docs/screenshots/de-restore.png)
+
+</details>
+
+<details>
+<summary>Werkzeuge im Überblick · Favoriten und Notizen</summary>
+
+**Werkzeuge im Überblick** — Öffne links Werkzeuge. Nach der Kartenerfassung kannst du Spiele und Spielstände verwalten.
+
+1. **Spiele ordnen** Fasse Spiele in Meine Sammlungen zusammen. Ergänze fehlende Bilder über Cover suchen.
+2. **Speicher und Spielstände** Finde unter Speicher Duplikate oder kopiere die Karte. Im Spielstandverlauf findest du frühere Versionen.
+3. **Gerät verbinden** Vergleiche Versionen unter Gerät und Firmware. Unterstützt dein Gerät SFTP, tausche Dateien über WLAN-Transfer aus.
+
+> **Hinweis** Ist ein Werkzeug nicht verfügbar, prüfe die Verbindung und die Meldung unten auf dem Bildschirm.
+
+**Favoriten und Notizen** — Unter Spiele → Alle Spiele kannst du nach Favoriten, letzter Aktivität, abgeschlossenen Spielen oder Sammlung filtern.
+
+1. **Notizen führen** Wähle das Spiel und öffne Spielnotizen. Gib Anzeigename, Bewertung, Abschluss oder Fortschritt an und wähle Auf PC speichern.
+2. **Sterne prüfen** Favoriten umfasst Sterne von Gerät und PC. Entfernst du in Spielnotizen einen PC-Stern, bleiben die Gerätefavoriten erhalten.
+3. **Sammlung erstellen** Öffne Werkzeuge → Meine Sammlungen → Neue Sammlung. Gib einen Namen ein, markiere Spiele und wähle Auf PC speichern.
+4. **Aktivität verfolgen** Wähle unter Übersicht → Verlauf einen Zeitraum für die Zuwächse bei Spielzeit und Starts seit der ersten Erfassung auf diesem PC.
+
+> **Hinweis** Das Datum gibt an, wann der PC die Änderung erkannt hat. Gespielt hast du eventuell früher. Der Anzeigename ändert den Dateinamen nicht.
+
+![Werkzeuge](docs/screenshots/de-tools.png)
+
+![Meine Sammlungen](docs/screenshots/de-collections.png)
+
+![Spielnotizen](docs/screenshots/de-notes.png)
+
+</details>
+
+<details>
+<summary>Fehlende Cover ergänzen</summary>
+
+**Fehlende Cover ergänzen** — Öffne Werkzeuge → Cover suchen oder die Spieldetails. Die App sucht zuerst auf der Karte nach ähnlichen Dateinamen.
+
+1. **Vorschau** Klicke auf ein Spiel, um den Vorschlag zu sehen. Mit Vom PC wählen nutzt du ein eigenes Bild.
+2. **Online suchen** Wähle System, Bildtyp und Libretro durchsuchen. Der Katalog kommt von GitHub. Bilder lädt die App beim Anzeigen oder Speichern.
+3. **Ausgabe prüfen** Nutze bei mehreren Vorschlägen das Menü unter der Vorschau. Prüfe Region und Ausgabe und markiere einzelne Cover oder alle sichtbaren Treffer.
+4. **Speichern** Klicke auf Auswahl speichern und prüfe die Dateien. Neue PNG-Bilder werden hinzugefügt, vorhandene Dateien bleiben erhalten.
+
+> **Hinweis** Pro Bild gelten 12 MiB und 32 Megapixel als Obergrenze. Cover behalten ihr Seitenverhältnis und passen in 540 × 400 Pixel.
+
+![Fehlende Cover ergänzen](docs/screenshots/de-art.png)
+
+</details>
+
+<details>
+<summary>Speicher und Kartenkopie</summary>
+
+**Speicher und Kartenkopie** — Öffne Werkzeuge → Speicher, um Platz zu schaffen, Dateien zu prüfen oder auf eine größere SD-Karte umzuziehen.
+
+1. **Platz schaffen** Markiere Spiele, prüfe den Platzgewinn und wähle Auswahl prüfen. Nach Bestätigung werden die PC-Sicherungen vor dem Entfernen geprüft. Favoriten sind ausgenommen, gemeinsame Dateien bleiben erhalten.
+2. **Bibliothek prüfen** Mit „Prüfung starten“ findest du Duplikate, beschädigte ZIP-Dateien, defekte Disc-Verweise und fehlende Cover. Identische Spiele können unterschiedliche Spielstände haben.
+3. **SD-Karte kopieren** Wähle das leere Stammverzeichnis der neuen Karte oder einen leeren PC-Ordner. Prüfe Quelle und Ziel und klicke auf Kopieren und prüfen.
+
+> **Hinweis** Auch versteckte Dateien und Einstellungen werden kopiert. Ohne Formatierung bleiben Quelle und Partitionen unverändert. Behalte das Original bis zum Test der neuen Karte am Gerät.
+
+![Speicher und Kartenkopie](docs/screenshots/de-storage.png)
+
+</details>
+
+<details>
+<summary>Spielstandverlauf</summary>
+
+**Spielstandverlauf** — Unter Werkzeuge → Spielstandverlauf sicherst du Versionen verknüpfter Spielstände im Sicherungsordner auf dem PC.
+
+1. **Automatisch sichern** Aktiviere das Sichern geänderter Spielstände beim Verbinden für jede Karte separat. Mit Jetzt sichern erfasst du die aktuellen Spielstände.
+2. **Version wiederherstellen** Suche nach Spiel oder Datei und prüfe Datum und Platz. „Nur Spielstände wiederherstellen“ erfordert dieselbe Prüfsumme der installierten Spieldatei und den ursprünglichen Speicherplatz.
+3. **Auf PC exportieren** Gemeinsame Spielstände lassen sich nur über Datei exportieren ausgeben. Wähle einen neuen Namen, um vorhandene Dateien zu behalten.
+
+> **Hinweis** Wähle in den Details „Auf PC sichern“, um auch das Spiel selbst zu sichern. Wähle nach einem Ordnerwechsel den vorigen Ordner für dessen Verlauf.
+
+![Spielstandverlauf](docs/screenshots/de-saves.png)
+
+</details>
+
+<details>
+<summary>Firmware prüfen</summary>
+
+**Firmware prüfen** — Unter Werkzeuge → Gerät und Firmware siehst du die offizielle Version für den TG5040 und den freien Speicher der verbundenen Karte.
+
+1. **Modell bestätigen** Öffne am Gerät Settings → Device information. Setze den Haken nur bei einem TRIMUI SMART PRO (TG5040).
+2. **Version vergleichen** Gib drei durch Punkte getrennte Zahlen wie 1.1.1 ein und wähle Firmware prüfen. Lass das Feld leer, um nur die neueste Version zu sehen.
+3. **Hinweise lesen** Lies die Änderungen und prüfe Modell und Dateien auf der offiziellen Downloadseite. Die App installiert keine Firmware.
+
+> **Hinweis** Die Karte allein verrät die installierte Version nicht. Ab Version 1.1.0 kannst du nur das betroffene System aktualisieren.
+
+![Firmware prüfen](docs/screenshots/de-device.png)
+
+</details>
+
+<details>
+<summary>WLAN-Transfer</summary>
+
+**WLAN-Transfer** — Für diese experimentelle Funktion brauchst du dasselbe WLAN sowie SFTP und Passwortanmeldung auf dem Gerät. SSH allein reicht nicht immer aus.
+
+1. **Vorbereiten** Beende Spiel und USB-Speichermodus. Gib unter Werkzeuge → WLAN-Transfer die private IPv4-Adresse und den Port des Geräts ein. Wähle Hostschlüssel anzeigen.
+2. **Schlüssel prüfen** Vergleiche den SHA-256-Fingerabdruck mit den SSH-Einstellungen des Geräts oder der Angabe einer vertrauenswürdigen Fachperson. Melde dich nur bei Übereinstimmung an. Trenne sonst die Verbindung.
+3. **Datei kopieren** Öffne per Doppelklick ein System unter Roms oder einen Spielstandordner. Kopiere eine Datei auf den PC oder das Gerät. Vorhandene Dateien bleiben erhalten.
+4. **Spielstände abgleichen** Wähle im Spielstandordner Spielstände abgleichen und einen PC-Ordner. Prüfe die Liste und kopiere fehlende Dateien in beide Richtungen. Konflikte und Unterordner werden ausgelassen.
+
+> **Hinweis** Anmeldedaten werden nie gespeichert. Nutze USB für mehrteilige Spiele, vollständige Sicherungen oder wenn /mnt/SDCARD nicht erreichbar ist.
+
+![WLAN-Transfer](docs/screenshots/de-wifi.png)
+
+</details>
+
+<details>
+<summary>App aktualisieren · App-Probleme lösen</summary>
+
+**App aktualisieren** — Aktualisiere die Windows-App. Die Firmware des Geräts bleibt unverändert.
+
+1. **Prüfen** Öffne links Updates → Nach Updates suchen. Dort kannst du die automatische Prüfung beim Start der Windows-EXE abschalten.
+2. **Installieren** Wähle nach allen Übertragungen Aktualisieren und neu starten. Die App prüft die SHA-256-Prüfsumme und startet neu. Einstellungen und Sicherungen bleiben erhalten.
+3. **Bei Problemen** Prüfe Internet und freien Speicher. Über Manuell herunterladen erhältst du die neueste EXE von GitHub. Starte sie in einem Ordner mit Schreibrechten.
+
+> **Hinweis** Beim Start aus dem Quellcode ist nur die manuelle Prüfung möglich. Lade den aktuellen Code von GitHub.
+
+**App-Probleme lösen** — Suche das passende Problem in der App.
+
+1. **Karte nicht erkannt** Prüfe das Laufwerk im Windows-Explorer. Wähle über „Laufwerk wählen“ das Stammverzeichnis mit Roms, Emus und mindestens einem der Ordner RetroArch oder Imgs.
+2. **Spiel fehlt** Leere unter Spiele die Suche, wähle Alle Systeme und drücke F5. Prüfe über ⓘ unter Emulatoren Ordner und Formate.
+3. **Übertragung fehlgeschlagen** Prüfe freien Speicher und Schreibrechte am Ziel. Sichere Dateien auf einem anderen Laufwerk als der Karte. Drücke bei geänderten Dateien F5.
+
+> **Hinweis** Behalte nach einem Abbruch den in der Fehlermeldung genannten temporären Ordner. Prüfe vor dem nächsten Versuch PC-Sicherung und Kartendateien.
+
+![App aktualisieren · App-Probleme lösen](docs/screenshots/de-update.png)
+
+</details>
+
+[↑ Nach oben](#trimui-smart-pro-manager)
+
+---
+
+<a name="guide-cs"></a>
+
+## Čeština
+
+Zkontrolujte volné místo na konzoli. Hry můžete přesunout na PC a později je vrátit i s uloženými pozicemi.
+
+**[Stáhnout TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+
+Dvojím kliknutím na soubor aplikaci spustíte. Aplikaci ani Python nemusíte instalovat. Pokud verze 1.7.0 nabízí jen pět jazyků, zavřete aplikaci, stáhněte soubor EXE znovu a nahraďte jím původní soubor. Číslo verze se nemění, takže se upozornění na aktualizaci nezobrazí.
+
+Vlevo dole změňte jazyk aplikace a obou příruček. Jazyk konzole zůstane stejný. Uložte a ukončete hru. Na konzoli otevřete App → USB Storage a připojte datový kabel USB. Používáte-li čtečku, před vyjmutím karty konzoli vypněte.
+
+Na snímcích obrazovky je ukázková knihovna.
+
+![Hry](docs/screenshots/cs-library.png)
+
+<details>
+<summary>Připojení karty</summary>
+
+**Připojení karty** — Při spuštění aplikace hledá kartu microSD ze Smart Pro připojenou k PC.
+
+1. **Připojte konzoli** Uložte a ukončete hru. Na konzoli otevřete App → USB Storage a připojte datový kabel USB. Používáte-li čtečku, před vyjmutím karty konzoli vypněte.
+2. **Vyberte kartu** Při více kartách nebo chybě detekce klikněte v postranním panelu na Vybrat jednotku. Zvolte kořen karty se složkami Roms a Emus.
+3. **Ověřte kapacitu** U stavu Připojeno ověřte písmeno jednotky, volné místo a kapacitu. Po kontrole zobrazíte obaly v části Hry.
+4. **Bezpečně odpojte** Počkejte na dokončení přenosů a ve Windows vysuňte jednotku. Jakmile to Windows povolí, odpojte kabel nebo kartu.
+
+> **Poznámka** K rozpoznání karty jsou v kořeni potřeba Roms a Emus a alespoň jedna ze složek RetroArch nebo Imgs.
+
+</details>
+
+<details>
+<summary>Seznámení s aplikací</summary>
+
+**Seznámení s aplikací** — Příručka · Konzole / Aplikace pro PC
+
+1. **Volba jazyka** Vlevo dole změňte jazyk aplikace a obou příruček. Jazyk konzole zůstane stejný.
+2. **Správa her** V části Hry kliknutím na obal zobrazíte soubory k zálohování. Pro návrat hry na konzoli otevřete Zálohy na PC.
+3. **Nápověda při práci** V částech Hry, Emulátory, Přehled a Zálohy na PC otevře F1 nápovědu k obrazovce. V příručce vyhledávejte na aktuální kartě pomocí Ctrl+F.
+
+> **Poznámka** Málo místa? Začněte tématem Uvolnit místo. Tlačítka a nastavení Smart Pro popisuje karta Konzole.
+
+![Konzole](docs/screenshots/cs-guide.png)
+
+![Aplikace pro PC](docs/screenshots/cs-app-guide.png)
+
+</details>
+
+<details>
+<summary>Hledání hry · Hry podle emulátoru</summary>
+
+**Hledání hry** — V části Hry najdete konkrétní hru i tituly zabírající nejvíce místa.
+
+1. **Hledání podle názvu** Stiskněte Ctrl+F a zadejte část názvu hry nebo souboru. Číslo nahoře ukazuje počet shod.
+2. **Filtry a řazení** Z nabídky Všechny systémy vyberte systém. Místo Podle názvu zvolte Od největších, aby největší hry byly nahoře.
+3. **Kontrola souborů** Kliknutím na obal zobrazíte systém, velikost, nalezené pozice a soubory. Najeďte na název souboru pro zobrazení cesty.
+
+> **Poznámka** Pokud nic nenajdete, tlačítkem Zrušit filtry vymažete hledání a zobrazíte všechny systémy.
+
+**Hry podle emulátoru** — V části Emulátory zjistíte, které systémy jednotlivé emulátory podporují, a najdete jejich hry.
+
+1. **Výběr emulátoru** Zvolte Podle emulátoru a vyhledejte název. Kliknutím na dlaždici zobrazíte hry, které ho používají jako výchozí.
+2. **Rozdělení systémů** Šipkou vlevo nahoře se vraťte a zvolte Podle systému. I systémy se stejným emulátorem uvidíte zvlášť.
+3. **Podrobnosti ⓘ** Kliknutím na ⓘ na dlaždici zobrazíte popis systému, složku her, možnosti spuštění a formáty z karty.
+
+> **Poznámka** Skupiny vycházejí z výchozího nastavení karty. Pro konkrétní hru jste mohli na konzoli vybrat jiný emulátor.
+
+![Emulátory](docs/screenshots/cs-emulators.png)
+
+![O systému a emulátoru](docs/screenshots/cs-emulator-info.png)
+
+</details>
+
+<details>
+<summary>Historie hraní</summary>
+
+**Historie hraní** — Přehled zobrazuje záznamy her právě na kartě. Kliknutím na hru otevřete podrobnosti.
+
+1. **Herní čas** Zde jsou jen hry s časem z RetroArchu. Do času se mohou započítat i pauzy.
+2. **Spuštění** Uvádí se doložené minimum podle karty a PC. Několik herních relací mezi kontrolami se může počítat jako jediné spuštění.
+3. **Nedávné** Nejprve se ukáže historie konzole, poté ostatní hry podle emulátorů.
+4. **Přidané** Řadí se podle data vytvoření souboru na kartě. Zahrnuty jsou i obnovené nebo znovu zkopírované hry.
+
+> **Poznámka** Pro obnovení znovu připojte kartu nebo stiskněte F5. Nečekané hodnoty objasní část Jak to funguje.
+
+![Historie hraní](docs/screenshots/cs-dashboard.png)
+
+</details>
+
+<details>
+<summary>Přidání hry</summary>
+
+**Přidání hry** — V postranním panelu ověřte volné místo. I po kontrole hru vyzkoušejte na konzoli. Spuštění závisí na emulátoru a BIOSu.
+
+1. **Volba systému** V části Hry → Přidat hru vyberte systém. Pole Soubor hry zobrazí podporované přípony.
+2. **Hra a obal** Tlačítkem Vybrat soubor zvolte hru. Ověření pro vybraný systém začne automaticky na pozadí. Níže můžete přidat obal PNG, JPG, JPEG, WebP nebo BMP.
+3. **Výsledek kontroly** Při zprávě „Nelze kopírovat“ opravte problém a zvolte Znovu ověřit. Při hlášení „Nutná kontrola“ zvolte Přesto kopírovat pouze při jistotě, že soubor patří k systému.
+4. **Kopírování** Po zprávě „Formát je v pořádku“ ověřte cestu u šipky a zvolte Kopírovat na konzoli. Neodpojujte ji do konce přenosu.
+
+> **Poznámka** U hry s více stopami vyberte .cue, pokud jej systém podporuje. Zkopírují se i odkazované soubory .bin. Ponechte je v cestách uvedených v .cue.
+
+![Přidání hry](docs/screenshots/cs-install.png)
+
+![Výsledek kontroly](docs/screenshots/cs-check.png)
+
+</details>
+
+<details>
+<summary>Záloha na PC · Uvolnit místo</summary>
+
+**Záloha na PC** — Hra zůstane na kartě. Každá záloha na PC dostane vlastní složku.
+
+1. **Vyberte složku** V Zálohách na PC ověřte cestu. Tlačítkem Změnit složku vyberte jinou jednotku než kartu.
+2. **Ověřte uložené pozice** V části Hry klikněte na obal. Kopírují se pouze vypsané pozice. Ostatní zálohujte zvlášť.
+3. **Vytvořte zálohu** Zvolte Zálohovat na PC. Po přenosu v Zálohách na PC ověřte název a datum.
+
+> **Poznámka** Změnou složky se zálohy nepřesunou. Staré zálohy zobrazíte opětovným výběrem původní složky.
+
+**Uvolnit místo** — Udělejte místo nové hře přesunem málo hrané hry na PC.
+
+1. **Vyberte hru** V části Hry zvolte Od největších a klikněte na obal. Ověřte potřebné pozice v seznamu i volné místo na PC.
+2. **Potvrďte odebrání** Zvolte Zálohovat a odebrat z konzole. Ověřte soubory a složku záloh, pak znovu stiskněte stejné tlačítko.
+3. **Ověřte volné místo** Před odebráním se porovnají otisky SHA-256 originálů a kopií. Sdílené soubory zůstanou na kartě. Volné místo uvidíte v postranním panelu.
+
+> **Poznámka** Pokud nejsou související soubory jednoznačné, odebrání se zablokuje. Vypsané soubory lze stále uložit volbou Zálohovat na PC.
+
+![Záloha na PC · Uvolnit místo](docs/screenshots/cs-backup.png)
+
+</details>
+
+<details>
+<summary>Obnovení hry · Obnovení pozic</summary>
+
+**Obnovení hry** — Vraťte hru i pozice na původní místa na kartě. Záloha zůstane na PC.
+
+1. **Vyberte zálohu** Připojte kartu a vyhledejte hru v Zálohách na PC. Máte-li více záloh, vyberte podle data.
+2. **Zkontrolujte pozice** Před nahrazením pozice se aktuální hra zálohuje na PC. Sdílené pozice na kartě zůstanou beze změny.
+3. **Ověřte soubory** Zvolte Obnovit hru i pozice. Ověřte soubory a cílovou jednotku, pak potvrďte stejným tlačítkem.
+
+> **Poznámka** Pokud je na stejné cestě jiná hra, obnovení se zastaví. Ověřte cestu v chybě a hru z karty zvlášť zálohujte.
+
+**Obnovení pozic** — Vraťte se k dřívějšímu postupu bez změny hry na kartě.
+
+1. **Výběr zálohy** Připojte kartu a počkejte na dokončení kontroly. V Zálohách na PC vyberte zálohu podle data.
+2. **Kontrola pozic** Obsahuje-li záloha pozice, zvolte Obnovit jen uložené pozice. Zkontrolujte soubory a cílovou jednotku.
+3. **Potvrzení** Znovu zvolte Obnovit jen uložené pozice. Před nahrazením odlišné pozice se hra zálohuje na PC. Sdílené pozice nelze přepsat.
+
+> **Poznámka** Na původní cestě musí být totožný soubor hry. Pokud jste hru odebrali, zvolte Obnovit hru i pozice.
+
+**Import pozice** — Přeneste samostatný soubor uložené pozice z PC.
+
+1. **Hra a soubor** V části Hry otevřete hru, zvolte Importovat pozici a vyberte soubor pro danou hru i emulátor.
+2. **Umístění** Vyberte existující pozici nebo pro soubory RetroArchu jako .sav, .srm a .state zvolte Podle názvu souboru. Ověřte cestu u šipky.
+3. **Import** Zvolte Importovat pozici. Je-li v cíli jiná pozice, aplikace před nahrazením zálohuje aktuální hru na PC.
+
+> **Poznámka** PSP a NDS vyžadují existující pozici. Pokud chybí, uložte hru na konzoli a znovu ji připojte. Sdílené soubory nelze vybrat.
+
+![Obnovení hry · Obnovení pozic](docs/screenshots/cs-restore.png)
+
+</details>
+
+<details>
+<summary>Přehled nástrojů · Oblíbené a poznámky</summary>
+
+**Přehled nástrojů** — Vlevo otevřete Nástroje. Po kontrole karty můžete spravovat hry i uložené pozice.
+
+1. **Uspořádání her** Hry seskupíte v části Moje sbírky. Chybějící obrázky doplníte volbou Najít obaly.
+2. **Místo a pozice** V Úložišti najdete duplicity nebo přejdete na novou kartu. Starší verze pozic nabízí Historie uložených her.
+3. **Připojení** Porovnejte verze v části Konzole a firmware. Podporuje-li konzole SFTP, v části Přenos přes Wi-Fi můžete přenášet soubory.
+
+> **Poznámka** Pokud nástroj není dostupný, zkontrolujte připojení a zprávu dole na obrazovce.
+
+**Oblíbené a poznámky** — V části Hry otevřete Všechny hry a vyberte oblíbené, nedávné či dohrané hry nebo sbírku.
+
+1. **Poznámky** Vyberte hru a otevřete Poznámky. Zadejte název, hodnocení, stav dohrání nebo poznámku o postupu a zvolte Uložit na PC.
+2. **Hvězdičky** Oblíbené zahrnují hvězdičky z konzole i PC. Zrušení hvězdičky PC v Poznámkách oblíbené hry na konzoli nemění.
+3. **Sbírka** V části Nástroje → Moje sbírky zvolte Nová sbírka. Pojmenujte seznam, označte hry a zvolte Uložit na PC.
+4. **Změny v čase** V části Přehled vyberte pomocí tlačítka Za období časový rozsah. Zobrazí se přírůstky času a počtu spuštění od první kontroly na PC.
+
+> **Poznámka** Datum odpovídá zjištění změn na PC. Hrát jste mohli dříve. Zobrazený název nemění název souboru.
+
+![Nástroje](docs/screenshots/cs-tools.png)
+
+![Moje sbírky](docs/screenshots/cs-collections.png)
+
+![Poznámky](docs/screenshots/cs-notes.png)
+
+</details>
+
+<details>
+<summary>Doplnění obalů</summary>
+
+**Doplnění obalů** — Otevřete Nástroje → Najít obaly. Nejprve se vyhledají podobné názvy na kartě. Začít můžete i u podrobností hry.
+
+1. **Náhled** Vyberte hru pro náhled obalu. Vlastní obrázek zvolíte přes Vybrat z PC.
+2. **Hledání online** Vyberte systém a druh obrázku. Zvolte Hledat v Libretro. Katalog se stáhne z GitHubu, obrázky při náhledu nebo uložení.
+3. **Vydání hry** Další možnosti najdete pod náhledem. Ověřte oblast a vydání, pak označte obaly jednotlivě nebo všechny zobrazené shody.
+4. **Uložení na kartu** Zvolte Uložit vybrané a ověřte seznam. Obaly se přidají jako PNG. Stávající soubory zůstanou zachovány.
+
+> **Poznámka** Limit obrázku je 12 MiB a 32 megapixelů. Uložené obaly mají nejvýše 540 × 400 pixelů se zachováním poměru stran.
+
+![Doplnění obalů](docs/screenshots/cs-art.png)
+
+</details>
+
+<details>
+<summary>Místo a kopie karty</summary>
+
+**Místo a kopie karty** — V části Nástroje → Úložiště uvolníte místo, zkontrolujete soubory nebo přejdete na větší kartu.
+
+1. **Uvolnit místo** Vyberte hry, ověřte úsporu a zvolte Zkontrolovat výběr. Po potvrzení se zálohy na PC před odebráním ověří. Oblíbené jsou vyloučené a sdílené soubory zůstanou.
+2. **Kontrola knihovny** Volbou Spustit kontrolu najdete duplicity, poškozené ZIP, chybné odkazy na disky a chybějící obaly. Shodné hry mohou mít jiné pozice.
+3. **Kopírování SD karty** Zvolte prázdný kořen nové karty nebo prázdnou složku PC. Zkontrolujte zdroj a cíl a zvolte Kopírovat a ověřit.
+
+> **Poznámka** Kopírují se i nastavení a skryté soubory. Zdroj se nemění, neformátuje se ani se nemění oddíly. Originál ponechte, dokud novou kartu nevyzkoušíte na konzoli.
+
+![Místo a kopie karty](docs/screenshots/cs-storage.png)
+
+</details>
+
+<details>
+<summary>Historie uložených her</summary>
+
+**Historie uložených her** — V části Nástroje → Historie uložených her můžete uchovávat verze souborů přiřazených ke hrám ve složce záloh na PC.
+
+1. **Automatické zálohy** Zapněte zálohování změněných pozic při připojení karty. Aktuální stav zachytíte přes Zálohovat nyní. Nastavení zapněte pro každou kartu zvlášť.
+2. **Starší verze** Vyhledejte hru či soubor, ověřte datum a pozici. Pro volbu Obnovit jen uložené pozice musí souhlasit otisk hry a původní pozice musí existovat.
+3. **Samostatná kopie** Sdílené pozice lze získat pouze přes Exportovat soubor. Zvolte na PC nový název, abyste zachovali původní soubory.
+
+> **Poznámka** Samotnou hru uložíte v podrobnostech volbou Zálohovat na PC. Po změně složky záloh vyberte znovu tu původní pro zobrazení její historie.
+
+![Historie uložených her](docs/screenshots/cs-saves.png)
+
+</details>
+
+<details>
+<summary>Kontrola firmwaru</summary>
+
+**Kontrola firmwaru** — V části Nástroje → Konzole a firmware zjistíte oficiální verzi pro TG5040 a volné místo na připojené kartě.
+
+1. **Ověřte model** Na konzoli otevřete Settings → Device information. Políčko zaškrtněte pouze u modelu TRIMUI SMART PRO (TG5040).
+2. **Porovnejte verze** Zadejte tři čísla oddělená tečkami, třeba 1.1.1, a zvolte Ověřit firmware. S prázdným polem uvidíte jen nejnovější oficiální verzi.
+3. **Přečtěte si změny** Projděte přehled změn a ověřte model i soubory na oficiální stránce ke stažení. Aplikace firmware neinstaluje.
+
+> **Poznámka** Samotná karta nestačí k určení nainstalované verze. Od verze 1.1.0 lze obnovit seznam jen pro systém s novými hrami.
+
+![Kontrola firmwaru](docs/screenshots/cs-device.png)
+
+</details>
+
+<details>
+<summary>Přenos přes Wi-Fi</summary>
+
+**Přenos přes Wi-Fi** — Zkušební funkce pro zařízení ve stejné síti Wi-Fi. Konzole musí podporovat SFTP a přihlášení heslem. Samotné SSH nemusí stačit.
+
+1. **Příprava** Ukončete hru i režim úložiště USB. V části Nástroje → Přenos přes Wi-Fi zadejte privátní adresu IPv4 konzole a port. Zvolte Zobrazit klíč hostitele.
+2. **Ověření klíče** Porovnejte otisk SHA-256 s údajem z nastavení SSH konzole nebo od důvěryhodného správce. Nelze-li otisk ověřit, odpojte se. Přihlaste se jen při shodě.
+3. **Jeden soubor** Dvojklikem otevřete systém v Roms nebo složku pozic. Zkopírujte soubor na PC či konzoli. Stávající soubory se nepřepisují.
+4. **Synchronizace** Ve složce pozic zvolte Synchronizovat a vyberte složku PC. Ověřte seznam a přeneste chybějící soubory oběma směry. Konflikty a podsložky se přeskočí.
+
+> **Poznámka** Přihlašovací údaje se neukládají. Pro hry s více soubory, úplné zálohy nebo při nedostupnosti /mnt/SDCARD použijte USB.
+
+![Přenos přes Wi-Fi](docs/screenshots/cs-wifi.png)
+
+</details>
+
+<details>
+<summary>Aktualizace aplikace · Potíže v aplikaci</summary>
+
+**Aktualizace aplikace** — Aktualizace správce pro Windows nemění firmware konzole.
+
+1. **Vyhledání nové verze** V postranním panelu otevřete Aktualizace a zvolte Vyhledat aktualizace. Výchozí kontrolu při spuštění EXE lze zde vypnout.
+2. **Instalace** Po přenosu her zvolte Aktualizovat a restartovat. Aplikace ověří otisk SHA-256 a restartuje se. Nastavení i zálohy zůstanou zachovány.
+3. **Při potížích** Ověřte internet a místo na disku. Případně zvolte Stáhnout ručně a spusťte nový EXE z GitHubu ve složce PC s právem zápisu.
+
+> **Poznámka** Při spuštění ze zdrojového kódu lze verzi ověřit jen ručně. Pro aktualizaci stáhněte nový kód z GitHubu.
+
+**Potíže v aplikaci** — Začněte podle projevu potíží ve správci.
+
+1. **Karta se nerozpozná** Ověřte jednotku v Průzkumníku Windows. Přes Vybrat jednotku zvolte kořen karty s Roms, Emus a alespoň jednou ze složek RetroArch nebo Imgs.
+2. **Chybí hra** V části Hry vymažte hledání, zvolte Všechny systémy a stiskněte F5. V části Emulátory ověřte přes ⓘ složku her a formáty.
+3. **Chyba přenosu** Ověřte volné místo a právo zápisu v cíli. Zálohy ukládejte na jinou jednotku než kartu. Po změně souborů stiskněte F5.
+
+> **Poznámka** Po přerušení přenosu ponechte dočasnou složku uvedenou v chybě. Před dalším pokusem ověřte zálohu na PC i soubory na kartě.
+
+![Aktualizace aplikace · Potíže v aplikaci](docs/screenshots/cs-update.png)
+
+</details>
+
+[↑ Zpět nahoru](#trimui-smart-pro-manager)
 
 ---
 

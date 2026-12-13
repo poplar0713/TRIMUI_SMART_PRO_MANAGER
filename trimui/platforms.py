@@ -1,5 +1,6 @@
 """Short, offline guides to the game systems behind the card's launcher groups."""
 
+from .translations import PACKS
 from .i18n import LANGUAGES
 
 
@@ -253,6 +254,9 @@ def known(code: str) -> bool:
 
 def describe(code: str, lang: str) -> tuple[str, str]:
     """Get the name and description for a launcher group, never a per-game core claim."""
+    if lang in PACKS:
+        name, text = PACKS[lang]["platforms"].get(_code(code), PACKS[lang]["platforms"]["OTHER"])
+        return name, text
     index = tuple(LANGUAGES).index(lang if lang in LANGUAGES else "en")
     name, notes = _GUIDES.get(_code(code), _OTHER)
     return (name if isinstance(name, str) else name[index]), notes[index]

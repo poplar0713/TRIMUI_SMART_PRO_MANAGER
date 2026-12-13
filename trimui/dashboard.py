@@ -129,11 +129,14 @@ class ActivityRow(QStyledItemDelegate):
         path.addRoundedRect(rect.toRectF(), 9, 9)
         painter.fillPath(path, QColor("#302c48" if active else "#1b1f2d"))
         x, y, w = rect.x(), rect.y(), rect.width()
+        def field(left, top, width, height):
+            return QStyle.visualRect(option.direction, rect, QRect(left, top, width, height))
+
         line = Tiles.line
         rank = page.model.ranks[i]
-        line(painter, QRect(x+5, y, 48, rect.height()), f"{rank:02}",
+        line(painter, field(x+5, y, 48, rect.height()), f"{rank:02}",
              LILAC if rank <= 3 else MUTED, 14, True, Qt.AlignHCenter)
-        art = QRect(x+58, y+9, 74, 48)
+        art = field(x+58, y+9, 74, 48)
         pix = None
         if game.cover and page.root:
             pix = page.grid.thumbnail(page.root / game.cover)
@@ -172,16 +175,16 @@ class ActivityRow(QStyledItemDelegate):
         bar_width = min(250, w // 4) if with_bar else 0
         right = 128 if with_bar else 173
         text_width = w - 180 - right - bar_width
-        line(painter, QRect(x+148, y+8, text_width, 25), title(rec), "#f1f3fd", 15, True)
-        line(painter, QRect(x+148, y+33, text_width, 23), sub, MUTED, 12)
+        line(painter, field(x+148, y+8, text_width, 25), title(rec), "#f1f3fd", 15, True)
+        line(painter, field(x+148, y+33, text_width, 23), sub, MUTED, 12)
         if with_bar:
             left = x + w - bar_width - right - 20
             top = y + 29
-            painter.fillRect(left, top, bar_width, 8, QColor("#33394f"))
+            painter.fillRect(field(left, top, bar_width, 8), QColor("#33394f"))
             if value:
                 fill = max(3, round(bar_width * value / page.model.max_value))
-                painter.fillRect(left, top, fill, 8, QColor(accent))
-        line(painter, QRect(x+w-right-18, y, right, rect.height()), primary,
+                painter.fillRect(field(left, top, fill, 8), QColor(accent))
+        line(painter, field(x+w-right-18, y, right, rect.height()), primary,
              accent, 14, True, Qt.AlignRight)
         painter.restore()
 

@@ -1,6 +1,6 @@
 """Small, locally drawn icons and pixel art for the desktop interface."""
 from PySide6.QtCore import QByteArray, QPoint, QRect, QSize, Qt
-from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
+from PySide6.QtGui import QColor, QGuiApplication, QIcon, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QComboBox, QLabel, QPushButton, QWidget
 
@@ -72,6 +72,7 @@ _PATHS = {
     "emulators": "M5 5H19V19H5Z M9 9H15V15H9Z M9 2V5 M15 2V5 M9 19V22 M15 19V22 M2 9H5 M2 15H5 M19 9H22 M19 15H22",
     "info": "M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12 M11 11H12V16 M10.5 16H13.5 M12 7.5V7.7",
     "back": "M20 12H4 M11 5L4 12L11 19",
+    "forward": "M4 12H20 M13 5L20 12L13 19",
     "dashboard": "M3 20H21 M5 16V10H8V16Z M11 16V4H14V16Z M17 16V7H20V16Z",
     "clock": "M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12 M12 6V12L16 14",
     "play": "M7 4L20 12L7 20Z",
@@ -141,7 +142,7 @@ class Combo(QComboBox):
     def paintEvent(self, event):
         super().paintEvent(event)
         p = QPainter(self)
-        x, y = self.width() - 19, self.height() // 2
+        x, y = (19 if self.isRightToLeft() else self.width() - 19), self.height() // 2
         p.setPen(Qt.NoPen)
         p.setBrush(QColor(MUTED))
         p.drawPolygon([QPoint(x-5, y-2), QPoint(x+5, y-2), QPoint(x, y+3)])
@@ -151,7 +152,8 @@ class Combo(QComboBox):
 def pretty_size(n):
     for unit in ("B", "KB", "MB", "GB", "TB"):
         if n < 1000 or unit == "TB":
-            return f"{n:,.0f} B" if unit == "B" else f"{n:,.1f} {unit}"
+            size = f"{n:,.0f} B" if unit == "B" else f"{n:,.1f} {unit}"
+            return f"\u2066{size}\u2069" if QGuiApplication.isRightToLeft() else size
         n /= 1000
 
 

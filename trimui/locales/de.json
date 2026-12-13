@@ -1,0 +1,1283 @@
+{
+  "common": {
+    "toolbox": "Werkzeuge",
+    "organize": "Meine Sammlungen",
+    "organize_hint": "Ordne deine Spiele auf diesem PC in Listen.",
+    "artwork": "Cover suchen",
+    "artwork_hint": "Suche fehlende Cover auf der Karte, auf dem PC oder online.",
+    "storage": "Speicher",
+    "storage_hint": "Schaffe Platz, finde Duplikate und Fehler oder kopiere eine Karte.",
+    "snapshots": "Spielstandverlauf",
+    "snapshots_hint": "Sichere Spielstände beim Verbinden und stelle ältere Versionen wieder her.",
+    "device_info": "Gerät und Firmware",
+    "device_info_hint": "Vergleiche Versionen und sieh dir die offiziellen Änderungen an.",
+    "wireless": "WLAN-Transfer",
+    "wireless_hint": "Übertrage Dateien, wenn SFTP auf dem Gerät aktiv ist.",
+    "shelf_all": "Alle Spiele",
+    "favorites": "Favoriten",
+    "missing_art": "Ohne Cover",
+    "finished_game": "Durchgespielt",
+    "notebook": "Spielnotizen",
+    "alias": "Anzeigename",
+    "memo": "Halte deinen Fortschritt fest.",
+    "rating": "Unbewertet",
+    "pc_only": "Gespeichert auf diesem PC. Dateinamen und Favoriten auf dem Gerät bleiben unverändert.",
+    "apply_pc": "Auf PC speichern",
+    "group_new": "Neue Sammlung",
+    "group_name": "Name der Sammlung",
+    "group_rename": "Umbenennen",
+    "group_remove": "Liste löschen",
+    "group_question": "„{name}“ löschen? Alle Spieldateien bleiben erhalten.",
+    "group_exists": "Wähle einen anderen Namen.",
+    "group_only": "Nur ausgewählte",
+    "period": "Verlauf",
+    "period_days": "Letzte {n} Tage",
+    "period_hint": "Zuwächse seit der ersten Erfassung auf diesem PC zählen am Tag der Erkennung. Gespielt hast du eventuell früher.",
+    "recent_period": "In diesem Zeitraum wurde keine neue Aktivität erkannt.",
+    "cleanup": "Platz schaffen",
+    "auto_save": "Geänderte Spielstände beim Verbinden dieser Karte sichern",
+    "capture": "Jetzt sichern",
+    "captured": "Neue Spielstandversionen · {n}",
+    "snap_hint": "Verknüpfte Spielstände werden in Versionen gesichert. Stelle sie im selben Spiel und Speicherplatz wieder her. Gemeinsame Dateien lassen sich nur exportieren.",
+    "export_save": "Datei exportieren",
+    "snap_failed": "Sicherung fehlgeschlagen",
+    "pc_failed": "Lokale Listen und Verlauf lassen sich nicht öffnen. Prüfe die Ordnerrechte und den freien Speicher.",
+    "upd_title": "App-Update",
+    "upd_check": "Nach Updates suchen",
+    "upd_auto": "Beim Start automatisch nach Updates suchen",
+    "upd_checking": "Suche nach Updates…",
+    "upd_available": "Update verfügbar (v{version}).",
+    "upd_current": "Installiert",
+    "upd_latest": "Deine App ist aktuell.",
+    "upd_install": "Aktualisieren und neu starten",
+    "upd_later": "Später",
+    "upd_release": "Auf GitHub ansehen",
+    "upd_note": "Die App sucht auf GitHub Releases nach einer neuen Version. Spiele und Spielstände werden nicht gesendet. Du entscheidest, wann du das Update installierst.",
+    "upd_downloading": "Update wird heruntergeladen…",
+    "upd_verifying": "Update wird geprüft…",
+    "upd_installing": "App wird neu gestartet…",
+    "upd_network": "Suche oder Download fehlgeschlagen. Prüfe deine Internetverbindung und versuche es später erneut.",
+    "upd_invalid": "Versionsdaten oder SHA-256-Prüfsumme stimmen nicht überein. Update abgebrochen.",
+    "upd_disk": "Die App lässt sich nicht speichern oder ersetzen. Prüfe den freien Speicher und die Ordnerrechte.",
+    "upd_source": "Du startest die App aus dem Quellcode. Lade für ein Update den aktuellen Code von GitHub.",
+    "upd_busy": "Warte, bis die Spieldateien übertragen sind.",
+    "upd_manual": "Manuell herunterladen",
+    "upd_success": "Auf v{version} aktualisiert.",
+    "upd_failed": "Das automatische Update ist fehlgeschlagen. Starte die vorige Version oder lade die neueste von GitHub.",
+    "upd_ready": "Die App prüft vor dem Neustart die SHA-256-Prüfsumme der Datei. Einstellungen und Sicherungen bleiben erhalten.",
+    "upd_idle": "Wähle „Nach Updates suchen“, um zu prüfen, ob eine neue Version verfügbar ist.",
+    "upd_sidebar": "Updates",
+    "check_wait": "Spieldateien werden geprüft…",
+    "check_ok": "Formatprüfung bestanden",
+    "check_warn": "Prüfung empfohlen",
+    "check_block": "Kopieren nicht möglich",
+    "check_note": "Ob das Spiel läuft, hängt vom Emulator und BIOS ab. Teste es auf dem Gerät.",
+    "check_header": "Die Dateiendung passt zum Spielheader.",
+    "check_unknown": "Die Endung wird unterstützt. Der Dateiinhalt ließ sich nicht prüfen.",
+    "check_suspect": "Header oder Prüfsumme sind ungewöhnlich. Bei selbst entwickelten Spielen kann das vorkommen. Prüfe die Quelldatei.",
+    "check_invalid": "Die Dateistruktur ist ungültig oder die Datei ist unvollständig.",
+    "check_wrong": "Das Dateiformat passt nicht zur Endung. Prüfe das Original.",
+    "check_zip_ok": "Die CRC-Prüfung der ZIP-Datei war erfolgreich. Der ROM-Header sieht gültig aus.",
+    "check_zip_basic": "Die ZIP-Datei ist intakt. Die Kompatibilität des Spiels ist unklar.",
+    "check_zip_limit": "Größe oder Kompressionsverfahren verhindern eine vollständige Prüfung der ZIP-Datei.",
+    "check_zip_broken": "Die ZIP-Datei ist leer oder beschädigt. Prüfe das Originalarchiv.",
+    "check_zip_locked": "Passwortgeschützte ZIP-Dateien werden nicht unterstützt.",
+    "check_zip_wrong": "Die ZIP-Datei enthält keine Spieldateien für das gewählte System.",
+    "check_zip_unsafe": "Die ZIP-Datei enthält einen unsicheren Pfad.",
+    "check_links": "Alle verknüpften Disc-Dateien wurden gefunden. Ihr Inhalt wurde nicht geprüft.",
+    "check_missing": "Disc-Datei fehlt. Prüfe Namen und Pfad von „{name}“.",
+    "check_extension": "Diese Endung ist für {system} nicht aufgeführt. Prüfe System und Datei.",
+    "check_empty": "Die Datei ist leer.",
+    "check_duplicate": "Diese Spieldatei ist bereits auf der Karte.",
+    "check_space": "Zu wenig Platz auf der Karte. Benötigt werden {need}, frei sind {free}.",
+    "check_copy": "Trotzdem kopieren",
+    "check_retry": "Erneut prüfen",
+    "check_cover": "Cover nicht lesbar. Wähle ein anderes Bild oder entferne das Cover.",
+    "check_cycle": "Ein Disc-Verweis ist ungültig oder bildet eine Schleife. Prüfe die Dateiliste.",
+    "check_fat": "Auf FAT32-Karten muss jede Datei kleiner als 4 GiB sein.",
+    "check_engine": "Kein Standardstarter gefunden. Prüfe, ob der Emulator auf der Karte installiert ist.",
+    "check_all": "Alle Dateien",
+    "emulators": "Emulatoren",
+    "by_engine": "Nach Emulator",
+    "by_system": "Nach System",
+    "emu_search": "Emulator oder System suchen",
+    "emu_info": "Details zu System und Emulator",
+    "emu_hint": "Gruppiert nach den Standardoptionen der Karte. Unter ⓘ siehst du, was der Emulator unterstützt.",
+    "emu_empty": "Keine Treffer",
+    "emu_no_games": "Noch keine Spiele in dieser Gruppe",
+    "emu_default": "Standardstarter",
+    "emu_options": "Weitere Startoptionen",
+    "emu_unknown": "Standardstarter unbekannt",
+    "emu_formats": "Spieldateitypen",
+    "emu_folder": "Spieleordner",
+    "game_total": "{n} Spiele",
+    "one_game": "1 Spiel",
+    "dashboard": "Übersicht",
+    "search_activity": "Spiel suchen",
+    "sources": "So funktioniert’s",
+    "recorded": "Erfasste Spielzeit",
+    "measured": "{n} Spiele · h/min/s",
+    "most": "Häufigste Starts",
+    "last": "Zuletzt gespielt",
+    "playtime": "Spielzeit",
+    "launches": "Starts",
+    "recent": "Letzte Spiele",
+    "added": "Neuzugänge",
+    "at_least": "Mind. {n}",
+    "tied": "{n} Spiele gleichauf",
+    "missing_time": "Keine Zeit erfasst",
+    "undated": "Datum unbekannt",
+    "no_history": "Noch keine Einträge",
+    "stock": "Geräteverlauf",
+    "playtime_hint": "Nur von RetroArch erfasste Spiele werden gezeigt. Die Zeit ist in Stunden, Minuten und Sekunden angegeben.",
+    "launches_hint": "Mindestzahl bestätigter Starts auf Karte und PC. Gleiche Werte teilen sich einen Rang.",
+    "recent_hint": "Zuerst kommt der Geräteverlauf, dann die übrigen Spiele nach Emulator.",
+    "added_hint": "Sortiert nach Erstellungsdatum auf der Karte, einschließlich wiederhergestellter und erneut kopierter Spiele.",
+    "local_error": "Lokaler Verlauf konnte nicht gespeichert werden. Es werden nur Kartendaten angezeigt.",
+    "source_note": "Nur installierte Spiele zählen. RetroArch erfasst die verstrichene Zeit, eventuell auch Pausen. Fehlende Zeiten werden nicht geschätzt.\n\nDie Karte zählt nicht alle Starts. Die App vergleicht die letzten Spiele und die erfasste Spielzeit. Mehrere Sitzungen zwischen zwei Erfassungen können als eine zählen. Verbinde das Gerät erneut oder drücke F5.\n\nZähler und die Hashwerte der Karten- und Spielkennungen bleiben auf diesem PC. Ungültige Datumsangaben werden ausgeblendet.",
+    "ignored": "Nicht zugeordnet {a} · Ungültige Daten {d} · Unlesbar {s}",
+    "games": "Spiele",
+    "backups": "PC-Sicherungen",
+    "guide": "Anleitung",
+    "connected": "Verbunden",
+    "not_connected": "Getrennt",
+    "checking": "Gerät wird gesucht…",
+    "scanning": "Spiele werden gesucht…",
+    "loading": "Sicherungen werden geladen…",
+    "free": "{n} frei",
+    "total": "{n} gesamt",
+    "select": "Laufwerk wählen",
+    "choose": "Wähle das Stammverzeichnis der TRIMUI-Karte.",
+    "multiple": "Mehrere Geräte gefunden",
+    "connect": "Smart Pro verbinden",
+    "how": "Aktiviere den USB-Speichermodus oder stecke die microSD-Karte\nin ein Lesegerät. Die Bibliothek öffnet sich automatisch.",
+    "refresh": "Aktualisieren",
+    "add": "Spiel hinzufügen",
+    "search": "Titel oder Dateinamen suchen",
+    "all": "Alle Systeme",
+    "title": "Nach Name",
+    "size": "Größte zuerst",
+    "latest": "Neueste zuerst",
+    "no_games": "Keine Spiele auf dieser Karte",
+    "no_backup": "Noch keine Sicherungen",
+    "backup_hint": "Wähle unter „Spiele“ einen Titel, um ihn auf diesem PC zu sichern.",
+    "empty": "Keine passenden Spiele",
+    "reset": "Filter zurücksetzen",
+    "folder": "Sicherungsordner",
+    "change": "Ordner wechseln",
+    "open": "Ordner öffnen",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "system": "System",
+    "rom": "Spieldatei",
+    "art": "Coverbild (optional)",
+    "browse": "Datei wählen",
+    "install": "Auf Gerät kopieren",
+    "files": "Enthaltene Dateien · {n}",
+    "saves": "Spielstände · {n}",
+    "saved": "Spielstand vorhanden",
+    "backup": "Auf PC sichern",
+    "archive": "Sichern und vom Gerät entfernen",
+    "archive_text": "Die folgenden Dateien werden zuerst auf dem PC gesichert und geprüft, dann vom Gerät entfernt. Gemeinsame Dateien bleiben auf dem Gerät.",
+    "shared": "Gemeinsam · bleibt auf dem Gerät",
+    "keep_shared": "Bereits vorhandene gemeinsame Spielstände bleiben auf dem Gerät.",
+    "locked": "Entfernen nicht möglich. Einige zugehörige Dateien ließen sich nicht sicher zuordnen.",
+    "save_hint": "Nur aufgeführte Spielstände sind enthalten. Prüfe eigene Speicherorte separat.",
+    "import": "Spielstand importieren",
+    "choose_save": "Speicherziel",
+    "auto": "Nach Dateinamen zuordnen",
+    "restore": "Spiel und Spielstände wiederherstellen",
+    "restore_save": "Nur Spielstände wiederherstellen",
+    "replace": "Bei Abweichungen wird der aktuelle Spielstand vor dem Ersetzen auf dem PC gesichert. Spieldateien werden nie überschrieben.",
+    "working": "Dateien werden übertragen",
+    "stay": "Lass das Gerät bis zum Ende der Übertragung verbunden.",
+    "success": "Übertragung abgeschlossen",
+    "updated": "Wenn Änderungen fehlen, aktualisiere die Spieleliste auf dem Gerät.",
+    "error": "Vorgang fehlgeschlagen",
+    "err_card": "Prüfe die Verbindung und die gewählte Karte.",
+    "err_unsafe": "Prüfe die Pfade. Wähle für die Sicherung ein anderes Laufwerk als die Karte.",
+    "err_changed": "Dateien wurden geändert. Aktualisiere die Liste und versuche es erneut.",
+    "err_space": "Zu wenig Speicher. Schaffe Platz auf dem Ziellaufwerk.",
+    "err_conflict": "An diesem Pfad liegt bereits eine andere Datei. Prüfe die vorhandene Datei.",
+    "err_corrupt": "Prüfung fehlgeschlagen. Prüfe Quelle und Sicherung.",
+    "err_shared": "Gemeinsame oder nicht eindeutig zugeordnete Dateien lassen sich nicht ändern.",
+    "err_format": "Prüfe Dateiformat und Namen für das gewählte Spiel oder System.",
+    "err_io": "Lesen oder Schreiben fehlgeschlagen. Prüfe Verbindung und Ordnerrechte.",
+    "err_partial": "Die Übertragung wurde unterbrochen oder temporäre Dateien blieben zurück. Behalte den folgenden Ordner und prüfe PC-Sicherung und Gerätedateien."
+  },
+  "guide": {
+    "console": "Gerät",
+    "app": "PC-App",
+    "setup": "Erste Schritte",
+    "tools": "Werkzeuge",
+    "explore": "Spiele und Aktivität",
+    "manage": "Spiele verwalten",
+    "save_files": "Spielstände",
+    "support": "Updates und Hilfe",
+    "basics": "Erste Schritte",
+    "storage": "Spiele und Speicher",
+    "play": "Emulatoren",
+    "connect": "Verbindungen",
+    "help": "System und Hilfe",
+    "search_console": "Geräteanleitung durchsuchen",
+    "search_app": "App-Anleitung durchsuchen",
+    "none": "Keine passenden Themen",
+    "clear": "Suche löschen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "press": "Wähle eine Taste in der Abbildung, um ihre Funktion zu sehen.",
+    "tip": "Hinweis"
+  },
+  "controls": {
+    "A": "Bestätigt standardmäßig eine Auswahl oder startet ein Spiel.",
+    "B": "Kehrt standardmäßig zum vorigen Bildschirm zurück.",
+    "X": "Zeigt die Startoptionen eines Spiels.",
+    "Y": "Die Funktion hängt vom Spiel ab.",
+    "MENU": "Öffnet das Menü zum Sichern oder Beenden.",
+    "SELECT": "Durchsucht alle Systeme nach Spielen.",
+    "START": "Zeigt die Systeme als Reihe oder Raster.",
+    "L1 / R1": "Wechselt den Reiter im Hauptmenü.",
+    "D-PAD": "Navigiert durch Menüs und Spielelisten.",
+    "STICK": "Dient je nach Spiel zur Bewegung oder Kamerasteuerung."
+  },
+  "art": {
+    "heading": "Fehlende Cover suchen",
+    "local": "Vorschläge basieren auf ähnlichen Dateinamen auf der Karte. Prüfe Spiel und Ausgabe vor der Auswahl.",
+    "net": "Wähle ein System für den Libretro-Katalog von GitHub. Bilder werden beim Anzeigen oder Speichern geladen.",
+    "unsupported": "Für dieses System gibt es keine Onlinesuche. Wähle ein Bild vom PC.",
+    "web": "Libretro durchsuchen",
+    "box": "Cover",
+    "screen": "Spielszene",
+    "title": "Titelbild",
+    "logo": "Logo",
+    "pc": "Vom PC wählen",
+    "check": "Sichtbare Treffer auswählen",
+    "clear": "Auswahl aufheben",
+    "none": "Kein Vorschlag",
+    "full": "Es fehlen keine Cover.",
+    "index": "Cover werden auf der Karte gesucht…",
+    "fetch": "Bildkatalog wird geladen…",
+    "preview": "Bild wird geladen…",
+    "failed": "Bild kann nicht geöffnet werden. Prüfe Verbindung und Format. Höchstens 12 MiB und 32 Megapixel.",
+    "offline": "Katalog nicht erreichbar. Prüfe die Internetverbindung oder versuche es später erneut.",
+    "matches": "Treffer auf Libretro · {n}",
+    "save": "Auswahl speichern ({n})",
+    "confirm": "Ausgewählte Cover ({n}) als PNG auf die Karte schreiben? Vorhandene Dateien bleiben erhalten. Prüfe jeweils Spiel und Ausgabe.",
+    "busy": "Bilder werden geprüft",
+    "done": "Gespeicherte Cover · {n}",
+    "skipped": "Übersprungen · {n}. Prüfe Bilder und Verbindung. Vorhandene Cover und gemeinsam genutzte Pfade werden ausgelassen."
+  },
+  "storage": {
+    "diagnose": "Bibliothek prüfen",
+    "migrate": "SD-Karte kopieren",
+    "cleanup_tip": "Favoriten und nicht sicher entfernbare Spiele sind ausgenommen. Auch Spiele ohne Datum können bereits gespielt worden sein.",
+    "oldest": "Längste Spielpause zuerst",
+    "reclaim": "Platzgewinn ca.",
+    "need": "Noch {size} nötig",
+    "picked": "Ausgewählt · {n} · Gewinn ca. {size}",
+    "reset_pick": "Auswahl aufheben",
+    "review": "Auswahl prüfen",
+    "no_candidates": "Keine Vorschläge zum Entfernen.",
+    "archived": "Gesichert und entfernt · {items}. Jetzt frei · {size}.",
+    "diagnose_tip": "Spiele, Disc-Verweise, ZIP-Dateien, Cover und Spielstände werden nur gelesen. Gleich große Spiele werden per SHA-256 verglichen. Das kann etwas dauern.",
+    "scan_now": "Prüfung starten",
+    "clean": "Keine Probleme in den geprüften Dateien gefunden.",
+    "duplicates": "Duplikatgruppen",
+    "duplicates_tip": "Dateien mit gleicher Gruppennummer haben identische Spielinhalte. Cover und Spielstände können abweichen.",
+    "unlinked": "Nicht zugeordnete Spielstände",
+    "unlinked_tip": "Diese Dateien konnten keinem Spiel zugeordnet werden. Behalte sie, falls andere Spiele sie benötigen.",
+    "disc": "Defekte Disc-Verweise",
+    "seven": "7z · nur Header",
+    "file_checks": "Dateiwarnungen",
+    "copy_tip": "Wähle das Stammverzeichnis einer neuen SD-Karte oder einen leeren PC-Ordner. Auch versteckte Dateien und Einstellungen werden kopiert und mit SHA-256 geprüft.",
+    "copy_note": "Das Original bleibt intakt. Keine Formatierung oder Partitionskopie. System Volume Information und $RECYCLE.BIN im Stammverzeichnis werden ausgelassen.",
+    "target": "Leeren Ordner wählen",
+    "copy_now": "Kopieren und prüfen",
+    "err_nonempty": "Das Ziel ist nicht leer. Wähle einen leeren Ordner.",
+    "stopped": "Abgebrochen. Originale und abgeschlossene PC-Sicherungen bleiben erhalten.",
+    "finishing": "Wird abgeschlossen…"
+  },
+  "device": {
+    "device": "Geräteinformationen",
+    "storage": "SD-Karte · {free} von {total} frei",
+    "where_version": "Prüfe Modell und Firmware am Gerät unter Settings → Device information. Die SD-Karte allein gibt darüber keine verlässliche Auskunft.",
+    "model": "Mein Gerät ist ein TRIMUI SMART PRO (TG5040)",
+    "installed": "Installierte Version (optional), z. B. 1.1.1",
+    "check_fw": "Firmware prüfen",
+    "notes": "Versionshinweise ↗",
+    "official": "Offizielle Downloads ↗",
+    "fw_idle": "Gib eine Version zum Vergleich mit der offiziellen Version ein.",
+    "no_flash": "Die App installiert keine Firmware.",
+    "new_refresh": "Nach dem Hinzufügen oder Wiederherstellen kannst du nur die ROM-Liste des betroffenen Systems aktualisieren.",
+    "old_refresh": "Aktualisiere nach dem Hinzufügen oder Wiederherstellen die gesamte ROM-Liste auf dem Gerät.",
+    "bad_version": "Gib eine Version wie 1.1.1 ein.",
+    "fw_busy": "Offizielle Version wird geprüft…",
+    "fw_unavailable": "Prüfung fehlgeschlagen. Sieh auf der offiziellen Downloadseite nach.",
+    "version_only": "Neueste offizielle Version · {version}",
+    "new_version": "Neue Firmware verfügbar · {version}",
+    "same_version": "Eingegebene Version ist aktuell · {version}",
+    "ahead": "Deine Angabe ist neuer als die offizielle Version ({version}). Prüfe das Modell.",
+    "requirements": "Beende das Spiel und den USB-Speichermodus. Gib die IP des Geräts im selben WLAN ein. SFTP muss aktiv sein. SSH allein reicht nicht immer aus.",
+    "limitations": "Experimentell · Überträgt einzelne unterstützte Spiel- und Speicherdateien unter /mnt/SDCARD. Nutze USB für mehrteilige Spiele und vollständige Sicherungen.",
+    "ip_address": "Geräte-IP",
+    "port": "Port",
+    "show_key": "Hostschlüssel anzeigen",
+    "verify_key": "Vergleiche den Fingerabdruck des SSH-Hostschlüssels mit einer vertrauenswürdigen Angabe für dein Gerät. Trenne die Verbindung im Zweifel. Zugangsdaten werden nie gespeichert.",
+    "key_matches": "Die Fingerabdrücke stimmen überein",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "signin": "Per SFTP verbinden",
+    "disconnect": "Trennen",
+    "up": "Nach oben",
+    "filename": "In diesem Ordner suchen",
+    "to_pc": "Auf PC kopieren",
+    "to_device": "Auf Gerät kopieren",
+    "file_hint": "Öffne Ordner per Doppelklick. Vorhandene Dateien werden nicht überschrieben. Aktualisiere die Spieleliste nach dem Hinzufügen auf dem Gerät.",
+    "address": "Gib die private IPv4-Adresse des Geräts in deinem Netzwerk ein.",
+    "opening": "Verbindung wird aufgebaut…",
+    "no_ssh": "Verbindung fehlgeschlagen. Prüfe IP, Port und SSH-Einstellungen des Geräts.",
+    "no_sftp": "Prüfe, ob SFTP aktiv und /mnt/SDCARD/Roms auf dem Gerät zugänglich ist.",
+    "auth": "Anmeldung fehlgeschlagen. Prüfe Benutzernamen, Passwort und Anmeldeverfahren.",
+    "confirm_transfer": "Diese Datei in den folgenden Ordner kopieren?\n\n{name}\n→ {target}\n\nNur diese Datei wird kopiert. Teste sie auf dem Gerät.",
+    "copy_file": "Kopieren",
+    "verifying": "SHA-256 wird geprüft…",
+    "verified": "Kopiert und mit SHA-256 geprüft",
+    "unsafe_name": "Dateiname oder Pfad nicht unterstützt.",
+    "stopped": "Übertragung abgebrochen.",
+    "exists": "Eine gleichnamige Datei ist bereits vorhanden. Nichts kopiert.",
+    "filetype": "Prüfe den Dateityp für diesen Ordner. Nutze USB, wenn weitere Prüfungen nötig sind.",
+    "verify": "Die Datei wurde geändert oder die Prüfung schlug fehl. Prüfe das Original.",
+    "sync": "Spielstände abgleichen",
+    "sync_folder": "Spielstandordner auf dem PC zum Vergleich wählen",
+    "comparing": "Spielstände werden verglichen…",
+    "sync_help": "Nur einseitig vorhandene Spielstände werden in den anderen Ordner kopiert. Konflikte, ungeprüfte Dateien und Unterordner werden übersprungen.",
+    "conflict": "Konflikt",
+    "unchanged": "Identisch",
+    "copy_missing": "Fehlende Dateien kopieren",
+    "sync_verified": "Fehlende Spielstände kopiert und geprüft. Konflikte blieben unverändert.",
+    "sync_partial": "Abgleich unterbrochen. Fertige Kopien bleiben erhalten. Vergleiche die Ordner erneut."
+  },
+  "platforms": {
+    "ARCADE": [
+      "Arcade",
+      "Spiele verschiedener Arcade-Automaten. Jedes Spiel braucht ein passendes ROM-Set für den Emulator."
+    ],
+    "ATARI2600": [
+      "Atari 2600",
+      "Spiele auf Steckmodulen für die Heimkonsole Atari 2600."
+    ],
+    "ATARI7800": [
+      "Atari 7800",
+      "Spiele auf Steckmodulen für die Heimkonsole Atari 7800."
+    ],
+    "CPS1": [
+      "Capcom CPS-1",
+      "Arcade-Spiele für Capcoms CPS-1-Platine. Titel derselben Reihe können unterschiedliche Platinen erfordern."
+    ],
+    "CPS2": [
+      "Capcom CPS-2",
+      "Arcade-Spiele für Capcoms CPS-2-Platine. Titel derselben Reihe können unterschiedliche Platinen erfordern."
+    ],
+    "CPS3": [
+      "Capcom CPS-3",
+      "Arcade-Spiele für Capcoms CPS-3-Platine. Titel derselben Reihe können unterschiedliche Platinen erfordern."
+    ],
+    "FBNEO": [
+      "FinalBurn Neo",
+      "Arcade-Spiele für FinalBurn Neo. Verwende ein zur installierten Version passendes ROM-Set."
+    ],
+    "MAME": [
+      "MAME",
+      "MAME emuliert viele Arcade-Systeme. Manche Spiele benötigen zusätzlich ein übergeordnetes ROM-Set oder eigene BIOS-Dateien."
+    ],
+    "MAME2003PLUS": [
+      "MAME 2003-Plus",
+      "Arcade-Spiele für MAME 2003-Plus. ROM-Sets anderer MAME-Versionen können inkompatibel sein."
+    ],
+    "NEOGEO": [
+      "Neo Geo",
+      "Neo-Geo-Arcade-Spiele von SNK. Manche erfordern zusätzlich das Neo-Geo-BIOS."
+    ],
+    "PGM": [
+      "IGS PGM",
+      "Arcade-Spiele für die IGS-PGM-Platine. Manche erfordern zusätzlich das PGM-BIOS."
+    ],
+    "FC": [
+      "Famicom / NES",
+      "Spiele für Nintendos 8-Bit-Konsole Famicom, in Europa und Nordamerika als Nintendo Entertainment System (NES) verkauft."
+    ],
+    "SFC": [
+      "Super Famicom / SNES",
+      "Spiele für Nintendos 16-Bit-Konsole Super Famicom, auch als Super Nintendo Entertainment System (SNES) bekannt."
+    ],
+    "GB": [
+      "Game Boy",
+      "Spiele für den ersten Game Boy von Nintendo mit Monochrombildschirm. Exklusive Game-Boy-Color-Titel findest du unter GBC."
+    ],
+    "GBC": [
+      "Game Boy Color",
+      "Spiele für Nintendos Game Boy Color. Titel für den Game Boy Advance stehen unter GBA."
+    ],
+    "GBA": [
+      "Game Boy Advance",
+      "Steckmodule für Nintendos Game Boy Advance, die auch auf dem Game Boy Advance SP laufen."
+    ],
+    "N64": [
+      "Nintendo 64",
+      "Modulspiele für die Heimkonsole Nintendo 64."
+    ],
+    "NDS": [
+      "Nintendo DS",
+      "Spiele für den Nintendo DS mit zwei Bildschirmen. Prüfe bei Touchscreen-Spielen die Eingabeeinstellungen des Emulators."
+    ],
+    "MD": [
+      "Mega Drive / Genesis",
+      "Spiele für Segas 16-Bit-Konsole Mega Drive, in Nordamerika als Genesis verkauft."
+    ],
+    "MS": [
+      "Master System",
+      "Spiele für das Master System, die 8-Bit-Heimkonsole von Sega."
+    ],
+    "GG": [
+      "Game Gear",
+      "Modulspiele für Segas tragbaren Game Gear mit Farbbildschirm."
+    ],
+    "SS": [
+      "Sega Saturn",
+      "CD-Spiele für Sega Saturn. Bewahre bei CUE-Dateien alle verknüpften Spuren im selben Ordner auf."
+    ],
+    "DC": [
+      "Dreamcast",
+      "Disc-Spiele für Sega Dreamcast. Bewahre bei GDI-Dateien alle verknüpften Spuren im selben Ordner auf."
+    ],
+    "NGP": [
+      "Neo Geo Pocket",
+      "Spiele für SNKs tragbare Neo Geo Pocket und Neo Geo Pocket Color. Arcade-Spiele stehen unter NEOGEO."
+    ],
+    "PCE": [
+      "PC Engine",
+      "Spiele für die PC Engine von NEC, in Nordamerika als TurboGrafx-16 verkauft."
+    ],
+    "PS": [
+      "PlayStation",
+      "Disc-Spiele für die erste Sony PlayStation (PS1). Behalte alle in der CUE-Datei genannten Spuren."
+    ],
+    "PSP": [
+      "PlayStation Portable",
+      "Spiele für Sonys PlayStation Portable (PSP). Spiele für die erste PlayStation findest du unter PS."
+    ],
+    "WS": [
+      "WonderSwan",
+      "Spiele für Bandais tragbare WonderSwan und WonderSwan Color."
+    ],
+    "BEST": [
+      "Sammlungen",
+      "Sammlungen aus dem Kartenordner Best. Die Spiele können von verschiedenen Systemen stammen und unterschiedliche Emulatoren nutzen."
+    ],
+    "OTHER": [
+      "Anderes System",
+      "Das System dieser Gruppe ist unbekannt. Prüfe vor dem Hinzufügen die Emulatoreinstellungen auf der Karte."
+    ]
+  },
+  "handheld": {
+    "start": [
+      "Dein erstes Spiel",
+      "Für diese Schritte brauchst du einen Smart Pro mit Originalfirmware und eine microSD-Karte mit Spielen.",
+      [
+        [
+          "Einschalten",
+          "Setze die Karte bei ausgeschaltetem Gerät in den TF-Steckplatz. Halte POWER oben etwa drei Sekunden gedrückt und lasse beim Logo los."
+        ],
+        [
+          "Spiel wählen",
+          "Wechsle mit L1 oder R1 zu Game. Wähle per Steuerkreuz ein System und mit A erst das System und dann ein Spiel aus."
+        ],
+        [
+          "Losspielen",
+          "Drücke auf dem Titelbildschirm START oder die angezeigte Taste."
+        ],
+        [
+          "Zur Liste zurückkehren",
+          "Speichere im Spiel und wähle unter MENU die Option Exit oder Quit."
+        ]
+      ],
+      "Fehlt ein System? Markiere es unter Game → MENU → Edit mit A, gehe mit B zurück und bestätige mit OK."
+    ],
+    "keys": [
+      "Tasten und Anschlüsse",
+      "Mit den Tasten navigierst du durch die Menüs. Im Spiel können sie andere Funktionen haben.",
+      [
+        [
+          "Vorderseite",
+          "Navigiere mit dem Steuerkreuz, bestätige mit A und gehe mit B zurück. MENU öffnet die Optionen."
+        ],
+        [
+          "Oberseite",
+          "L1 und R1 wechseln die Reiter auf dem Startbildschirm. VOL − und VOL + ändern die Lautstärke."
+        ],
+        [
+          "USB-C-Anschlüsse",
+          "Nutze DC unten zum Laden und für PC-Übertragungen. HOST oben nimmt kompatibles USB-Zubehör wie Controller auf."
+        ],
+        [
+          "Karte und Kopfhörer",
+          "Die microSD passt unten in den TF-Steckplatz. Daneben liegt der 3,5-mm-Kopfhöreranschluss."
+        ]
+      ],
+      "Ab Originalfirmware 1.1.0 öffnet MENU + SELECT standardmäßig die Schnelleinstellungen."
+    ],
+    "language": [
+      "Startseite und Sprache",
+      "Auch bei einer unbekannten Menüsprache kannst du die Sprache des Geräts ändern.",
+      [
+        [
+          "Einstellungen finden",
+          "Wechsle auf der Startseite mit L1 oder R1 zu Settings. Auf Chinesisch heißt der Eintrag 设置 oder 設定."
+        ],
+        [
+          "Sprache wählen",
+          "Wähle unter System → Language deine Sprache. Auf Chinesisch folge 系统 → 语言. Englisch heißt 英语."
+        ],
+        [
+          "Zurück zu den Spielen",
+          "Gehe mit B zurück und wechsle mit L1 oder R1 zu Game. Ist der Reiter ab Version 1.1.0 ausgeblendet, aktiviere ihn unter Homepage."
+        ]
+      ],
+      "Ab Originalfirmware 1.1.0 kannst du A und B vertauschen. Beachte die Hinweise am unteren Bildschirmrand."
+    ],
+    "favorites": [
+      "Suche und Favoriten",
+      "Unter Game hängen die Optionen davon ab, ob du ein System oder ein Spiel markierst.",
+      [
+        [
+          "Überall suchen",
+          "Drücke bei den Systemsymbolen SELECT oder öffne MENU → Search. Gib einen Teil des Titels ein."
+        ],
+        [
+          "Ansicht wechseln",
+          "Drücke in der Systemauswahl START, um zwischen Reihe und Raster zu wechseln."
+        ],
+        [
+          "Favorit hinzufügen",
+          "Markiere ein Spiel und wähle MENU → Add to Favorites. Favorites zeigt deine Auswahl, Recent die letzten Spiele."
+        ],
+        [
+          "Starter wählen",
+          "Markiere das Spiel und drücke X. Falls die Karte mehrere Startoptionen bietet, wähle eine aus."
+        ]
+      ],
+      "Entferne Favoriten über die passende Option unter Favorites. Delete in der Spieleliste kann die Spieldatei löschen."
+    ],
+    "saves": [
+      "Speichern und fortsetzen",
+      "Ein Spielstand hält den Fortschritt fest. Ein Speicherabbild erfasst den genauen Spielmoment.",
+      [
+        [
+          "Im Spiel speichern",
+          "Nutze das Speichermenü oder einen Speicherpunkt im Spiel. Wähle beim nächsten Start Continue oder Load Game."
+        ],
+        [
+          "Abbild erstellen",
+          "Suche im Spiel unter MENU nach Save oder Save State. Wähle einen freien Platz und merke dir seine Nummer."
+        ],
+        [
+          "Abbild laden",
+          "Öffne dasselbe Spiel mit demselben Emulator. Prüfe unter MENU → Load oder Load State vor dem Bestätigen die Platznummer und Vorschau."
+        ],
+        [
+          "Fortsetzen",
+          "Resume setzt das Spiel fort. Restart beginnt von vorn."
+        ]
+      ],
+      "Ein geladenes Abbild ersetzt den aktuellen Fortschritt. Speichere vorher auf einem anderen Platz. Abbilder funktionieren nicht mit allen Emulatoren und Versionen."
+    ],
+    "power": [
+      "Strom und FN",
+      "Nutze für kurze Pausen den Ruhemodus. Schalte das Gerät vor dem Verstauen oder Herausnehmen der Karte aus.",
+      [
+        [
+          "Pause einlegen",
+          "Drücke POWER kurz zum Einschlafen oder Aufwecken. Auch im Ruhemodus braucht das Gerät Strom."
+        ],
+        [
+          "Ausschalten",
+          "Speichere und beende das Spiel. Halte auf der Startseite POWER bis zur Abschaltfrage gedrückt. Lass los und wähle OK."
+        ],
+        [
+          "Helligkeit und Lautstärke",
+          "Bei aktiven Standardkürzeln macht START mit L1 das Bild dunkler und mit R1 heller. VOL − und VOL + regeln die Lautstärke."
+        ],
+        [
+          "FN belegen",
+          "Ab Originalversion 1.0.3 kannst du unter App → Fnkey Setting Stummschaltung, LED-Abschaltung oder Dauerfeuer belegen. Verlasse das Menü und teste den FN-Schalter unten."
+        ]
+      ],
+      "FN kann mehrere Funktionen gleichzeitig schalten. Prüfe bei fehlendem Ton oder unerwartetem Dauerfeuer die Schalterstellung."
+    ],
+    "usb": [
+      "Mit dem PC verbinden",
+      "Speichere und beende das Spiel, bevor du USB-Kabel oder Kartenleser verwendest.",
+      [
+        [
+          "Per USB-Kabel",
+          "Öffne bei eingelegter Karte und eingeschaltetem Gerät App → USB Storage. Verbinde DC unten per USB-C-Datenkabel mit dem PC."
+        ],
+        [
+          "Per Kartenleser",
+          "Schalte das Gerät ganz aus. Nimm die microSD aus dem TF-Steckplatz und stecke sie in den Leser. Lehne jede Aufforderung zum Formatieren ab."
+        ],
+        [
+          "Sicher auswerfen",
+          "Wirf das Laufwerk nach dem Kopieren am PC aus. Warte auf die Freigabe. Beende dann den USB-Modus und trenne das Kabel oder setze die Karte bei ausgeschaltetem Gerät ein."
+        ]
+      ],
+      "Lädt das Gerät nur, prüfe, ob das Kabel Daten überträgt. USB Storage kann auch USB Card Reader Mode heißen."
+    ],
+    "library": [
+      "Spiele und Cover",
+      "Kopiere das Spiel in den Systemordner auf der Karte und aktualisiere die Liste am Gerät.",
+      [
+        [
+          "Spiel kopieren",
+          "Ein Beispiel für GBA ist Roms/GBA/Sky.gba. Lege .nds-Dateien unter Roms/NDS und PSP-Spiele im Format .iso oder .cso unter Roms/PSP ab."
+        ],
+        [
+          "Cover hinzufügen",
+          "Gib der PNG-Datei den gleichen Basisnamen wie dem Spiel. In diesem Beispiel passt Imgs/GBA/Sky.png."
+        ],
+        [
+          "Aktualisieren",
+          "Wirf die Karte sicher aus. Wähle am Gerät in Game bei den Systemsymbolen MENU → Refresh Roms. Starte dann Sky unter GBA."
+        ]
+      ],
+      "Bei abweichenden Ordnern prüfe in Emus die config.json des Systems. rompath steht für Spiele, imgpath für Cover und extlist für Endungen."
+    ],
+    "card": [
+      "Karte wechseln",
+      "Lass die ursprüngliche microSD unverändert und richte die neue Karte aus einer vollständigen PC-Sicherung ein.",
+      [
+        [
+          "Versteckte Dateien einbeziehen",
+          "Blende versteckte Elemente im Explorer ein. Kopiere die gesamte Karte in einen leeren PC-Ordner und prüfe auf Fehler."
+        ],
+        [
+          "Spielstände prüfen",
+          "Prüfe RetroArch/.retroarch/ sowie SAVEDATA und PPSSPP_STATE unter .config/ppsspp/PSP/. Einige Spiele speichern auch unter Roms."
+        ],
+        [
+          "Karte vorbereiten",
+          "Trenne das Original. Kopiere den Ordnerinhalt auf eine ausreichend große leere FAT32-Karte. Roms, Emus und RetroArch gehören ins Stammverzeichnis."
+        ],
+        [
+          "Fortschritt testen",
+          "Wirf die neue Karte aus und lege sie bei ausgeschaltetem Gerät ein. Starte ein Spiel und prüfe deinen Fortschritt mit Continue."
+        ]
+      ],
+      "Formatieren löscht die Karte. Fehlt dein Fortschritt, vergleiche die Pfade mit dem Original, bevor du wieder speicherst."
+    ],
+    "retroarch": [
+      "RetroArch einstellen",
+      "Passe Bild und Tasten für Spiele mit RetroArch an.",
+      [
+        [
+          "Schnellmenü",
+          "Drücke im Spiel MENU und wähle falls vorhanden Advanced Menu. Suche in RetroArch nach Quick Menu."
+        ],
+        [
+          "Verzerrtes Bild",
+          "Verlasse Quick Menu. Teste unter Settings → Video → Scaling → Aspect Ratio die Option Core Provided für das vom Kern vorgegebene Seitenverhältnis."
+        ],
+        [
+          "Tasten für dieses Spiel",
+          "Ändere Quick Menu → Controls → Port 1 Controls. Gehe zurück zu Controls und öffne ggf. Manage Remap Files. Wähle Save Game Remap File."
+        ]
+      ],
+      "Mit dem originalen SD-Basispaket 20250430 kannst du auch B halten und MENU drücken, um das RetroArch-Menü zu öffnen."
+    ],
+    "psp": [
+      "Langsame PSP-Spiele",
+      "Ändere jeweils nur eine PPSSPP-Einstellung und vergleiche dieselbe Szene.",
+      [
+        [
+          "Spielprofil",
+          "Drücke im Spiel MENU für das PPSSPP-Pausenmenü. Wähle bei Bedarf Create game config und dann Settings, ohne das Spiel zu beenden."
+        ],
+        [
+          "Auflösung senken",
+          "Wähle unter Settings → Graphics → Rendering resolution die Option 1× PSP. Spiele weiter und prüfe Bewegung und Ton."
+        ],
+        [
+          "Bei weiterer Verzögerung",
+          "Setze unter Graphics den Wert Frame skipping auf 1. Ruckelt die Bewegung zu stark, stelle wieder Off ein."
+        ]
+      ],
+      "Läuft das Spiel bei 1× flüssig, versuche 2× für ein schärferes Bild. Gehe bei Tonaussetzern auf 1× zurück."
+    ],
+    "ds": [
+      "DS und Arcade",
+      "Richte die beiden DS-Bildschirme ein oder finde die Münztaste für Arcade-Spiele.",
+      [
+        [
+          "DS-Bildschirme",
+          "Öffne in DraStic MENU → Change Options → Video options. Screen orientation ändert das Layout, Screen swap vertauscht die Bildschirme."
+        ],
+        [
+          "Umschalttaste",
+          "Prüfe die Belegung unter Configure Controls → Extra Controls → Swap Screens. Teste die Taste mit Return to game."
+        ],
+        [
+          "Arcade starten",
+          "Drücke in MAME oder FBNeo bei INSERT COIN die Taste SELECT und nach Anstieg von CREDIT die Taste START. Prüfe sonst Coin und Start unter Quick Menu → Controls."
+        ]
+      ],
+      "Startet ein Arcade-Spiel nicht, lasse die ZIP-Datei samt Namen unverändert und prüfe, ob das ROM-Set zum Emulator passt."
+    ],
+    "discs": [
+      "PS1-Discs wechseln",
+      "Erstelle für Spiele mit mehreren Discs in PCSX ReARMed zuerst eine Wiedergabeliste.",
+      [
+        [
+          "CUE und BIN zusammenhalten",
+          "Lege jede .cue-Datei mit allen darin genannten .bin-Dateien im selben Ordner ab. Starte bei nur einer Disc die .cue-Datei."
+        ],
+        [
+          "Liste erstellen",
+          "Schreibe die genauen .cue-Dateinamen in Disc-Reihenfolge zeilenweise in eine Textdatei im selben Ordner. Speichere sie als Sky.m3u und starte diese Datei."
+        ],
+        [
+          "Disc wechseln",
+          "Wähle bei Aufforderung Quick Menu → Disc Control → Eject Disc. Wähle unter Current Disc Index die nächste Disc, dann Insert Disc und spiele weiter."
+        ]
+      ],
+      "Der Wechsel von .cue zu .m3u ändert den Startnamen und kann Spielstände verbergen. Sichere sie vorher."
+    ],
+    "wireless": [
+      "WLAN und Uhrzeit",
+      "Verbinde das Gerät mit dem WLAN und stelle die Ortszeit ein.",
+      [
+        [
+          "Verbinden",
+          "Aktiviere WLAN unter Settings → Wi-Fi. Wähle dein Netz, gib das Passwort ein und prüfe das Verbindungssymbol."
+        ],
+        [
+          "Uhr einstellen",
+          "Wähle in den Zeit- und Datumseinstellungen deine Zeitzone. Prüfe Datum und Ortszeit."
+        ],
+        [
+          "Bluetooth koppeln",
+          "Falls Bluetooth unter Settings verfügbar ist, versetze Kopfhörer oder Controller in den Kopplungsmodus. Aktiviere Bluetooth und wähle das Gerät aus."
+        ]
+      ],
+      "Bei mehreren Stunden Abweichung prüfe erst die Zeitzone."
+    ],
+    "multiplayer": [
+      "Zusammen spielen",
+      "Mit Netplay können zwei Geräte in der Nähe ein unterstütztes Spiel über WLAN gemeinsam spielen.",
+      [
+        [
+          "Geräte vorbereiten",
+          "Verbinde beide mit demselben WLAN und aktiviere Netplay unter Settings → System. Nutze identische Spieldateien und denselben Emulatorkern."
+        ],
+        [
+          "Spiel hosten",
+          "Eine Person startet das Spiel und spielt über den Titelbildschirm hinaus. Dieses Gerät ist der Gastgeber."
+        ],
+        [
+          "Beitreten",
+          "Wähle auf dem zweiten Gerät den Raum des Gastgebers in Netplay mit A. Aktiviere nach dem Verbinden den Zweispielermodus."
+        ]
+      ],
+      "Fehlt der Raum, prüfe, ob ihr im Gast-WLAN seid. Es kann Verbindungen zwischen Geräten blockieren."
+    ],
+    "streaming": [
+      "Streaming und Medien",
+      "Mit Moonlight spielst du auf dem Handheld, während das Spiel auf dem PC läuft.",
+      [
+        [
+          "PC vorbereiten",
+          "Installiere und starte Sunshine auf dem PC. Verbinde PC und Gerät mit demselben Heimnetz."
+        ],
+        [
+          "Koppeln",
+          "Wähle unter App → Moonlight deinen PC. Gib die PIN vom Gerät in die Sunshine-Weboberfläche am PC ein. Wähle ein Spiel oder Desktop."
+        ],
+        [
+          "Stream beenden",
+          "Speichere zuerst im PC-Spiel. Drücke in der originalen Moonlight-App SELECT und START gleichzeitig."
+        ],
+        [
+          "Lokale Medien",
+          "Falls unter App Music oder Picture erscheint, wähle dort ohne PC einen Titel oder ein Foto auf der Karte aus."
+        ]
+      ],
+      "Ruckelt der Stream, schalte Bluetooth auf dem Handheld testweise aus."
+    ],
+    "crossmix": [
+      "CrossMix-Tastenkürzel",
+      "Diese RetroArch-Standardkürzel gelten für das optionale CrossMix-OS 1.3.0.",
+      [
+        [
+          "Version prüfen",
+          "Steht System Tools unter App, öffne am PC auf der Karte System/usr/trimui/crossmix-version.txt."
+        ],
+        [
+          "Abbild speichern",
+          "Halte MENU und drücke links oder rechts auf dem Steuerkreuz. Vergewissere dich, dass der gewählte Platz frei ist, und drücke MENU + R2."
+        ],
+        [
+          "Abbild laden",
+          "Wähle denselben Platz und drücke MENU + L2. Das Abbild ersetzt den aktuellen Spielzustand."
+        ]
+      ],
+      "Originalfirmware, PPSSPP und DraStic können andere Kürzel verwenden. Nutze im Zweifel das Bildschirmmenü."
+    ],
+    "update": [
+      "Firmwareversion",
+      "Prüfe vor einem Update das Modell, die Version und die Versionshinweise.",
+      [
+        [
+          "Version ermitteln",
+          "Öffne Settings → Device Information. Diese Anleitung gilt für den Smart Pro TG5040."
+        ],
+        [
+          "Passendes Paket finden",
+          "Lies auf GitHub unter trimui/firmware_smartpro → Releases die Hinweise zum TG5040. Das separate Paket trimui/assets_smartpro enthält Apps und Starter für die Karte."
+        ],
+        [
+          "Vorbereiten",
+          "Sichere die gesamte Karte auf dem PC und lade das Gerät auf. Prüfe ggf. die CrossMix-Kompatibilität. Folge dann der offiziellen Anleitung für diese Version."
+        ]
+      ],
+      "Lass nach Start des Updates das Gerät eingeschaltet und die Karte eingesteckt, bis der Neustart abgeschlossen ist."
+    ],
+    "trouble": [
+      "Fehler beheben",
+      "Prüfe zuerst, ob ein Spiel oder das ganze Gerät betroffen ist.",
+      [
+        [
+          "Spiel oder System fehlt",
+          "Bei fehlenden Spielen hilft MENU → Refresh Roms. Markiere fehlende Systeme bei den Systemsymbolen unter MENU → Edit mit A, gehe mit B zurück und bestätige OK mit A."
+        ],
+        [
+          "Schwarzer Bildschirm",
+          "Teste ein anderes Spiel desselben Systems. Läuft es, prüfe Format und erforderliches BIOS des ersten Spiels. Suche in der Liste mit X nach einem anderen Starter."
+        ],
+        [
+          "Spielstand fehlt",
+          "Sichere die Karte, bevor du erneut speicherst. Prüfe den ursprünglichen Dateinamen und Emulator. Suche unter Continue oder am ursprünglichen Platz des Speicherabbilds."
+        ],
+        [
+          "Gerät startet nicht",
+          "Stelle sicher, dass kein Update läuft. Drücke POWER kurz zum Aufwecken. Ist das Gerät aus, lade es über DC unten und versuche es erneut."
+        ]
+      ],
+      "Erstelle vor dem Formatieren oder Zurücksetzen eine separate Sicherung. Hilft Laden nicht, wende dich an Händler oder Hersteller."
+    ]
+  },
+  "manager": {
+    "workspace": [
+      "Die App im Überblick",
+      "Prüfe den freien Platz, verschiebe Spiele auf den PC und hole sie mit ihren Spielständen zurück.",
+      [
+        [
+          "Sprache wählen",
+          "Das Menü unten links ändert die Sprache der App und beider Anleitungen. Die Gerätesprache bleibt unverändert."
+        ],
+        [
+          "Spiele verwalten",
+          "Klicke unter Spiele auf ein Cover, um die zu sichernden Dateien zu sehen. Öffne zum Wiederherstellen PC-Sicherungen."
+        ],
+        [
+          "Hilfe finden",
+          "F1 öffnet in Spiele, Emulatoren, Übersicht oder PC-Sicherungen die passende Anleitung. Strg+F durchsucht den aktuellen Reiter."
+        ]
+      ],
+      "Zu wenig Platz? Lies „Platz schaffen“. Tasten und Geräteeinstellungen findest du im Reiter Gerät."
+    ],
+    "connect_card": [
+      "Karte verbinden",
+      "Die App sucht beim Start nach einer mit dem PC verbundenen Smart-Pro-microSD-Karte.",
+      [
+        [
+          "Gerät anschließen",
+          "Speichere und beende das Spiel. Öffne App → USB Storage und verbinde das Gerät per USB-Datenkabel. Für einen Kartenleser schalte das Gerät vor der Entnahme ganz aus."
+        ],
+        [
+          "Karte wählen",
+          "Bei mehreren Karten oder fehlender Erkennung klicke links auf Laufwerk wählen. Wähle das Stammverzeichnis mit Roms und Emus."
+        ],
+        [
+          "Speicher prüfen",
+          "Prüfe links den Status „Verbunden“, den Laufwerksbuchstaben und den freien und gesamten Speicherplatz. Öffne nach der Erfassung Spiele."
+        ],
+        [
+          "Sicher trennen",
+          "Warte auf alle Übertragungen. Wirf das Laufwerk in Windows aus und trenne Kabel oder Karte erst nach der Freigabe."
+        ]
+      ],
+      "Im Stammverzeichnis müssen Roms und Emus sowie mindestens einer der Ordner RetroArch oder Imgs liegen."
+    ],
+    "find_game": [
+      "Spiel finden",
+      "Unter Spiele kannst du einen Titel suchen oder die größten Spiele ermitteln.",
+      [
+        [
+          "Suchen",
+          "Drücke Strg+F und gib einen Teil des Titels oder Dateinamens ein. Oben steht die Trefferzahl."
+        ],
+        [
+          "Filtern und sortieren",
+          "Wähle unter Alle Systeme ein System aus. Wechsle von Nach Name zu Größte zuerst, um große Spiele zu finden."
+        ],
+        [
+          "Dateien prüfen",
+          "Klicke auf ein Cover für System, Größe, Spielstände und Dateiliste. Fahre mit der Maus über einen Namen, um den Pfad zu sehen."
+        ]
+      ],
+      "Keine Treffer? Mit Filter zurücksetzen leerst du die Suche und siehst wieder alle Systeme."
+    ],
+    "by_emulator": [
+      "Nach Emulator suchen",
+      "Unter Emulatoren siehst du unterstützte Systeme und ihre Spiele.",
+      [
+        [
+          "Emulator suchen",
+          "Wähle Nach Emulator und suche nach dem Namen. Klicke auf eine Kachel, um die standardmäßig zugeordneten Spiele zu sehen."
+        ],
+        [
+          "Systeme trennen",
+          "Klicke oben links auf den Zurück-Pfeil und wähle Nach System. So trennst du auch Systeme mit demselben Emulator."
+        ],
+        [
+          "Details öffnen",
+          "Über ⓘ auf der Kachel findest du eine Systembeschreibung, den Spieleordner und die erkannten Startoptionen und Formate."
+        ]
+      ],
+      "Die Gruppen folgen den Standardwerten der Karte. Für einzelne Spiele kann am Gerät ein anderer Emulator gewählt sein."
+    ],
+    "history": [
+      "Spielverlauf lesen",
+      "Die Übersicht zeigt die Spiele auf der Karte. Klicke auf ein Spiel für Details.",
+      [
+        [
+          "Spielzeit",
+          "Hier erscheinen Spiele mit erfasster RetroArch-Zeit. Pausen können enthalten sein."
+        ],
+        [
+          "Starts",
+          "Karte und PC liefern bestätigte Mindestzahlen. Mehrere Sitzungen zwischen Erfassungen können als eine zählen."
+        ],
+        [
+          "Letzte Spiele",
+          "Zuerst erscheint der Geräteverlauf. Die übrigen Spiele sind nach Emulator gruppiert."
+        ],
+        [
+          "Neuzugänge",
+          "Maßgeblich ist das Erstellungsdatum auf der Karte. Auch erneut kopierte oder wiederhergestellte Spiele können erscheinen."
+        ]
+      ],
+      "Verbinde die Karte erneut oder drücke F5. Unter „So funktioniert’s“ erfährst du mehr zu den Zahlen."
+    ],
+    "add_game": [
+      "Spiel hinzufügen",
+      "Prüfe links den freien Platz. Teste das Spiel auch nach erfolgreicher Prüfung am Gerät. Es hängt von Emulator und BIOS ab, ob es läuft.",
+      [
+        [
+          "System wählen",
+          "Öffne Spiele → Spiel hinzufügen und wähle das System. Im Feld Spieldatei stehen die unterstützten Endungen."
+        ],
+        [
+          "Spiel und Cover",
+          "Klicke auf Datei wählen. Die App prüft im Hintergrund, ob das Spiel zum System passt. Ergänze bei Bedarf ein Cover als PNG, JPG, JPEG, WebP oder BMP."
+        ],
+        [
+          "Ergebnis prüfen",
+          "Bei „Kopieren nicht möglich“ behebe das Problem und wähle Erneut prüfen. Bei einer Warnung nutze Trotzdem kopieren nur, wenn die Datei sicher zum System passt."
+        ],
+        [
+          "Kopieren",
+          "Prüfe nach „Formatprüfung bestanden“ den Pfad am Pfeil. Wähle „Auf Gerät kopieren“ und lasse das Gerät bis zum Abschluss angeschlossen."
+        ]
+      ],
+      "Wähle bei mehreren Spuren die .cue-Datei, sofern unterstützt. Die App kopiert die verknüpften .bin-Dateien mit. Belasse sie an den in der .cue-Datei genannten Pfaden."
+    ],
+    "backup": [
+      "Auf PC sichern",
+      "Jede Sicherung erhält einen eigenen PC-Ordner. Das Spiel bleibt auf der Karte.",
+      [
+        [
+          "Ziel prüfen",
+          "Öffne PC-Sicherungen für den aktuellen Pfad. Wähle über Ordner wechseln ein anderes Laufwerk als die Karte."
+        ],
+        [
+          "Spielstände prüfen",
+          "Klicke unter Spiele auf das Cover und prüfe die Liste. Nur aufgeführte Spielstände werden kopiert. Sichere andere separat."
+        ],
+        [
+          "Kopie anlegen",
+          "Wähle „Auf PC sichern“. Prüfe anschließend unter PC-Sicherungen Titel und Datum."
+        ]
+      ],
+      "Ein Ordnerwechsel verschiebt keine Sicherungen. Wähle den bisherigen Ordner, um sie wieder anzuzeigen."
+    ],
+    "free_space": [
+      "Platz schaffen",
+      "Verschiebe ein selten gespieltes Spiel auf den PC, um Platz für ein neues zu schaffen.",
+      [
+        [
+          "Spiel wählen",
+          "Sortiere unter Spiele nach Größte zuerst und klicke auf ein Cover. Prüfe die aufgeführten Spielstände und den freien Platz auf dem PC."
+        ],
+        [
+          "Entfernen bestätigen",
+          "Klicke auf Sichern und vom Gerät entfernen. Prüfe Dateien und Zielordner und bestätige mit derselben Schaltfläche."
+        ],
+        [
+          "Platz prüfen",
+          "Die App vergleicht vor dem Entfernen die SHA-256-Prüfsummen. Gemeinsame Dateien bleiben auf der Karte. Links siehst du den freien Platz."
+        ]
+      ],
+      "Sind zugehörige Dateien unklar, ist das Entfernen gesperrt. Mit „Auf PC sichern“ kannst du die aufgelisteten Dateien dennoch kopieren."
+    ],
+    "restore": [
+      "Spiel wiederherstellen",
+      "Spiel und Spielstände kehren an ihre ursprünglichen Orte auf der Karte zurück. Die Kopie bleibt auf dem PC.",
+      [
+        [
+          "Sicherung wählen",
+          "Verbinde die Karte und suche den Titel unter PC-Sicherungen. Vergleiche die Daten und öffne die gewünschte Kopie."
+        ],
+        [
+          "Spielstände prüfen",
+          "Vor dem Ersetzen eines Spielstands sichert die App das aktuelle Spiel auf dem PC. Gemeinsame Spielstände auf der Karte bleiben erhalten."
+        ],
+        [
+          "Dateien bestätigen",
+          "Wähle Spiel und Spielstände wiederherstellen. Prüfe Dateien und Ziellaufwerk und bestätige mit derselben Schaltfläche."
+        ]
+      ],
+      "Bei abweichender Spieldatei am selben Pfad stoppt die Wiederherstellung. Prüfe den angezeigten Pfad und sichere das Spiel auf der Karte separat."
+    ],
+    "restore_saves": [
+      "Spielstände wiederherstellen",
+      "Kehre zu einem früheren Spielstand zurück. Das Spiel bleibt auf der Karte.",
+      [
+        [
+          "Sicherung wählen",
+          "Verbinde die Karte und warte auf die Erfassung. Wähle unter PC-Sicherungen eine Kopie anhand des Datums."
+        ],
+        [
+          "Spielstände prüfen",
+          "Sind Spielstände enthalten, wähle Nur Spielstände wiederherstellen. Prüfe Dateien und Ziellaufwerk."
+        ],
+        [
+          "Bestätigen",
+          "Wähle erneut „Nur Spielstände wiederherstellen“. Vor dem Ersetzen sichert die App das aktuelle Spiel auf dem PC. Gemeinsame Spielstände sind geschützt."
+        ]
+      ],
+      "Die identische Spieldatei muss am ursprünglichen Pfad liegen. Fehlt sie, wähle Spiel und Spielstände wiederherstellen."
+    ],
+    "import_save": [
+      "Spielstand importieren",
+      "Importiere eine einzelne, separat auf dem PC gespeicherte Spielstanddatei.",
+      [
+        [
+          "Spiel und Datei wählen",
+          "Öffne unter Spiele den Titel und wähle Spielstand importieren. Die Datei muss zum Spiel und zum Emulator passen."
+        ],
+        [
+          "Ziel wählen",
+          "Wähle einen vorhandenen Spielstand oder für RetroArch-Dateien wie .sav, .srm und .state die Option Nach Dateinamen zuordnen. Prüfe den Pfad am Pfeil."
+        ],
+        [
+          "Importieren",
+          "Wähle Spielstand importieren. Vor dem Ersetzen eines abweichenden Spielstands sichert die App das aktuelle Spiel auf dem PC."
+        ]
+      ],
+      "Für PSP und NDS muss ein Speicherplatz vorhanden sein. Speichere ggf. zuerst am Gerät und verbinde es erneut. Gemeinsame Dateien sind nicht auswählbar."
+    ],
+    "tools_overview": [
+      "Werkzeuge im Überblick",
+      "Öffne links Werkzeuge. Nach der Kartenerfassung kannst du Spiele und Spielstände verwalten.",
+      [
+        [
+          "Spiele ordnen",
+          "Fasse Spiele in Meine Sammlungen zusammen. Ergänze fehlende Bilder über Cover suchen."
+        ],
+        [
+          "Speicher und Spielstände",
+          "Finde unter Speicher Duplikate oder kopiere die Karte. Im Spielstandverlauf findest du frühere Versionen."
+        ],
+        [
+          "Gerät verbinden",
+          "Vergleiche Versionen unter Gerät und Firmware. Unterstützt dein Gerät SFTP, tausche Dateien über WLAN-Transfer aus."
+        ]
+      ],
+      "Ist ein Werkzeug nicht verfügbar, prüfe die Verbindung und die Meldung unten auf dem Bildschirm."
+    ],
+    "game_notes": [
+      "Favoriten und Notizen",
+      "Unter Spiele → Alle Spiele kannst du nach Favoriten, letzter Aktivität, abgeschlossenen Spielen oder Sammlung filtern.",
+      [
+        [
+          "Notizen führen",
+          "Wähle das Spiel und öffne Spielnotizen. Gib Anzeigename, Bewertung, Abschluss oder Fortschritt an und wähle Auf PC speichern."
+        ],
+        [
+          "Sterne prüfen",
+          "Favoriten umfasst Sterne von Gerät und PC. Entfernst du in Spielnotizen einen PC-Stern, bleiben die Gerätefavoriten erhalten."
+        ],
+        [
+          "Sammlung erstellen",
+          "Öffne Werkzeuge → Meine Sammlungen → Neue Sammlung. Gib einen Namen ein, markiere Spiele und wähle Auf PC speichern."
+        ],
+        [
+          "Aktivität verfolgen",
+          "Wähle unter Übersicht → Verlauf einen Zeitraum für die Zuwächse bei Spielzeit und Starts seit der ersten Erfassung auf diesem PC."
+        ]
+      ],
+      "Das Datum gibt an, wann der PC die Änderung erkannt hat. Gespielt hast du eventuell früher. Der Anzeigename ändert den Dateinamen nicht."
+    ],
+    "find_art": [
+      "Fehlende Cover ergänzen",
+      "Öffne Werkzeuge → Cover suchen oder die Spieldetails. Die App sucht zuerst auf der Karte nach ähnlichen Dateinamen.",
+      [
+        [
+          "Vorschau",
+          "Klicke auf ein Spiel, um den Vorschlag zu sehen. Mit Vom PC wählen nutzt du ein eigenes Bild."
+        ],
+        [
+          "Online suchen",
+          "Wähle System, Bildtyp und Libretro durchsuchen. Der Katalog kommt von GitHub. Bilder lädt die App beim Anzeigen oder Speichern."
+        ],
+        [
+          "Ausgabe prüfen",
+          "Nutze bei mehreren Vorschlägen das Menü unter der Vorschau. Prüfe Region und Ausgabe und markiere einzelne Cover oder alle sichtbaren Treffer."
+        ],
+        [
+          "Speichern",
+          "Klicke auf Auswahl speichern und prüfe die Dateien. Neue PNG-Bilder werden hinzugefügt, vorhandene Dateien bleiben erhalten."
+        ]
+      ],
+      "Pro Bild gelten 12 MiB und 32 Megapixel als Obergrenze. Cover behalten ihr Seitenverhältnis und passen in 540 × 400 Pixel."
+    ],
+    "manage_card": [
+      "Speicher und Kartenkopie",
+      "Öffne Werkzeuge → Speicher, um Platz zu schaffen, Dateien zu prüfen oder auf eine größere SD-Karte umzuziehen.",
+      [
+        [
+          "Platz schaffen",
+          "Markiere Spiele, prüfe den Platzgewinn und wähle Auswahl prüfen. Nach Bestätigung werden die PC-Sicherungen vor dem Entfernen geprüft. Favoriten sind ausgenommen, gemeinsame Dateien bleiben erhalten."
+        ],
+        [
+          "Bibliothek prüfen",
+          "Mit „Prüfung starten“ findest du Duplikate, beschädigte ZIP-Dateien, defekte Disc-Verweise und fehlende Cover. Identische Spiele können unterschiedliche Spielstände haben."
+        ],
+        [
+          "SD-Karte kopieren",
+          "Wähle das leere Stammverzeichnis der neuen Karte oder einen leeren PC-Ordner. Prüfe Quelle und Ziel und klicke auf Kopieren und prüfen."
+        ]
+      ],
+      "Auch versteckte Dateien und Einstellungen werden kopiert. Ohne Formatierung bleiben Quelle und Partitionen unverändert. Behalte das Original bis zum Test der neuen Karte am Gerät."
+    ],
+    "save_history": [
+      "Spielstandverlauf",
+      "Unter Werkzeuge → Spielstandverlauf sicherst du Versionen verknüpfter Spielstände im Sicherungsordner auf dem PC.",
+      [
+        [
+          "Automatisch sichern",
+          "Aktiviere das Sichern geänderter Spielstände beim Verbinden für jede Karte separat. Mit Jetzt sichern erfasst du die aktuellen Spielstände."
+        ],
+        [
+          "Version wiederherstellen",
+          "Suche nach Spiel oder Datei und prüfe Datum und Platz. „Nur Spielstände wiederherstellen“ erfordert dieselbe Prüfsumme der installierten Spieldatei und den ursprünglichen Speicherplatz."
+        ],
+        [
+          "Auf PC exportieren",
+          "Gemeinsame Spielstände lassen sich nur über Datei exportieren ausgeben. Wähle einen neuen Namen, um vorhandene Dateien zu behalten."
+        ]
+      ],
+      "Wähle in den Details „Auf PC sichern“, um auch das Spiel selbst zu sichern. Wähle nach einem Ordnerwechsel den vorigen Ordner für dessen Verlauf."
+    ],
+    "check_firmware": [
+      "Firmware prüfen",
+      "Unter Werkzeuge → Gerät und Firmware siehst du die offizielle Version für den TG5040 und den freien Speicher der verbundenen Karte.",
+      [
+        [
+          "Modell bestätigen",
+          "Öffne am Gerät Settings → Device information. Setze den Haken nur bei einem TRIMUI SMART PRO (TG5040)."
+        ],
+        [
+          "Version vergleichen",
+          "Gib drei durch Punkte getrennte Zahlen wie 1.1.1 ein und wähle Firmware prüfen. Lass das Feld leer, um nur die neueste Version zu sehen."
+        ],
+        [
+          "Hinweise lesen",
+          "Lies die Änderungen und prüfe Modell und Dateien auf der offiziellen Downloadseite. Die App installiert keine Firmware."
+        ]
+      ],
+      "Die Karte allein verrät die installierte Version nicht. Ab Version 1.1.0 kannst du nur das betroffene System aktualisieren."
+    ],
+    "wifi_transfer": [
+      "WLAN-Transfer",
+      "Für diese experimentelle Funktion brauchst du dasselbe WLAN sowie SFTP und Passwortanmeldung auf dem Gerät. SSH allein reicht nicht immer aus.",
+      [
+        [
+          "Vorbereiten",
+          "Beende Spiel und USB-Speichermodus. Gib unter Werkzeuge → WLAN-Transfer die private IPv4-Adresse und den Port des Geräts ein. Wähle Hostschlüssel anzeigen."
+        ],
+        [
+          "Schlüssel prüfen",
+          "Vergleiche den SHA-256-Fingerabdruck mit den SSH-Einstellungen des Geräts oder der Angabe einer vertrauenswürdigen Fachperson. Melde dich nur bei Übereinstimmung an. Trenne sonst die Verbindung."
+        ],
+        [
+          "Datei kopieren",
+          "Öffne per Doppelklick ein System unter Roms oder einen Spielstandordner. Kopiere eine Datei auf den PC oder das Gerät. Vorhandene Dateien bleiben erhalten."
+        ],
+        [
+          "Spielstände abgleichen",
+          "Wähle im Spielstandordner Spielstände abgleichen und einen PC-Ordner. Prüfe die Liste und kopiere fehlende Dateien in beide Richtungen. Konflikte und Unterordner werden ausgelassen."
+        ]
+      ],
+      "Anmeldedaten werden nie gespeichert. Nutze USB für mehrteilige Spiele, vollständige Sicherungen oder wenn /mnt/SDCARD nicht erreichbar ist."
+    ],
+    "app_update": [
+      "App aktualisieren",
+      "Aktualisiere die Windows-App. Die Firmware des Geräts bleibt unverändert.",
+      [
+        [
+          "Prüfen",
+          "Öffne links Updates → Nach Updates suchen. Dort kannst du die automatische Prüfung beim Start der Windows-EXE abschalten."
+        ],
+        [
+          "Installieren",
+          "Wähle nach allen Übertragungen Aktualisieren und neu starten. Die App prüft die SHA-256-Prüfsumme und startet neu. Einstellungen und Sicherungen bleiben erhalten."
+        ],
+        [
+          "Bei Problemen",
+          "Prüfe Internet und freien Speicher. Über Manuell herunterladen erhältst du die neueste EXE von GitHub. Starte sie in einem Ordner mit Schreibrechten."
+        ]
+      ],
+      "Beim Start aus dem Quellcode ist nur die manuelle Prüfung möglich. Lade den aktuellen Code von GitHub."
+    ],
+    "troubleshoot": [
+      "App-Probleme lösen",
+      "Suche das passende Problem in der App.",
+      [
+        [
+          "Karte nicht erkannt",
+          "Prüfe das Laufwerk im Windows-Explorer. Wähle über „Laufwerk wählen“ das Stammverzeichnis mit Roms, Emus und mindestens einem der Ordner RetroArch oder Imgs."
+        ],
+        [
+          "Spiel fehlt",
+          "Leere unter Spiele die Suche, wähle Alle Systeme und drücke F5. Prüfe über ⓘ unter Emulatoren Ordner und Formate."
+        ],
+        [
+          "Übertragung fehlgeschlagen",
+          "Prüfe freien Speicher und Schreibrechte am Ziel. Sichere Dateien auf einem anderen Laufwerk als der Karte. Drücke bei geänderten Dateien F5."
+        ]
+      ],
+      "Behalte nach einem Abbruch den in der Fehlermeldung genannten temporären Ordner. Prüfe vor dem nächsten Versuch PC-Sicherung und Kartendateien."
+    ]
+  }
+}

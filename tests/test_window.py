@@ -219,6 +219,33 @@ class ManagerTests(unittest.TestCase):
         self.assertTrue(g.isVisible())
         self.assertFalse(self.message.called)
 
+    def test_arabic_and_portuguese_keep_library_and_reading_position(self):
+        w = self.window
+        self.connect_card()
+        self.addCleanup(QApplication.setLayoutDirection, self.app.layoutDirection())
+        w.languages.setCurrentIndex(w.languages.findData("ar"))
+        self.assertEqual(w.settings.value("language"), "ar")
+        self.assertTrue(w.grid.isRightToLeft())
+        self.assertFalse(w.device.isRightToLeft())
+        self.assertFalse(w.path.isRightToLeft())
+        w.nav["guide"].click()
+        g = w.guide
+        self.assertTrue(g.isRightToLeft())
+        self.assertFalse(g.controls.isRightToLeft())
+        g.switch_book("app", topic="wifi_transfer")
+        topic = g.book_data.TOPICS["wifi_transfer"]
+        g.search.setText(topic["ar"][0])
+        self.assertIn("wifi_transfer", g.matches)
+        w.languages.setCurrentIndex(w.languages.findData("pt"))
+        self.assertEqual(w.settings.value("language"), "pt")
+        self.assertFalse(g.isRightToLeft())
+        self.assertEqual(g.search.text(), "")
+        self.assertEqual(g.current, "wifi_transfer")
+        self.assertIn(topic["pt"][0], g.title.text())
+        w.nav["games"].click()
+        self.assertFalse(w.grid.isRightToLeft())
+        self.assertEqual(w.grid.entries.rowCount(), 2)
+
     def test_app_guide_shortcuts_never_start_a_transfer_or_install(self):
         w = self.window
         with patch.object(w, "start") as start, patch.object(w.updates, "begin") as install:

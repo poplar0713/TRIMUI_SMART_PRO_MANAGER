@@ -1,0 +1,1283 @@
+{
+  "common": {
+    "toolbox": "Outils",
+    "organize": "Mes collections",
+    "organize_hint": "Regroupez vos jeux dans des listes sur ce PC.",
+    "artwork": "Chercher des jaquettes",
+    "artwork_hint": "Retrouvez les jaquettes manquantes sur la carte, sur le PC ou en ligne.",
+    "storage": "Stockage",
+    "storage_hint": "Libérez de la place, repérez les doublons et les erreurs ou copiez une carte.",
+    "snapshots": "Suivi des sauvegardes",
+    "snapshots_hint": "Copiez vos sauvegardes à la connexion et restaurez des versions antérieures.",
+    "device_info": "Console et firmware",
+    "device_info_hint": "Comparez les versions et consultez les nouveautés officielles.",
+    "wireless": "Transfert Wi-Fi",
+    "wireless_hint": "Échangez des fichiers avec une console où SFTP est activé.",
+    "shelf_all": "Tous les jeux",
+    "favorites": "Favoris",
+    "missing_art": "Sans jaquette",
+    "finished_game": "Terminés",
+    "notebook": "Notes de jeu",
+    "alias": "Nom affiché",
+    "memo": "Notez votre progression.",
+    "rating": "Sans note",
+    "pc_only": "Enregistré sur ce PC. Les noms de fichiers et les favoris de la console restent inchangés.",
+    "apply_pc": "Enregistrer sur le PC",
+    "group_new": "Nouvelle collection",
+    "group_name": "Nom de la collection",
+    "group_rename": "Renommer",
+    "group_remove": "Supprimer la liste",
+    "group_question": "Supprimer « {name} » ? Tous les fichiers de jeu seront conservés.",
+    "group_exists": "Choisissez un autre nom.",
+    "group_only": "Sélection uniquement",
+    "period": "Évolution",
+    "period_days": "{n} derniers jours",
+    "period_hint": "Les hausses depuis la première analyse sur ce PC sont regroupées par date de détection. Vous avez pu jouer plus tôt.",
+    "recent_period": "Aucune nouvelle activité détectée sur cette période.",
+    "cleanup": "Libérer de la place",
+    "auto_save": "Copier les sauvegardes modifiées à la connexion de cette carte",
+    "capture": "Copier maintenant",
+    "captured": "Nouvelles versions de sauvegardes · {n}",
+    "snap_hint": "Les versions des sauvegardes associées sont conservées. Restaurez-les dans le même jeu et le même emplacement. Les fichiers partagés peuvent uniquement être exportés.",
+    "export_save": "Exporter le fichier",
+    "snap_failed": "Échec de la copie auto",
+    "pc_failed": "Impossible d’ouvrir les listes et l’historique locaux. Vérifiez les droits d’accès et l’espace libre.",
+    "upd_title": "Mise à jour de l’appli",
+    "upd_check": "Rechercher une mise à jour",
+    "upd_auto": "Rechercher les mises à jour au démarrage",
+    "upd_checking": "Recherche de mises à jour…",
+    "upd_available": "Mise à jour disponible (v{version}).",
+    "upd_current": "Version actuelle",
+    "upd_latest": "Votre application est à jour.",
+    "upd_install": "Mettre à jour et redémarrer",
+    "upd_later": "Plus tard",
+    "upd_release": "Voir sur GitHub",
+    "upd_note": "L’application consulte les versions publiées sur GitHub. Aucun jeu ni aucune sauvegarde ne sont envoyés. Vous choisissez quand installer la mise à jour.",
+    "upd_downloading": "Téléchargement de la mise à jour…",
+    "upd_verifying": "Vérification de la mise à jour…",
+    "upd_installing": "Redémarrage de l’application…",
+    "upd_network": "Échec de la recherche ou du téléchargement. Vérifiez votre connexion Internet et réessayez plus tard.",
+    "upd_invalid": "Les informations de version ou l’empreinte SHA-256 ne correspondent pas. Mise à jour interrompue.",
+    "upd_disk": "Impossible d’enregistrer ou de remplacer l’application. Vérifiez l’espace libre et les droits d’accès au dossier.",
+    "upd_source": "L’application est lancée depuis les sources. Pour la mettre à jour, récupérez le dernier code sur GitHub.",
+    "upd_busy": "Attendez la fin du transfert des fichiers du jeu.",
+    "upd_manual": "Télécharger manuellement",
+    "upd_success": "Mise à jour vers la v{version} terminée.",
+    "upd_failed": "La mise à jour automatique a échoué. Relancez la version précédente ou téléchargez la dernière sur GitHub.",
+    "upd_ready": "L’application vérifie l’empreinte SHA-256 du fichier avant de redémarrer. Vos réglages et copies sont conservés.",
+    "upd_idle": "Cliquez sur « Rechercher une mise à jour » pour vérifier si une version est disponible.",
+    "upd_sidebar": "Mises à jour",
+    "check_wait": "Vérification des fichiers du jeu…",
+    "check_ok": "Format vérifié",
+    "check_warn": "À vérifier",
+    "check_block": "Copie impossible",
+    "check_note": "Le fonctionnement dépend de l’émulateur et du BIOS. Testez le jeu sur la console.",
+    "check_header": "L’extension du fichier correspond à l’en-tête du jeu.",
+    "check_unknown": "L’extension est acceptée. Le contenu du fichier n’a pas pu être vérifié.",
+    "check_suspect": "L’en-tête ou la somme de contrôle est inhabituel. Cela arrive avec les jeux amateurs. Vérifiez le fichier source.",
+    "check_invalid": "La structure du fichier est incorrecte ou le fichier est incomplet.",
+    "check_wrong": "Le format du fichier ne correspond pas à son extension. Vérifiez l’original.",
+    "check_zip_ok": "Le contrôle CRC du ZIP a réussi et l’en-tête de la ROM semble valide.",
+    "check_zip_basic": "L’intégrité du ZIP a été vérifiée. La compatibilité du jeu reste à confirmer.",
+    "check_zip_limit": "La taille ou le mode de compression du ZIP empêche une vérification complète.",
+    "check_zip_broken": "Le ZIP est vide ou endommagé. Vérifiez l’archive d’origine.",
+    "check_zip_locked": "Les ZIP protégés par mot de passe ne sont pas acceptés.",
+    "check_zip_wrong": "Le ZIP ne contient aucun jeu pour le système sélectionné.",
+    "check_zip_unsafe": "Le ZIP contient un chemin d’accès non sécurisé.",
+    "check_links": "Tous les fichiers de disque référencés ont été trouvés. Leur contenu n’a pas été vérifié.",
+    "check_missing": "Fichier de disque absent. Vérifiez le nom et le chemin de « {name} ».",
+    "check_extension": "Cette extension n’est pas prévue pour {system}. Vérifiez le système et le fichier.",
+    "check_empty": "Le fichier est vide.",
+    "check_duplicate": "Ce fichier de jeu est déjà sur la carte.",
+    "check_space": "Espace insuffisant sur la carte. Il faut {need}, il reste {free}.",
+    "check_copy": "Copier quand même",
+    "check_retry": "Revérifier",
+    "check_cover": "Impossible de lire la jaquette. Choisissez une autre image ou retirez-la.",
+    "check_cycle": "Une référence de disque est incorrecte ou forme une boucle. Vérifiez la liste des fichiers.",
+    "check_fat": "Sur une carte FAT32, chaque fichier doit faire moins de 4 Gio.",
+    "check_engine": "Aucun lanceur par défaut trouvé. Vérifiez que l’émulateur est installé sur la carte.",
+    "check_all": "Tous les fichiers",
+    "emulators": "Émulateurs",
+    "by_engine": "Par émulateur",
+    "by_system": "Par système",
+    "emu_search": "Chercher un émulateur ou un système",
+    "emu_info": "Détails du système et de l’émulateur",
+    "emu_hint": "Classement selon le lancement par défaut sur la carte. Cliquez sur ⓘ pour voir ce que chaque émulateur prend en charge.",
+    "emu_empty": "Aucun résultat",
+    "emu_no_games": "Aucun jeu dans ce groupe pour le moment",
+    "emu_default": "Lanceur par défaut",
+    "emu_options": "Autres options de lancement",
+    "emu_unknown": "Lanceur par défaut inconnu",
+    "emu_formats": "Formats de jeu",
+    "emu_folder": "Dossier des jeux",
+    "game_total": "{n} jeux",
+    "one_game": "1 jeu",
+    "dashboard": "Tableau de bord",
+    "search_activity": "Chercher un jeu",
+    "sources": "Fonctionnement",
+    "recorded": "Temps de jeu enregistré",
+    "measured": "{n} jeux · h/min/s",
+    "most": "Le plus lancé",
+    "last": "Dernier jeu",
+    "playtime": "Temps de jeu",
+    "launches": "Lancements",
+    "recent": "Jeux récents",
+    "added": "Ajouts récents",
+    "at_least": "Au moins {n}",
+    "tied": "{n} jeux ex æquo",
+    "missing_time": "Aucune durée enregistrée",
+    "undated": "Date inconnue",
+    "no_history": "Aucun historique",
+    "stock": "Historique de la console",
+    "playtime_hint": "Seuls les jeux chronométrés par RetroArch apparaissent. Les durées sont en heures, minutes et secondes.",
+    "launches_hint": "Nombre minimal de lancements confirmés sur cette carte et ce PC. Les ex æquo partagent le même rang.",
+    "recent_hint": "L’historique de la console s’affiche en premier, puis les autres jeux regroupés par émulateur.",
+    "added_hint": "Tri par date de création sur la carte, y compris les jeux restaurés ou recopiés.",
+    "local_error": "L’historique local n’a pas pu être enregistré. Seules les données de la carte s’affichent.",
+    "source_note": "Seuls les jeux installés sont comptés. RetroArch mesure le temps écoulé, pauses comprises dans certains cas. Les durées manquantes ne sont pas estimées.\n\nLa carte ne compte pas tous les lancements. L’application compare les listes récentes et les hausses du temps de jeu. Plusieurs sessions entre deux analyses peuvent compter pour une seule. Reconnectez la console ou appuyez sur F5 pour actualiser.\n\nLes identifiants hachés de la carte et des jeux ainsi que les compteurs restent sur ce PC. Les dates invalides sont masquées.",
+    "ignored": "Journaux sans jeu {a} · Dates invalides {d} · Entrées illisibles {s}",
+    "games": "Jeux",
+    "backups": "Copies sur PC",
+    "guide": "Guide",
+    "connected": "Connectée",
+    "not_connected": "Déconnectée",
+    "checking": "Recherche de la console…",
+    "scanning": "Recherche de jeux…",
+    "loading": "Chargement des copies…",
+    "free": "{n} libres",
+    "total": "{n} au total",
+    "select": "Choisir le lecteur",
+    "choose": "Choisissez le dossier racine de la carte TRIMUI.",
+    "multiple": "Plusieurs consoles détectées",
+    "connect": "Connectez votre Smart Pro",
+    "how": "Activez le stockage USB sur la console ou insérez sa carte microSD\ndans un lecteur. La bibliothèque s’ouvrira automatiquement.",
+    "refresh": "Actualiser",
+    "add": "Ajouter un jeu",
+    "search": "Chercher par titre ou nom de fichier",
+    "all": "Tous les systèmes",
+    "title": "Par nom",
+    "size": "Taille décroissante",
+    "latest": "Plus récents",
+    "no_games": "Aucun jeu sur cette carte",
+    "no_backup": "Aucune copie pour le moment",
+    "backup_hint": "Dans Jeux, sélectionnez un titre pour le copier sur ce PC.",
+    "empty": "Aucun jeu correspondant",
+    "reset": "Effacer les filtres",
+    "folder": "Dossier des copies",
+    "change": "Changer de dossier",
+    "open": "Ouvrir le dossier",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "system": "Système",
+    "rom": "Fichier du jeu",
+    "art": "Jaquette (facultatif)",
+    "browse": "Choisir",
+    "install": "Copier sur la console",
+    "files": "Fichiers inclus · {n}",
+    "saves": "Sauvegardes · {n}",
+    "saved": "Avec sauvegardes",
+    "backup": "Copier sur le PC",
+    "archive": "Copier sur le PC et retirer de la console",
+    "archive_text": "Les fichiers ci-dessous seront copiés sur le PC et vérifiés avant leur retrait de la console. Les fichiers partagés resteront sur la console.",
+    "shared": "Partagé · conservé sur la console",
+    "keep_shared": "Les sauvegardes partagées déjà sur la console seront conservées.",
+    "locked": "Retrait impossible, car certains fichiers associés n’ont pas pu être identifiés avec certitude.",
+    "save_hint": "Seules les sauvegardes listées sont incluses. Vérifiez séparément les dossiers personnalisés.",
+    "import": "Importer une sauvegarde",
+    "choose_save": "Emplacement de sauvegarde",
+    "auto": "Associer par nom de fichier",
+    "restore": "Restaurer le jeu et les sauvegardes",
+    "restore_save": "Restaurer les sauvegardes seules",
+    "replace": "Si une sauvegarde diffère, sa version actuelle sera copiée sur le PC avant remplacement. Aucun fichier de jeu ne sera écrasé.",
+    "working": "Transfert en cours",
+    "stay": "Laissez la console connectée jusqu’à la fin du transfert.",
+    "success": "Transfert terminé",
+    "updated": "Si les changements n’apparaissent pas, actualisez la liste des jeux sur la console.",
+    "error": "Opération impossible",
+    "err_card": "Vérifiez la connexion et assurez-vous d’avoir choisi la bonne carte.",
+    "err_unsafe": "Vérifiez les chemins d’accès. Choisissez un lecteur distinct de la carte pour les copies.",
+    "err_changed": "Les fichiers ont changé. Actualisez la liste et réessayez.",
+    "err_space": "Espace insuffisant. Libérez de la place sur le lecteur de destination.",
+    "err_conflict": "Un fichier différent existe déjà à cet emplacement. Vérifiez-le.",
+    "err_corrupt": "Échec de la vérification. Vérifiez l’original et la copie.",
+    "err_shared": "Les fichiers partagés ou mal identifiés ne peuvent pas être modifiés.",
+    "err_format": "Vérifiez le nom et le format du fichier pour ce jeu ou ce système.",
+    "err_io": "Lecture ou écriture impossible. Vérifiez la connexion et les droits d’accès au dossier.",
+    "err_partial": "Le transfert a été interrompu ou des fichiers temporaires subsistent. Conservez le dossier ci-dessous et vérifiez la copie sur PC et les fichiers de la console."
+  },
+  "guide": {
+    "console": "Console",
+    "app": "Application PC",
+    "setup": "Premiers pas",
+    "tools": "Outils",
+    "explore": "Jeux et activité",
+    "manage": "Gérer les jeux",
+    "save_files": "Sauvegardes",
+    "support": "Mises à jour et aide",
+    "basics": "Premiers pas",
+    "storage": "Jeux et stockage",
+    "play": "Émulateurs",
+    "connect": "Connexions",
+    "help": "Système et aide",
+    "search_console": "Chercher dans le guide de la console",
+    "search_app": "Chercher dans le guide de l’appli",
+    "none": "Aucun sujet trouvé",
+    "clear": "Effacer la recherche",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "press": "Sélectionnez un bouton du schéma pour voir sa fonction.",
+    "tip": "À savoir"
+  },
+  "controls": {
+    "A": "Par défaut, confirme un choix ou lance un jeu.",
+    "B": "Par défaut, revient à l’écran précédent.",
+    "X": "Affiche les options de lancement du jeu.",
+    "Y": "La fonction varie selon le jeu.",
+    "MENU": "Ouvre le menu pour sauvegarder ou quitter.",
+    "SELECT": "Cherche un jeu sur tous les systèmes.",
+    "START": "Affiche les systèmes en ligne ou en grille.",
+    "L1 / R1": "Change d’onglet sur l’écran d’accueil.",
+    "D-PAD": "Parcourez les menus et les jeux.",
+    "STICK": "Déplace le personnage ou la caméra."
+  },
+  "art": {
+    "heading": "Trouver les jaquettes manquantes",
+    "local": "Les suggestions reposent sur les noms de fichiers de la carte. Vérifiez le jeu et l’édition avant de choisir une jaquette.",
+    "net": "Choisissez un système pour obtenir le catalogue Libretro sur GitHub. Chaque image est téléchargée à l’aperçu ou à l’enregistrement.",
+    "unsupported": "Recherche en ligne indisponible pour ce système. Choisissez une image sur le PC.",
+    "web": "Chercher sur Libretro",
+    "box": "Jaquette",
+    "screen": "Capture d’écran",
+    "title": "Écran titre",
+    "logo": "Logo",
+    "pc": "Choisir sur le PC",
+    "check": "Sélectionner les suggestions visibles",
+    "clear": "Désélectionner",
+    "none": "Aucune suggestion",
+    "full": "Toutes les jaquettes sont présentes.",
+    "index": "Recherche sur la carte…",
+    "fetch": "Chargement du catalogue…",
+    "preview": "Chargement de l’image…",
+    "failed": "Image illisible. Vérifiez la connexion et le format. Limites de 12 Mio et 32 mégapixels.",
+    "offline": "Catalogue inaccessible. Vérifiez votre connexion Internet ou réessayez plus tard.",
+    "matches": "Jeux trouvés sur Libretro · {n}",
+    "save": "Enregistrer la sélection ({n})",
+    "confirm": "Ajouter les jaquettes sélectionnées ({n}) à la carte au format PNG ? Les fichiers existants seront conservés. Vérifiez le jeu et l’édition pour chaque image.",
+    "busy": "Vérification des images",
+    "done": "Jaquettes enregistrées · {n}",
+    "skipped": "Éléments ignorés · {n}. Vérifiez les images et la connexion. Les jaquettes existantes et les chemins partagés sont ignorés."
+  },
+  "storage": {
+    "diagnose": "Vérifier la bibliothèque",
+    "migrate": "Copier la carte SD",
+    "cleanup_tip": "Les favoris et les jeux dont le retrait présente un risque sont exclus. L’absence de date ne signifie pas que vous n’y avez jamais joué.",
+    "oldest": "Dernière partie la plus ancienne",
+    "reclaim": "Gain estimé",
+    "need": "Il manque {size}",
+    "picked": "Sélection · {n} · Gain estimé de {size}",
+    "reset_pick": "Désélectionner",
+    "review": "Vérifier la sélection",
+    "no_candidates": "Aucun jeu à proposer pour le retrait.",
+    "archived": "Copie et retrait terminés pour {items}. Espace libre actuel · {size}.",
+    "diagnose_tip": "Vérification en lecture seule des jeux, liens de disque, ZIP, jaquettes et sauvegardes. Les jeux de même taille sont comparés par SHA-256. Cela peut prendre du temps.",
+    "scan_now": "Lancer la vérification",
+    "clean": "Aucun problème détecté dans les éléments vérifiés.",
+    "duplicates": "Groupes de doublons",
+    "duplicates_tip": "Les fichiers du même groupe contiennent le même jeu. Les jaquettes et les sauvegardes peuvent différer.",
+    "unlinked": "Sauvegardes sans jeu associé",
+    "unlinked_tip": "Ces fichiers n’ont pu être associés à un jeu. Conservez-les, d’autres jeux pourraient en avoir besoin.",
+    "disc": "Liens de disque rompus",
+    "seven": "7z · en-tête seul",
+    "file_checks": "Alertes sur les fichiers",
+    "copy_tip": "Choisissez la racine d’une nouvelle carte SD ou un dossier vide du PC. Les fichiers de la carte, y compris les éléments cachés et les réglages, seront copiés et vérifiés par SHA-256.",
+    "copy_note": "La carte d’origine reste intacte. Aucun formatage ni clonage de partition. Les dossiers System Volume Information et $RECYCLE.BIN à la racine sont exclus.",
+    "target": "Choisir un dossier vide",
+    "copy_now": "Copier et vérifier",
+    "err_nonempty": "La destination n’est pas vide. Choisissez un dossier vide.",
+    "stopped": "Opération annulée. Les originaux et les copies terminées sur le PC sont conservés.",
+    "finishing": "Finalisation…"
+  },
+  "device": {
+    "device": "Informations sur la console",
+    "storage": "Carte SD · {free} libres sur {total}",
+    "where_version": "Sur la console, vérifiez le modèle et le firmware dans Settings → Device information. La carte SD seule ne suffit pas pour les identifier avec certitude.",
+    "model": "Ma console est une TRIMUI SMART PRO (TG5040)",
+    "installed": "Version installée (facultatif), ex. 1.1.1",
+    "check_fw": "Vérifier le firmware",
+    "notes": "Notes de version ↗",
+    "official": "Téléchargements officiels ↗",
+    "fw_idle": "Indiquez la version à comparer avec la version officielle.",
+    "no_flash": "L’application n’installe jamais de firmware.",
+    "new_refresh": "Après un ajout ou une restauration, vous pouvez actualiser uniquement les ROM du système concerné sur la console.",
+    "old_refresh": "Après un ajout ou une restauration, actualisez toute la liste des ROM sur la console.",
+    "bad_version": "Saisissez un numéro de version comme 1.1.1.",
+    "fw_busy": "Vérification de la version officielle…",
+    "fw_unavailable": "Vérification impossible. Consultez les téléchargements officiels.",
+    "version_only": "Dernière version officielle · {version}",
+    "new_version": "Nouveau firmware disponible · {version}",
+    "same_version": "Votre version est à jour · {version}",
+    "ahead": "Votre version est plus récente que la version officielle ({version}). Vérifiez le modèle.",
+    "requirements": "Quittez le jeu et le mode stockage USB. Entrez l’IP de la console connectée au même Wi-Fi, avec SFTP activé. SSH seul ne garantit pas la prise en charge de SFTP.",
+    "limitations": "Expérimental · Copie individuelle de jeux et sauvegardes compatibles sous /mnt/SDCARD. Pour les jeux en plusieurs fichiers et les copies complètes, utilisez l’USB.",
+    "ip_address": "IP de la console",
+    "port": "Port",
+    "show_key": "Afficher la clé d’hôte",
+    "verify_key": "Comparez l’empreinte de la clé SSH de la console à celle d’une source fiable. Déconnectez-vous en cas de doute. Vos identifiants ne sont jamais enregistrés.",
+    "key_matches": "Les empreintes correspondent",
+    "username": "Nom d’utilisateur",
+    "password": "Mot de passe",
+    "signin": "Connexion SFTP",
+    "disconnect": "Se déconnecter",
+    "up": "Dossier parent",
+    "filename": "Rechercher dans ce dossier",
+    "to_pc": "Copier sur le PC",
+    "to_device": "Copier sur la console",
+    "file_hint": "Double-cliquez sur un dossier pour l’ouvrir. Aucun fichier existant n’est écrasé. Après un ajout, actualisez la liste des jeux sur la console.",
+    "address": "Entrez l’adresse IPv4 privée de la console sur votre réseau.",
+    "opening": "Connexion à la console…",
+    "no_ssh": "Connexion impossible. Vérifiez l’IP, le port et les réglages SSH de la console.",
+    "no_sftp": "Vérifiez que SFTP est activé et que /mnt/SDCARD/Roms est accessible sur la console.",
+    "auth": "Échec de la connexion. Vérifiez votre nom d’utilisateur, le mot de passe et le mode de connexion.",
+    "confirm_transfer": "Copier ce fichier dans le dossier ci-dessous ?\n\n{name}\n→ {target}\n\nSeul ce fichier sera copié. Testez-le sur la console.",
+    "copy_file": "Copier",
+    "verifying": "Vérification SHA-256…",
+    "verified": "Copie vérifiée par SHA-256",
+    "unsafe_name": "Nom de fichier ou chemin non pris en charge.",
+    "stopped": "Transfert annulé.",
+    "exists": "Un fichier de ce nom existe déjà. Rien n’a été copié.",
+    "filetype": "Vérifiez le type de fichier accepté dans ce dossier. Pour des vérifications supplémentaires, utilisez l’USB.",
+    "verify": "Le fichier a changé ou la vérification a échoué. Vérifiez l’original.",
+    "sync": "Synchroniser",
+    "sync_folder": "Choisir le dossier de sauvegardes du PC à comparer",
+    "comparing": "Comparaison des sauvegardes…",
+    "sync_help": "Copiez les sauvegardes présentes d’un seul côté vers l’autre dossier. Les conflits, les fichiers non vérifiés et les sous-dossiers sont ignorés.",
+    "conflict": "Conflit",
+    "unchanged": "Identique",
+    "copy_missing": "Copier les fichiers manquants",
+    "sync_verified": "Sauvegardes manquantes copiées et vérifiées. Les conflits restent inchangés.",
+    "sync_partial": "Synchronisation interrompue. Les copies terminées sont conservées. Comparez de nouveau les dossiers."
+  },
+  "platforms": {
+    "ARCADE": [
+      "Arcade",
+      "Jeux de diverses bornes d’arcade. Utilisez un ensemble de ROM adapté à l’émulateur."
+    ],
+    "ATARI2600": [
+      "Atari 2600",
+      "Jeux sur cartouche de la console de salon Atari 2600."
+    ],
+    "ATARI7800": [
+      "Atari 7800",
+      "Jeux sur cartouche de la console de salon Atari 7800."
+    ],
+    "CPS1": [
+      "Capcom CPS-1",
+      "Jeux d’arcade pour la carte CPS-1 de Capcom. Les titres d’une même série peuvent utiliser des cartes différentes."
+    ],
+    "CPS2": [
+      "Capcom CPS-2",
+      "Jeux d’arcade pour la carte CPS-2 de Capcom. Les titres d’une même série peuvent utiliser des cartes différentes."
+    ],
+    "CPS3": [
+      "Capcom CPS-3",
+      "Jeux d’arcade pour la carte CPS-3 de Capcom. Les titres d’une même série peuvent utiliser des cartes différentes."
+    ],
+    "FBNEO": [
+      "FinalBurn Neo",
+      "Jeux d’arcade émulés par FinalBurn Neo. Utilisez des ROM compatibles avec votre version de FinalBurn Neo."
+    ],
+    "MAME": [
+      "MAME",
+      "MAME émule de nombreux systèmes d’arcade. Certains jeux nécessitent aussi un jeu de ROM parent ou des fichiers BIOS distincts."
+    ],
+    "MAME2003PLUS": [
+      "MAME 2003-Plus",
+      "Jeux d’arcade utilisant les ROM de MAME 2003-Plus. Les ROM d’autres versions de MAME ne sont pas toujours compatibles."
+    ],
+    "NEOGEO": [
+      "Neo Geo",
+      "Jeux d’arcade Neo Geo de SNK. Certains nécessitent aussi le BIOS Neo Geo."
+    ],
+    "PGM": [
+      "IGS PGM",
+      "Jeux d’arcade pour la carte IGS PGM. Certains nécessitent aussi le BIOS PGM."
+    ],
+    "FC": [
+      "Famicom / NES",
+      "Jeux de la Famicom 8 bits de Nintendo, vendue en Europe et en Amérique du Nord sous le nom de Nintendo Entertainment System (NES)."
+    ],
+    "SFC": [
+      "Super Famicom / SNES",
+      "Jeux de la Super Famicom 16 bits de Nintendo, également appelée Super Nintendo Entertainment System (SNES)."
+    ],
+    "GB": [
+      "Game Boy",
+      "Jeux de la première Game Boy de Nintendo à écran monochrome. Les exclusivités Game Boy Color sont dans GBC."
+    ],
+    "GBC": [
+      "Game Boy Color",
+      "Jeux de la Game Boy Color de Nintendo. Pour la Game Boy Advance, consultez GBA."
+    ],
+    "GBA": [
+      "Game Boy Advance",
+      "Cartouches de la Game Boy Advance de Nintendo, également compatibles avec la Game Boy Advance SP."
+    ],
+    "N64": [
+      "Nintendo 64",
+      "Jeux sur cartouche de la console de salon Nintendo 64."
+    ],
+    "NDS": [
+      "Nintendo DS",
+      "Jeux à deux écrans de la Nintendo DS. Pour les commandes tactiles, vérifiez les réglages de l’émulateur."
+    ],
+    "MD": [
+      "Mega Drive / Genesis",
+      "Jeux de la Mega Drive 16 bits de Sega, appelée Genesis en Amérique du Nord."
+    ],
+    "MS": [
+      "Master System",
+      "Jeux de la Master System, console de salon 8 bits de Sega."
+    ],
+    "GG": [
+      "Game Gear",
+      "Cartouches de la Game Gear, console portable à écran couleur de Sega."
+    ],
+    "SS": [
+      "Sega Saturn",
+      "Jeux sur CD pour la Saturn de Sega. Conservez les pistes référencées à côté du fichier CUE."
+    ],
+    "DC": [
+      "Dreamcast",
+      "Jeux sur disque pour la Dreamcast de Sega. Conservez les pistes référencées à côté du fichier GDI."
+    ],
+    "NGP": [
+      "Neo Geo Pocket",
+      "Jeux des portables Neo Geo Pocket et Neo Geo Pocket Color de SNK. Pour l’arcade, consultez NEOGEO."
+    ],
+    "PCE": [
+      "PC Engine",
+      "Jeux de la PC Engine de NEC, appelée TurboGrafx-16 en Amérique du Nord."
+    ],
+    "PS": [
+      "PlayStation",
+      "Jeux sur disque de la première PlayStation de Sony (PS1). Conservez toutes les pistes référencées par le fichier CUE."
+    ],
+    "PSP": [
+      "PlayStation Portable",
+      "Jeux de la PlayStation Portable (PSP) de Sony. Pour la première PlayStation, consultez PS."
+    ],
+    "WS": [
+      "WonderSwan",
+      "Jeux des consoles portables WonderSwan et WonderSwan Color de Bandai."
+    ],
+    "BEST": [
+      "Collections",
+      "Collections du dossier Best de la carte. Ces jeux peuvent provenir de systèmes différents et utiliser plusieurs émulateurs."
+    ],
+    "OTHER": [
+      "Autre système",
+      "Système inconnu pour ce groupe. Vérifiez les réglages d’émulation sur la carte avant d’ajouter des jeux."
+    ]
+  },
+  "handheld": {
+    "start": [
+      "Votre premier jeu",
+      "Avec le firmware d’origine, préparez la Smart Pro et une carte microSD contenant des jeux.",
+      [
+        [
+          "Allumer",
+          "Console éteinte, insérez la carte dans le port TF. Maintenez POWER sur le dessus environ trois secondes et relâchez au logo."
+        ],
+        [
+          "Choisir un jeu",
+          "Avec L1 ou R1, ouvrez Game. Choisissez un système avec la croix, validez avec A, puis sélectionnez le jeu avec A."
+        ],
+        [
+          "Commencer",
+          "Sur l’écran titre, appuyez sur START ou sur la touche indiquée."
+        ],
+        [
+          "Revenir à la liste",
+          "Sauvegardez votre partie, puis ouvrez MENU et choisissez Exit ou Quit."
+        ]
+      ],
+      "Un système manque ? Dans Game → MENU → Edit, cochez-le avec A, revenez avec B et confirmez avec OK."
+    ],
+    "keys": [
+      "Boutons et prises",
+      "Les boutons servent à parcourir les menus. Leurs fonctions varient d’un jeu à l’autre.",
+      [
+        [
+          "En façade",
+          "Naviguez avec la croix, validez avec A et revenez avec B. MENU ouvre les options de l’écran."
+        ],
+        [
+          "Sur le dessus",
+          "L1 et R1 changent d’onglet à l’accueil. Réglez le volume avec VOL − et VOL +."
+        ],
+        [
+          "Ports USB-C",
+          "Le port DC du bas sert à la charge et au transfert de fichiers. Le port HOST du haut accueille les accessoires USB compatibles, dont les manettes."
+        ],
+        [
+          "Carte et casque",
+          "Le port TF du bas reçoit la microSD. Branchez le casque filaire sur la prise jack 3,5 mm voisine."
+        ]
+      ],
+      "À partir du firmware d’origine 1.1.0, MENU + SELECT ouvre par défaut les réglages rapides."
+    ],
+    "language": [
+      "Accueil et langue",
+      "Vous pouvez changer la langue des menus de la console même si vous ne les comprenez pas encore.",
+      [
+        [
+          "Trouver les réglages",
+          "À l’accueil, rejoignez Settings avec L1 ou R1. En chinois, cherchez 设置 ou 設定."
+        ],
+        [
+          "Choisir la langue",
+          "Ouvrez System → Language et choisissez votre langue. En chinois, suivez 系统 → 语言. 英语 correspond à l’anglais."
+        ],
+        [
+          "Revenir aux jeux",
+          "Revenez avec B, puis rejoignez Game par L1 ou R1. Si cet onglet est masqué depuis la version 1.1.0, activez-le dans Homepage."
+        ]
+      ],
+      "Le firmware d’origine 1.1.0 ou ultérieur permet d’inverser A et B. Suivez les indications au bas de l’écran."
+    ],
+    "favorites": [
+      "Recherche et favoris",
+      "Dans Game, les options varient selon que vous sélectionnez un système ou un jeu.",
+      [
+        [
+          "Chercher partout",
+          "Depuis les icônes des systèmes, appuyez sur SELECT ou ouvrez MENU → Search. Entrez une partie du titre."
+        ],
+        [
+          "Changer de vue",
+          "Dans la liste des systèmes, START alterne entre ligne et grille."
+        ],
+        [
+          "Ajouter un favori",
+          "Sur le jeu, choisissez MENU → Add to Favorites. Retrouvez vos favoris dans Favorites et vos dernières parties dans Recent."
+        ],
+        [
+          "Choisir un lanceur",
+          "Sélectionnez un jeu et appuyez sur X. Choisissez un lanceur si la carte en propose plusieurs."
+        ]
+      ],
+      "Pour retirer un favori, utilisez l’option correspondante dans Favorites. Delete dans la liste des jeux peut effacer le fichier."
+    ],
+    "saves": [
+      "Sauvegarder et reprendre",
+      "Une sauvegarde du jeu conserve votre progression. Un état mémorise l’instant précis de la partie.",
+      [
+        [
+          "Sauvegarder dans le jeu",
+          "Utilisez le menu de sauvegarde ou un point de sauvegarde du jeu. Au prochain lancement, choisissez Continue ou Load Game."
+        ],
+        [
+          "Créer un état",
+          "En partie, cherchez Save ou Save State dans MENU. Choisissez un emplacement vide et retenez son numéro."
+        ],
+        [
+          "Charger un état",
+          "Relancez le même jeu avec le même émulateur. Dans MENU → Load ou Load State, vérifiez le numéro et l’aperçu avant de confirmer."
+        ],
+        [
+          "Reprendre",
+          "Resume reprend la partie en cours. Restart la recommence depuis le début."
+        ]
+      ],
+      "Charger un état remplace votre progression actuelle. Sauvegardez d’abord ailleurs. Les états peuvent être incompatibles entre émulateurs ou versions."
+    ],
+    "power": [
+      "Alimentation et FN",
+      "Utilisez la veille pour une courte pause. Éteignez la console avant de la ranger ou de retirer sa carte.",
+      [
+        [
+          "Faire une pause",
+          "Appuyez brièvement sur POWER pour passer en veille ou réveiller la console. La veille consomme encore de l’énergie."
+        ],
+        [
+          "Éteindre",
+          "Sauvegardez et quittez le jeu. À l’accueil, maintenez POWER jusqu’à la demande d’arrêt. Relâchez et choisissez OK."
+        ],
+        [
+          "Luminosité et volume",
+          "Si les raccourcis d’origine sont actifs, maintenez START et appuyez sur L1 pour assombrir ou R1 pour éclaircir. Réglez le volume avec VOL − et VOL +."
+        ],
+        [
+          "Configurer FN",
+          "À partir de la version d’origine 1.0.3, ouvrez App → Fnkey Setting pour couper le son, éteindre les LED ou activer le tir rapide. Quittez et testez FN sous la console."
+        ]
+      ],
+      "FN peut commander plusieurs fonctions à la fois. Si le son disparaît ou si le tir rapide se déclenche, vérifiez le commutateur."
+    ],
+    "usb": [
+      "Connexion au PC",
+      "Sauvegardez et quittez le jeu avant d’utiliser un câble USB ou un lecteur de cartes.",
+      [
+        [
+          "Par câble USB",
+          "Carte insérée et console allumée, ouvrez App → USB Storage. Reliez le port DC inférieur au PC avec un câble de données USB-C."
+        ],
+        [
+          "Par lecteur de cartes",
+          "Éteignez complètement la console. Transférez la microSD du port TF au lecteur. Refusez toute demande de formatage."
+        ],
+        [
+          "Éjecter en sécurité",
+          "La copie terminée, éjectez le lecteur sur le PC. Attendez l’autorisation avant de quitter le mode USB et de débrancher le câble, ou de remettre la carte dans la console éteinte."
+        ]
+      ],
+      "Si la console ne fait que charger, vérifiez que le câble transmet les données. USB Storage peut s’appeler USB Card Reader Mode."
+    ],
+    "library": [
+      "Jeux et jaquettes",
+      "Copiez le jeu dans le dossier de son système sur la carte, puis actualisez la liste sur la console.",
+      [
+        [
+          "Copier le jeu",
+          "Pour un jeu GBA, utilisez par exemple Roms/GBA/Sky.gba. Placez les fichiers .nds dans Roms/NDS et les jeux PSP .iso ou .cso dans Roms/PSP."
+        ],
+        [
+          "Ajouter une jaquette",
+          "Donnez au PNG le même nom de base qu’au jeu. Ici, placez-le dans Imgs/GBA/Sky.png."
+        ],
+        [
+          "Actualiser",
+          "Éjectez la carte en sécurité. Sur la console, ouvrez Game puis MENU → Refresh Roms depuis les icônes des systèmes. Lancez ensuite Sky dans GBA."
+        ]
+      ],
+      "Si les dossiers diffèrent, consultez config.json du système dans Emus. Vérifiez rompath (jeux), imgpath (jaquettes) et extlist (extensions)."
+    ],
+    "card": [
+      "Changer de carte",
+      "Conservez la microSD intacte et préparez la nouvelle carte depuis une copie complète sur le PC.",
+      [
+        [
+          "Inclure les fichiers cachés",
+          "Affichez les éléments cachés dans l’Explorateur. Copiez toute la carte dans un dossier vide du PC et vérifiez l’absence d’erreurs."
+        ],
+        [
+          "Vérifier les sauvegardes",
+          "Vérifiez RetroArch/.retroarch/ et les dossiers SAVEDATA et PPSSPP_STATE sous .config/ppsspp/PSP/. Certains jeux sauvegardent dans Roms."
+        ],
+        [
+          "Préparer la carte",
+          "Déconnectez l’originale. Copiez le contenu du dossier sur une carte FAT32 vide de capacité suffisante. Roms, Emus et RetroArch doivent être à la racine."
+        ],
+        [
+          "Tester la partie",
+          "Éjectez la nouvelle carte et insérez-la dans la console éteinte. Ouvrez un jeu et choisissez Continue pour vérifier votre progression."
+        ]
+      ],
+      "Le formatage efface la carte. Si votre progression manque, comparez les chemins à ceux de l’original avant toute nouvelle sauvegarde."
+    ],
+    "retroarch": [
+      "Réglages RetroArch",
+      "Réglez l’image et les boutons des jeux qui utilisent RetroArch.",
+      [
+        [
+          "Menu rapide",
+          "En jeu, appuyez sur MENU et choisissez Advanced Menu si disponible. Cherchez Quick Menu dans RetroArch."
+        ],
+        [
+          "Image étirée",
+          "Sortez de Quick Menu. Dans Settings → Video → Scaling → Aspect Ratio, essayez Core Provided pour respecter les proportions du cœur."
+        ],
+        [
+          "Boutons pour ce jeu",
+          "Modifiez Quick Menu → Controls → Port 1 Controls. Revenez à Controls, ouvrez Manage Remap Files si proposé et choisissez Save Game Remap File."
+        ]
+      ],
+      "Avec le pack SD d’origine 20250430, maintenez B et appuyez sur MENU pour accéder directement au menu RetroArch."
+    ],
+    "psp": [
+      "Jeux PSP trop lents",
+      "Modifiez un réglage PPSSPP à la fois et rejouez la même scène pour comparer.",
+      [
+        [
+          "Profil du jeu",
+          "En partie, MENU ouvre la pause PPSSPP. Choisissez Create game config au besoin, puis Settings sans quitter le jeu."
+        ],
+        [
+          "Réduire la résolution",
+          "Sous Settings → Graphics → Rendering resolution, choisissez 1× PSP. Reprenez et vérifiez la fluidité et le son."
+        ],
+        [
+          "Si les lenteurs persistent",
+          "Dans Graphics, essayez Frame skipping à 1. Revenez à Off si les mouvements sont trop saccadés."
+        ]
+      ],
+      "Si le jeu est fluide à 1×, essayez 2× pour une image plus nette. Revenez à 1× si le son se coupe."
+    ],
+    "ds": [
+      "DS et arcade",
+      "Réglez les deux écrans de la DS ou trouvez la touche d’insertion de pièces pour l’arcade.",
+      [
+        [
+          "Écrans de la DS",
+          "Dans DraStic, ouvrez MENU → Change Options → Video options. Screen orientation règle la disposition et Screen swap inverse les écrans."
+        ],
+        [
+          "Touche d’inversion",
+          "Repérez la touche sous Configure Controls → Extra Controls → Swap Screens. Choisissez Return to game pour la tester."
+        ],
+        [
+          "Démarrer en arcade",
+          "Dans MAME ou FBNeo, appuyez sur SELECT au message INSERT COIN, puis sur START quand CREDIT augmente. Sinon, vérifiez Coin et Start dans Quick Menu → Controls."
+        ]
+      ],
+      "Un jeu d’arcade ne démarre pas ? Gardez le ZIP intact avec son nom d’origine et vérifiez la compatibilité du jeu de ROM avec l’émulateur."
+    ],
+    "discs": [
+      "Disques PS1",
+      "Pour un jeu sur plusieurs disques dans PCSX ReARMed, préparez une liste de lecture.",
+      [
+        [
+          "Regrouper CUE et BIN",
+          "Placez chaque fichier .cue et les .bin indiqués dans un même dossier. Pour un seul disque, lancez le .cue."
+        ],
+        [
+          "Créer la liste",
+          "Dans ce dossier, créez un fichier texte avec les noms exacts des .cue dans l’ordre des disques, un par ligne. Enregistrez-le sous Sky.m3u et lancez-le."
+        ],
+        [
+          "Changer de disque",
+          "À la demande du jeu, ouvrez Quick Menu → Disc Control → Eject Disc. Choisissez le disque suivant dans Current Disc Index, puis Insert Disc et reprenez."
+        ]
+      ],
+      "Passer de .cue à .m3u change le nom de lancement et peut masquer vos sauvegardes. Faites-en une copie avant de changer."
+    ],
+    "wireless": [
+      "Wi-Fi et heure",
+      "Connectez la console au Wi-Fi et réglez l’heure locale.",
+      [
+        [
+          "Se connecter",
+          "Activez le Wi-Fi dans Settings → Wi-Fi. Choisissez votre réseau, entrez son mot de passe et vérifiez l’icône de connexion."
+        ],
+        [
+          "Régler l’heure",
+          "Dans les réglages de date et d’heure, choisissez votre fuseau horaire. Vérifiez la date et l’heure."
+        ],
+        [
+          "Associer par Bluetooth",
+          "Si Settings propose Bluetooth, placez le casque ou la manette compatible en mode association. Activez Bluetooth et choisissez l’appareil."
+        ]
+      ],
+      "Si le décalage est de plusieurs heures, vérifiez d’abord le fuseau horaire."
+    ],
+    "multiplayer": [
+      "Jouer à deux",
+      "Netplay permet à deux consoles proches de partager une partie compatible en Wi-Fi.",
+      [
+        [
+          "Préparer les consoles",
+          "Sur les deux, rejoignez le même Wi-Fi et activez Netplay dans Settings → System. Utilisez deux copies identiques du jeu et le même cœur d’émulation."
+        ],
+        [
+          "Héberger",
+          "Le premier joueur lance le jeu et dépasse l’écran titre. Sa console héberge la partie."
+        ],
+        [
+          "Rejoindre",
+          "Sur la seconde console, sélectionnez la salle de l’hôte dans Netplay avec A. Après la connexion, choisissez le mode deux joueurs."
+        ]
+      ],
+      "Si la salle est absente, vérifiez si vous utilisez un réseau invité. Il peut bloquer les échanges entre appareils."
+    ],
+    "streaming": [
+      "Streaming et médias",
+      "Avec Moonlight, jouez sur la console à un jeu exécuté par votre PC.",
+      [
+        [
+          "Préparer le PC",
+          "Installez et lancez Sunshine sur le PC. Connectez le PC et la console au même réseau domestique."
+        ],
+        [
+          "Associer",
+          "Dans App → Moonlight, sélectionnez le PC. Saisissez le PIN affiché sur la console dans l’interface web de Sunshine sur le PC. Choisissez un jeu ou Desktop."
+        ],
+        [
+          "Arrêter le streaming",
+          "Sauvegardez d’abord dans le jeu PC. Dans la version d’origine de Moonlight, appuyez sur SELECT et START ensemble."
+        ],
+        [
+          "Médias locaux",
+          "Si App propose Music ou Picture, ouvrez cette fonction et choisissez un morceau ou une photo sur la carte, sans PC."
+        ]
+      ],
+      "Si le flux reste saccadé, essayez de désactiver brièvement le Bluetooth de la console."
+    ],
+    "crossmix": [
+      "Raccourcis CrossMix",
+      "Ces raccourcis RetroArch s’appliquent à l’installation facultative de CrossMix-OS 1.3.0.",
+      [
+        [
+          "Vérifier la version",
+          "Si App contient System Tools, consultez System/usr/trimui/crossmix-version.txt sur la carte depuis le PC."
+        ],
+        [
+          "Enregistrer un état",
+          "Maintenez MENU et appuyez à gauche ou à droite sur la croix pour sélectionner un emplacement. Vérifiez qu’il est vide et appuyez sur MENU + R2."
+        ],
+        [
+          "Charger un état",
+          "Sélectionnez le même emplacement, puis MENU + L2. L’état enregistré remplace la scène en cours."
+        ]
+      ],
+      "Le firmware d’origine, PPSSPP et DraStic peuvent avoir d’autres raccourcis. Dans le doute, utilisez le menu à l’écran."
+    ],
+    "update": [
+      "Version du firmware",
+      "Avant toute mise à jour, vérifiez le modèle, la version et les notes de publication.",
+      [
+        [
+          "Identifier la version",
+          "Ouvrez Settings → Device Information. Ce guide concerne la Smart Pro TG5040."
+        ],
+        [
+          "Repérer le bon fichier",
+          "Sur GitHub, lisez les instructions TG5040 dans Releases de trimui/firmware_smartpro. Le paquet distinct trimui/assets_smartpro contient les applications et lanceurs de la carte."
+        ],
+        [
+          "Se préparer",
+          "Copiez toute la carte sur le PC, chargez la console et suivez les étapes officielles de la version. Si vous utilisez CrossMix, vérifiez d’abord la compatibilité."
+        ]
+      ],
+      "Une fois la mise à jour lancée, laissez la console allumée et la carte en place jusqu’à la fin du redémarrage."
+    ],
+    "trouble": [
+      "Dépannage",
+      "Déterminez si le problème touche un seul jeu ou toute la console.",
+      [
+        [
+          "Jeu ou système absent",
+          "Pour un jeu, choisissez MENU → Refresh Roms. Pour un système, ouvrez MENU → Edit sur les icônes, cochez avec A, revenez avec B et validez OK avec A."
+        ],
+        [
+          "Écran noir dans un jeu",
+          "Essayez un autre jeu du même système. S’il fonctionne, vérifiez le format et le BIOS requis du premier jeu. Cherchez un autre lanceur avec X dans la liste."
+        ],
+        [
+          "Progression absente",
+          "Copiez la carte avant de sauvegarder. Vérifiez le nom de fichier d’origine et l’émulateur. Consultez Continue ou l’emplacement initial de l’état."
+        ],
+        [
+          "La console ne démarre pas",
+          "Vérifiez qu’aucune mise à jour n’est en cours. Appuyez brièvement sur POWER pour sortir de veille. Si elle est éteinte, chargez-la par le port DC du bas et réessayez."
+        ]
+      ],
+      "Faites une copie séparée avant tout formatage ou réinitialisation. Si la charge ne suffit pas, contactez le vendeur ou le fabricant."
+    ]
+  },
+  "manager": {
+    "workspace": [
+      "Découvrir l’application",
+      "Consultez l’espace libre, déplacez des jeux sur le PC et remettez-les sur la console avec vos sauvegardes.",
+      [
+        [
+          "Changer de langue",
+          "Le menu en bas à gauche règle la langue de l’application et des deux guides. La console garde sa propre langue."
+        ],
+        [
+          "Gérer les jeux",
+          "Dans Jeux, cliquez sur une jaquette pour voir les fichiers à copier. Pour restaurer un jeu, ouvrez Copies sur PC."
+        ],
+        [
+          "Trouver de l’aide",
+          "Depuis Jeux, Émulateurs, Tableau de bord ou Copies sur PC, appuyez sur F1 pour obtenir de l’aide. Dans le guide, Ctrl+F recherche dans l’onglet actif."
+        ]
+      ],
+      "Manque de place ? Consultez « Libérer de la place ». Pour les boutons et les réglages de la Smart Pro, ouvrez Console."
+    ],
+    "connect_card": [
+      "Connecter la carte",
+      "Au démarrage, l’application cherche une carte microSD de Smart Pro connectée au PC.",
+      [
+        [
+          "Brancher la console",
+          "Sauvegardez et quittez le jeu. Ouvrez App → USB Storage sur la console et branchez un câble USB de données. Pour utiliser un lecteur, éteignez complètement la console avant de retirer la carte."
+        ],
+        [
+          "Choisir la carte",
+          "Si l’application détecte plusieurs cartes ou ne trouve pas la vôtre, cliquez sur Choisir le lecteur à gauche. Sélectionnez la racine contenant Roms et Emus."
+        ],
+        [
+          "Vérifier la capacité",
+          "À gauche, vérifiez la mention « Connectée », la lettre du lecteur, l’espace libre et la capacité totale. Après l’analyse, ouvrez Jeux."
+        ],
+        [
+          "Déconnecter",
+          "Attendez la fin des transferts et éjectez le lecteur dans Windows. Retirez la carte ou débranchez le câble après confirmation."
+        ]
+      ],
+      "La racine doit contenir Roms et Emus, ainsi qu’au moins l’un des dossiers RetroArch ou Imgs."
+    ],
+    "find_game": [
+      "Trouver un jeu",
+      "Ouvrez Jeux pour chercher un titre ou voir lesquels occupent le plus de place.",
+      [
+        [
+          "Recherche",
+          "Appuyez sur Ctrl+F et saisissez une partie du titre ou du nom de fichier. Le nombre en haut indique les résultats."
+        ],
+        [
+          "Filtres et tri",
+          "Choisissez un système dans Tous les systèmes. Passez de Par nom à Taille décroissante pour voir les plus gros jeux en premier."
+        ],
+        [
+          "Fichiers associés",
+          "Cliquez sur la jaquette pour voir le système, la taille, les sauvegardes et les fichiers. Survolez un fichier pour lire son chemin."
+        ]
+      ],
+      "Aucun résultat ? Cliquez sur Effacer les filtres pour vider la recherche et réafficher tous les systèmes."
+    ],
+    "by_emulator": [
+      "Parcourir par émulateur",
+      "Dans Émulateurs, consultez les systèmes pris en charge par chaque émulateur et leurs jeux.",
+      [
+        [
+          "Rechercher",
+          "Choisissez Par émulateur et saisissez le nom. Cliquez sur une vignette pour voir les jeux associés par défaut."
+        ],
+        [
+          "Séparer les systèmes",
+          "Cliquez sur la flèche de retour en haut à gauche, puis sur Par système pour distinguer les systèmes qui partagent un émulateur."
+        ],
+        [
+          "Consulter les détails",
+          "Le bouton ⓘ d’une vignette décrit le système, son dossier de jeux, les options de lancement et les formats trouvés sur la carte."
+        ]
+      ],
+      "Les groupes suivent les réglages par défaut de la carte. La console peut utiliser un autre émulateur pour un jeu donné."
+    ],
+    "history": [
+      "Lire l’historique",
+      "Le Tableau de bord réunit les données des jeux présents sur la carte. Cliquez sur un jeu pour afficher ses détails.",
+      [
+        [
+          "Temps de jeu",
+          "Seuls les jeux dont RetroArch a enregistré la durée sont listés. Les pauses peuvent être incluses."
+        ],
+        [
+          "Lancements",
+          "Ces minimums sont établis à partir de la carte et de ce PC. Plusieurs sessions entre deux analyses peuvent compter pour une seule."
+        ],
+        [
+          "Jeux récents",
+          "La liste récente de la console s’affiche d’abord. Les autres jeux sont regroupés par émulateur."
+        ],
+        [
+          "Ajouts récents",
+          "Le tri suit la date de création des fichiers sur la carte, y compris les jeux restaurés ou recopiés."
+        ]
+      ],
+      "Reconnectez la carte ou appuyez sur F5 pour actualiser. Pour comprendre les résultats, ouvrez Fonctionnement."
+    ],
+    "add_game": [
+      "Ajouter un jeu",
+      "Vérifiez l’espace libre à gauche. Même après validation du format, testez le jeu sur la console. Son fonctionnement dépend de l’émulateur et du BIOS.",
+      [
+        [
+          "Choisir un système",
+          "Ouvrez Jeux → Ajouter un jeu et choisissez le système. Le champ Fichier du jeu indique les extensions acceptées."
+        ],
+        [
+          "Jeu et jaquette",
+          "Cliquez sur « Choisir ». Le jeu est vérifié en arrière-plan pour ce système. Ajoutez si vous le souhaitez une image PNG, JPG, JPEG, WebP ou BMP."
+        ],
+        [
+          "Vérifier le résultat",
+          "Si la copie est impossible, corrigez le problème puis cliquez sur Revérifier. En cas d’avertissement, ne cliquez sur Copier quand même que si le jeu convient au système."
+        ],
+        [
+          "Copier",
+          "Après « Format vérifié », contrôlez le chemin près de la flèche et cliquez sur Copier sur la console. Attendez la fin du transfert avant de débrancher."
+        ]
+      ],
+      "Pour un jeu à plusieurs pistes, sélectionnez le .cue si le système l’accepte. Les fichiers .bin seront copiés aussi. Conservez-les aux chemins indiqués dans le .cue."
+    ],
+    "backup": [
+      "Copier sur le PC",
+      "Créez une copie dans un dossier distinct sur le PC, en gardant le jeu sur la carte.",
+      [
+        [
+          "Vérifier la destination",
+          "Ouvrez Copies sur PC pour voir le chemin. Avec Changer de dossier, choisissez un lecteur distinct de la carte."
+        ],
+        [
+          "Vérifier les sauvegardes",
+          "Dans Jeux, cliquez sur la jaquette et vérifiez les fichiers. Seules les sauvegardes listées seront copiées. Copiez les autres séparément."
+        ],
+        [
+          "Copier",
+          "Cliquez sur Copier sur le PC. Après le transfert, vérifiez le titre et la date dans Copies sur PC."
+        ]
+      ],
+      "Changer de dossier ne déplace pas les copies existantes. Sélectionnez l’ancien dossier pour les retrouver."
+    ],
+    "free_space": [
+      "Libérer de la place",
+      "Déplacez vers le PC un jeu auquel vous jouez peu pour en ajouter un autre.",
+      [
+        [
+          "Choisir le jeu",
+          "Dans Jeux, triez par Taille décroissante et cliquez sur une jaquette. Vérifiez les sauvegardes listées et l’espace libre du PC."
+        ],
+        [
+          "Confirmer le retrait",
+          "Cliquez sur Copier sur le PC et retirer de la console. Vérifiez les fichiers et le dossier des copies, puis cliquez de nouveau sur le même bouton."
+        ],
+        [
+          "Vérifier l’espace",
+          "L’application compare les empreintes SHA-256 avant le retrait. Les fichiers partagés restent sur la carte. L’espace libre s’affiche à gauche."
+        ]
+      ],
+      "Si des fichiers associés restent indéterminés, le retrait est désactivé. Copier sur le PC permet toujours de conserver les fichiers listés."
+    ],
+    "restore": [
+      "Restaurer un jeu",
+      "Le jeu et les sauvegardes retrouvent leurs chemins d’origine sur la carte. La copie reste sur le PC.",
+      [
+        [
+          "Choisir la copie",
+          "Connectez la carte et cherchez le titre dans Copies sur PC. Comparez les dates avant d’ouvrir la copie voulue."
+        ],
+        [
+          "Contrôler les sauvegardes",
+          "Avant tout remplacement de sauvegarde, le jeu actuel est copié sur le PC. Les sauvegardes partagées de la carte restent intactes."
+        ],
+        [
+          "Confirmer les fichiers",
+          "Cliquez sur Restaurer le jeu et les sauvegardes. Vérifiez les fichiers et le lecteur de destination. Confirmez avec le même bouton."
+        ]
+      ],
+      "Un autre fichier de jeu au même endroit bloque la restauration. Vérifiez le chemin indiqué et copiez séparément le jeu présent sur la carte."
+    ],
+    "restore_saves": [
+      "Restaurer les sauvegardes",
+      "Revenez à un point antérieur sans retirer le jeu de la carte.",
+      [
+        [
+          "Choisir la copie",
+          "Connectez la carte et attendez la fin de l’analyse. Dans Copies sur PC, choisissez une copie selon sa date."
+        ],
+        [
+          "Vérifier les sauvegardes",
+          "Si la copie en contient, cliquez sur Restaurer les sauvegardes seules pour vérifier les fichiers et le lecteur de destination."
+        ],
+        [
+          "Confirmer",
+          "Cliquez de nouveau sur Restaurer les sauvegardes seules. Le jeu actuel est copié sur le PC avant tout remplacement. Les sauvegardes partagées sont protégées."
+        ]
+      ],
+      "Le jeu doit être identique et au même chemin sur la carte. S’il a été retiré, choisissez Restaurer le jeu et les sauvegardes."
+    ],
+    "import_save": [
+      "Importer une sauvegarde",
+      "Importez un seul fichier de sauvegarde conservé à part sur le PC.",
+      [
+        [
+          "Choisir le jeu et le fichier",
+          "Dans Jeux, ouvrez le titre et cliquez sur Importer une sauvegarde. Choisissez un fichier compatible avec le jeu et son émulateur."
+        ],
+        [
+          "Choisir l’emplacement",
+          "Sélectionnez une sauvegarde existante ou utilisez Associer par nom de fichier pour les fichiers RetroArch .sav, .srm ou .state. Vérifiez le chemin indiqué."
+        ],
+        [
+          "Importer",
+          "Cliquez sur Importer une sauvegarde. Si une autre sauvegarde occupe cet emplacement, le jeu actuel sera copié sur le PC avant remplacement."
+        ]
+      ],
+      "Sur PSP et NDS, il faut un emplacement existant. Au besoin, sauvegardez d’abord sur la console et reconnectez-la. Les fichiers partagés sont exclus."
+    ],
+    "tools_overview": [
+      "Découvrir les outils",
+      "Cliquez sur Outils à gauche. Une fois la carte analysée, gérez les jeux et les sauvegardes.",
+      [
+        [
+          "Organiser",
+          "Regroupez des jeux dans Mes collections. Avec Chercher des jaquettes, complétez les images manquantes."
+        ],
+        [
+          "Stockage et sauvegardes",
+          "Stockage permet de repérer les doublons et de copier une carte. Le suivi des sauvegardes donne accès aux versions antérieures."
+        ],
+        [
+          "Connecter la console",
+          "Comparez les versions dans Console et firmware. Si SFTP est disponible sur la console, utilisez Transfert Wi-Fi pour échanger des fichiers."
+        ]
+      ],
+      "Si un outil est indisponible, vérifiez la connexion et le message au bas de l’écran."
+    ],
+    "game_notes": [
+      "Favoris et notes",
+      "Dans Jeux → Tous les jeux, filtrez par favoris, activité récente, jeux terminés ou collection.",
+      [
+        [
+          "Prendre des notes",
+          "Ouvrez Notes de jeu depuis un titre. Indiquez un nom, une note, votre progression ou si vous avez terminé le jeu. Cliquez sur Enregistrer sur le PC."
+        ],
+        [
+          "Gérer les étoiles",
+          "Les favoris incluent les étoiles de la console et du PC. Retirer une étoile PC dans Notes de jeu ne change pas les favoris de la console."
+        ],
+        [
+          "Créer une collection",
+          "Ouvrez Outils → Mes collections → Nouvelle collection. Nommez la liste, cochez les jeux et cliquez sur Enregistrer sur le PC."
+        ],
+        [
+          "Suivre son activité",
+          "Dans Tableau de bord → Évolution, choisissez la période pour voir les hausses du temps de jeu et des lancements depuis la première analyse sur ce PC."
+        ]
+      ],
+      "La date indique quand le PC a détecté le changement. Vous avez pu jouer plus tôt. Le nom affiché ne modifie pas le fichier."
+    ],
+    "find_art": [
+      "Ajouter des jaquettes",
+      "Ouvrez Outils → Chercher des jaquettes ou la fiche d’un jeu. L’application cherche d’abord sur la carte des images de nom voisin.",
+      [
+        [
+          "Aperçu",
+          "Cliquez sur le jeu pour voir la suggestion. Le bouton Choisir sur le PC permet d’utiliser votre propre image."
+        ],
+        [
+          "Recherche en ligne",
+          "Choisissez un système, un type d’image et Chercher sur Libretro. Le catalogue provient de GitHub. Les images sont téléchargées à l’aperçu ou à l’enregistrement."
+        ],
+        [
+          "Vérifier l’édition",
+          "En cas de choix multiple, utilisez le menu sous l’aperçu. Vérifiez région et édition, puis cochez les images voulues ou toutes les suggestions visibles."
+        ],
+        [
+          "Enregistrer",
+          "Cliquez sur Enregistrer la sélection et vérifiez les fichiers. Les PNG sont ajoutés sans écraser les fichiers existants."
+        ]
+      ],
+      "Chaque image est limitée à 12 Mio et 32 mégapixels. Les jaquettes conservent leurs proportions dans un cadre de 540 × 400 pixels."
+    ],
+    "manage_card": [
+      "Stockage et copie de carte",
+      "Ouvrez Outils → Stockage pour libérer de la place, vérifier vos fichiers ou changer de carte SD.",
+      [
+        [
+          "Libérer de la place",
+          "Sélectionnez des jeux, vérifiez le gain et cliquez sur Vérifier la sélection. Après confirmation, les copies PC sont vérifiées avant le retrait. Les favoris sont exclus et les fichiers partagés restent sur la carte."
+        ],
+        [
+          "Vérifier la bibliothèque",
+          "Cliquez sur « Lancer la vérification » pour repérer les doublons, ZIP endommagés, liens de disque rompus et jaquettes absentes. Des jeux identiques peuvent avoir des sauvegardes distinctes."
+        ],
+        [
+          "Copier la carte SD",
+          "Choisissez la racine vide de la nouvelle carte ou un dossier vide du PC. Contrôlez les deux chemins et cliquez sur Copier et vérifier."
+        ]
+      ],
+      "Les réglages et fichiers cachés sont inclus. La copie ne modifie ni la source ni les partitions et ne formate rien. Gardez l’original jusqu’au test de la nouvelle carte sur la console."
+    ],
+    "save_history": [
+      "Suivi des sauvegardes",
+      "Ouvrez Outils → Suivi des sauvegardes pour conserver les versions des sauvegardes associées aux jeux dans le dossier des copies du PC.",
+      [
+        [
+          "Activer la copie automatique",
+          "Activez la copie des sauvegardes modifiées à la connexion de cette carte. Cliquez sur Copier maintenant pour les sauvegardes actuelles. Réglez chaque carte séparément."
+        ],
+        [
+          "Restaurer une version",
+          "Cherchez le jeu ou le fichier et vérifiez la date et l’emplacement. Restaurer les sauvegardes seules nécessite le même fichier de jeu, vérifié par empreinte, et l’emplacement d’origine."
+        ],
+        [
+          "Exporter sur le PC",
+          "Les sauvegardes partagées peuvent uniquement être exportées. Choisissez Exporter le fichier et utilisez un nouveau nom pour conserver les fichiers existants."
+        ]
+      ],
+      "Pour conserver le jeu lui-même, cliquez sur Copier sur le PC dans sa fiche. Si vous changez de dossier, sélectionnez l’ancien pour revoir son historique."
+    ],
+    "check_firmware": [
+      "Vérifier le firmware",
+      "Ouvrez Outils → Console et firmware pour consulter la version officielle de la TG5040 et l’espace libre de la carte connectée.",
+      [
+        [
+          "Confirmer le modèle",
+          "Sur la console, ouvrez Settings → Device information. Cochez la case uniquement si vous avez une TRIMUI SMART PRO (TG5040)."
+        ],
+        [
+          "Comparer les versions",
+          "Saisissez les trois nombres séparés par des points, par exemple 1.1.1, et cliquez sur Vérifier le firmware. Laissez vide pour voir la dernière version seule."
+        ],
+        [
+          "Lire les notes",
+          "Consultez les modifications, puis vérifiez le modèle et les fichiers dans les téléchargements officiels. L’application n’installe aucun firmware."
+        ]
+      ],
+      "La carte seule ne révèle pas la version installée. Dès la version 1.1.0, vous pouvez actualiser la liste du seul système modifié."
+    ],
+    "wifi_transfer": [
+      "Transfert Wi-Fi",
+      "Cette fonction expérimentale exige le même réseau Wi-Fi, SFTP sur la console et une connexion par mot de passe. SSH seul ne suffit pas toujours.",
+      [
+        [
+          "Préparer",
+          "Quittez le jeu et le mode stockage USB. Dans Outils → Transfert Wi-Fi, indiquez l’IPv4 privée et le port de la console. Cliquez sur Afficher la clé d’hôte."
+        ],
+        [
+          "Vérifier la clé",
+          "Comparez l’empreinte SHA-256 aux réglages SSH de la console ou à celle fournie par un administrateur fiable. Connectez-vous uniquement si elle correspond. Sinon, déconnectez-vous."
+        ],
+        [
+          "Copier un fichier",
+          "Ouvrez par double-clic le système sous Roms ou un dossier de sauvegardes. Copiez un fichier sur le PC ou la console. Aucun fichier existant ne sera écrasé."
+        ],
+        [
+          "Synchroniser",
+          "Dans un dossier de sauvegardes, cliquez sur Synchroniser et choisissez le dossier du PC. Vérifiez la liste, puis copiez les fichiers manquants dans les deux sens. Les conflits et sous-dossiers sont ignorés."
+        ]
+      ],
+      "Vos identifiants ne sont jamais enregistrés. Utilisez l’USB pour les jeux en plusieurs fichiers, les copies complètes ou si /mnt/SDCARD est inaccessible."
+    ],
+    "app_update": [
+      "Mettre à jour l’application",
+      "Actualisez l’application Windows sans modifier le firmware de la console.",
+      [
+        [
+          "Vérifier",
+          "À gauche, ouvrez Mises à jour → Rechercher une mise à jour. Vous pouvez y désactiver la recherche automatique au démarrage de l’EXE."
+        ],
+        [
+          "Installer",
+          "Après les transferts, cliquez sur Mettre à jour et redémarrer. L’application vérifie l’empreinte SHA-256 du nouveau fichier et redémarre en conservant vos réglages et copies."
+        ],
+        [
+          "En cas d’échec",
+          "Vérifiez Internet et l’espace disponible. Télécharger manuellement permet d’obtenir le dernier EXE sur GitHub. Lancez-le dans un dossier accessible en écriture."
+        ]
+      ],
+      "Avec les sources, seule la recherche manuelle est disponible. Récupérez le code à jour sur GitHub."
+    ],
+    "troubleshoot": [
+      "Dépanner l’application",
+      "Repérez le problème rencontré dans l’application.",
+      [
+        [
+          "Carte non détectée",
+          "Vérifiez sa présence dans l’Explorateur Windows. Cliquez sur Choisir le lecteur et sélectionnez la racine contenant Roms, Emus et au moins l’un des dossiers RetroArch ou Imgs."
+        ],
+        [
+          "Jeu absent",
+          "Dans Jeux, videz la recherche, sélectionnez Tous les systèmes et appuyez sur F5. Dans Émulateurs, vérifiez les dossiers et formats via ⓘ."
+        ],
+        [
+          "Échec du transfert",
+          "Vérifiez l’espace libre et les droits d’écriture sur la destination. Stockez vos copies sur un lecteur distinct de la carte. Appuyez sur F5 si des fichiers ont changé."
+        ]
+      ],
+      "Après une interruption, conservez tout dossier temporaire indiqué dans le message d’erreur. Vérifiez la copie PC et les fichiers de la carte avant de réessayer."
+    ]
+  }
+}

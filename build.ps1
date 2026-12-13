@@ -12,6 +12,7 @@ if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed." }
 $pythonLicense = & $python -c "import os, sys; print(os.path.join(sys.base_prefix, 'LICENSE.txt'))"
 & $python -m PyInstaller --noconfirm --windowed --onefile --name "TRIMUI-Manager" `
     --icon "assets/manager.ico" `
+    --add-data "trimui/locales:trimui/locales" `
     --add-data "docs/licenses:licenses/third-party" `
     --add-data "${pythonLicense}:licenses/python" --copy-metadata PySide6-Essentials `
     --copy-metadata shiboken6 --recursive-copy-metadata paramiko main.py

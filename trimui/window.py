@@ -9,7 +9,7 @@ import sqlite3
 from PySide6.QtCore import QSettings, QSize, QStandardPaths, Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
-    QFileDialog, QHBoxLayout, QLineEdit, QMainWindow,
+    QApplication, QFileDialog, QHBoxLayout, QLineEdit, QMainWindow,
     QMenu, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
 )
 
@@ -182,6 +182,7 @@ class Manager(QMainWindow):
         nav.addWidget(self.select)
         nav.addSpacing(7)
         self.languages = Combo()
+        self.languages.setMaxVisibleItems(13)
         for code, name in LANGUAGES.items():
             self.languages.addItem(icon("lang"), " " + name, code)
         self.languages.setCurrentIndex(self.languages.findData(self.lang))
@@ -315,6 +316,18 @@ class Manager(QMainWindow):
 
     def localize(self):
         t = self.t
+        rtl = self.lang == "ar"
+        # New dialogs use the application direction. Keep drive letters and
+        # paths in their usual reading order.
+        QApplication.setLayoutDirection(Qt.RightToLeft if rtl else Qt.LeftToRight)
+        self.setStyleSheet("""
+            QPushButton#nav {padding-right:14px;}
+            QWidget#side {border-right:none; border-left:1px solid #2a2e40;}
+            QComboBox::drop-down {subcontrol-position: center left;}
+        """ if rtl else "")
+        for field in (self.device, self.path):
+            field.setLayoutDirection(Qt.LeftToRight)
+        self.back.setIcon(icon("forward" if rtl else "back"))
         for key, btn in self.nav.items():
             btn.setText("  " + t(key))
         self.search.setPlaceholderText(t("search"))
