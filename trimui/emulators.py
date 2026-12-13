@@ -42,6 +42,18 @@ def _script_name(value) -> str:
     return ""
 
 
+def launcher_present(root: Path, folder: str, config: dict) -> bool:
+    """Check the declared default script without running it or following links."""
+    name = _script_name(config.get("launch"))
+    if not folder or not name:
+        return False
+    try:
+        info = (root / "Emus" / folder / name).lstat()
+        return not _link(info) and stat.S_ISREG(info.st_mode) and info.st_size > 0
+    except OSError:
+        return False
+
+
 def _script_engine(script: Path) -> str:
     """Recognize a single unambiguous core in simple stock launch commands."""
     try:

@@ -26,6 +26,8 @@ py -3.12 -m venv .venv
 | [activity.py](activity.py) · [observations.py](observations.py) | 카드의 실행 이력과 설치된 게임 연결, PC에서 카드별 최소 실행 횟수 집계 |
 | [dashboard.py](dashboard.py) | 플레이 기록 요약과 순위, 탭별 검색, 게임 상세 화면 연결 |
 | [transfer.py](transfer.py) | 백업, 설치, 복원, 세이브 가져오기, 해시 검증과 실패 시 복구 |
+| [rom_formats.py](rom_formats.py) · [zip_check.py](zip_check.py) | 파일 헤더와 ZIP 내부의 게임 형식, 크기, CRC 검사 |
+| [check_text.py](check_text.py) · [images.py](images.py) | 검사 결과의 다국어 문구와 표지 이미지 읽기 |
 | [jobs.py](jobs.py) · [grid.py](grid.py) | 백그라운드 작업, 진행률 신호, 화면에 보이는 표지의 로딩과 캐시 |
 | [design.py](design.py) · [dialogs.py](dialogs.py) | 공통 스타일과 픽셀 아이콘, 파일 선택과 전송 확인 창 |
 | [i18n.py](i18n.py) · [guide.py](guide.py) | 앱 번역, 게임기와 PC 앱 가이드의 목차·검색·주제 이동 |
@@ -94,6 +96,18 @@ Windows 배포판은 시작할 때 [최신 정식 릴리스](https://docs.github
 
 PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아래에 카드별 JSON 파일을 저장합니다. 카드 식별자와 게임 상대 경로의 SHA-256 해시, 최근 목록 순서, 출처별 횟수와 시간 최댓값을 보관합니다. 파일을 저장할 수 없으면 현재 카드 기록으로만 계산합니다. PC 집계를 초기화하려면 앱을 종료하고 해당 JSON 파일을 다른 폴더로 옮긴 뒤 앱을 다시 실행하세요. 카드의 기존 이력은 다시 읽습니다.
 
+## 게임 추가 전 검사
+
+[게임 추가 창](dialogs.py)의 `Install`은 게임, 표지, 기종이 바뀌거나 **다시 검사**를 누르면 이전 요청을 취소하고 `transfer.check_install()`을 작업 스레드에서 실행합니다. 선택한 파일이나 카드에 쓰지 않으며 게임이나 실행 스크립트를 구동하지 않습니다. 이전 요청의 결과는 복사 버튼을 활성화할 수 없습니다.
+
+1. `library.install_target()`에서 카드의 지원 확장자, 표지 경로, 기본 실행 설정을 함께 읽습니다. `_install_files()`는 CUE, GDI, M3U, TOC의 참조를 따라가며 누락된 파일, 빈 파일, 잘못된 경로와 순환 참조를 거릅니다. 표지는 게임 목록과 같은 크기 제한을 적용해 읽습니다.
+2. 같은 경로에 이미 있는 동일한 파일은 필요한 용량에서 제외합니다. 복사할 파일이 없거나 내용이 다른 파일이 같은 경로에 있으면 중단합니다. 새 파일의 합계에 1 MiB를 더해 남은 공간과 비교합니다. FAT32에서는 한 파일이 4 GiB 이상이면 중단합니다.
+3. [헤더 검사](rom_formats.py)는 파일의 앞부분을 최대 64 KiB까지 읽습니다. GB·GBC, GBA·AGB, NDS, NES, N64·V64·Z64, MD·GEN·32X, ISO, CHD, PBP, CSO를 형식별로 검사합니다. 체크섬 이상이나 비표준 형식은 자작 게임일 수 있어 경고로 안내합니다. 7z는 시작 헤더만 확인합니다. 형식별 근거는 소스의 주석을 참고하세요.
+4. [ZIP 검사](zip_check.py)는 디스크에 압축을 풀지 않고 [Python zipfile](https://docs.python.org/3.12/library/zipfile.html)로 각 항목을 끝까지 읽어 CRC를 검사합니다. 중앙 디렉터리 512 KiB, 항목 2,048개, 압축 전후 각 512 MiB의 한도를 둡니다. 매우 높은 압축률이나 지원하지 않는 압축 방식 등으로 검사가 끝나지 않으면 **주의 필요**로 표시합니다. 아케이드 롬 세트는 CRC만으로 기종과 BIOS 호환성을 판단하지 않습니다.
+5. **형식 검사 통과**에는 인식 가능한 파일 구조와 카드의 기본 실행 스크립트가 필요합니다. **주의 필요**에서는 이유를 확인한 후 **그래도 복사**를 선택할 수 있습니다. **복사 불가**에서는 파일을 바꾸거나 문제를 해결해 다시 검사합니다. 어떤 결과도 실제 게임의 실행이나 BIOS 호환성을 보장하지 않습니다.
+
+**게임기에 복사** 또는 **그래도 복사**를 누르면 `transfer.install()`이 같은 검사를 다시 실행합니다. 카드 식별자, 파일 구성과 크기, 수정 시각, 검사 결과를 이전 `Review`와 비교합니다. 결과가 바뀌면 중단하고, 통과하면 기존 전송 절차로 사본의 SHA-256을 확인합니다.
+
 ## 전송과 복구
 
 기본 백업 폴더는 `%USERPROFILE%\TRIMUI Backups`입니다. **PC 백업 → 폴더 변경**은 조회 및 저장 경로만 변경합니다. 백업마다 `files/` 아래에 카드의 상대 경로를 보존하고 `manifest.json`에 형식 버전, 생성 시각, 게임 정보, 파일별 SHA-256을 기록합니다. 기존 백업을 옮기려면 두 항목을 포함한 백업 폴더 전체를 이동하세요.
@@ -116,13 +130,14 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -v
 .\.venv\Scripts\python.exe -m unittest tests.test_transfer -v
+.\.venv\Scripts\python.exe -m unittest tests.test_install_check tests.test_rom_formats tests.test_zip_check tests.test_window -v
 .\.venv\Scripts\python.exe -m unittest tests.test_activity tests.test_observations tests.test_window -v
 .\.venv\Scripts\python.exe -m unittest tests.test_emulators tests.test_platforms tests.test_window -v
 .\.venv\Scripts\python.exe -m unittest tests.test_guide tests.test_window -v
 .\.venv\Scripts\python.exe -m unittest tests.test_releases tests.test_update_install tests.test_window -v
 ```
 
-첫 명령은 전체 테스트를 실행합니다. 아래 다섯 명령은 전송, 이력 집계, 에뮬레이터 분류, 사용 가이드, 앱 업데이트를 각각 검사할 때 씁니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 업데이트 테스트는 실제 배포 파일을 실행하지 않고 연결 실패, 취소, 파일 변조, 재시작 실패와 복구를 검증합니다.
+첫 명령은 전체 테스트를 실행합니다. 나머지 명령은 전송, 게임 추가 전 검사, 이력 집계, 에뮬레이터 분류, 사용 가이드, 앱 업데이트를 각각 검사할 때 씁니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 업데이트 테스트는 실제 배포 파일을 실행하지 않고 연결 실패, 취소, 파일 변조, 재시작 실패와 복구를 검증합니다.
 
 - 기종을 추가하면 [목록 테스트](../tests/test_library.py)에 같은 이름의 다른 게임, 누락된 참조, 공유 세이브 사례를 추가합니다. [전송 테스트](../tests/test_transfer.py)에서는 백업 후 제거와 복원까지 확인합니다.
 - 번역을 수정할 때는 `i18n.TEXT`의 한국어·영어·중국어 간체·일본어·스페인어 순서와 `{n}` 같은 자리표시자를 유지합니다. 가이드의 화면 문구는 `guide._TEXT`, 버튼 설명은 `controls._ACTIONS`에서 관리합니다.
@@ -136,6 +151,6 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 
 [빌드 스크립트](../build.ps1)는 PyInstaller로 `dist\TRIMUI-Manager.exe`를 만들고 `--check-bundle`로 게임기 19개 주제와 PC 앱 13개 주제, 버튼 그림과 바로가기가 다섯 언어에서 열리는지 검사합니다. 검사가 통과하면 실행 파일의 SHA-256을 출력합니다. 이 검사는 실제 기기의 전송 테스트와 별개입니다.
 
-배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.5.0`이면 릴리스 태그는 `v1.5.0`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
+배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.6.0`이면 릴리스 태그는 `v1.6.0`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
 
 배포에 포함되는 라이브러리의 버전을 변경할 때는 [외부 라이브러리 고지](../docs/licenses/README.md)와 번들에 포함되는 라이선스 파일도 함께 확인하세요.

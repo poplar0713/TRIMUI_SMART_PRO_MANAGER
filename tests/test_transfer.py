@@ -5,6 +5,9 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
+from zipfile import ZipFile
+
+from PySide6.QtGui import QImage
 
 from trimui import transfer
 from trimui.library import scan
@@ -226,25 +229,33 @@ class Transfers(unittest.TestCase):
 
     def test_install_with_cover_and_supported_extension(self):
         new = self.pc / "별.GBA"
-        new.write_bytes(b"new game")
+        data = bytearray(4096)
+        data[0xB2], data[0xBD] = 0x96, 0x51
+        new.write_bytes(data)
         image = self.pc / "art.png"
-        image.write_bytes(b"box")
+        self.make_cover(image)
         install(self.root, "GBA", new, image)
-        self.assertEqual((self.root / "Roms/GBA/별.GBA").read_bytes(), b"new game")
-        self.assertEqual((self.root / "Imgs/GBA/별.png").read_bytes(), b"box")
+        self.assertEqual((self.root / "Roms/GBA/별.GBA").read_bytes(), data)
+        self.assertEqual((self.root / "Imgs/GBA/별.png").read_bytes(), image.read_bytes())
         new.write_bytes(b"unrelated")
         self.assertError("conflict", install, self.root, "GBA", new)
         self.assertError("format", install, self.root, "GBA", image)
+
+    def make_cover(self, path):
+        cover = QImage(2, 2, QImage.Format_RGB32)
+        cover.fill(0xff8877)
+        self.assertTrue(cover.save(str(path)))
 
     def test_install_configured_art_directory(self):
         self.write("Emus/PGM/config.json", b'{"imgpath":"../../Imgs/FBNEO"}')
         (self.root / "Roms/PGM").mkdir()
         new = self.pc / "story.zip"
-        new.write_bytes(b"new game")
+        with ZipFile(new, "w") as z:
+            z.writestr("chip.001", b"test data")
         image = self.pc / "art.png"
-        image.write_bytes(b"box")
+        self.make_cover(image)
         install(self.root, "PGM", new, image)
-        self.assertEqual((self.root / "Imgs/FBNEO/story.png").read_bytes(), b"box")
+        self.assertEqual((self.root / "Imgs/FBNEO/story.png").read_bytes(), image.read_bytes())
         bios = self.pc / "pgm.zip"
         bios.write_bytes(b"system component")
         self.assertError("format", install, self.root, "PGM", bios)

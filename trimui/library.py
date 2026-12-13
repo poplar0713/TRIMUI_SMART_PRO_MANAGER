@@ -124,7 +124,7 @@ def _extensions(code: str, config: dict) -> tuple[str, ...]:
     return allowed or tuple(_FORMATS.get(code.upper(), "").split())
 
 
-def _layouts(root: Path):
+def _system_layouts(root: Path):
     # Never use a path supplied by the card directly. Configs can map an
     # emulator to a differently named platform or a shared artwork directory.
     configs = {}
@@ -132,12 +132,17 @@ def _layouts(root: Path):
         config = _config(root / "Emus" / name)
         match = re.fullmatch(r"(?:\.\./\.\./|/mnt/SDCARD/)Roms/([\w -]+)/?",
                              str(config.get("rompath", "")), re.I)
-        configs[(match[1] if match else name).casefold()] = config
+        configs[(match[1] if match else name).casefold()] = name, config
     for code in _dirs(root, "Roms"):
-        config = configs.get(code.casefold(), {})
+        folder, config = configs.get(code.casefold(), ("", {}))
         extensions = _extensions(code, config)
         if extensions:
-            yield code, f"Roms/{code}", extensions, _art_dir(config, f"Imgs/{code}")
+            yield code, extensions, _art_dir(config, f"Imgs/{code}"), folder, config
+
+
+def _layouts(root: Path):
+    for code, extensions, art, _, _ in _system_layouts(root):
+        yield code, f"Roms/{code}", extensions, art
     for name in _dirs(root, "Best"):
         config = _config(root / "Best" / name)
         path = str(config.get("rompath", "Roms")).removeprefix("./").rstrip("/")
@@ -153,15 +158,19 @@ def _art_dir(config: dict, default: str) -> str:
 
 
 def systems(root: Path) -> dict[str, tuple[str, ...]]:
-    return {code: extensions for code, path, extensions, _ in _layouts(root)
-            if path.startswith("Roms/")}
+    return {code: extensions for code, extensions, *_ in _system_layouts(root)}
+
+
+def install_target(root: Path, system: str):
+    """Use one configuration snapshot for the file filter, artwork and launcher."""
+    for code, extensions, art, folder, config in _system_layouts(root):
+        if code == system:
+            return extensions, art, folder, config
+    raise ValueError(system)
 
 
 def art_dir(root: Path, system: str) -> str:
-    for code, path, _, art in _layouts(root):
-        if code == system and path.startswith("Roms/"):
-            return art
-    raise ValueError(system)
+    return install_target(root, system)[1]
 
 
 def _files(root: Path, folder: str) -> dict[str, int]:

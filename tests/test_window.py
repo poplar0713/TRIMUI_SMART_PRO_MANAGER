@@ -497,7 +497,9 @@ class ManagerTests(unittest.TestCase):
         self.connect_card()
         w = self.window
         path = self.root.parent / "별빛.gba"
-        path.write_bytes(b"new")
+        data = bytearray(4096)
+        data[0xB2], data[0xBD] = 0x96, 0x51
+        path.write_bytes(data)
         selected = []
 
         def select_game():
@@ -506,15 +508,87 @@ class ManagerTests(unittest.TestCase):
             btn = next(b for b in dialog.findChildren(QPushButton) if b.text() == w.t("browse"))
             btn.click()
             selected.append(dialog.rom.text())
-            dialog.commit.click()
+            selected.append(dialog.commit.isEnabled())
+            spin_until(lambda: dialog.pending is None)
+            selected.append(dialog.state)
+            if dialog.commit.isEnabled():
+                dialog.commit.click()
+            else:
+                dialog.reject()
 
         with patch("trimui.dialogs.QFileDialog.getOpenFileName", return_value=(str(path), "")):
             QTimer.singleShot(20, select_game)
             w.action.click()
         self.idle()
-        self.assertEqual(selected, [str(path)])
-        self.assertEqual((self.rom.parent / path.name).read_bytes(), b"new")
+        self.assertEqual(selected, [str(path), False, "warn"])  # No launcher in the test card.
+        self.assertEqual((self.rom.parent / path.name).read_bytes(), data)
         self.assertEqual(w.count.text(), "3")
+
+    def test_check_before_copy_and_recheck_on_system_change(self):
+        (self.root / "Emus/GBA").mkdir()
+        (self.root / "Emus/GBA/demo.sh").write_text("# demo")
+        (self.root / "Emus/GBA/config.json").write_text(json.dumps({
+            "launch": "demo.sh", "launchlist": [{"name": "Example", "launch": "demo.sh"}]
+        }))
+        self.connect_card()
+        w = self.window
+        path = self.root.parent / "test.gba"
+        data = bytearray(4096)
+        data[0xB2], data[0xBD] = 0x96, 0x51
+        path.write_bytes(data)
+        d = dialogs.Install(w, w.platforms, "GBA")
+        d.show()
+        d.rom.setText(str(path))
+        spin_until(lambda: d.pending is None)
+        self.assertEqual(d.state, "ok")
+        self.assertTrue(d.commit.isEnabled())
+        self.assertEqual(d.engine.text(), "Example")
+        d.system.setCurrentText("GB")
+        self.assertFalse(d.commit.isEnabled())
+        spin_until(lambda: d.pending is None)
+        self.assertEqual(d.state, "block")
+        self.assertEqual(d.rom.text(), str(path))
+        self.assertFalse(d.commit.isEnabled())
+        d.accept()
+        self.assertTrue(d.isVisible())
+        d.system.setCurrentText("GBA")
+        d.art.setText(str(path))
+        spin_until(lambda: d.pending is None)
+        self.assertEqual(d.detail.text(), w.t("check_cover"))
+        self.assertFalse(d.commit.isEnabled())
+        d.art.clear()
+        spin_until(lambda: d.pending is None)
+        self.assertEqual(d.state, "ok")
+        path.write_bytes(b"corrupt")
+        d.retry.click()
+        spin_until(lambda: d.pending is None)
+        self.assertEqual(d.detail.text(), w.t("check_invalid"))
+        self.assertFalse(d.commit.isEnabled())
+        path.write_bytes(bytes(4096))
+        d.retry.click()
+        spin_until(lambda: d.pending is None)
+        self.assertEqual(d.state, "warn")
+        self.assertEqual(d.commit.text(), w.t("check_copy"))
+        d.reject()
+        self.assertFalse((self.rom.parent / path.name).exists())
+
+    def test_stale_background_game_checks_cannot_enable_copy(self):
+        self.connect_card()
+        w = self.window
+        d = dialogs.Install(w, w.platforms, "GBA")
+        with patch("trimui.dialogs.submit") as job:
+            d.rom.setText("first.gba")
+            previous, first = job.call_args.args[1], d.pending
+            d.rom.setText("next.gba")
+            current, second = job.call_args.args[1], d.pending
+            self.assertTrue(first.is_set())
+            previous(Mock(), None)
+            self.assertFalse(d.commit.isEnabled())
+            d.reject()
+            self.assertTrue(second.is_set())
+            self.app.processEvents()
+            current(Mock(), None)
+            self.assertIsNone(d.review)
 
     def test_translated_templates(self):
         for key, strings in TEXT.items():

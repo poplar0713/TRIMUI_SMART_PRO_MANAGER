@@ -79,14 +79,18 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 ### 3. 새 게임 추가와 백업 복원
 
-- **게임 목록 → 게임 추가**에서 기종과 게임 파일을 선택하세요. 표지 이미지는 선택 사항입니다. 대상 경로를 확인한 뒤 **게임기에 복사**를 누르세요.
+- **게임 목록 → 게임 추가**에서 기종을 고르면 지원하는 확장자가 표시됩니다. 게임 파일을 선택하면 해당 기종에 맞춰 백그라운드에서 자동으로 검사합니다. 표지 이미지는 선택 사항입니다.
+- **형식 검사 통과**가 표시되면 경로를 확인하고 **게임기에 복사**를 누르세요. **주의 필요**일 때는 해당 기종에 맞는 파일임을 확신할 때만 **그래도 복사**를 선택하세요. **복사 불가**라면 안내에 따라 문제를 해결하고 **다시 검사**를 누르세요.
+- CUE를 지원하는 기종에서 여러 트랙을 복사하려면 `.cue` 파일을 선택하세요. 앱이 참조된 `.bin` 파일도 함께 복사합니다. 실제 실행 여부는 에뮬레이터와 BIOS에 따라 달라지므로 게임기에서 확인하세요.
 - **PC 백업**에서 원하는 날짜의 백업을 선택하고 **게임과 저장 데이터 복원**을 누르세요. 원래 경로에 동일한 게임 파일이 있으면 **저장 데이터만 복원**할 수 있습니다. 기존 세이브를 교체할 때는 앱이 먼저 현재 게임을 PC에 백업합니다.
 - 전송 중에는 연결을 유지하세요. 완료 후 Windows에서 드라이브를 안전하게 제거하세요. 변경 사항이 보이지 않으면 게임기에서 게임 목록을 새로 고치세요.
 
 <details>
-<summary>화면 보기 · 기종과 게임 파일 선택</summary>
+<summary>화면 보기 · 형식 검사 통과와 기종 불일치</summary>
 
-![게임 추가 화면](docs/screenshots/ko-install.png)
+![게임 추가 화면에서 형식 검사를 통과한 예시](docs/screenshots/ko-install.png)
+
+![GBA를 선택했지만 ZIP에 GB 게임만 있어 복사가 차단된 예시](docs/screenshots/ko-check.png)
 
 </details>
 
@@ -196,14 +200,18 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **
 
 ### 3. Add or restore a game
 
-- In **Games**, click **Add game** and choose the system and ROM. Add a cover if you like, then click **Copy to device**.
+- Open **Games → Add game** and select a system to see the supported extensions. Choose a game file to start an automatic background check for that system. You can also add a cover.
+- If you see **Format checks passed**, confirm the path and select **Copy to device**. For **Needs review**, select **Copy anyway** only if you’re sure the game is for this system. For **Cannot copy**, fix the issue and select **Recheck**.
+- For multi-track games on systems that support CUE, select the `.cue` file to include the `.bin` files it references. Even after a file passes, test the game on your handheld. Playability depends on the emulator and BIOS.
 - In **PC backups**, select a backup and click **Restore game and saves**. If the same ROM is still in its original location, you can choose **Restore saves only**. Before replacing a save, the app backs up the current game to your PC.
 - Keep the device connected until the transfer finishes. Safely eject the drive in Windows, then refresh the game list on your Smart Pro if needed.
 
 <details>
-<summary>Show screenshot · Add a game</summary>
+<summary>View screenshots · Format checks passed and system mismatch</summary>
 
-![Add a game](docs/screenshots/en-install.png)
+![A game passes the format checks in Add game](docs/screenshots/en-install.png)
+
+![Copy blocked because GBA is selected but the ZIP contains only a GB game](docs/screenshots/en-check.png)
 
 </details>
 
@@ -314,14 +322,18 @@ Open **User guide** and choose **Handheld** or **PC app**. Both guides work offl
 
 ### 3. 添加游戏或恢复备份
 
-- 点击「添加游戏」，选择平台和游戏文件，可按需添加封面图片，然后点击「复制到游戏机」。
+- 打开「游戏库 → 添加游戏」，选择平台即可查看支持的扩展名。选好游戏文件后，应用会根据所选平台在后台自动检查。你也可以添加封面图片。
+- 显示「格式检查通过」时，确认路径并点击「复制到游戏机」。若显示「请核对」，请确认文件适用于此平台后再点击「仍要复制」。若显示「无法复制」，请按提示解决问题后点击「重新检查」。
+- 如果平台支持 CUE，添加多音轨游戏时请选择 `.cue` 文件，应用会一起复制其中引用的 `.bin` 文件。即使检查通过，游戏能否运行仍取决于模拟器和 BIOS，请在掌机上实际测试。
 - 在「电脑备份」中按时间选中备份，点击「恢复游戏和存档」。如果原路径下的游戏文件与备份一致，也可选择「仅恢复存档」。替换存档前，应用会先把当前游戏备份到电脑。
 - 传输期间请勿断开连接。完成后在 Windows 中安全弹出设备。如果游戏机上未显示更改，请刷新游戏列表。
 
 <details>
-<summary>查看截图 · 添加游戏</summary>
+<summary>查看截图 · 格式检查通过与平台不匹配</summary>
 
-![添加游戏](docs/screenshots/zh-install.png)
+![添加游戏时，游戏文件通过格式检查](docs/screenshots/zh-install.png)
+
+![所选平台为 GBA，但 ZIP 内只有 GB 游戏，因此无法复制](docs/screenshots/zh-check.png)
 
 </details>
 
@@ -432,14 +444,18 @@ Open **User guide** and choose **Handheld** or **PC app**. Both guides work offl
 
 ### 3. ゲームを追加する・バックアップから復元する
 
-- 「ゲームを追加」で機種とゲームファイルを選び、必要に応じてカバー画像を指定して「本体にコピー」をクリックします。
+- 「ゲーム一覧 → ゲームを追加」で機種を選ぶと、対応する拡張子が表示されます。ゲームファイルを選ぶと、機種に応じたチェックがバックグラウンドで自動的に始まります。カバー画像も追加できます。
+- 「形式チェックに合格」と表示されたら保存先を確認し、「本体にコピー」を押します。「要確認」の場合は、その機種に対応するファイルだと確信できるときだけ「このままコピー」を押してください。「コピーできません」と表示されたら問題を解決し、「再確認」を押します。
+- CUE 対応の機種で複数トラックのゲームを追加する場合は、`.cue` を選ぶと参照先の `.bin` もコピーされます。チェックに合格しても動作はエミュレーターや BIOS によって異なるため、本体でお試しください。
 - 「PC バックアップ」で復元したい日時のバックアップを選び、「ゲームとセーブを復元」をクリックします。元の場所に同じゲームファイルがあれば「セーブのみ復元」も選べます。セーブデータを置き換える前に、本体にあるゲームとセーブデータが PC に自動でバックアップされます。
 - 転送中は接続を切らず、完了後に Windows でドライブを安全に取り外してください。変更が反映されない場合は、本体でゲーム一覧を更新します。
 
 <details>
-<summary>画面を見る · ゲームの追加</summary>
+<summary>画面を見る · 形式チェックの合格例と機種の不一致</summary>
 
-![ゲームの追加](docs/screenshots/ja-install.png)
+![ゲーム追加画面で形式チェックに合格した例](docs/screenshots/ja-install.png)
+
+![機種に GBA を選び、ZIP 内には GB のゲームしかないためコピーできない例](docs/screenshots/ja-check.png)
 
 </details>
 
@@ -549,14 +565,18 @@ Las **actualizaciones desde la aplicación** están disponibles a partir de la v
 
 ### 3. Añade o restaura un juego
 
-- En **Juegos**, pulsa **Añadir juego** y elige la plataforma y la ROM. Si quieres, añade una portada. Pulsa **Copiar a la consola**.
+- Abre **Juegos → Añadir juego** y elige la plataforma para ver las extensiones admitidas. Al seleccionar el archivo, la aplicación lo comprueba automáticamente en segundo plano según la plataforma elegida. También puedes añadir una portada.
+- Si aparece **Formato verificado**, comprueba la ruta y pulsa **Copiar a la consola**. Si aparece **Requiere revisión**, pulsa **Copiar de todos modos** solo si sabes que el juego es para esa plataforma. Si aparece **No se puede copiar**, corrige el problema y pulsa **Volver a comprobar**.
+- Para juegos con varias pistas en plataformas compatibles con CUE, selecciona el archivo `.cue` para incluir los archivos `.bin` que indica. Aunque la comprobación sea correcta, prueba el juego en la consola. Su funcionamiento depende del emulador y la BIOS.
 - En **Copias en el PC**, selecciona una copia y pulsa **Restaurar juego y partidas**. Si la misma ROM sigue en su ubicación original, puedes elegir **Restaurar solo partidas**. Antes de sustituir una partida, la aplicación hace una copia del juego actual en el PC.
 - Mantén la consola conectada hasta que termine la transferencia. Expulsa la unidad de forma segura en Windows y, si hace falta, actualiza la lista de juegos en la consola.
 
 <details>
-<summary>Ver captura · Añadir un juego</summary>
+<summary>Ver capturas · Formato verificado y plataforma incorrecta</summary>
 
-![Añadir un juego](docs/screenshots/es-install.png)
+![Juego con formato verificado en la pantalla Añadir juego](docs/screenshots/es-install.png)
+
+![Copia bloqueada porque se ha seleccionado GBA y el ZIP solo contiene un juego de GB](docs/screenshots/es-check.png)
 
 </details>
 

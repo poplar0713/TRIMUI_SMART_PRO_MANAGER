@@ -1,13 +1,18 @@
 """File choices, plain-text previews, and explicit confirmation for changes."""
+from functools import partial
+from html import escape
 from pathlib import Path
+from threading import Event
 
 from PySide6.QtCore import Qt, QSize
 from PySide6.QtWidgets import (
-    QDialog, QFileDialog, QHBoxLayout, QLineEdit, QListWidget, QListWidgetItem,
+    QDialog, QFileDialog, QFrame, QHBoxLayout, QLineEdit, QListWidget, QListWidgetItem,
     QProgressBar, QSizePolicy, QVBoxLayout,
 )
 
+from . import transfer
 from .design import Combo, MINT, button, console, icon, info_button, label, pretty_size
+from .jobs import submit
 from .library import IMAGES
 from .transfer import save_destination
 
@@ -157,10 +162,23 @@ class Details(Panel):
 class Install(Panel):
     def __init__(self, parent, platforms, current):
         super().__init__(parent, parent.t("add"), 520)
+        self.setFixedWidth(540)
+        compact = parent.screen().availableGeometry().height() < 710
+        self.body.setSpacing(5 if compact else 8)
+        self.body.setContentsMargins(22, 10 if compact else 16, 22, 10 if compact else 16)
+        self.root, self.token = parent.root, parent.token
+        self.emulators = parent.browser.metadata
+        self.pending = None
+        self.review = None
         self.platforms = platforms
         t = self.t
         self.body.addWidget(label(t("add"), "section"))
-        self.body.addWidget(label(t("system"), "muted"))
+        system_row = QHBoxLayout()
+        system_row.addWidget(label(t("system"), "muted"))
+        self.engine = label("", "note")
+        system_row.addStretch()
+        system_row.addWidget(self.engine)
+        self.body.addLayout(system_row)
         self.system = Combo()
         self.system.addItems(sorted(platforms))
         if current in platforms:
@@ -170,22 +188,125 @@ class Install(Panel):
         self.rom = self.picker(False)
         self.body.addWidget(label(t("art"), "muted"))
         self.art = self.picker(True)
-        self.target = label("", "badge", True)
+        self.target = label("", "badge")
+        self.target.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.body.addWidget(self.target)
+        self.check_panel = QFrame(objectName="result")
+        box = QVBoxLayout(self.check_panel)
+        box.setContentsMargins(13, 7, 13, 12)
+        box.setSpacing(5)
+        row = QHBoxLayout()
+        self.mark = label()
+        row.addWidget(self.mark)
+        self.status = label()
+        row.addWidget(self.status, 1)
+        self.retry = button(t("check_retry"), self.update_target, "link")
+        self.retry.setStyleSheet("QPushButton {min-height:27px;font-size:13px;}")
+        self.retry.setAutoDefault(False)
+        row.addWidget(self.retry)
+        box.addLayout(row)
+        self.detail = label("", "", True)
+        self.detail.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        box.addWidget(self.detail)
+        self.body.addWidget(self.check_panel)
+        self.note = label(t("check_note"), "note", True)
+        self.body.addWidget(self.note)
         self.commit = self.actions(t("install"))
         self.system.currentIndexChanged.connect(self.reset)
         self.rom.textChanged.connect(self.update_target)
+        self.art.textChanged.connect(self.update_target)
+        self.finished.connect(self.stop)
         self.reset()
 
     def reset(self):
-        self.rom.clear()
-        self.art.clear()
-        self.rom.setPlaceholderText("  ".join("." + e for e in self.platforms[self.system.currentText()]))
+        system = self.system.currentText()
+        meta = self.emulators.get(system)
+        launcher = meta.engine if meta else ""
+        self.engine.setText(self.engine.fontMetrics().elidedText(launcher, Qt.ElideRight, 310))
+        self.rom.setPlaceholderText("  ".join("." + e for e in self.platforms[system]))
         self.update_target()
 
+    def stop(self):
+        if self.pending:
+            self.pending.set()
+            self.pending = None
+
     def update_target(self):
-        self.target.setText(f"→  Roms/{self.system.currentText()}/{Path(self.rom.text()).name}")
-        self.commit.setEnabled(bool(self.rom.text()))
+        self.stop()
+        self.review = None
+        self.commit.setEnabled(False)
+        self.commit.setText(self.t("install"))
+        system = self.system.currentText()
+        rom = Path(self.rom.text())
+        path = f"→  Roms/{system}/{rom.name}"
+        self.target.setText(self.target.fontMetrics().elidedText(path, Qt.ElideMiddle, 490))
+        self.target.setToolTip(escape(path))
+        self.check_panel.setVisible(bool(self.rom.text()))
+        if not self.rom.text():
+            self.note.hide()
+            return
+        self.show_result("wait", "")
+        cover = Path(self.art.text()) if self.art.text() else None
+        self.pending = Event()
+        submit(partial(transfer.check_install, self.root, self.token, system, rom, cover, self.pending),
+               partial(self.checked, self.pending))
+
+    def checked(self, request, review, error):
+        # The dialog may have closed or the user may have chosen a different file.
+        if request.is_set() or self.pending is not request:
+            return
+        self.pending = None
+        if error:
+            if isinstance(error, transfer.InstallError):
+                name = self.detail.fontMetrics().elidedText(error.detail, Qt.ElideMiddle, 195)
+                detail = self.t("check_" + error.reason, system=self.system.currentText(),
+                                name=name, need=pretty_size(error.need), free=pretty_size(error.free))
+                if error.reason in ("zip_wrong", "extension"):
+                    formats = self.platforms[self.system.currentText()]
+                    if error.reason == "zip_wrong":
+                        formats = [ext for ext in formats if ext not in ("zip", "7z")]
+                    if formats:
+                        detail += "   " + "  ".join("." + ext for ext in formats)
+                elif error.reason == "empty":
+                    detail += "  " + name
+            elif isinstance(error, transfer.TransferError):
+                detail = self.t("err_" + error.code)
+            else:
+                detail = self.t("err_io")
+            self.show_result("block", detail)
+            return
+        self.review = review
+        self.show_result("ok" if review.passed else "warn", self.t("check_" + review.reason))
+        self.commit.setText(self.t("install" if review.passed else "check_copy"))
+        self.commit.setEnabled(True)
+
+    def show_result(self, state, detail):
+        self.state = state
+        color, symbol, background = {
+            "wait": ("#c5b4ff", "clock", "#2b2842"),
+            "ok": (MINT, "check", "#1a3135"),
+            "warn": ("#ffcc86", "info", "#342c26"),
+            "block": ("#ffacbf", "alert", "#382330"),
+        }[state]
+        self.check_panel.setStyleSheet(f"QFrame#result {{background:{background};border-radius:9px;}}")
+        self.mark.setPixmap(icon(symbol, color).pixmap(20))
+        self.status.setStyleSheet(f"font-weight:700;color:{color};")
+        size = f"   ·   {pretty_size(self.review.size)}" if self.review else ""
+        self.status.setText(self.t("check_" + state) + size)
+        self.detail.setText(detail)
+        self.detail.setVisible(bool(detail))
+        self.retry.setVisible(state != "wait")
+        self.note.setVisible(state in ("warn", "ok"))
+        self.adjustSize()
+        # An open picker grows after the first check. Keep the actions on screen.
+        available = self.screen().availableGeometry()
+        overflow = self.frameGeometry().bottom() - available.bottom()
+        if self.isVisible() and overflow > 0:
+            self.move(self.x(), max(available.top(), self.y() - overflow))
+
+    def accept(self):
+        if self.review is not None and self.commit.isEnabled():
+            super().accept()
 
     def picker(self, cover):
         field = QLineEdit()
@@ -198,10 +319,13 @@ class Install(Panel):
             exts = IMAGES if cover else self.platforms[self.system.currentText()]
             title = self.t("art" if cover else "rom")
             paths = " ".join("*." + ext for ext in exts)
-            path, _ = QFileDialog.getOpenFileName(self, title, "", f"{self.system.currentText()} ({paths})")
+            filters = f"{self.system.currentText()} ({paths})"
+            if not cover:
+                filters += f";;{self.t('check_all')} (*)"
+            path, _ = QFileDialog.getOpenFileName(self, title, "", filters)
             if path:
                 field.setText(path)
-                field.setToolTip(path)
+                field.setToolTip(escape(path))
 
         row.addWidget(button(self.t("browse"), browse))
         if cover:

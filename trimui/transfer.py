@@ -13,11 +13,17 @@ from datetime import datetime
 from functools import wraps
 from pathlib import Path, PureWindowsPath
 from tempfile import mkdtemp
+from threading import Event
 from typing import Callable
 
-from .library import BIOS, DESCRIPTORS, IMAGES, Game, art_dir, companions, is_card, scan, systems
+from .emulators import launcher_present
+from .images import read_image
+from .library import BIOS, DESCRIPTORS, IMAGES, Game, companions, install_target, is_card, scan
+from .rom_formats import check_header
+from .zip_check import check_zip
 
 Progress = Callable[[int, int], None]
+_SPACE_MARGIN = 1024 * 1024
 
 
 class TransferError(Exception):
@@ -150,7 +156,7 @@ def _space(path: Path, sizes: dict[str, int]) -> None:
     largest = max(sizes, key=sizes.get)
     if sizes[largest] >= 2**32 and _fat32(path):
         raise TransferError("format", f"FAT32 · < 4 GiB · {largest}")
-    if shutil.disk_usage(path).free < sum(sizes.values()) + 1024 * 1024:
+    if shutil.disk_usage(path).free < sum(sizes.values()) + _SPACE_MARGIN:
         raise TransferError("space", str(path))
 
 
@@ -445,37 +451,158 @@ def save_destination(game: Game, source: Path) -> str | None:
     return f"RetroArch/.retroarch/{kind}/{Path(game.rom).stem}.{ext}"
 
 
-@_translate_io
-def install(root: Path, system: str, rom: Path, cover: Path | None = None,
-            progress: Progress | None = None) -> None:
-    """Install a ROM and optional image, following local disc references only."""
-    root, rom = _absolute(root), _absolute(rom)
-    token = card_token(root)
-    if (len(_parts(system)) != 1 or _extension(rom) not in systems(root).get(system, ())
-            or not rom.is_file() or rom.stat().st_size == 0):
-        raise TransferError("format", rom.name)
-    sources = {}
-    pending = [rom]
-    while pending:
-        src = pending.pop()
-        name = f"Roms/{system}/{src.relative_to(rom.parent).as_posix()}"
+class InstallError(TransferError):
+    """A specific, translatable explanation for a blocked installation."""
+    def __init__(self, reason, detail="", code="format", *, need=0, free=0):
+        super().__init__(code, detail)
+        self.reason, self.need, self.free = reason, need, free
+
+
+@dataclass(frozen=True)
+class Review:
+    reason: str
+    size: int
+    token: tuple
+    files: tuple
+
+    @property
+    def passed(self):
+        return self.reason in ("header", "zip_ok")
+
+
+def _install_files(rom, system, cancel):
+    """Resolve local tracks once, distinguishing shared tracks from a reference loop."""
+    sources, signatures, visiting = {}, {}, set()
+
+    def visit(src):
+        if cancel.is_set():
+            raise TransferError("changed")
+        rel = src.relative_to(rom.parent).as_posix()
+        name = f"Roms/{system}/{rel}"
+        if src in visiting or len(visiting) >= 32:
+            raise InstallError("cycle", rel)
         if name in sources:
-            continue
-        if (not src.is_file() or src.name.casefold() in BIOS or src.name.startswith(".")
-                or len(sources) >= 2048):
-            raise TransferError("format", src.name)
+            return
+        if not src.is_file():
+            if src != rom:
+                raise InstallError("missing", rel)
+            raise TransferError("io", rel)
+        if src.name.casefold() in BIOS or src.name.startswith(".") or len(sources) >= 2048:
+            raise TransferError("format", rel)
+        signatures[name] = _signature(src)
+        if not signatures[name][0]:
+            raise InstallError("empty", rel)
         sources[name] = src
         if _extension(src) in DESCRIPTORS:
             try:
-                pending.extend(_path(src.parent, child) for child in companions(src))
+                refs = companions(src)
             except ValueError as exc:
-                raise TransferError("format", src.name) from exc
+                raise InstallError("cycle", rel) from exc
+            visiting.add(src)
+            for child in refs:
+                visit(_path(src.parent, child))
+            visiting.remove(src)
+
+    visit(rom)
+    return sources, signatures
+
+
+def _same_file(src, dest, cancel):
+    if not dest.is_file() or src.stat().st_size != dest.stat().st_size:
+        return False
+    with src.open("rb") as left, dest.open("rb") as right:
+        while not cancel.is_set():
+            data = left.read(1024 * 1024)
+            if data != right.read(1024 * 1024):
+                return False
+            if not data:
+                return True
+    raise TransferError("changed")
+
+
+def _plan_install(root, token, system, rom, cover, cancel):
+    _check(root, token)
+    rom = _absolute(rom)
+    ext = _extension(rom)
+    try:
+        allowed, art, folder, config = install_target(root, system)
+    except ValueError as exc:
+        raise TransferError("changed", system) from exc
+    if len(_parts(system)) != 1 or ext not in allowed:
+        raise InstallError("extension", rom.name)
+    sources, signatures = _install_files(rom, system, cancel)
     if cover is not None:
         cover = _absolute(cover)
-        ext = _extension(cover)
-        if ext not in IMAGES or not cover.is_file() or not cover.stat().st_size:
-            raise TransferError("format", cover.name)
-        sources[f"{art_dir(root, system)}/{rom.stem}.{ext}"] = cover
+        if _extension(cover) not in IMAGES or not cover.is_file():
+            raise InstallError("cover", cover.name)
+        name = f"{art}/{rom.stem}.{_extension(cover)}"
+        signatures[name] = _signature(cover)
+        if read_image(cover) is None:
+            raise InstallError("cover", cover.name)
+        sources[name] = cover
+
+    incoming = {}
+    for name, src in sources.items():
+        if cancel.is_set():
+            raise TransferError("changed")
+        target = _path(root, name)
+        if target.exists():
+            if not _same_file(src, target, cancel):
+                raise TransferError("conflict", name)
+        else:
+            incoming[name] = signatures[name][0]
+    if not incoming:
+        raise InstallError("duplicate", rom.name, "conflict")
+    if max(incoming.values()) >= 2**32 and _fat32(root):
+        raise InstallError("fat", max(incoming, key=incoming.get))
+    size = sum(incoming.values())
+    need = size + _SPACE_MARGIN
+    free = shutil.disk_usage(root).free
+    if free < need:
+        raise InstallError("space", code="space", need=need, free=free)
+
+    if ext == "zip":
+        reason = check_zip(rom, system, allowed, cancel)
+    elif ext in DESCRIPTORS:
+        reason = "links"
+    else:
+        with rom.open("rb") as stream:
+            head = stream.read(65536)
+        reason = check_header(ext, head, rom.stat().st_size)
+        # An ordinary ISO 9660 volume can contain arbitrary PC data.
+        if (ext == "iso" and reason == "header" and system.upper() == "PSP"
+                and not head[0x8008:0x8028].startswith(b"PSP GAME")):
+            reason = "unknown"
+    if cancel.is_set() or reason == "cancelled":
+        raise TransferError("changed")
+    if reason not in {"header", "zip_ok", "unknown", "suspect", "zip_basic", "zip_limit", "links"}:
+        raise InstallError(reason, rom.name)
+    if reason in ("header", "zip_ok") and not launcher_present(root, folder, config):
+        reason = "engine"
+    if any(_signature(src) != signatures[name] for name, src in sources.items()):
+        raise TransferError("changed", rom.name)
+    _check(root, token)
+    snapshot = tuple((name, src, signatures[name]) for name, src in sources.items())
+    return Review(reason, size, token, snapshot), sources
+
+
+@_translate_io
+def check_install(root: Path, token: tuple, system: str, rom: Path, cover: Path | None,
+                  cancel: Event) -> Review:
+    """Run read-only checks without creating even a staging directory on the card."""
+    review, _ = _plan_install(_absolute(root), token, system, rom, cover, cancel)
+    return review
+
+
+@_translate_io
+def install(root: Path, system: str, rom: Path, cover: Path | None = None,
+            progress: Progress | None = None, *, reviewed: Review | None = None) -> None:
+    """Recheck the selected inputs and card before allowing any write."""
+    root = _absolute(root)
+    token = reviewed.token if reviewed else card_token(root)
+    review, sources = _plan_install(root, token, system, rom, cover, Event())
+    if reviewed and review != reviewed:
+        raise TransferError("changed", rom.name)
     _receive(root, token, sources, None, progress)
 
 

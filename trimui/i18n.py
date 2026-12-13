@@ -1,10 +1,27 @@
 """Interface strings. The column order follows LANGUAGES."""
+from .check_text import TEXT as CHECK_TEXT
 from .update_text import TEXT as UPDATE_TEXT
 
 LANGUAGES = {"ko": "한국어", "en": "English", "zh": "简体中文", "ja": "日本語", "es": "Español"}
 
 TEXT = {
     **UPDATE_TEXT,
+    **CHECK_TEXT,
+    "check_fat": (
+        "FAT32 카드에는 파일 하나의 크기가 4 GiB 미만이어야 합니다.",
+        "Each file must be smaller than 4 GiB on a FAT32 card.",
+        "FAT32 卡上的单个文件必须小于 4 GiB。",
+        "FAT32 のカードには 4 GiB 以上のファイルを保存できません。",
+        "En una tarjeta FAT32, cada archivo debe ocupar menos de 4 GiB.",
+    ),
+    "check_engine": (
+        "기본 실행 설정을 찾지 못했습니다. 카드에 에뮬레이터가 설치되어 있는지 확인하세요.",
+        "No default launcher found. Check that the emulator is installed on the card.",
+        "未找到默认启动选项。请检查卡上是否已安装模拟器。",
+        "標準の起動設定が見つかりません。カードにエミュレーターがあるか確認してください。",
+        "No se detectó la opción de inicio. Comprueba que el emulador esté instalado en la tarjeta.",
+    ),
+    "check_all": ("모든 파일", "All files", "所有文件", "すべてのファイル", "Todos los archivos"),
     "emulators": ("에뮬레이터", "Emulators", "模拟器", "エミュレーター", "Emuladores"),
     "by_engine": ("에뮬레이터별", "By emulator", "按模拟器", "エミュレーター別", "Por emulador"),
     "by_system": ("기종별", "By system", "按平台", "機種別", "Por plataforma"),

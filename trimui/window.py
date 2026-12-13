@@ -625,7 +625,8 @@ class Manager(QMainWindow):
             if dialog.exec():
                 rom = Path(dialog.rom.text())
                 art = Path(dialog.art.text()) if dialog.art.text() else None
-                self.start(root, token, partial(transfer.install, root, dialog.system.currentText(), rom, art))
+                self.start(root, token, partial(transfer.install, root, dialog.system.currentText(),
+                                                rom, art, reviewed=dialog.review))
 
     def show_details(self, index):
         if self.progress or not index.isValid():

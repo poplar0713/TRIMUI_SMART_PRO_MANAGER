@@ -6,10 +6,11 @@ from functools import partial
 from pathlib import Path
 
 from PySide6.QtCore import QAbstractListModel, QModelIndex, QRect, QSize, Qt, QThreadPool, QTimer
-from PySide6.QtGui import QColor, QFont, QImageReader, QPainter, QPainterPath, QPen, QPixmap
+from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtWidgets import QListView, QStyle, QStyledItemDelegate
 
 from .design import LILAC, MINT, MUTED, console, icon, pretty_size
+from .images import read_image
 from .jobs import Task
 from .library import Game
 from .transfer import Backup
@@ -30,18 +31,6 @@ class Entry:
         if self.backup:
             return datetime.fromisoformat(self.backup.created).strftime("%Y-%m-%d   %H:%M:%S")
         return ""
-
-
-def read_image(path):
-    reader = QImageReader(str(path))
-    reader.setAutoTransform(True)
-    size = reader.size()
-    if not size.isValid() or size.width() * size.height() > 32_000_000:
-        return None
-    if size.width() > 540 or size.height() > 400:
-        reader.setScaledSize(size.scaled(540, 400, Qt.KeepAspectRatio))
-    img = reader.read()
-    return None if img.isNull() else img
 
 
 class Entries(QAbstractListModel):
