@@ -1,4 +1,5 @@
 """Navigate the actual widgets with an isolated vault and a disposable SD card."""
+import json
 import os
 from pathlib import Path
 from string import Formatter
@@ -10,11 +11,14 @@ from unittest.mock import patch
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtCore import QEventLoop, QSettings, Qt, QTimer
-from PySide6.QtWidgets import QApplication, QPushButton
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QLabel, QPushButton
 
 from main import application
 from trimui import dialogs
+from trimui.emulator_browser import EmulatorInfo
 from trimui.i18n import LANGUAGES, TEXT
+from trimui.platforms import describe
 from trimui.window import Manager
 
 
@@ -93,6 +97,130 @@ class ManagerTests(unittest.TestCase):
         self.assertFalse(w.action.isVisible())
         self.assertEqual(w.grid.entries.rowCount(), 0)
         self.assertFalse(self.message.called)
+
+    def test_emulator_browser_filters_launchers_and_opens_info(self):
+        w, b = self.window, self.window.browser
+        w.nav["emulators"].click()
+        self.assertTrue(b.blank.isVisible())
+        for code in ("GB", "GBA", "NDS"):
+            directory = self.root / "Emus" / code
+            directory.mkdir()
+            (self.root / "Roms" / code).mkdir(exist_ok=True)
+            engine = "DraStic" if code == "NDS" else "mGBA"
+            options = [{"name": engine, "launch": "launch.sh"}]
+            if code == "GBA":
+                options.append({"name": "gPSP", "launch": "other.sh"})
+            (directory / "config.json").write_text(json.dumps({
+                "launch": "launch.sh", "launchlist": options}))
+        self.connect_card()
+        self.assertEqual(len(b.tiles), 2)
+        first = b.tiles[0]
+        self.assertEqual(b.title(first.key), "mGBA")
+        self.assertEqual(b.groups[first.key], ("GB", "GBA"))
+        self.assertGreaterEqual(first.height(), 120)
+        details = []
+
+        def read_dialog():
+            dialog = QApplication.activeModalWidget()
+            if isinstance(dialog, EmulatorInfo):
+                details.extend(line.text() for line in dialog.findChildren(QLabel))
+            if dialog:
+                dialog.reject()
+
+        QTimer.singleShot(20, read_dialog)
+        QTest.mouseClick(first.info, Qt.LeftButton)
+        self.assertIn(describe("GBA", w.lang)[1], details)
+        self.assertIn("gPSP", details)
+        self.assertIn("Roms/GB/", details)
+        self.assertEqual(w.page, "emulators")
+        QTest.mouseClick(first, Qt.LeftButton)
+        self.assertTrue(w.back.isVisible())
+        self.assertEqual(w.grid.entries.rowCount(), 2)
+        w.system.setCurrentText("GBA")
+        self.assertEqual(w.grid.entries.rowCount(), 1)
+        self.assertEqual(w.grid.entries.items[0].game.title, "Sunrise")
+        details.clear()
+        QTimer.singleShot(20, read_dialog)
+        w.info.click()
+        self.assertIn("Roms/GBA/", details)
+        self.assertNotIn("Roms/GB/", details)
+        w.refresh()
+        self.idle()
+        self.assertEqual(w.system.currentData(), "GBA")
+        self.assertEqual(w.grid.entries.rowCount(), 1)
+        w.back.click()
+        b.tabs["by_system"].click()
+        self.assertEqual(len(b.tiles), 3)
+        b.search.setText("gBa")
+        self.assertEqual(len(b.tiles), 2)  # mGBA is also the default for GB.
+        b.search.setText("Game Boy Advance")
+        self.assertEqual(len(b.tiles), 1)
+        b.tiles[0].click()
+        self.assertEqual(w.grid.entries.rowCount(), 1)
+        self.assertEqual(w.system.currentData(), "GBA")
+        self.assertFalse(w.system.isVisible())
+        w.nav["games"].click()
+        self.assertEqual(w.grid.entries.rowCount(), 2)
+        self.assertFalse(w.back.isVisible())
+        self.assertFalse(self.message.called)
+
+    def test_collection_does_not_offer_an_unrelated_install_folder(self):
+        target = self.root / "Best/Highlights/Roms"
+        target.mkdir(parents=True)
+        (target / "Coast.gb").write_bytes(b"sun")
+        self.drives.return_value = [self.root]
+        self.window.refresh()
+        self.idle()
+        w = self.window
+        w.system.setCurrentText("BEST")
+        self.assertEqual(w.grid.entries.rowCount(), 1)
+        self.assertFalse(w.action.isVisible())
+        self.assertTrue(w.info.isVisible())
+        w.nav["emulators"].click()
+        next(tile for tile in w.browser.tiles if "BEST" in w.browser.groups[tile.key]).click()
+        self.assertFalse(w.action.isVisible())
+        self.assertEqual(w.grid.entries.rowCount(), 1)
+        self.drives.return_value = []
+        w.poll()
+        self.idle()
+        self.assertEqual(w.grid.entries.rowCount(), 0)
+        self.assertTrue(w.browser.blank.isVisible())
+
+    def test_empty_emulator_install_target_and_disconnect(self):
+        w, b = self.window, self.window.browser
+        (self.root / "Roms/PSP").mkdir()
+        self.connect_card()
+        w.nav["emulators"].click()
+        b.search.setText("nothing here")
+        self.assertTrue(b.blank.isVisible())
+        b.prompt.click()
+        self.assertEqual(len(b.tiles), 3)
+        b.search.setText("PSP")
+        for i in range(len(LANGUAGES)):
+            w.languages.setCurrentIndex(i)
+            self.assertEqual(b.heading.text(), w.t("emulators"))
+            self.assertEqual(len(b.tiles), 1)
+        b.tiles[0].click()
+        self.assertEqual(w.headline.text(), w.t("emu_no_games"))
+        self.assertTrue(w.info.isVisible())
+        choices = []
+
+        def check_add():
+            dialog = QApplication.activeModalWidget()
+            choices.append((dialog.system.currentText(), dialog.system.count()))
+            dialog.reject()
+
+        QTimer.singleShot(20, check_add)
+        w.prompt.click()
+        self.assertEqual(choices, [("PSP", 1)])
+        self.drives.return_value = []
+        w.poll()
+        self.idle()
+        self.assertTrue(b.blank.isVisible())
+        self.assertEqual(b.status.text(), w.t("connect"))
+        self.assertFalse(b.groups)
+        self.assertFalse(w.group)
+        self.assertEqual(b.search.text(), "")
 
     def test_dashboard_connection_ranking_and_refresh(self):
         w = self.window

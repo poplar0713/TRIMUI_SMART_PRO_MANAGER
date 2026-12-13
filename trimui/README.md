@@ -21,6 +21,8 @@ py -3.12 -m venv .venv
 | [main.py](../main.py) | Qt 초기화, 글꼴, 앱 이름, 배포 파일의 PDF 표시 검사 |
 | [window.py](window.py) | 드라이브 자동 검색과 수동 선택, 검색·정렬, 전송 호출, 완료 후 목록 갱신 |
 | [library.py](library.py) | 카드 구조 판별, 기종별 확장자, 게임과 관련 파일의 연결 규칙 |
+| [emulators.py](emulators.py) · [emulator_browser.py](emulator_browser.py) | 런처 설정 읽기, 에뮬레이터별·기종별 분류, 검색과 정보 창 |
+| [platforms.py](platforms.py) · [machine_art.py](machine_art.py) | 기종별 다국어 설명과 별칭, 픽셀 아이콘 |
 | [activity.py](activity.py) · [observations.py](observations.py) | 카드의 실행 이력과 설치된 게임 연결, PC에서 카드별 최소 실행 횟수 집계 |
 | [dashboard.py](dashboard.py) | 플레이 기록 요약과 순위, 탭별 검색, 게임 상세 화면 연결 |
 | [transfer.py](transfer.py) | 백업, 설치, 복원, 세이브 가져오기, 해시 검증과 실패 시 복구 |
@@ -44,6 +46,15 @@ Qt의 `QSettings`에 화면 언어(`language`), PC 백업 경로(`vault`), 직�
 | PPSSPP | ISO에서 읽은 디스크 ID를 `.config/ppsspp/PSP/SAVEDATA/`, `.config/ppsspp/PSP/PPSSPP_STATE/`와 대조합니다. |
 
 새 기종이나 저장 경로를 지원할 때는 `library.py`의 탐색 규칙과 `transfer.py`의 `_validate()`를 함께 확인하세요. 탐색 결과에 포함돼도 전송 경로 검증을 통과하지 못하면 백업할 수 없습니다. 별도 경로에 있는 저장 데이터와 펌웨어 전체 설정은 게임별 백업의 범위 밖입니다.
+
+## 에뮬레이터와 기종별 분류
+
+1. `scan_card()`에서 `library.systems()`로 설치 가능한 폴더와 확장자를 얻고 `read_emulators()`로 각 폴더에 대응하는 런처를 찾습니다. 예를 들어 `Emus/PPSSPP/config.json`에 `rompath`가 `../../Roms/PSP`로 설정되어 있으면 기종 코드는 `PSP`입니다.
+2. `launchlist` 중 `launch`와 일치하는 항목을 기본 실행 설정으로 사용합니다. 표시 이름이 없으면 같은 에뮬레이터 폴더 안의 64 KiB 이하 일반 셸 스크립트를 텍스트로 읽어 단일 코어나 지원하는 독립 실행 프로그램을 식별합니다. 카드의 명령을 실행하지 않습니다.
+3. `EmulatorBrowser.load()`는 기본 실행 이름을 기준으로 기종을 묶습니다. 일반 모드와 성능 모드는 같은 에뮬레이터로 묶되, 정보 창에는 카드에 적힌 옵션을 그대로 표시합니다. 대체 실행 옵션에 게임을 중복 배정하지 않습니다. 기본 설정이 불분명한 폴더와 `BEST`는 각각 독립된 그룹으로 유지합니다.
+4. 그룹을 열면 기존 게임 목록을 해당 기종들로 제한합니다. 게임 추가 창도 이 그룹의 설치 가능한 폴더만 표시합니다. `Best/`는 별도 모음이므로 게임을 직접 추가할 수 없습니다. 실제로 게임별로 선택한 코어와 기본 실행 설정은 다를 수 있습니다.
+
+기종을 추가할 때는 `platforms.describe()`의 다섯 언어 설명, `machine_icon()`의 기종 코드, `library._FORMATS`와 전송 검증을 함께 확인합니다. 아케이드 롬 세트의 호환성 설명은 [MAME의 롬 세트 안내](https://docs.mamedev.org/usingmame/aboutromsets.html), [Libretro의 MAME 2003-Plus](https://docs.libretro.com/library/mame2003_plus/) 및 [FinalBurn Neo 문서](https://docs.libretro.com/library/fbneo/)를 참고하세요.
 
 ## 대시보드와 실행 이력
 
@@ -81,9 +92,10 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 .\.venv\Scripts\python.exe -m unittest discover -v
 .\.venv\Scripts\python.exe -m unittest tests.test_transfer -v
 .\.venv\Scripts\python.exe -m unittest tests.test_activity tests.test_observations tests.test_window -v
+.\.venv\Scripts\python.exe -m unittest tests.test_emulators tests.test_platforms tests.test_window -v
 ```
 
-순서대로 전체 테스트, 전송 테스트, 이력 집계 및 화면 테스트를 실행합니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 실기기 없이도 용량 부족, 카드 교체, 공유 파일, 해시 불일치, 작업 중단과 복구, 기록 누락, 재연결과 중복 집계를 검증할 수 있습니다.
+순서대로 전체 테스트, 전송 테스트, 이력 집계 및 화면 테스트, 에뮬레이터 분류 및 화면 테스트를 실행합니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 실기기 없이도 용량 부족, 카드 교체, 공유 파일, 해시 불일치, 작업 중단과 복구, 기록 누락, 재연결과 중복 집계를 검증할 수 있습니다.
 
 - 기종을 추가하면 [목록 테스트](../tests/test_library.py)에 같은 이름의 다른 게임, 누락된 참조, 공유 세이브 사례를 추가합니다. [전송 테스트](../tests/test_transfer.py)에서는 백업 후 제거와 복원까지 확인합니다.
 - 번역을 수정할 때는 `i18n.TEXT`의 한국어·영어·중국어 간체·일본어·스페인어 순서와 `{n}` 같은 자리표시자를 유지합니다. 뷰어 문구는 `guide._TEXT`에서 별도로 관리합니다.

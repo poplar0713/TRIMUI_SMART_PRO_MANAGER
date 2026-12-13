@@ -1,5 +1,6 @@
 """Main window and device lifecycle. The card is read-only until a user starts a transfer."""
 from functools import partial
+from html import escape
 from pathlib import Path
 import shutil
 
@@ -13,8 +14,13 @@ from PySide6.QtWidgets import (
 from . import library, observations, transfer
 from .activity import read_activity
 from .dashboard import Dashboard, duration
-from .design import Combo, LILAC, MINT, MUTED, Meter, button, console, icon, label, pretty_size, wordmark
+from .design import (
+    Combo, LILAC, MINT, MUTED, Meter, button, console, icon, info_button, label,
+    pretty_size, wordmark,
+)
 from .dialogs import Details, ImportSave, Install, Progress, confirm, message
+from .emulator_browser import EmulatorBrowser
+from .emulators import read_emulators
 from .grid import Entry, Grid
 from .guide import Guide
 from .i18n import LANGUAGES, TEXT, translator
@@ -47,6 +53,7 @@ def activity_directory():
 
 def scan_card(root, token, directory):
     entries, platforms = index_card(root, token)
+    emulators = read_emulators(root, platforms)
     history = read_activity(root, [entry.game for entry in entries])
     if transfer.card_token(root) != token:
         raise transfer.TransferError("card", root)
@@ -58,7 +65,7 @@ def scan_card(root, token, directory):
     except OSError:
         counts = observations.estimate(history)
         local_error = True
-    return entries, platforms, history, counts, local_error
+    return entries, platforms, history, counts, local_error, emulators
 
 
 class Manager(QMainWindow):
@@ -79,6 +86,7 @@ class Manager(QMainWindow):
         self.failed_card = None
         self.guide = self.progress = None
         self.page = "games"
+        self.group = None
         self.games, self.copies, self.platforms = [], [], {}
         self.initial = True
         self.poll_busy = self.scan_busy = self.vault_busy = self.multiple = False
@@ -120,7 +128,7 @@ class Manager(QMainWindow):
         nav.addWidget(sub)
         nav.addSpacing(28)
         self.nav = {}
-        for key in ("games", "dashboard", "backups", "guide"):
+        for key in ("games", "emulators", "dashboard", "backups", "guide"):
             btn = button("", lambda checked=False, k=key: self.navigate(k), "nav")
             btn.setCheckable(True)
             btn.setIconSize(QSize(20, 20))
@@ -163,10 +171,16 @@ class Manager(QMainWindow):
         top = QHBoxLayout()
         top.setSpacing(12)
         top.setContentsMargins(0, 0, 10, 0)
+        self.back = button("", lambda: self.navigate("emulators"), symbol="back")
+        self.back.setFixedWidth(42)
+        self.back.setStyleSheet("padding:0;")
+        top.addWidget(self.back)
         self.heading = label("", "heading")
         top.addWidget(self.heading)
         self.count = label("", "number")
         top.addWidget(self.count, 0, Qt.AlignVCenter)
+        self.info = info_button(self.explain_group)
+        top.addWidget(self.info)
         top.addStretch()
         self.reload = button("", self.refresh, symbol="refresh")
         self.reload.setFixedWidth(44)
@@ -225,9 +239,13 @@ class Manager(QMainWindow):
         self.content.addWidget(self.empty)
         self.dashboard = Dashboard(self)
         self.stack.addWidget(self.dashboard)
+        self.browser = EmulatorBrowser(self)
+        self.stack.addWidget(self.browser)
 
     def focus_search(self):
-        if self.page == "dashboard":
+        if self.page == "emulators":
+            self.browser.search.setFocus()
+        elif self.page == "dashboard":
             self.dashboard.search.setFocus()
         else:
             self.search.setFocus()
@@ -245,21 +263,31 @@ class Manager(QMainWindow):
         self.search.setPlaceholderText(t("search"))
         self.reload.setToolTip(t("refresh") + "  (F5)")
         self.reload.setAccessibleName(t("refresh"))
+        self.back.setToolTip(t("emulators"))
+        self.back.setAccessibleName(t("emulators"))
+        self.info.setToolTip(t("emu_info"))
+        self.info.setAccessibleName(t("emu_info"))
         self.select.setText(t("select"))
         self.change_folder.setText(t("change"))
         if self.guide:
             self.guide.set_language(self.lang)
         self.dashboard.localize()
+        self.browser.localize()
         self.update_device()
-        self.navigate(self.page)
+        self.navigate(self.page, self.group)
 
-    def navigate(self, key):
-        same = self.page == key
+    def navigate(self, key, group=None):
+        same = self.page == key and self.group == group
+        self.group = group
         self.page = key
         t = self.t
+        active = "emulators" if group else key
         for name, btn in self.nav.items():
-            btn.setChecked(name == key)
-            btn.setIcon(icon(name, LILAC if name == key else MUTED))
+            btn.setChecked(name == active)
+            btn.setIcon(icon(name, LILAC if name == active else MUTED))
+        if key == "emulators":
+            self.stack.setCurrentWidget(self.browser)
+            return
         if key == "dashboard":
             self.stack.setCurrentWidget(self.dashboard)
             return
@@ -271,7 +299,7 @@ class Manager(QMainWindow):
             return
         self.stack.setCurrentWidget(self.library_page)
         pc = key == "backups"
-        self.heading.setText(t(key))
+        self.back.setVisible(bool(group))
         self.action.setText(" " + t("open" if pc else "add"))
         self.action.setIcon(icon("folder" if pc else "plus", "#171426"))
         self.location.setVisible(pc)
@@ -279,7 +307,7 @@ class Manager(QMainWindow):
         self.path.setToolTip(str(self.vault))
         if not same:
             self.search.clear()
-            self.system.setCurrentIndex(0)
+            self.system.setCurrentIndex(-1)
         self.fill_combo(self.order, [(t(k), k) for k in
                                     (["latest", "title", "size"] if pc else ["title", "size"])],
                         self.order.currentData() if same else None)
@@ -300,23 +328,47 @@ class Manager(QMainWindow):
 
     def fill_systems(self):
         items = self.copies if self.page == "backups" else self.games
-        names = sorted({item.game.system for item in items})
-        self.fill_combo(self.system, [(self.t("all"), "")] + [(n, n) for n in names],
-                        self.system.currentData())
+        names = self.browser.groups.get(self.group) or sorted({item.game.system for item in items})
+        single = bool(self.group and len(names) == 1)
+        self.system.setVisible(not single)
+        choices = [] if single else [(self.t("all"), "")]
+        self.fill_combo(self.system, choices + [(n, n) for n in names], self.system.currentData())
+        self.set_heading()
         self.filter()
 
+    def set_heading(self):
+        if self.group in self.browser.groups:
+            name = self.browser.title(self.group)
+            width = max(220, self.width() - 720)
+            self.heading.setText(self.heading.fontMetrics().elidedText(name, Qt.ElideRight, width))
+            self.heading.setToolTip(escape(name))
+        else:
+            self.heading.setText(self.t(self.page))
+            self.heading.setToolTip("")
+
+    def explain_group(self):
+        code = self.system.currentData()
+        self.browser.explain((code,) if code else self.browser.groups.get(self.group, ()))
+
     def filter(self):
-        if self.page in ("guide", "dashboard"):
+        if self.page in ("guide", "dashboard", "emulators"):
             return
         pc = self.page == "backups"
         items = self.copies if pc else self.games
+        codes = self.browser.groups.get(self.group, ())
+        if self.group:
+            items = [item for item in items if item.game.system in codes]
         t = self.t
         self.reload.setEnabled(not (self.vault_busy if pc else self.scan_busy or self.poll_busy))
-        self.action.setVisible(pc or bool(self.root and self.platforms and not self.scan_busy))
+        code = self.system.currentData()
+        can_add = bool(self.root and self.platforms and not self.scan_busy and
+                       (not code or code in self.platforms) and
+                       (not self.group or any(code in self.platforms for code in codes)))
+        self.action.setVisible(pc or can_add)
         self.tools.setVisible(bool(items))
         self.count.setVisible(bool(items))
         text = self.search.text().casefold().strip()
-        code = self.system.currentData()
+        self.info.setVisible(not pc and bool(codes or code in self.browser.metadata))
         rows = [e for e in items if (not code or e.game.system == code) and
                 (not text or text in e.game.title.casefold() or text in e.game.rom.casefold())]
         if self.order.currentData() == "size":
@@ -340,6 +392,8 @@ class Manager(QMainWindow):
                 title, info, prompt = "multiple", "choose", "select"
             elif not self.root:
                 title, info, prompt = "connect", "how", "select"
+            elif self.group:
+                title, prompt = "emu_no_games", "add" if can_add else ""
             else:
                 title, prompt = "no_games", "add" if self.platforms else "select"
         self.content.setCurrentWidget(self.empty)
@@ -367,7 +421,7 @@ class Manager(QMainWindow):
         self.status.setStyleSheet(f"color:{MINT if online else MUTED};font-weight:600;")
         self.device.setText("SMART PRO" + (f"    {self.root.drive or 'SD'}" if online else ""))
         self.device.setToolTip(str(self.root or ""))
-        self.mini.setVisible(online and self.height() >= 690)
+        self.mini.setVisible(online and self.height() >= 738)
         for w in (self.meter, self.space, self.total):
             w.setVisible(online)
         if online:
@@ -379,7 +433,9 @@ class Manager(QMainWindow):
     def resizeEvent(self, event):
         super().resizeEvent(event)
         if hasattr(self, "mini"):
-            self.mini.setVisible(bool(self.root) and self.height() >= 690)
+            self.mini.setVisible(bool(self.root) and self.height() >= 738)
+        if self.group and hasattr(self, "browser"):
+            self.set_heading()
 
     def select_card(self):
         menu = QMenu(self)
@@ -436,14 +492,21 @@ class Manager(QMainWindow):
         self.update_device()
         if force or changed:
             self.games, self.platforms = [], {}
+            if changed and self.page != "backups":
+                self.grid.entries.replace([])
+                self.count.setText("0")
             self.grid.clear_cache()
             if root:
                 self.scan_busy = True
                 submit(partial(scan_card, root, token, self.activity_path), self.scanned)
             self.dashboard.load(reset=changed)
+            self.browser.load(reset=changed)
+            if changed and self.group:
+                self.navigate("emulators")
             if self.page == "games":
                 if changed:
                     self.search.clear()
+                    self.system.setCurrentIndex(0)
                 self.filter()
         if error and force:
             self.failure(error)
@@ -457,9 +520,13 @@ class Manager(QMainWindow):
             self.token = self.root = self.disk = None
             self.update_device()
             self.dashboard.load(reset=True)
+            self.browser.load(reset=True)
         else:
-            self.games, self.platforms, history, counts, local_error = result
+            self.games, self.platforms, history, counts, local_error, emulators = result
             self.dashboard.load(self.root, history, counts, local_error)
+            self.browser.load(emulators)
+        if self.group and self.group not in self.browser.groups:
+            self.navigate("emulators")
         if self.page == "games":
             self.fill_systems()
         if error and not isinstance(error, FileNotFoundError):
@@ -516,7 +583,16 @@ class Manager(QMainWindow):
             self.open_folder(self.vault)
         elif self.root and self.platforms:
             root, token = self.root, self.token
-            dialog = Install(self, self.platforms, self.system.currentData())
+            current = self.system.currentData()
+            if current and current not in self.platforms:
+                return
+            choices = self.platforms
+            if self.group:
+                codes = self.browser.groups.get(self.group, ())
+                choices = {c: self.platforms[c] for c in codes if c in self.platforms}
+                if not choices:
+                    return
+            dialog = Install(self, choices, current)
             if dialog.exec():
                 rom = Path(dialog.rom.text())
                 art = Path(dialog.art.text()) if dialog.art.text() else None

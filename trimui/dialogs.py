@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
     QProgressBar, QSizePolicy, QVBoxLayout,
 )
 
-from .design import Combo, MINT, button, console, icon, label, pretty_size
+from .design import Combo, MINT, button, console, icon, info_button, label, pretty_size
 from .library import IMAGES
 from .transfer import save_destination
 
@@ -97,7 +97,17 @@ class Details(Panel):
         header.addWidget(art)
         header.addSpacing(9)
         meta = QVBoxLayout()
-        meta.addWidget(label(f"{g.system}   /   {pretty_size(g.size)}", "badge"))
+        emulator = None if entry.backup else parent.browser.metadata.get(g.system)
+        line = QHBoxLayout()
+        fields = [g.system]
+        if emulator and emulator.engine:
+            fields.append(emulator.engine)
+        fields.append(pretty_size(g.size))
+        line.addWidget(label("  ·  ".join(fields), "badge", True), 1)
+        if emulator:
+            self.info = info_button(lambda: parent.browser.explain((g.system,)), t("emu_info"))
+            line.addWidget(self.info)
+        meta.addLayout(line)
         title = label(g.title, "section", True)
         title.setMaximumWidth(345)
         title.setTextInteractionFlags(Qt.TextSelectableByMouse)

@@ -22,6 +22,21 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 <sub>화면의 게임과 경로는 설명용 예시입니다.</sub>
 
+#### 에뮬레이터별로 게임 찾기
+
+- **에뮬레이터 → 에뮬레이터별**에서 항목을 누르면 그 에뮬레이터를 기본으로 사용하는 게임이 표지와 함께 표시됩니다. 같은 에뮬레이터를 여러 기종이 함께 쓴다면 **기종별**에서 따로 볼 수 있습니다.
+- 각 항목 오른쪽의 **ⓘ**를 눌러 어떤 기종의 게임을 실행하는지 확인하세요. 기본 실행 설정과 다른 실행 옵션, 게임 폴더, 파일 형식도 표시됩니다. 게임 상세 화면에서도 **ⓘ**를 누를 수 있습니다.
+- 분류는 카드에 설정된 기본값을 따릅니다. 게임마다 따로 선택한 실행 옵션은 다를 수 있습니다. `Best` 폴더의 게임은 **게임 모음**에 표시됩니다.
+
+<details>
+<summary>화면 보기 · 에뮬레이터 목록과 기종 설명</summary>
+
+![에뮬레이터별 기종과 게임 수](docs/screenshots/ko-emulators.png)
+
+![게임보이 어드밴스와 기본 에뮬레이터 mGBA의 정보](docs/screenshots/ko-emulator-info.png)
+
+</details>
+
 #### 대시보드에서 플레이 기록 보기
 
 - 왼쪽 **대시보드**에서 **플레이 시간**, **실행 횟수**, **최근 실행**, **최근 추가**를 선택하세요. 게임을 검색한 뒤 항목을 누르면 상세 정보와 백업 메뉴가 열립니다. 다시 연결하거나 **F5**를 누르면 기록이 갱신됩니다.
@@ -89,6 +104,21 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **
 ![Games with covers and available storage](docs/screenshots/en-library.png)
 
 <sub>Games and paths shown are examples.</sub>
+
+#### Find games by emulator
+
+- Open **Emulators → By emulator** and select a tile to see the games that use that emulator by default. If several systems share an emulator, choose **By system** to browse them separately.
+- Select **ⓘ** on a tile or in a game’s details to learn which games the system runs. You’ll also see the default launcher, other launch options, game folder and file types.
+- Groups follow the card’s default settings. Individual games can use different launch options. Games from the `Best` folder appear in a separate collection.
+
+<details>
+<summary>View screenshots · Emulators and system details</summary>
+
+![Emulators with their systems and game counts](docs/screenshots/en-emulators.png)
+
+![Game Boy Advance and its default emulator, mGBA](docs/screenshots/en-emulator-info.png)
+
+</details>
 
 #### Check your play history
 
@@ -159,6 +189,21 @@ Open **User guide** to read the included Korean-language PDF.
 
 <sub>截图中的游戏和路径仅为示例。</sub>
 
+#### 按模拟器查找游戏
+
+- 打开**模拟器 → 按模拟器**，点击卡片即可查看默认使用该模拟器的游戏和封面。如果多个平台共用一个模拟器，切换到**按平台**即可分别查看。
+- 点击卡片或游戏详情中的 **ⓘ**，了解模拟器适合运行哪些平台的游戏。还可以查看默认启动选项、其他启动选项、游戏文件夹和文件格式。
+- 分类依据是存储卡上的默认设置，个别游戏的启动选项可能有所不同。`Best` 文件夹中的游戏会单独归类。
+
+<details>
+<summary>查看截图 · 模拟器列表和平台详情</summary>
+
+![模拟器、对应平台和游戏数量](docs/screenshots/zh-emulators.png)
+
+![Game Boy Advance 和默认模拟器 mGBA 的详情](docs/screenshots/zh-emulator-info.png)
+
+</details>
+
 #### 查看游玩记录
 
 - 打开左侧的**数据看板**，切换到**游玩时长**、**启动次数**、**最近游玩**或**最近添加**。搜索并点击游戏即可查看详情和备份选项。重新连接存储卡或按 **F5** 刷新记录。
@@ -228,6 +273,21 @@ Open **User guide** to read the included Korean-language PDF.
 
 <sub>画面内のゲームとパスは表示例です。</sub>
 
+#### エミュレーターからゲームを探す
+
+- **エミュレーター → エミュレーター別**で項目を選ぶと、そのエミュレーターが標準で使われるゲームが表紙付きで並びます。複数の機種が同じエミュレーターを使う場合は、**機種別**に切り替えると個別に確認できます。
+- 各項目やゲームの詳細画面で **ⓘ** を押すと、どの機種のゲームに対応しているかを確認できます。標準の起動設定やほかの起動方法、ゲームフォルダー、ファイル形式も表示されます。
+- 分類にはカードの標準設定を使います。ゲームごとに選んだ起動設定とは異なる場合があります。`Best` フォルダーのゲームは別のグループにまとめられます。
+
+<details>
+<summary>画面を見る · エミュレーター一覧と機種の詳細</summary>
+
+![エミュレーターごとの対応機種とゲーム数](docs/screenshots/ja-emulators.png)
+
+![Game Boy Advance と標準エミュレーター mGBA の詳細](docs/screenshots/ja-emulator-info.png)
+
+</details>
+
 #### プレイ履歴を確認する
 
 - 左側の**ダッシュボード**で、**プレイ時間**、**起動回数**、**最近プレイ**、**最近追加**を切り替えます。ゲームを検索して選ぶと、詳細やバックアップのメニューが開きます。カードを接続し直すか、**F5** キーを押すと更新できます。
@@ -295,6 +355,21 @@ Ejecuta `TRIMUI-Manager.exe` directamente. No necesitas instalar la aplicación 
 ![Juegos con sus portadas y espacio disponible](docs/screenshots/es-library.png)
 
 <sub>Los juegos y las rutas de las capturas son ejemplos.</sub>
+
+#### Busca juegos por emulador
+
+- En **Emuladores → Por emulador**, selecciona una tarjeta para ver las carátulas de los juegos que usan ese emulador de forma predeterminada. Si varias plataformas comparten emulador, elige **Por plataforma** para verlas por separado.
+- Pulsa **ⓘ** en la tarjeta o en los detalles de un juego para saber a qué plataforma corresponden los juegos. También verás las opciones de inicio, la carpeta y los formatos de archivo.
+- La agrupación se basa en la configuración predeterminada de la tarjeta de memoria. Cada juego puede tener su propia opción de inicio. Los juegos de la carpeta `Best` se muestran en un grupo aparte.
+
+<details>
+<summary>Ver capturas · Emuladores y detalles de la plataforma</summary>
+
+![Emuladores con sus plataformas y número de juegos](docs/screenshots/es-emulators.png)
+
+![Detalles de Game Boy Advance y su emulador predeterminado, mGBA](docs/screenshots/es-emulator-info.png)
+
+</details>
 
 #### Consulta tu historial de juego
 

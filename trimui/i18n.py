@@ -2,6 +2,21 @@
 LANGUAGES = {"ko": "한국어", "en": "English", "zh": "简体中文", "ja": "日本語", "es": "Español"}
 
 TEXT = {
+    "emulators": ("에뮬레이터", "Emulators", "模拟器", "エミュレーター", "Emuladores"),
+    "by_engine": ("에뮬레이터별", "By emulator", "按模拟器", "エミュレーター別", "Por emulador"),
+    "by_system": ("기종별", "By system", "按平台", "機種別", "Por plataforma"),
+    "emu_search": ("에뮬레이터 또는 기종 검색", "Search emulators or systems", "搜索模拟器或平台", "エミュレーターや機種を検索", "Buscar emulador o plataforma"),
+    "emu_info": ("기종과 에뮬레이터 정보", "System and emulator details", "平台和模拟器详情", "機種とエミュレーターの詳細", "Detalles de plataforma y emulador"),
+    "emu_hint": ("카드의 기본 실행 설정으로 분류했습니다. ⓘ를 누르면 어떤 게임을 실행하는지 볼 수 있습니다.", "Grouped by the card’s default launch settings. Select ⓘ to see what each emulator runs.", "按卡上的默认启动设置分类。点击 ⓘ 了解各模拟器可运行的游戏。", "カードの標準の起動設定で分類しています。ⓘ で対応するゲームを確認できます。", "Se usa la configuración predeterminada de la tarjeta. Pulsa ⓘ para ver qué juegos admite cada emulador."),
+    "emu_empty": ("일치하는 항목이 없습니다", "No matches", "没有匹配项", "該当する項目がありません", "No hay coincidencias"),
+    "emu_no_games": ("아직 이 분류에 게임이 없습니다", "No games in this group yet", "此分类中暂无游戏", "このグループにはまだゲームがありません", "Aún no hay juegos en este grupo"),
+    "emu_default": ("기본 실행 설정", "Default launcher", "默认启动选项", "標準の起動設定", "Opción predeterminada"),
+    "emu_options": ("다른 실행 옵션", "Other launch options", "其他启动选项", "ほかの起動方法", "Otras opciones de inicio"),
+    "emu_unknown": ("기본 설정을 확인할 수 없습니다", "Default launcher unknown", "无法确定默认启动选项", "標準の起動設定は不明です", "Se desconoce la opción predeterminada"),
+    "emu_formats": ("게임 파일 형식", "Game file types", "游戏文件格式", "ゲームファイル形式", "Formatos de juego"),
+    "emu_folder": ("게임 폴더", "Game folder", "游戏文件夹", "ゲームフォルダー", "Carpeta de juegos"),
+    "game_total": ("게임 {n}개", "{n} games", "{n} 款游戏", "ゲーム {n} 本", "{n} juegos"),
+    "one_game": ("게임 1개", "1 game", "1 款游戏", "ゲーム 1 本", "1 juego"),
     "dashboard": ("대시보드", "Dashboard", "数据看板", "ダッシュボード", "Panel de actividad"),
     "search_activity": ("게임 검색", "Search games", "搜索游戏", "ゲームを検索", "Buscar juegos"),
     "sources": ("집계 기준", "How it works", "统计说明", "集計方法", "Cómo se calcula"),
