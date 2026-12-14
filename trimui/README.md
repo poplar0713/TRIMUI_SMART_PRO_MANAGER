@@ -48,7 +48,7 @@ Qt의 `QSettings`에 화면 언어(`language`), PC 백업 경로(`vault`), 업�
 
 Windows 배포판은 시작할 때 [최신 정식 릴리스](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)를 백그라운드에서 확인합니다. 자동 확인을 꺼도 왼쪽 **업데이트 → 업데이트 확인**을 사용할 수 있습니다. 소스 실행 시에는 수동 조회만 가능하며 Python 실행 파일과 소스는 변경하지 않습니다.
 
-1. `fetch_latest()`는 `poplar0713/TRIMUI_SMART_PRO_MANAGER`의 공개 릴리스 정보만 요청합니다. 앱의 버전은 [버전 파일](__init__.py)의 `__version__`에 숫자 세 부분으로 기록합니다. 태그에서 `v`를 제외한 세 숫자를 비교해 더 높은 버전만 제안합니다.
+1. `fetch_latest()`는 `poplar0713/trimui-smart-pro-manager`의 공개 릴리스 정보만 요청합니다. 릴리스 정보 요청은 다른 주소로의 리디렉션을 허용하지 않으므로, 저장소 이름을 바꾸면 그 전에 배포한 빌드는 업데이트 확인에 실패합니다. 2026년 12월 `TRIMUI_SMART_PRO_MANAGER`에서 지금 이름으로 바꾸었습니다. 앱의 버전은 [버전 파일](__init__.py)의 `__version__`에 숫자 세 부분으로 기록합니다. 태그에서 `v`를 제외한 세 숫자를 비교해 더 높은 버전만 제안합니다.
 2. 사용자가 **업데이트 후 앱 재시작**을 선택하면 앱 폴더 아래에 임시 폴더를 만들고 해당 버전의 `TRIMUI-Manager.exe`를 받습니다. 로컬 고정 디스크의 쓰기 가능한 폴더가 필요합니다. 다운로드 중에는 취소가 가능하며, 게임 파일 전송과 설치는 동시에 진행되지 않습니다.
 3. 파일 크기와 [GitHub 릴리스 자산의 SHA-256](https://docs.github.com/en/rest/releases/assets)을 대조합니다. 메타데이터와 파일은 같은 GitHub 저장소를 신뢰합니다. 이 검사는 별도 배포자 인증서에 의한 코드 서명을 제공하지 않습니다.
 4. 기존 EXE를 같은 드라이브의 임시 폴더로 옮기고 검증한 파일을 원래 경로에 배치합니다. 새 프로세스에 [PyInstaller의 독립 재시작 설정](https://pyinstaller.org/en/stable/common-issues-and-pitfalls.html#using-sys-executable-to-spawn-subprocesses)과 일회성 식별자를 전달합니다. 새 버전이 창을 열고 시작을 확인하면 이전 앱을 종료하고 원본 파일의 잠금이 풀린 뒤 정리합니다.
@@ -205,7 +205,7 @@ v1.7.3의 폴더 설정, 일괄 선택, 가이드 이미지와 v1.7.2부터 지�
 
 ### GitHub 릴리스
 
-기능별로 태그를 만들지 않고 변경 사항과 회귀 테스트를 모아 한 번에 배포합니다. 새 버전을 배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.7.3`이면 릴리스 태그는 `v1.7.3`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
+기능별로 태그를 만들지 않고 변경 사항과 회귀 테스트를 모아 한 번에 배포합니다. 새 버전을 배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.7.3`이면 릴리스 태그는 `v1.7.3`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
 
 배포에 포함되는 라이브러리의 버전을 변경할 때는 [외부 라이브러리 고지](../docs/licenses/README.md)와 번들에 포함되는 라이선스 파일도 함께 확인하세요.
 

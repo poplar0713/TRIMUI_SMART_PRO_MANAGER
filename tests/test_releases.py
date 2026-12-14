@@ -51,7 +51,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(result, RELEASE)
         request = self.open.call_args.args[0]
         self.assertEqual(request.full_url,
-                         "https://api.github.com/repos/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest")
+                         "https://api.github.com/repos/poplar0713/trimui-smart-pro-manager/releases/latest")
         self.assertFalse(request.has_header("Authorization"))
         self.assertGreater(self.open.call_args.kwargs["timeout"], 0)
         self.assertTrue(result.newer_than("1.9.32"))

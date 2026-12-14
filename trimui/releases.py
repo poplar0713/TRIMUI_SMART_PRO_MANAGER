@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
-_REPO = "poplar0713/TRIMUI_SMART_PRO_MANAGER"
+_REPO = "poplar0713/trimui-smart-pro-manager"
 _API = f"https://api.github.com/repos/{_REPO}/releases/latest"
 _RELEASES = f"https://github.com/{_REPO}/releases"
 LATEST_PAGE = f"{_RELEASES}/latest"

@@ -10,11 +10,11 @@ Need room for a new game? Back up a game and its detected saves to your PC. If y
 
 <br clear="right">
 
-**[⬇ Download for Windows x64 · 단일 EXE 다운로드](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)** &nbsp; · &nbsp; [Releases & SHA-256](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest)
+**[⬇ Download for Windows x64 · 단일 EXE 다운로드](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)** &nbsp; · &nbsp; [Releases & SHA-256](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest)
 
 Run `TRIMUI-Manager.exe` directly. No installation or Python required. &nbsp; · &nbsp; 설치 없이 바로 실행하세요.
 
-**[⬇ Download for macOS · Apple Silicon DMG · Mac용 DMG 다운로드](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Download for macOS · Apple Silicon DMG · Mac용 DMG 다운로드](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 macOS 26 or later on Apple silicon (M1 or later). Drag the app to Applications and allow it once in System Settings. &nbsp; · &nbsp; 응용 프로그램 폴더로 옮긴 뒤 시스템 설정에서 한 번 허용하세요. &nbsp; [First launch on a Mac](#macos-en) · [Mac 첫 실행 안내](#macos-ko)
 
@@ -90,7 +90,7 @@ DAT에 일치하는 항목이 없어도 게임 파일이 손상되었다고 단�
 
 TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니다. 자주 하지 않는 게임을 PC에 보관해 카드 공간을 확보하고, 다시 하고 싶을 때 저장 데이터와 함께 복원할 수 있습니다.
 
-[Windows x64용 단일 EXE 다운로드](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe) 후 `TRIMUI-Manager.exe`를 더블 클릭하세요. 별도 설치나 Python이 필요 없습니다. 언어는 왼쪽 아래 **한국어** 메뉴에서 바꿀 수 있습니다.
+[Windows x64용 단일 EXE 다운로드](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe) 후 `TRIMUI-Manager.exe`를 더블 클릭하세요. 별도 설치나 Python이 필요 없습니다. 언어는 왼쪽 아래 **한국어** 메뉴에서 바꿀 수 있습니다.
 
 **앱 업데이트**는 v1.4.0부터 지원합니다. 이전 버전을 쓰고 있다면 위 링크에서 최신 EXE를 한 번 내려받아 실행하세요.
 
@@ -107,7 +107,7 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 <a name="macos-ko"></a>
 
-**[⬇ macOS용 DMG 다운로드 · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ macOS용 DMG 다운로드 · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 M1 이상의 Apple Silicon Mac, macOS 26 이상에서 실행됩니다. Intel Mac은 지원하지 않습니다.
 
@@ -391,7 +391,7 @@ Use `A− / A+` in **User guide** or **Tools** to adjust the text size. Both scr
 
 </details>
 
-[Download TRIMUI Manager for Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe) to manage games and saves on your Smart Pro from your PC.
+[Download TRIMUI Manager for Windows x64](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe) to manage games and saves on your Smart Pro from your PC.
 
 Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **English** from the menu at the bottom left, initially labeled **한국어**.
 
@@ -410,7 +410,7 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **
 
 <a name="macos-en"></a>
 
-**[⬇ Download the macOS DMG · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Download the macOS DMG · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Runs on Mac computers with Apple silicon (M1 or later) and macOS 26 or later. Intel-based Mac computers aren’t supported.
 
@@ -695,7 +695,7 @@ DAT 中没有匹配项并不代表游戏文件已损坏。BIOS 检查需要连�
 
 </details>
 
-[下载 Windows x64 版（单个 EXE）](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)，在电脑上管理 TRIMUI Smart Pro 的游戏和存档。
+[下载 Windows x64 版（单个 EXE）](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)，在电脑上管理 TRIMUI Smart Pro 的游戏和存档。
 
 无需安装，也无需 Python。双击 `TRIMUI-Manager.exe`，在左下角的「한국어」菜单中选择「简体中文」。
 
@@ -714,7 +714,7 @@ DAT 中没有匹配项并不代表游戏文件已损坏。BIOS 检查需要连�
 
 <a name="macos-zh"></a>
 
-**[⬇ 下载 macOS 版 DMG · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ 下载 macOS 版 DMG · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 适用于搭载 Apple 芯片（M1 或更新）且运行 macOS 26 或更高版本的 Mac。不支持搭载 Intel 处理器的 Mac。
 
@@ -998,7 +998,7 @@ DAT に一致する項目がなくても、ファイルが破損していると�
 
 </details>
 
-[Windows x64 版をダウンロード](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)して、TRIMUI Smart Pro のゲームとセーブデータを PC で管理できます。
+[Windows x64 版をダウンロード](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)して、TRIMUI Smart Pro のゲームとセーブデータを PC で管理できます。
 
 アプリのインストールも Python の準備も不要です。`TRIMUI-Manager.exe` をダブルクリックし、左下の「한국어」メニューから「日本語」を選びます。
 
@@ -1017,7 +1017,7 @@ DAT に一致する項目がなくても、ファイルが破損していると�
 
 <a name="macos-ja"></a>
 
-**[⬇ macOS 版 DMG をダウンロード · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ macOS 版 DMG をダウンロード · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Apple シリコン（M1 以降）搭載の Mac と macOS 26 以降で動作します。Intel プロセッサ搭載の Mac には対応していません。
 
@@ -1301,7 +1301,7 @@ Usa `A− / A+` en la guía o en las herramientas para ajustar el tamaño del te
 
 </details>
 
-[Descarga TRIMUI Manager para Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe) para gestionar los juegos y las partidas de tu Smart Pro desde el PC.
+[Descarga TRIMUI Manager para Windows x64](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe) para gestionar los juegos y las partidas de tu Smart Pro desde el PC.
 
 Ejecuta `TRIMUI-Manager.exe` directamente. No necesitas instalar la aplicación ni Python. Abre el menú **한국어** de la esquina inferior izquierda y elige **Español**.
 
@@ -1320,7 +1320,7 @@ Las **actualizaciones desde la aplicación** están disponibles a partir de la v
 
 <a name="macos-es"></a>
 
-**[⬇ Descarga el DMG para macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Descarga el DMG para macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Funciona en Mac con chip de Apple (M1 o posterior) y macOS 26 o posterior. No es compatible con Mac con procesador Intel.
 
@@ -1558,13 +1558,13 @@ No se guardan tus credenciales. Usa USB para juegos con varios archivos, copias 
 
 Узнайте, сколько места на консоли. Переносите игры на ПК и возвращайте их вместе с сохранениями.
 
-**[Скачать TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+**[Скачать TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)**
 
 Запустите файл двойным щелчком. Устанавливать программу или Python не нужно.
 
 <a name="macos-ru"></a>
 
-**[⬇ Скачать DMG для macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Скачать DMG для macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Работает на компьютерах Mac с чипом Apple (M1 или новее) и macOS 26 или новее. Компьютеры Mac с процессором Intel не поддерживаются.
 
@@ -1930,13 +1930,13 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 Confira o espaço no console, guarde jogos no PC e restaure as partidas quando quiser voltar a jogar.
 
-**[Baixar TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+**[Baixar TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)**
 
 Clique duas vezes no arquivo para abrir o app. Não é preciso instalar o app nem o Python.
 
 <a name="macos-pt"></a>
 
-**[⬇ Baixar o DMG para macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Baixar o DMG para macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Funciona em Macs com Apple Silicon (M1 ou posterior) e macOS 26 ou posterior. Macs com processador Intel não são compatíveis.
 
@@ -2302,13 +2302,13 @@ Selecione **Ampliar** para ver a captura completa do aplicativo ou a ilustraçã
 
 Xem dung lượng còn lại, chuyển trò chơi sang PC rồi khôi phục cả trò lẫn bản lưu khi muốn chơi tiếp.
 
-**[Tải xuống TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+**[Tải xuống TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)**
 
 Nhấp đúp vào tệp để mở ứng dụng. Không cần cài đặt ứng dụng hay Python.
 
 <a name="macos-vi"></a>
 
-**[⬇ Tải xuống DMG cho macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Tải xuống DMG cho macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Chạy trên máy Mac dùng chip Apple (M1 trở lên) với macOS 26 trở lên. Không hỗ trợ máy Mac dùng bộ xử lý Intel.
 
@@ -2674,13 +2674,13 @@ Chọn **Xem ảnh lớn** để xem toàn bộ ảnh chụp ứng dụng hoặc
 
 ดูพื้นที่ว่าง ย้ายเกมลงพีซี แล้วกู้คืนพร้อมเซฟเมื่อต้องการเล่นอีกครั้ง
 
-**[ดาวน์โหลด TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+**[ดาวน์โหลด TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)**
 
 ดับเบิลคลิกไฟล์เพื่อเปิดแอปได้เลย ไม่ต้องติดตั้งแอปหรือ Python
 
 <a name="macos-th"></a>
 
-**[⬇ ดาวน์โหลด DMG สำหรับ macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ ดาวน์โหลด DMG สำหรับ macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 ใช้งานได้บน Mac ที่ใช้ชิป Apple (M1 ขึ้นไป) และ macOS 26 ขึ้นไป ไม่รองรับ Mac ที่ใช้โปรเซสเซอร์ Intel
 
@@ -3048,13 +3048,13 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 اعرف المساحة المتاحة وانقل الألعاب إلى الكمبيوتر أو أعدها مع ملفات حفظها.
 
-**[تنزيل TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+**[تنزيل TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)**
 
 انقر مرتين على الملف لتشغيل التطبيق دون تثبيت برامج إضافية.
 
 <a name="macos-ar"></a>
 
-**[⬇ تنزيل ملف DMG لنظام macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ تنزيل ملف DMG لنظام macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 يعمل على أجهزة Mac المزوّدة بشريحة Apple ‏(M1 أو أحدث) مع macOS 26 أو أحدث. أجهزة Mac بمعالج Intel غير مدعومة.
 
@@ -3422,13 +3422,13 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 Consultez l’espace libre, déplacez des jeux sur le PC et remettez-les sur la console avec vos sauvegardes.
 
-**[Télécharger TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+**[Télécharger TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)**
 
 Double-cliquez sur le fichier pour lancer l’application. Aucune installation n’est nécessaire.
 
 <a name="macos-fr"></a>
 
-**[⬇ Télécharger le DMG pour macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Télécharger le DMG pour macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Fonctionne sur les Mac avec puce Apple (M1 ou ultérieure) et macOS 26 ou ultérieur. Les Mac à processeur Intel ne sont pas pris en charge.
 
@@ -3794,13 +3794,13 @@ Cliquez sur **Agrandir** pour voir la capture complète de l’application ou le
 
 Prüfe den freien Platz, verschiebe Spiele auf den PC und hole sie mit ihren Spielständen zurück.
 
-**[Herunterladen TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+**[Herunterladen TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)**
 
 Starte die Datei per Doppelklick. Du brauchst weder die App noch Python zu installieren.
 
 <a name="macos-de"></a>
 
-**[⬇ DMG für macOS herunterladen · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ DMG für macOS herunterladen · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Läuft auf Mac-Computern mit Apple Chip (M1 oder neuer) und macOS 26 oder neuer. Mac-Computer mit Intel-Prozessor werden nicht unterstützt.
 
@@ -4166,13 +4166,13 @@ Wähle **Vergrößern**, um den ganzen Screenshot der App oder die Abbildung zur
 
 Zkontrolujte volné místo na konzoli. Hry můžete přesunout na PC a později je vrátit i s uloženými pozicemi.
 
-**[Stáhnout TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
+**[Stáhnout TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)**
 
 Dvojím kliknutím na soubor aplikaci spustíte. Aplikaci ani Python nemusíte instalovat.
 
 <a name="macos-cs"></a>
 
-**[⬇ Stáhnout DMG pro macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Stáhnout DMG pro macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Funguje na Macích s čipem Apple (M1 nebo novějším) a systémem macOS 26 nebo novějším. Macy s procesorem Intel nejsou podporovány.
 
