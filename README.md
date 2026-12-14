@@ -14,15 +14,15 @@ Need room for a new game? Back up a game and its detected saves to your PC. If y
 
 Run `TRIMUI-Manager.exe` directly. No installation or Python required. &nbsp; · &nbsp; 설치 없이 바로 실행하세요.
 
-> **Windows v1.7.3 reissue** · This build restores update checks after the repository rename and fixes PSP identification and BIOS guidance. If you already have v1.7.3, finish any transfers, close the app and replace the EXE once. The app only offers automatic updates for higher versions.
+> **Windows v1.7.4** · The app checks for missing menu entries after copying games. **Repair list** adds missing games after verifying a backup of the original list. To update from the reissued v1.7.3, use **Check for updates**. If you downloaded the EXE before the repository rename, finish any transfers, close the app and replace the EXE once.
 >
-> **Windows v1.7.3 재배포** · 저장소 이름 변경 후 발생한 업데이트 확인 오류와 PSP 게임 식별 및 BIOS 안내를 수정했습니다. 같은 버전은 자동 업데이트되지 않습니다. 기존 v1.7.3 사용자는 파일 전송을 마치고 앱을 닫은 뒤 위 EXE로 한 번 교체하세요.
+> **Windows v1.7.4** · 게임을 복사한 뒤 본체 목록에 빠진 게임이 있으면 **목록 복구**로 추가하세요. 원본 목록을 PC에 백업하고 검증한 뒤 등록합니다. v1.7.3 수정본에서는 **업데이트 확인**을 누르세요. 저장소 이름 변경 전에 받은 EXE는 파일 전송을 마치고 앱을 닫은 뒤 한 번 교체하세요.
 
-**[⬇ Download for macOS · Apple Silicon DMG · Mac용 DMG 다운로드](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Download for macOS · Apple Silicon DMG · Mac용 DMG 다운로드 · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 macOS 26 or later on Apple silicon (M1 or later). Drag the app to Applications and allow it once in System Settings. &nbsp; · &nbsp; 응용 프로그램 폴더로 옮긴 뒤 시스템 설정에서 한 번 허용하세요. &nbsp; [First launch on a Mac](#macos-en) · [Mac 첫 실행 안내](#macos-ko)
 
-The Mac DMG is the original v1.7.3 build. The PSP fixes are available in the Windows EXE and source code. &nbsp; · &nbsp; Mac DMG는 기존 v1.7.3 빌드입니다. 이번 PSP 수정은 Windows EXE와 소스 코드에 반영됐습니다.
+**Mac v1.7.4** · To update, quit the app and copy the new version from the DMG to Applications. &nbsp; · &nbsp; Mac에서 업데이트하려면 앱을 종료하고 DMG에서 새 버전을 응용 프로그램 폴더로 옮기세요.
 
 **Guides in 13 languages · 13개 언어 사용 가이드**
 
@@ -45,7 +45,7 @@ The Mac DMG is the original v1.7.3 build. The PSP fixes are available in the Win
 
 ## 한국어
 
-**v1.7.3** · 동기화 화면에서 여러 게임을 한꺼번에 선택할 때 앱이 멈추던 문제를 고쳤습니다. **폴더 관리**에서 백업 위치와 게임 원본 경로를 함께 설정할 수 있습니다. 사용 가이드에는 확대해서 볼 수 있는 앱 화면과 게임기 조작 그림을 추가했습니다.
+**v1.7.4** · 게임을 설치하거나 복원하면 본체 목록에 등록됐는지 확인합니다. 빠진 게임은 **목록 복구**에서 골라 추가하세요. 앱이 원본 목록을 PC에 백업하고 백업 파일을 검증한 뒤 선택한 게임만 등록합니다.
 
 <details>
 <summary>PC 라이브러리 · 동기화 · BIOS · Wi-Fi 전송</summary>
@@ -88,6 +88,10 @@ PPSSPP · PSP 게임에는 별도 BIOS가 필요 없습니다. BIOS 검사는 �
 
 ![관리 도구 → 게임 목록 관리](docs/screenshots/ko-lists.png)
 
+**게임기 목록 복구**  게임을 복사하면 목록에 등록됐는지 자동으로 확인합니다. ‘관리 도구 → 게임 목록 관리 → 목록 복구’에서 기종과 빠진 게임을 고른 뒤 ‘선택한 게임 등록’을 누르고 ‘등록하기’로 확인하세요. 원본 목록은 PC에 자동으로 백업됩니다. 복구를 지원하지 않는 기종은 본체에서 Game → MENU → Refresh Roms를 선택하세요.
+
+![게임기 목록 복구](docs/screenshots/ko-repair.png)
+
 **[Wi-Fi 전송 · mDNS](docs/screenshots/ko-wifi.png)**  ‘게임기 찾기’는 같은 Wi-Fi에서 mDNS로 자신을 알리는 게임기를 찾습니다. 목록에 없으면 IP 주소를 입력하세요. 주소와 키 지문을 기억하도록 설정하면 다음에 이 창을 열 때 다시 연결을 시도합니다. 매번 키 지문을 대조하고 직접 로그인하세요. SFTP 연결 후 ‘기기 상태’를 열면 3초마다 갱신되며 지원하지 않는 값은 —로 표시됩니다.
 
 **사용 가이드**와 **관리 도구**에서 오른쪽 위 `A− / A+`로 글자 크기를 바꿀 수 있습니다. 두 화면에 함께 적용되며 다음 실행 때도 유지됩니다.
@@ -98,7 +102,7 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 [Windows x64용 단일 EXE 다운로드](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe) 후 `TRIMUI-Manager.exe`를 더블 클릭하세요. 별도 설치나 Python이 필요 없습니다. 언어는 왼쪽 아래 **한국어** 메뉴에서 바꿀 수 있습니다.
 
-> **기존 Windows 사용자** · 저장소 이름이 바뀌기 전에 받은 EXE는 업데이트를 확인할 수 없습니다. v1.7.3을 쓰고 있어도 파일 전송이 끝나면 앱을 닫고 위 링크의 EXE로 한 번 교체하세요. 이후에는 앱에서 새 버전을 확인할 수 있습니다.
+> **기존 Windows 사용자** · v1.7.3 수정본에서는 앱의 **업데이트 확인**을 누르세요. 저장소 이름 변경 전에 받은 EXE는 업데이트를 확인할 수 없습니다. 파일 전송을 마치고 앱을 닫은 뒤 위 링크에서 받은 EXE로 한 번 교체하세요.
 
 <details>
 <summary>업데이트 확인과 설치 방법 · 화면 보기</summary>
@@ -113,7 +117,7 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 <a name="macos-ko"></a>
 
-**[⬇ macOS용 DMG 다운로드 · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ macOS용 DMG 다운로드 · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 M1 이상의 Apple Silicon Mac, macOS 26 이상에서 실행됩니다. Intel Mac은 지원하지 않습니다.
 
@@ -348,7 +352,7 @@ SD 카드만으로는 설치된 버전을 확인할 수 없습니다. 펌웨어 
 
 ## English
 
-**v1.7.3** · Fixed a freeze when selecting many games at once in Sync. Use **Manage folders** to set your backup location and game sources in one place. You can now zoom in on app screenshots and handheld diagrams in the guides.
+**v1.7.4** · After an install or restore, the app checks whether the handheld lists each game. Use **Repair list** to select missing games. The app saves and verifies a backup of the original list on your PC before adding only the games you selected.
 
 <details>
 <summary>PC library · Sync · BIOS · Wi-Fi transfer</summary>
@@ -391,6 +395,10 @@ PPSSPP · PSP games don’t need a separate BIOS. The read-only BIOS check needs
 
 ![Tools → Game lists](docs/screenshots/en-lists.png)
 
+**Repair the handheld’s game list**  After copying games, the app checks whether they appear in the list. Open Tools → Game lists → Repair list, choose a system and select the missing games. Click Add selected games, then Add to list. The app backs up the original list to your PC first. If repair is unavailable, choose Game → MENU → Refresh Roms on the handheld.
+
+![Repair the handheld’s game list](docs/screenshots/en-repair.png)
+
 **[Wi-Fi transfer · mDNS](docs/screenshots/en-wifi.png)**  Find handhelds lists devices advertising via mDNS on the same Wi-Fi. If yours is missing, enter its IP address. Remember the address and fingerprint to reconnect next time you open this window. Verify the fingerprint and sign in each time. After SFTP login, open Device status for readings every 3 seconds. A dash (—) means no reading is available.
 
 Use `A− / A+` in **User guide** or **Tools** to adjust the text size. Both screens remember your choice the next time you open the app.
@@ -401,7 +409,7 @@ Use `A− / A+` in **User guide** or **Tools** to adjust the text size. Both scr
 
 Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **English** from the menu at the bottom left, initially labeled **한국어**.
 
-> **Existing Windows users** · Copies downloaded before the repository was renamed cannot check for updates. Even if you have v1.7.3, finish any transfers, close the app and replace the EXE once using the link above. Future update checks will work in the app.
+> **Existing Windows users** · In the reissued v1.7.3, select **Check for updates**. An EXE downloaded before the repository was renamed cannot check for updates. Finish any transfers, close the app and replace that EXE once using the link above.
 
 <details>
 <summary>Check for and install updates · View screenshot</summary>
@@ -416,7 +424,7 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **
 
 <a name="macos-en"></a>
 
-**[⬇ Download the macOS DMG · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Download the macOS DMG · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Runs on Mac computers with Apple silicon (M1 or later) and macOS 26 or later. Intel-based Mac computers aren’t supported.
 
@@ -652,7 +660,7 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 ## 简体中文
 
-**v1.7.3** · 修复了同步时批量选择大量游戏可能导致应用卡死的问题。现在可在「管理文件夹」中统一设置备份位置和游戏来源。两份指南都支持放大查看应用截图或掌机操作示意图。
+**v1.7.4** · 安装或恢复游戏后，应用会检查游戏是否已出现在掌机列表中。在「修复列表」中选择遗漏的游戏。应用会先将原列表备份到电脑并校验备份，然后只添加你选中的游戏。
 
 <details>
 <summary>电脑游戏库 · 同步 · BIOS · Wi-Fi 传输</summary>
@@ -695,6 +703,10 @@ PPSSPP · PSP 游戏无需额外的 BIOS 文件。BIOS 检查需要连接存储�
 
 ![管理工具 → 游戏列表](docs/screenshots/zh-lists.png)
 
+**修复掌机游戏列表**  复制游戏后，应用会自动检查游戏是否已列入列表。打开“管理工具 → 游戏列表 → 修复列表”，选择平台并勾选遗漏的游戏，点击“添加所选游戏”，再点击“添加到列表”。应用会先将原列表备份到电脑。如果不支持修复，请在掌机上选择 Game → MENU → Refresh Roms。
+
+![修复掌机游戏列表](docs/screenshots/zh-repair.png)
+
 **[Wi-Fi 传输 · mDNS](docs/screenshots/zh-wifi.png)**  “查找掌机”会列出同一 Wi-Fi 下通过 mDNS 广播的设备。若找不到，请输入 IP 地址。记住地址和密钥指纹后，下次打开此窗口时会尝试重新连接。每次都要核对指纹并手动登录。通过 SFTP 登录后，打开“设备状态”即可查看每 3 秒更新一次的数据。— 表示无可用数据。
 
 在**使用指南**或**管理工具**中，点击 `A− / A+` 调整字号。两个页面共用此设置，下次打开时仍然有效。
@@ -705,7 +717,7 @@ PPSSPP · PSP 游戏无需额外的 BIOS 文件。BIOS 检查需要连接存储�
 
 无需安装，也无需 Python。双击 `TRIMUI-Manager.exe`，在左下角的「한국어」菜单中选择「简体中文」。
 
-> **Windows 用户请注意** · 仓库更名之前下载的 EXE 无法检查更新。即使已是 v1.7.3，也请等文件传输结束后关闭应用，用上方链接下载的 EXE 替换旧文件。此后即可在应用内检查更新。
+> **Windows 用户请注意** · 如果使用的是重新发布的 v1.7.3，请在应用中点击「检查更新」。仓库更名前下载的 EXE 无法检查更新。请等文件传输结束后关闭应用，用上方链接下载的 EXE 替换旧文件一次即可。
 
 <details>
 <summary>检查并安装更新 · 查看截图</summary>
@@ -720,7 +732,7 @@ PPSSPP · PSP 游戏无需额外的 BIOS 文件。BIOS 检查需要连接存储�
 
 <a name="macos-zh"></a>
 
-**[⬇ 下载 macOS 版 DMG · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ 下载 macOS 版 DMG · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 适用于搭载 Apple 芯片（M1 或更新）且运行 macOS 26 或更高版本的 Mac。不支持搭载 Intel 处理器的 Mac。
 
@@ -955,7 +967,7 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 ## 日本語
 
-**v1.7.3** · 同期画面で多数のゲームを一度に選択するとアプリが応答しなくなる問題を修正しました。「フォルダー管理」でバックアップ先とゲームファイルの場所をまとめて設定できます。ガイドには、拡大できるアプリの画面例と本体の操作図を追加しました。
+**v1.7.4** · ゲームの追加・復元後に、本体の一覧への登録状況を確認します。表示されないゲームを「リスト修復」で選んでください。元の一覧を PC にバックアップして内容を検証した後、選択したゲームだけを登録します。
 
 <details>
 <summary>PCライブラリ · 同期 · BIOS · Wi-Fi 転送</summary>
@@ -998,6 +1010,10 @@ PPSSPP · PSP ゲームには別途 BIOS を用意する必要はありません
 
 ![管理ツール → ゲームリスト](docs/screenshots/ja-lists.png)
 
+**本体のゲームリストを修復**  ゲームをコピーすると、リストに登録されているか自動で確認します。「管理ツール → ゲームリスト → リスト修復」で機種と未登録のゲームを選び、「選んだゲームを追加」を押して「追加する」で確定します。追加前に元のリストが PC にバックアップされます。修復に対応していない場合は、本体で Game → MENU → Refresh Roms を選んでください。
+
+![本体のゲームリストを修復](docs/screenshots/ja-repair.png)
+
 **[Wi-Fi 転送 · mDNS](docs/screenshots/ja-wifi.png)**  「本体を探す」では同じ Wi-Fi 内で mDNS により通知している本体を探します。見つからなければ IP アドレスを入力してください。アドレスと鍵の指紋を記憶すると、次回この画面を開いたときに再接続を試みます。毎回指紋を照合してログインしてください。SFTP 接続後に「本体の状態」を開くと 3 秒ごとに更新されます。取得できない値は — で示します。
 
 **使い方ガイド**と**管理ツール**の `A− / A+` で文字サイズを変更できます。設定は両方の画面に適用され、次回起動時も維持されます。
@@ -1008,7 +1024,7 @@ PPSSPP · PSP ゲームには別途 BIOS を用意する必要はありません
 
 アプリのインストールも Python の準備も不要です。`TRIMUI-Manager.exe` をダブルクリックし、左下の「한국어」メニューから「日本語」を選びます。
 
-> **Windows 版をお使いの方へ** · リポジトリ名の変更前にダウンロードした EXE では更新を確認できません。v1.7.3 でも、転送が終わったらアプリを閉じ、上のリンクからダウンロードした EXE に一度だけ置き換えてください。以降はアプリ内で更新を確認できます。
+> **Windows 版をお使いの方へ** · 修正版 v1.7.3 ではアプリ内の「更新を確認」を押してください。リポジトリ名の変更前に入手した EXE では更新を確認できません。転送が完了してからアプリを閉じ、上のリンクからダウンロードした EXE に一度だけ置き換えてください。
 
 <details>
 <summary>更新の確認とインストール方法 · 画面を見る</summary>
@@ -1023,7 +1039,7 @@ PPSSPP · PSP ゲームには別途 BIOS を用意する必要はありません
 
 <a name="macos-ja"></a>
 
-**[⬇ macOS 版 DMG をダウンロード · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ macOS 版 DMG をダウンロード · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Apple シリコン（M1 以降）搭載の Mac と macOS 26 以降で動作します。Intel プロセッサ搭載の Mac には対応していません。
 
@@ -1258,7 +1274,7 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 ## Español
 
-**v1.7.3** · Se corrigió un bloqueo al seleccionar muchos juegos a la vez en Sincronizar. En **Gestionar carpetas** puedes configurar el destino de las copias y el origen de los juegos. Las guías incluyen capturas y esquemas que puedes ampliar.
+**v1.7.4** · Tras instalar o restaurar un juego, la aplicación comprueba si aparece en la consola. En **Reparar lista**, elige los juegos que faltan. La aplicación guarda una copia de la lista original en el PC y la verifica antes de añadir solo los juegos seleccionados.
 
 <details>
 <summary>Biblioteca del PC · Sincronizar · BIOS · Transferencia Wi-Fi</summary>
@@ -1301,6 +1317,10 @@ PPSSPP · Los juegos de PSP no necesitan una BIOS aparte. La comprobación de BI
 
 ![Herramientas → Listas de juegos](docs/screenshots/es-lists.png)
 
+**Reparar la lista de la consola**  Al copiar juegos, la aplicación comprueba si aparecen en la lista. Abre «Herramientas → Listas de juegos → Reparar lista», elige la plataforma y marca los juegos que faltan. Pulsa «Añadir juegos elegidos» y luego «Añadir a la lista». Antes de añadirlos, se guarda una copia de la lista en el PC. Si la reparación no está disponible, elige Game → MENU → Refresh Roms en la consola.
+
+![Reparar la lista de la consola](docs/screenshots/es-repair.png)
+
 **[Transferencia Wi-Fi · mDNS](docs/screenshots/es-wifi.png)**  Buscar consolas muestra las que se anuncian por mDNS en la misma red Wi-Fi. Si la tuya no aparece, introduce su IP. Si guardas la dirección y la huella, la aplicación intentará reconectarse al abrir esta ventana. Verifica la huella e inicia sesión cada vez. Tras conectar por SFTP, abre Estado de la consola. Los datos se actualizan cada 3 segundos y — indica que no hay lectura.
 
 Usa `A− / A+` en la guía o en las herramientas para ajustar el tamaño del texto. La aplicación guarda tu elección para ambas pantallas.
@@ -1311,7 +1331,7 @@ Usa `A− / A+` en la guía o en las herramientas para ajustar el tamaño del te
 
 Ejecuta `TRIMUI-Manager.exe` directamente. No necesitas instalar la aplicación ni Python. Abre el menú **한국어** de la esquina inferior izquierda y elige **Español**.
 
-> **Si ya usas Windows** · El EXE descargado antes del cambio de nombre del repositorio no puede buscar actualizaciones. Incluso si tienes la versión 1.7.3, espera a que terminen las transferencias, cierra la aplicación y sustituye el EXE una vez con el del enlace anterior. Después podrás buscar actualizaciones desde la aplicación.
+> **Si ya usas Windows** · Si usas la edición corregida de v1.7.3, pulsa **Buscar actualizaciones**. El EXE descargado antes del cambio de nombre del repositorio no puede buscar actualizaciones. Cuando terminen las transferencias, cierra la aplicación y sustituye ese EXE una sola vez por el del enlace anterior.
 
 <details>
 <summary>Cómo buscar e instalar actualizaciones · Ver captura</summary>
@@ -1326,7 +1346,7 @@ Ejecuta `TRIMUI-Manager.exe` directamente. No necesitas instalar la aplicación 
 
 <a name="macos-es"></a>
 
-**[⬇ Descarga el DMG para macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Descarga el DMG para macOS · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Funciona en Mac con chip de Apple (M1 o posterior) y macOS 26 o posterior. No es compatible con Mac con procesador Intel.
 
@@ -1568,11 +1588,11 @@ No se guardan tus credenciales. Usa USB para juegos con varios archivos, copias 
 
 Запустите файл двойным щелчком. Устанавливать программу или Python не нужно.
 
-> **Для пользователей Windows** · EXE, загруженный до переименования репозитория, не может проверить обновления. Даже если у вас v1.7.3, дождитесь окончания передачи файлов, закройте приложение и один раз замените EXE файлом по ссылке выше. После этого можно проверять обновления в приложении.
+> **Для пользователей Windows** · В исправленной версии v1.7.3 нажмите «Проверить обновления». Если вы скачали EXE до переименования репозитория, поиск обновлений не работает. Дождитесь окончания передачи файлов, закройте приложение и один раз замените EXE файлом по ссылке выше.
 
 <a name="macos-ru"></a>
 
-**[⬇ Скачать DMG для macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Скачать DMG для macOS · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Работает на компьютерах Mac с чипом Apple (M1 или новее) и macOS 26 или новее. Компьютеры Mac с процессором Intel не поддерживаются.
 
@@ -1600,7 +1620,7 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 </details>
 
-**v1.7.3** · Исправлено зависание при выборе большого числа игр для синхронизации. В разделе «Управление папками» можно указать папку резервных копий и расположение исходных файлов игр. Снимки экрана и схемы в руководствах можно увеличивать.
+**v1.7.4** · После установки или восстановления игры приложение проверяет, появилась ли она в списке на консоли. На вкладке «Исправить список» выберите недостающие игры. Приложение сохранит резервную копию исходного списка на ПК, проверит её и добавит только выбранные игры.
 
 <details>
 <summary>Игры на ПК · Синхронизация · BIOS · Передача по Wi-Fi</summary>
@@ -1642,6 +1662,10 @@ PPSSPP · Для игр PSP отдельный BIOS не нужен. Прове�
 **Инструменты → Списки игр**  Выберите систему и измените названия или загрузите их из `gamelist.xml`. Меняются только имеющиеся записи штатного `cache7`. Исходный кеш сохраняется на ПК. Обновление списка на консоли может сбросить названия. Историю игр можно экспортировать в CSV или HTML, а коллекции передавать в JSON.
 
 ![Инструменты → Списки игр](docs/screenshots/ru-lists.png)
+
+**Исправить список игр на консоли**  После копирования приложение проверяет, появились ли игры в списке. Откройте «Инструменты → Списки игр → Исправить список», выберите платформу и отметьте пропущенные игры. Нажмите «Добавить выбранные игры», затем «Добавить в список». Сначала приложение сохранит копию исходного списка на ПК. Если исправление недоступно, на консоли выберите Game → MENU → Refresh Roms.
+
+![Исправить список игр на консоли](docs/screenshots/ru-repair.png)
 
 **[Передача по Wi-Fi · mDNS](docs/screenshots/ru-wifi.png)**  Нажмите «Найти консоли», чтобы увидеть устройства с mDNS в той же сети Wi-Fi. Если консоли нет в списке, введите IP-адрес. Сохраните адрес и отпечаток ключа, чтобы при следующем открытии окна приложение попыталось подключиться снова. Каждый раз сверяйте отпечаток и входите вручную. После входа по SFTP откройте «Состояние консоли». Данные обновляются каждые 3 секунды. Прочерк (—) означает отсутствие данных.
 
@@ -1942,11 +1966,11 @@ Confira o espaço no console, guarde jogos no PC e restaure as partidas quando q
 
 Clique duas vezes no arquivo para abrir o app. Não é preciso instalar o app nem o Python.
 
-> **Para quem já usa o app no Windows** · O EXE baixado antes da mudança de nome do repositório não consegue verificar atualizações. Mesmo se você já usa a v1.7.3, aguarde o fim das transferências, feche o app e substitua o EXE uma vez pelo arquivo do link acima. Depois, volte a verificar atualizações pelo app.
+> **Para quem já usa o app no Windows** · Na versão corrigida da v1.7.3, clique em **Buscar atualizações**. O EXE baixado antes da mudança de nome do repositório não consegue buscar atualizações. Aguarde o fim das transferências, feche o app e substitua esse EXE uma vez pelo arquivo do link acima.
 
 <a name="macos-pt"></a>
 
-**[⬇ Baixar o DMG para macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Baixar o DMG para macOS · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Funciona em Macs com Apple Silicon (M1 ou posterior) e macOS 26 ou posterior. Macs com processador Intel não são compatíveis.
 
@@ -1974,7 +1998,7 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 </details>
 
-**v1.7.3** · Corrigimos o travamento ao selecionar muitos jogos de uma vez para sincronizar. Em **Gerenciar pastas**, configure o destino dos backups e a origem dos jogos. Agora você pode ampliar as capturas de tela e as ilustrações nos guias.
+**v1.7.4** · Depois de instalar ou restaurar um jogo, o app verifica se ele aparece na lista do console. Em **Reparar lista**, escolha os jogos que faltam. O app salva e verifica um backup da lista original no PC antes de adicionar apenas os jogos selecionados.
 
 <details>
 <summary>Biblioteca do PC · Sincronizar · BIOS · Transferência Wi-Fi</summary>
@@ -2016,6 +2040,10 @@ PPSSPP · Jogos de PSP não precisam de uma BIOS separada. A verificação de BI
 **Ferramentas → Listas de jogos**  Escolha um sistema e edite os nomes ou importe-os de `gamelist.xml`. Só as entradas existentes no `cache7` original são alteradas. O app salva um backup do cache no PC. Atualizar a lista no console pode redefinir os nomes. Exporte o histórico em CSV ou HTML e compartilhe coleções em JSON.
 
 ![Ferramentas → Listas de jogos](docs/screenshots/pt-lists.png)
+
+**Reparar a lista de jogos do console**  Após a cópia, o aplicativo verifica se os jogos aparecem na lista. Abra “Ferramentas → Listas de jogos → Reparar lista”, escolha a plataforma e marque os jogos que faltam. Clique em “Adicionar jogos selecionados” e depois em “Adicionar à lista”. O aplicativo faz um backup da lista original no PC antes de alterá-la. Se o reparo não estiver disponível, escolha Game → MENU → Refresh Roms no console.
+
+![Reparar a lista de jogos do console](docs/screenshots/pt-repair.png)
 
 **[Transferência Wi-Fi · mDNS](docs/screenshots/pt-wifi.png)**  Buscar consoles lista os aparelhos que se anunciam por mDNS na mesma rede Wi-Fi. Se o seu não aparecer, digite o IP. Salve o endereço e a impressão digital da chave para tentar reconectar ao abrir a janela de novo. Confira a impressão digital e entre a cada conexão. Após entrar pelo SFTP, abra Estado do console. A tela é atualizada a cada 3 segundos. Um traço (—) indica que não há dados.
 
@@ -2316,11 +2344,11 @@ Xem dung lượng còn lại, chuyển trò chơi sang PC rồi khôi phục c�
 
 Nhấp đúp vào tệp để mở ứng dụng. Không cần cài đặt ứng dụng hay Python.
 
-> **Dành cho người đang dùng Windows** · Tệp EXE tải trước khi kho mã đổi tên không thể kiểm tra bản cập nhật. Kể cả khi đang dùng v1.7.3, hãy chờ truyền tệp xong, đóng ứng dụng và thay tệp EXE bằng bản tải từ liên kết trên. Bạn chỉ cần làm một lần để có thể kiểm tra cập nhật trong ứng dụng.
+> **Dành cho người đang dùng Windows** · Nếu dùng bản v1.7.3 đã sửa lỗi, hãy bấm **Kiểm tra cập nhật** trong ứng dụng. Tệp EXE tải trước khi kho mã đổi tên không thể kiểm tra cập nhật. Chờ truyền tệp xong, đóng ứng dụng rồi thay tệp EXE cũ bằng tệp tải từ liên kết trên. Bạn chỉ cần làm như vậy một lần.
 
 <a name="macos-vi"></a>
 
-**[⬇ Tải xuống DMG cho macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Tải xuống DMG cho macOS · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Chạy trên máy Mac dùng chip Apple (M1 trở lên) với macOS 26 trở lên. Không hỗ trợ máy Mac dùng bộ xử lý Intel.
 
@@ -2348,7 +2376,7 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 </details>
 
-**v1.7.3** · Đã khắc phục lỗi ứng dụng bị treo khi chọn nhiều trò chơi cùng lúc để đồng bộ. Trong **Quản lý thư mục**, bạn có thể đặt nơi lưu bản sao lưu và chọn thư mục chứa trò chơi gốc. Bạn có thể phóng to ảnh chụp màn hình và hình minh họa trong hướng dẫn.
+**v1.7.4** · Sau khi cài đặt hoặc khôi phục trò chơi, ứng dụng kiểm tra xem trò chơi đã có trong danh sách trên máy chơi game chưa. Trong mục **Sửa danh sách**, hãy chọn các trò chơi còn thiếu. Ứng dụng sẽ sao lưu danh sách gốc vào PC và kiểm tra bản sao lưu trước khi thêm các trò chơi bạn đã chọn.
 
 <details>
 <summary>Thư viện PC · Đồng bộ · BIOS · Truyền qua Wi-Fi</summary>
@@ -2390,6 +2418,10 @@ PPSSPP · Trò chơi PSP không cần BIOS riêng. Kiểm tra BIOS chỉ đọc 
 **Công cụ → Danh sách trò chơi**  Chọn hệ máy rồi sửa tên hoặc nhập từ `gamelist.xml`. Ứng dụng chỉ sửa mục có sẵn trong `cache7` gốc và sao lưu bộ nhớ đệm vào PC. Làm mới danh sách trên máy có thể đặt lại tên. Bạn có thể xuất lịch sử chơi sang CSV hoặc HTML và chia sẻ bộ sưu tập bằng JSON.
 
 ![Công cụ → Danh sách trò chơi](docs/screenshots/vi-lists.png)
+
+**Sửa danh sách trò chơi trên máy**  Sau khi sao chép, ứng dụng tự kiểm tra xem trò chơi đã có trong danh sách chưa. Mở “Công cụ → Danh sách trò chơi → Sửa danh sách”, chọn hệ máy và đánh dấu các trò chơi còn thiếu. Bấm “Thêm trò chơi đã chọn”, rồi “Thêm vào danh sách”. Ứng dụng sẽ sao lưu danh sách gốc vào PC trước khi thêm trò chơi. Nếu không thể sửa danh sách, hãy chọn Game → MENU → Refresh Roms trên máy chơi game.
+
+![Sửa danh sách trò chơi trên máy](docs/screenshots/vi-repair.png)
 
 **[Truyền qua Wi-Fi · mDNS](docs/screenshots/vi-wifi.png)**  Chọn Tìm máy chơi game để xem các máy thông báo qua mDNS trên cùng mạng Wi-Fi. Nếu không thấy máy, hãy nhập địa chỉ IP. Lưu địa chỉ và vân tay khóa để ứng dụng thử kết nối lại lần sau khi mở cửa sổ này. Luôn đối chiếu vân tay khóa và đăng nhập thủ công. Sau khi đăng nhập SFTP, mở Trạng thái thiết bị để xem dữ liệu cập nhật mỗi 3 giây. Dấu — cho biết không có dữ liệu.
 
@@ -2690,11 +2722,11 @@ Chọn **Xem ảnh lớn** để xem toàn bộ ảnh chụp ứng dụng hoặc
 
 ดับเบิลคลิกไฟล์เพื่อเปิดแอปได้เลย ไม่ต้องติดตั้งแอปหรือ Python
 
-> **สำหรับผู้ใช้ Windows** · ไฟล์ EXE ที่ดาวน์โหลดก่อนเปลี่ยนชื่อคลังโค้ดจะตรวจหาการอัปเดตไม่ได้ แม้จะใช้ v1.7.3 อยู่ ให้รอจนโอนไฟล์เสร็จ ปิดแอป แล้วแทนที่ไฟล์ EXE ด้วยไฟล์จากลิงก์ด้านบนเพียงครั้งเดียว หลังจากนั้นจะตรวจหาการอัปเดตในแอปได้
+> **สำหรับผู้ใช้ Windows** · หากใช้ v1.7.3 รุ่นแก้ไข ให้กด “ตรวจหาอัปเดต” ในแอป ไฟล์ EXE ที่ดาวน์โหลดก่อนเปลี่ยนชื่อคลังโค้ดจะตรวจหาอัปเดตไม่ได้ ให้รอจนโอนไฟล์เสร็จ ปิดแอป แล้วแทนที่ไฟล์ EXE ด้วยไฟล์จากลิงก์ด้านบนเพียงครั้งเดียว
 
 <a name="macos-th"></a>
 
-**[⬇ ดาวน์โหลด DMG สำหรับ macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ ดาวน์โหลด DMG สำหรับ macOS · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 ใช้งานได้บน Mac ที่ใช้ชิป Apple (M1 ขึ้นไป) และ macOS 26 ขึ้นไป ไม่รองรับ Mac ที่ใช้โปรเซสเซอร์ Intel
 
@@ -2722,7 +2754,7 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 </details>
 
-**v1.7.3** · แก้ปัญหาแอปค้างเมื่อเลือกเกมจำนวนมากพร้อมกันเพื่อซิงค์แล้ว กำหนดตำแหน่งเก็บข้อมูลสำรองและที่อยู่ไฟล์เกมต้นฉบับได้ใน “จัดการโฟลเดอร์” คู่มือมีภาพหน้าจอและภาพประกอบที่กดขยายได้
+**v1.7.4** · หลังติดตั้งหรือกู้คืนเกม แอปจะตรวจว่าเกมปรากฏในรายการบนเครื่องเกมหรือยัง เลือกเกมที่ขาดไปใน “ซ่อมรายการ” แอปจะสำรองรายการเดิมไว้ในพีซีและตรวจสอบสำเนาก่อนเพิ่มเฉพาะเกมที่เลือก
 
 <details>
 <summary>คลังเกมบนพีซี · ซิงค์ · BIOS · โอนผ่าน Wi-Fi</summary>
@@ -2764,6 +2796,10 @@ PPSSPP · เกม PSP ไม่ต้องใช้ไฟล์ BIOS แย�
 **เครื่องมือ → รายชื่อเกม**  เลือกระบบแล้วแก้ไขชื่อหรือนำเข้าจาก `gamelist.xml` แอปจะแก้ไขเฉพาะรายการเดิมใน `cache7` ของระบบเดิม และสำรองแคชไว้ในพีซี การรีเฟรชรายการบนเครื่องเกมอาจรีเซ็ตชื่อได้ ส่งออกประวัติการเล่นเป็น CSV หรือ HTML และแชร์คอลเลกชันด้วย JSON
 
 ![เครื่องมือ → รายชื่อเกม](docs/screenshots/th-lists.png)
+
+**ซ่อมรายการเกมบนเครื่อง**  หลังคัดลอกเกม แอปจะตรวจสอบอัตโนมัติว่าเกมอยู่ในรายการหรือยัง เปิด “เครื่องมือ → รายชื่อเกม → ซ่อมรายการ” เลือกระบบและเกมที่ตกหล่น กด “เพิ่มเกมที่เลือก” แล้วกด “เพิ่มลงในรายการ” แอปจะสำรองรายการเดิมไว้บนพีซีก่อนเพิ่มเกม หากระบบไม่รองรับการซ่อม ให้เลือก Game → MENU → Refresh Roms บนเครื่องเกม
+
+![ซ่อมรายการเกมบนเครื่อง](docs/screenshots/th-repair.png)
 
 **[โอนผ่าน Wi-Fi · mDNS](docs/screenshots/th-wifi.png)**  เลือก “ค้นหาเครื่องเกม” เพื่อดูเครื่องที่ประกาศผ่าน mDNS บน Wi-Fi เดียวกัน หากไม่พบให้ป้อนที่อยู่ IP เลือกจดจำที่อยู่และลายนิ้วมือคีย์เพื่อให้แอปลองเชื่อมต่ออีกครั้งเมื่อเปิดหน้าต่างนี้ในครั้งถัดไป ตรวจสอบลายนิ้วมือคีย์และเข้าสู่ระบบด้วยตนเองทุกครั้ง หลังเชื่อมต่อ SFTP ให้เปิด “สถานะเครื่องเกม” ข้อมูลจะอัปเดตทุก 3 วินาที เครื่องหมาย — หมายถึงไม่มีข้อมูล
 
@@ -3066,11 +3102,11 @@ PPSSPP · เกม PSP ไม่ต้องใช้ไฟล์ BIOS แย�
 
 انقر مرتين على الملف لتشغيل التطبيق دون تثبيت برامج إضافية.
 
-> **لمستخدمي Windows** · يتعذر على ملف EXE الذي نزّلته قبل تغيير اسم المستودع البحث عن تحديثات. حتى لو كنت تستخدم الإصدار v1.7.3، انتظر انتهاء نقل الملفات ثم أغلق التطبيق واستبدل ملف EXE مرة واحدة بالملف المتاح من الرابط أعلاه. بعدها يمكنك البحث عن التحديثات من داخل التطبيق.
+> **لمستخدمي Windows** · في النسخة المصححة من v1.7.3، اضغط على «التحقق من التحديثات» داخل التطبيق. لا يمكن لملف EXE الذي نزّلته قبل تغيير اسم المستودع البحث عن تحديثات. انتظر انتهاء نقل الملفات، ثم أغلق التطبيق واستبدل ملف EXE مرة واحدة بالملف المتاح من الرابط أعلاه.
 
 <a name="macos-ar"></a>
 
-**[⬇ تنزيل ملف DMG لنظام macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ تنزيل ملف DMG لنظام macOS · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 يعمل على أجهزة Mac المزوّدة بشريحة Apple ‏(M1 أو أحدث) مع macOS 26 أو أحدث. أجهزة Mac بمعالج Intel غير مدعومة.
 
@@ -3098,7 +3134,7 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 </details>
 
-**v1.7.3** · أصلحنا مشكلة توقّف التطبيق عن الاستجابة عند تحديد عدد كبير من الألعاب للمزامنة دفعة واحدة. يمكنك ضبط موقع النسخ الاحتياطية ومصادر الألعاب معًا في «إدارة المجلدات». ويمكنك تكبير لقطات الشاشة والرسوم التوضيحية في الدليلين.
+**v1.7.4** · بعد تثبيت لعبة أو استعادتها، يتحقق التطبيق من ظهورها في قائمة الألعاب على الجهاز. اختر الألعاب المفقودة من «إصلاح القائمة». يحفظ التطبيق نسخة احتياطية من القائمة الأصلية على الكمبيوتر ويتحقق منها قبل إضافة الألعاب التي اخترتها فقط.
 
 <details>
 <summary>مكتبة الكمبيوتر · مزامنة · BIOS · النقل عبر Wi-Fi</summary>
@@ -3140,6 +3176,10 @@ PPSSPP · لا تحتاج ألعاب PSP إلى ملف BIOS منفصل. يقتص
 **الأدوات ← قوائم الألعاب**  اختر نظامًا وعدّل الأسماء أو استوردها من `gamelist.xml`. تتغير فقط العناصر الموجودة في `cache7` الأصلي، ويحتفظ الكمبيوتر بنسخة احتياطية. قد يؤدي تحديث القائمة على الجهاز إلى إعادة ضبط الأسماء. صدّر سجل اللعب بصيغة CSV أو HTML وشارك المجموعات بصيغة JSON.
 
 ![الأدوات ← قوائم الألعاب](docs/screenshots/ar-lists.png)
+
+**إصلاح قائمة الألعاب على الجهاز**  بعد نسخ الألعاب، يتحقق التطبيق تلقائيًا من ظهورها في القائمة. افتح «الأدوات ← قوائم الألعاب ← إصلاح القائمة» واختر المنصة وحدّد الألعاب الناقصة. اضغط على «إضافة الألعاب المحددة» ثم «إضافة إلى القائمة». يحفظ التطبيق أولًا نسخة احتياطية من القائمة الأصلية على الكمبيوتر. إذا لم يتوفر الإصلاح، فاختر ⁦Game → MENU → Refresh Roms⁩ على جهاز الألعاب.
+
+![إصلاح قائمة الألعاب على الجهاز](docs/screenshots/ar-repair.png)
 
 **[النقل عبر Wi-Fi · mDNS](docs/screenshots/ar-wifi.png)**  يعرض «البحث عن الأجهزة» أجهزة الألعاب التي تعلن عن نفسها عبر mDNS على شبكة Wi-Fi نفسها. إذا لم يظهر جهازك، فأدخل عنوان IP. احفظ العنوان وبصمة المفتاح ليحاول التطبيق الاتصال مجددًا عند فتح النافذة في المرة القادمة. طابق البصمة وسجّل الدخول بنفسك في كل مرة. بعد الاتصال عبر SFTP افتح «حالة الجهاز». تتجدد القراءات كل 3 ثوانٍ وتشير الشرطة (—) إلى عدم توفر القراءة.
 
@@ -3442,11 +3482,11 @@ Consultez l’espace libre, déplacez des jeux sur le PC et remettez-les sur la 
 
 Double-cliquez sur le fichier pour lancer l’application. Aucune installation n’est nécessaire.
 
-> **Si vous utilisez déjà l’application sous Windows** · Les fichiers EXE téléchargés avant le changement de nom du dépôt ne peuvent plus rechercher de mises à jour. Même avec la v1.7.3, attendez la fin des transferts, fermez l’application et remplacez le fichier EXE par celui du lien ci-dessus. Cette opération n’est nécessaire qu’une fois.
+> **Si vous utilisez déjà l’application sous Windows** · Dans la version corrigée de la v1.7.3, cliquez sur « Rechercher une mise à jour ». Le fichier EXE téléchargé avant le changement de nom du dépôt ne peut plus rechercher de mises à jour. Attendez la fin des transferts, fermez l’application et remplacez une seule fois ce fichier par celui du lien ci-dessus.
 
 <a name="macos-fr"></a>
 
-**[⬇ Télécharger le DMG pour macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Télécharger le DMG pour macOS · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Fonctionne sur les Mac avec puce Apple (M1 ou ultérieure) et macOS 26 ou ultérieur. Les Mac à processeur Intel ne sont pas pris en charge.
 
@@ -3474,7 +3514,7 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 </details>
 
-**v1.7.3** · Correction d’un blocage lors de la sélection simultanée de nombreux jeux à synchroniser. Dans **Gérer les dossiers**, choisissez l’emplacement des copies et les sources des jeux. Vous pouvez désormais agrandir les captures d’écran et les schémas des guides.
+**v1.7.4** · Après une installation ou une restauration, l’application vérifie si le jeu figure dans la liste de la console. Dans « Réparer la liste », sélectionnez les jeux manquants. L’application sauvegarde la liste d’origine sur le PC et vérifie la copie avant d’ajouter uniquement les jeux sélectionnés.
 
 <details>
 <summary>Bibliothèque PC · Synchroniser · BIOS · Transfert Wi-Fi</summary>
@@ -3516,6 +3556,10 @@ PPSSPP · Les jeux PSP ne nécessitent pas de BIOS distinct. Le contrôle du BIO
 **Outils → Listes de jeux**  Choisissez un système et modifiez les noms ou importez-les depuis `gamelist.xml`. Seules les entrées du `cache7` d’origine sont modifiées. Le cache est sauvegardé sur le PC. Actualiser la liste sur la console peut réinitialiser les noms. Exportez l’historique en CSV ou HTML et partagez les collections en JSON.
 
 ![Outils → Listes de jeux](docs/screenshots/fr-lists.png)
+
+**Réparer la liste des jeux de la console**  Après la copie, l’application vérifie si les jeux figurent dans la liste. Ouvrez « Outils → Listes de jeux → Réparer la liste », choisissez la plateforme et cochez les jeux manquants. Cliquez sur « Ajouter la sélection », puis sur « Ajouter à la liste ». L’application sauvegarde au préalable la liste d’origine sur le PC. Si la réparation est indisponible, choisissez Game → MENU → Refresh Roms sur la console.
+
+![Réparer la liste des jeux de la console](docs/screenshots/fr-repair.png)
 
 **[Transfert Wi-Fi · mDNS](docs/screenshots/fr-wifi.png)**  Rechercher des consoles affiche les appareils qui se signalent via mDNS sur le même réseau Wi-Fi. Si le vôtre n’apparaît pas, saisissez son adresse IP. Mémorisez l’adresse et l’empreinte pour tenter une reconnexion à la prochaine ouverture. Vérifiez l’empreinte et identifiez-vous à chaque fois. Après connexion SFTP, ouvrez État de la console. Les mesures sont actualisées toutes les 3 secondes. Un tiret (—) indique une donnée indisponible.
 
@@ -3816,11 +3860,11 @@ Prüfe den freien Platz, verschiebe Spiele auf den PC und hole sie mit ihren Spi
 
 Starte die Datei per Doppelklick. Du brauchst weder die App noch Python zu installieren.
 
-> **Für bisherige Windows-Nutzer** · Die vor der Umbenennung des Repositorys heruntergeladene EXE kann nicht mehr nach Updates suchen. Warte auch bei v1.7.3, bis alle Übertragungen abgeschlossen sind. Schließe dann die App und ersetze die EXE einmalig durch die Datei vom Link oben. Danach kannst du in der App wieder nach Updates suchen.
+> **Für bisherige Windows-Nutzer** · Klicke in der korrigierten Version v1.7.3 auf „Nach Updates suchen“. Eine vor der Umbenennung des Repositorys heruntergeladene EXE kann keine Updates suchen. Warte, bis alle Übertragungen abgeschlossen sind, schließe die App und ersetze die alte EXE einmalig durch die Datei aus dem Link oben.
 
 <a name="macos-de"></a>
 
-**[⬇ DMG für macOS herunterladen · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ DMG für macOS herunterladen · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Läuft auf Mac-Computern mit Apple Chip (M1 oder neuer) und macOS 26 oder neuer. Mac-Computer mit Intel-Prozessor werden nicht unterstützt.
 
@@ -3848,7 +3892,7 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 </details>
 
-**v1.7.3** · Die App reagiert jetzt auch dann, wenn du viele Spiele gleichzeitig zum Abgleich auswählst. Unter „Ordner verwalten“ legst du den Sicherungsordner und die Spielquellen fest. Screenshots und Abbildungen in den Anleitungen kannst du vergrößern.
+**v1.7.4** · Nach der Installation oder Wiederherstellung prüft die App, ob das Spiel auf dem Handheld aufgelistet ist. Wähle unter „Liste reparieren“ die fehlenden Spiele aus. Die App sichert die ursprüngliche Liste auf dem PC, prüft die Sicherung und fügt dann nur die ausgewählten Spiele hinzu.
 
 <details>
 <summary>PC-Bibliothek · Abgleichen · BIOS · WLAN-Transfer</summary>
@@ -3890,6 +3934,10 @@ PPSSPP · PSP-Spiele benötigen kein separates BIOS. Die BIOS-Prüfung liest nur
 **Werkzeuge → Spielelisten**  Wähle ein System und bearbeite die Namen oder importiere sie aus `gamelist.xml`. Nur vorhandene Einträge im originalen `cache7` ändern sich. Der Cache wird auf dem PC gesichert. Das Aktualisieren der Liste auf der Konsole kann die Namen zurücksetzen. Exportiere den Spielverlauf als CSV oder HTML und teile Sammlungen per JSON.
 
 ![Werkzeuge → Spielelisten](docs/screenshots/de-lists.png)
+
+**Spieleliste auf dem Handheld reparieren**  Nach dem Kopieren prüft die App, ob die Spiele in der Liste stehen. Öffne „Werkzeuge → Spielelisten → Liste reparieren“, wähle das System und markiere die fehlenden Spiele. Klicke auf „Ausgewählte Spiele hinzufügen“ und dann auf „Zur Liste hinzufügen“. Die App sichert die ursprüngliche Liste vorab auf dem PC. Falls die Reparatur nicht verfügbar ist, wähle auf dem Handheld Game → MENU → Refresh Roms.
+
+![Spieleliste auf dem Handheld reparieren](docs/screenshots/de-repair.png)
 
 **[WLAN-Transfer · mDNS](docs/screenshots/de-wifi.png)**  „Konsolen suchen“ zeigt Geräte an, die sich im selben WLAN per mDNS melden. Fehlt deine Konsole, gib ihre IP-Adresse ein. Speichere Adresse und Fingerabdruck, damit die App beim nächsten Öffnen dieses Fensters die Verbindung erneut aufbaut. Prüfe jedes Mal den Fingerabdruck und melde dich an. Öffne nach der SFTP-Anmeldung „Gerätestatus“. Die Werte werden alle 3 Sekunden aktualisiert. Ein Strich (—) steht für einen fehlenden Messwert.
 
@@ -4190,11 +4238,11 @@ Zkontrolujte volné místo na konzoli. Hry můžete přesunout na PC a později 
 
 Dvojím kliknutím na soubor aplikaci spustíte. Aplikaci ani Python nemusíte instalovat.
 
-> **Pro stávající uživatele Windows** · Soubor EXE stažený před přejmenováním repozitáře nedokáže vyhledat aktualizace. I když máte v1.7.3, počkejte na dokončení přenosů, zavřete aplikaci a jednou nahraďte soubor EXE tím z odkazu výše. Potom budete moci aktualizace opět vyhledávat v aplikaci.
+> **Pro stávající uživatele Windows** · V opravené verzi v1.7.3 klikněte na **Vyhledat aktualizace**. Soubor EXE stažený před přejmenováním repozitáře nedokáže vyhledat aktualizace. Počkejte na dokončení přenosů, zavřete aplikaci a jednou nahraďte původní soubor EXE souborem z odkazu výše.
 
 <a name="macos-cs"></a>
 
-**[⬇ Stáhnout DMG pro macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+**[⬇ Stáhnout DMG pro macOS · Apple Silicon · v1.7.4](https://github.com/poplar0713/trimui-smart-pro-manager/releases/download/v1.7.4/TRIMUI-Manager-macOS-arm64.dmg)**
 
 Funguje na Macích s čipem Apple (M1 nebo novějším) a systémem macOS 26 nebo novějším. Macy s procesorem Intel nejsou podporovány.
 
@@ -4222,7 +4270,7 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 </details>
 
-**v1.7.3** · Opravili jsme zamrzání aplikace při výběru velkého počtu her k synchronizaci. V nabídce **Správa složek** nastavíte umístění záloh i zdrojové složky her. Snímky obrazovky a schémata v obou návodech můžete zvětšit.
+**v1.7.4** · Po instalaci nebo obnovení hry aplikace zkontroluje, zda se hra zobrazuje v seznamu na konzoli. Na kartě **Opravit seznam** vyberte chybějící hry. Aplikace uloží zálohu původního seznamu do počítače, ověří ji a poté přidá pouze vybrané hry.
 
 <details>
 <summary>Knihovna na PC · Synchronizovat · BIOS · Přenos přes Wi-Fi</summary>
@@ -4264,6 +4312,10 @@ PPSSPP · Hry pro PSP nepotřebují samostatný BIOS. Kontrola BIOSu pouze čte 
 **Nástroje → Seznamy her**  Vyberte systém a upravte názvy nebo je importujte ze souboru `gamelist.xml`. Mění se pouze stávající položky původní mezipaměti `cache7`, kterou aplikace zálohuje na PC. Obnovením seznamu na konzoli se názvy mohou vrátit do původního stavu. Historii hraní lze exportovat do CSV nebo HTML a kolekce sdílet ve formátu JSON.
 
 ![Nástroje → Seznamy her](docs/screenshots/cs-lists.png)
+
+**Opravit seznam her na konzoli**  Po zkopírování aplikace zkontroluje, zda jsou hry v seznamu. Otevřete „Nástroje → Seznamy her → Opravit seznam“, zvolte systém a označte chybějící hry. Klikněte na „Přidat vybrané hry“ a pak na „Přidat do seznamu“. Původní seznam se předem zálohuje na PC. Pokud oprava není dostupná, na konzoli vyberte Game → MENU → Refresh Roms.
+
+![Opravit seznam her na konzoli](docs/screenshots/cs-repair.png)
 
 **[Přenos přes Wi-Fi · mDNS](docs/screenshots/cs-wifi.png)**  Volba Najít konzole zobrazí zařízení, která se ve stejné síti Wi-Fi hlásí přes mDNS. Pokud svou konzoli nevidíte, zadejte její IP adresu. Uložte adresu a otisk klíče, aby se aplikace při příštím otevření okna zkusila připojit znovu. Pokaždé ověřte otisk a přihlaste se ručně. Po připojení přes SFTP otevřete Stav konzole. Údaje se obnovují každé 3 sekundy. Pomlčka (—) označuje nedostupný údaj.
 
