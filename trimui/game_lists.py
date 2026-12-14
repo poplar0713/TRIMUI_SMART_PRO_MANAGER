@@ -10,6 +10,8 @@ from PySide6.QtWidgets import (
 )
 
 from . import list_files as files, transfer
+from .cache_page import RepairPage
+from .cache_text import cache_text
 from .dashboard import duration
 from .design import Combo, button, label
 from .dialogs import Panel, message
@@ -32,7 +34,7 @@ def _combo():
 
 
 class GameLists(Panel):
-    def __init__(self, manager, game=None):
+    def __init__(self, manager, game=None, *, repair=False):
         self.tr_list = partial(list_text, manager.lang)
         tr = self.tr_list
         super().__init__(manager, tr("title"), 685)
@@ -47,7 +49,8 @@ class GameLists(Panel):
         self.snapshot = None
         self.edits = {}
         self.focus_rom = game.rom if game else None
-        self.resize(790, min(650, manager.screen().availableGeometry().height()-70))
+        available = manager.screen().availableGeometry()
+        self.resize(min(860, available.width()-50), min(650, available.height()-70))
         self.body.setSpacing(10)
         self.body.addWidget(label(tr("title"), "section"))
         self.stack = QStackedWidget()
@@ -55,16 +58,20 @@ class GameLists(Panel):
         nav = QHBoxLayout()
         for i, (name, build) in enumerate(((tr("export"), self._export_page),
                                             (tr("names"), self._names_page),
-                                            (self.t("organize"), self._group_page))):
+                                            (self.t("organize"), self._group_page),
+                                            (cache_text(manager.lang, "tab"), None))):
             page = QWidget()
             layout = QVBoxLayout(page)
             layout.setContentsMargins(0, 4, 0, 4)
-            build(layout)
+            if build:
+                build(layout)
+            else:
+                self.repair = RepairPage(self, layout, game)
             self.stack.addWidget(page)
             tab = button(name, partial(self._page, i), "nav")
             tab.setCheckable(True)
             self.tabs.append(tab)
-            nav.addWidget(tab, 1)
+            nav.addWidget(tab)
         self.body.addLayout(nav)
         self.body.addWidget(self.stack, 1)
         self.status = label("", "muted", True)
@@ -81,7 +88,11 @@ class GameLists(Panel):
         if game and game.system in self.editable_systems:
             self.system.setCurrentText(game.system)
         self.system.currentIndexChanged.connect(self._load)
-        self._page(1 if game and game.system in self.editable_systems else 0)
+        missing = getattr(manager, "cache_missing", {})
+        if repair or (game and game.rom in missing):
+            self._page(3)
+        else:
+            self._page(1 if game and game.system in self.editable_systems else 0)
 
     def _page(self, index):
         if self.busy:
@@ -96,6 +107,8 @@ class GameLists(Panel):
             self._actions()
         elif index == 0:
             self._preview()
+        elif index == 3:
+            self.repair.load()
 
     def _job(self, operation, finished, loading=False):
         if self.busy:
@@ -377,6 +390,8 @@ class GameLists(Panel):
         self.review.setEnabled(bool(self.edits) and all(self.edits.values()))
         self.review.setText(self.tr_list("review") + (f" ({len(self.edits)})" if self.edits else ""))
         if hasattr(self, "status"):
+            self.tabs[3].setEnabled(not self.edits)
+            self.tabs[3].setToolTip(self.tr_list("unsaved") if self.edits else "")
             self.status.setText(self.tr_list("unsaved") if self.edits else
                                 self.t("game_total", n=len(self.snapshot.names)) if enabled else
                                 self.tr_list("unavailable"))

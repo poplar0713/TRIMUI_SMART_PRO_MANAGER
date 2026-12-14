@@ -134,6 +134,12 @@ class Details(Panel):
         title.setTextInteractionFlags(Qt.TextSelectableByMouse)
         meta.addWidget(title)
         meta.addWidget(label(entry.date or t("saves", n=len(g.saves)), "muted"))
+        if not entry.backup and g.rom in getattr(parent, "cache_missing", {}):
+            from .cache_text import cache_text
+            repair = button(cache_text(parent.lang, "title"), lambda: self.pick("repair"), "link")
+            repair.setIcon(icon("alert", "#ffcc86"))
+            repair.setAutoDefault(False)
+            meta.addWidget(repair, 0, Qt.AlignLeading)
         header.addLayout(meta, 1)
         self.body.addLayout(header)
         if activity_note:

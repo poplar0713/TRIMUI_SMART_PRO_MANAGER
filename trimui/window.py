@@ -13,7 +13,8 @@ from PySide6.QtWidgets import (
     QMenu, QStackedWidget, QVBoxLayout, QWidget,
 )
 
-from . import library, observations, personal, snapshots, transfer, pc_library
+from . import cache_status, library, observations, personal, snapshots, transfer, pc_library
+from .cache_text import cache_text
 from .exchange import Audit, Exchange, audit_key
 from .folders import FolderPath, LibraryFolders, registered, local_paths, accept_copy
 from .library_text import language
@@ -87,8 +88,9 @@ def scan_card(root, token, directory, auto_vault=None):
             capture = snapshots.capture(root, token, [e.game for e in entries], auto_vault)
         except (OSError, transfer.TransferError, sqlite3.Error) as exc:
             capture = exc
+    reports = cache_status.inspect_games(root, token, (entry.game for entry in entries))
     transfer._check(root, token)
-    return entries, platforms, history, counts, local_error, emulators, data, shelf, capture
+    return entries, platforms, history, counts, local_error, emulators, data, shelf, capture, reports
 
 
 class Manager(QMainWindow):
@@ -120,6 +122,7 @@ class Manager(QMainWindow):
         self.page = "games"
         self.group = None
         self.games, self.copies, self.platforms = [], [], {}
+        self.cache_reports, self.cache_missing = {}, {}
         self.initial = True
         self.poll_busy = self.scan_busy = self.vault_busy = self.multiple = False
         self.closed = False
@@ -250,6 +253,14 @@ class Manager(QMainWindow):
         body.addWidget(self.location)
         self.pc_warning = button("", self.show_pc_errors, "link", "alert")
         body.addWidget(self.pc_warning)
+        self.cache_warning = button("", self.review_missing)
+        self.cache_warning.setIcon(icon("alert", "#ffcc86"))
+        self.cache_warning.setStyleSheet("""
+            QPushButton {color:#ffda9f; background:#352b23; border:1px solid #72532e; min-height:34px;}
+            QPushButton:hover {background:#503b28; border-color:#ffc980;}
+        """)
+        self.cache_warning.hide()
+        body.addWidget(self.cache_warning)
         self.tools = QWidget()
         bar = QHBoxLayout(self.tools)
         bar.setContentsMargins(0, 3, 10, 3)
@@ -475,6 +486,13 @@ class Manager(QMainWindow):
         code = self.system.currentData()
         self.browser.explain((code,) if code else self.browser.groups.get(self.group, ()))
 
+    def review_missing(self):
+        if self.cache_missing:
+            code = self.system.currentData()
+            first = next((g for g in self.cache_missing.values() if g.system == code),
+                         next(iter(self.cache_missing.values())))
+            self.tool("repair", game=first)
+
     def filter(self):
         if self.page in ("guide", "dashboard", "emulators", "toolbox"):
             return
@@ -482,6 +500,10 @@ class Manager(QMainWindow):
         items = self.copies if pc else self.games
         self.pc_warning.setVisible(pc and bool(self.pc_issues))
         self.pc_warning.setText(f"{self.lt('unreadable')}   ·   {len(self.pc_issues)}")
+        self.cache_warning.setVisible(not pc and bool(self.cache_missing) and not self.scan_busy)
+        if self.cache_missing:
+            warning = cache_text(self.lang, "missing", n=len(self.cache_missing))
+            self.cache_warning.setText(warning + "     ·     " + cache_text(self.lang, "tab"))
         self.more.setVisible(pc or bool(self.root))
         codes = self.browser.groups.get(self.group, ())
         if self.group:
@@ -531,6 +553,9 @@ class Manager(QMainWindow):
         if pc:
             on_card = {e.game.rom.casefold() for e in self.games}
             rows = [replace(e, status=self.pc_status(e, on_card)) for e in rows]
+        elif self.cache_missing:
+            status = cache_text(self.lang, "tab")
+            rows = [replace(e, status=status) if e.game.rom in self.cache_missing else e for e in rows]
         self.grid.entries.replace(rows)
         self.grid.refresh_size()
         if rows:
@@ -665,6 +690,7 @@ class Manager(QMainWindow):
         self.update_device()
         if force or changed:
             self.games, self.platforms = [], {}
+            self.cache_reports, self.cache_missing = {}, {}
             self.data = self.history = None
             self.shelf = personal.Shelf()
             if changed:
@@ -709,7 +735,9 @@ class Manager(QMainWindow):
             self.browser.load(reset=True)
         else:
             (self.games, self.platforms, self.history, counts, local_error, emulators,
-             self.data, self.shelf, capture) = result
+             self.data, self.shelf, capture, self.cache_reports) = result
+            self.cache_missing = {g.rom: g for report in self.cache_reports.values()
+                                  for g in report.missing}
             self.update_device()
             self.apply_notes(counts, local_error)
             self.browser.load(emulators)
@@ -765,9 +793,9 @@ class Manager(QMainWindow):
                             system=game.system if game else "", path=self.root / game.rom if game else None))
         elif not self.root or self.scan_busy:
             return
-        elif key == "lists":
+        elif key in ("lists", "repair"):
             from .game_lists import GameLists
-            d = GameLists(self, game=game)
+            d = GameLists(self, game=game, repair=key == "repair")
             self.run_dialog(d)
             if d.changed:
                 self.refresh()
@@ -1009,8 +1037,9 @@ class Manager(QMainWindow):
             if dialog.exec():
                 rom = Path(dialog.rom.text())
                 art = Path(dialog.art.text()) if dialog.art.text() else None
-                self.start(root, token, partial(transfer.install, root, dialog.system.currentText(),
-                                                rom, art, reviewed=dialog.review))
+                code = dialog.system.currentText()
+                self.start(root, token, partial(transfer.install, root, code, rom, art, reviewed=dialog.review),
+                           installed=(code, f"Roms/{code}/{rom.name}"))
 
     def show_details(self, index):
         if self.progress or not index.isValid():
@@ -1048,7 +1077,7 @@ class Manager(QMainWindow):
             elif self.data and self.run_dialog(Editor(self, item)):
                 self.apply_notes(self.dashboard.counts, self.dashboard.local_error)
                 self.filter()
-        elif key in ("inspect", "lists"):
+        elif key in ("inspect", "lists", "repair"):
             self.tool(key, game)
         elif key == "local_cover":
             self.pc_cover(item)
@@ -1064,7 +1093,8 @@ class Manager(QMainWindow):
             if confirm(self, key, game, root):
                 self.start(root, token, partial(transfer.restore, root, item.backup,
                            saves_only=key == "restore_save", overwrite_saves=True,
-                           keep_shared_saves=key == "restore"))
+                           keep_shared_saves=key == "restore", expected_token=token),
+                           installed=(game.system, game.rom) if key == "restore" else None)
         elif key == "import":
             name, _ = QFileDialog.getOpenFileName(self, self.t("import"))
             if name:
@@ -1073,17 +1103,21 @@ class Manager(QMainWindow):
                     self.start(root, token, partial(transfer.import_save, root, self.vault,
                                game, Path(name), save.slots.currentData(), overwrite_saves=True))
 
-    def start(self, root, token, operation):
+    def start(self, root, token, operation, *, installed=None):
         if self.updates.busy or self.capturing:
             return
         if not root or self.progress:
             self.failure(transfer.TransferError("card"))
             return
 
+        lang = self.lang
         def run(report):
             if transfer.card_token(root) != token:
                 raise transfer.TransferError("card", root)
-            return operation(progress=report)
+            result = operation(progress=report)
+            if installed:
+                return cache_status.after_copy(root, token, [installed], lang)
+            return result
 
         self.progress = Progress(self)
         self.progress.show()
@@ -1097,7 +1131,7 @@ class Manager(QMainWindow):
         if error:
             self.failure(error)
         else:
-            body = self.t("updated")
+            body = result if isinstance(result, str) and result else self.t("updated")
             if isinstance(result, transfer.Backup):
                 body = self.t("folder") + "\n" + str(result.folder)
             if type(result) is int:

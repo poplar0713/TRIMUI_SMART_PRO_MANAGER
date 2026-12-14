@@ -15,12 +15,21 @@ from PySide6.QtWidgets import (
     QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
-from . import pc_library as pc, sync_ops as ops, transfer as tx
+from . import cache_status, pc_library as pc, sync_ops as ops, transfer as tx
 from .design import Combo, MINT, button, label, pretty_size
 from .dialogs import Panel, message
 from .jobs import submit
 from .library_text import language
 from .personal import key
+
+
+def _apply_with_status(root, token, vault, selected, lang, cancel, report):
+    completed, failed = ops.apply(root, token, vault, selected, cancel, report)
+    copied = {id(job) for job in completed}
+    targets = [(job.system, job.target) for job, action in selected
+               if action in ("install", "restore") and id(job) in copied]
+    note = cache_status.after_copy(root, token, targets, lang) if targets and not cancel.is_set() else ""
+    return completed, failed, note
 
 
 def _table(headers, stretch=0):
@@ -104,7 +113,7 @@ class Work(QDialog):
             done(result)
         if stopped:
             if result and hasattr(self, "executing"):
-                completed, failures = result
+                completed, failures = result[:2]
                 self.status.setText(f"{len(completed)} / {len(self.executing)}")
                 if failures:
                     self.owner.failure(failures[0][1])
@@ -484,12 +493,13 @@ class Exchange(Work):
         if d.exec():
             self.changed = True
             self.executing = selected
-            self.run(partial(ops.apply, self.root, self.token, self.vault, selected), self.completed, "working")
+            self.run(partial(_apply_with_status, self.root, self.token, self.vault, selected,
+                             self.owner.lang), self.completed, "working")
 
     def completed(self, result):
-        done, failures = result
+        done, failures, note = result
         if not failures:
-            message(self, self.t("success"), self.t("updated"))
+            message(self, self.t("success"), note or self.t("updated"))
             self.accept()
             return
         self.failed_only = {job.source or job.target for job, _ in self.executing if job not in done}
@@ -501,4 +511,6 @@ class Exchange(Work):
         self.change.hide()
         self.apply.setEnabled(False)
         self.status.setText(f"{self.t('error')}   ·   {len(done)} / {len(self.executing)}")
+        if note:
+            self.status.setToolTip(escape(note))
         self.owner.failure(failures[0][1])

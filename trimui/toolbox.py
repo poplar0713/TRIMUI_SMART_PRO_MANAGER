@@ -171,8 +171,9 @@ class Tools(QWidget):
                 desc.setText(inspector.hint(m.lang))
             elif key == "lists":
                 from .game_lists import list_text
+                from .cache_text import cache_text
                 title.setText(list_text(m.lang, "title"))
-                desc.setText(list_text(m.lang, "intro"))
+                desc.setText(cache_text(m.lang, "intro"))
             else:
                 title.setText(t(key))
                 desc.setText(t(key + "_hint"))

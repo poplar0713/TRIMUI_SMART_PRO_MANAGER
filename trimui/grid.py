@@ -64,9 +64,10 @@ class Entries(QAbstractListModel):
             return None
         entry = self.items[index.row()]
         if role in (Qt.DisplayRole, Qt.AccessibleTextRole):
-            return ("★ " if entry.starred else "") + entry.title + " · " + entry.game.system
+            name = ("★ " if entry.starred else "") + entry.title + " · " + entry.game.system
+            return name + (" · " + entry.status if entry.status else "")
         if role == Qt.ToolTipRole:
-            return entry.game.rom
+            return entry.game.rom + ("\n" + entry.status if entry.status else "")
         return None
 
 
@@ -132,6 +133,15 @@ class Tiles(QStyledItemDelegate):
                   MUTED, 12, False, Qt.AlignRight)
         if item.backup or item.source:
             self.line(painter, field(x, y + 51, w, 20), item.status or item.date, MINT, 12)
+        elif item.status:
+            # Keep the warning legible over light as well as dark cover art.
+            width = min(w, painter.fontMetrics().horizontalAdvance(item.status) + 30)
+            badge = field(x, art.top() + 9, width, 25)
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(QColor("#49301b"))
+            painter.drawRoundedRect(badge, 6, 6)
+            self.line(painter, badge, item.status, "#ffda9f", 12, True, Qt.AlignHCenter)
+            painter.setBrush(Qt.NoBrush)
         painter.setClipping(False)
         painter.setPen(QPen(QColor(LILAC if active else "#2d3142"), 2 if active else 1))
         painter.drawPath(path)

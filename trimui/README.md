@@ -30,6 +30,7 @@ py -3.12 -m venv .venv
 | [folders.py](folders.py) | 백업 위치와 PC 원본 설정, 드래그 앤 드롭, 폴더 경로 표시와 설정 저장 |
 | [identify.py](identify.py) · [psp_metadata.py](psp_metadata.py) · [bios.py](bios.py) · [inspector.py](inspector.py) | 기종별 DAT 가져오기, PSP 디스크 정보 읽기, 게임 체크섬 대조, 코어별 BIOS 진단 |
 | [game_lists.py](game_lists.py) · [list_files.py](list_files.py) | 표시명 편집, 순정 캐시 백업, 게임 목록과 컬렉션 가져오기 및 내보내기 |
+| [cache_status.py](cache_status.py) · [cache_repair.py](cache_repair.py) · [cache_page.py](cache_page.py) | 설치·복원 후 등록 상태 검사, 누락된 게임 선택 및 순정 목록 복구 |
 | [wifi_discovery.py](wifi_discovery.py) · [wifi_monitor.py](wifi_monitor.py) | mDNS 서비스 검색, SFTP 연결 후 기기 상태 읽기 |
 | [rom_formats.py](rom_formats.py) · [zip_check.py](zip_check.py) | 파일 헤더와 ZIP 내부의 게임 형식, 크기, CRC 검사 |
 | [check_text.py](check_text.py) · [images.py](images.py) | 검사 결과의 다국어 문구와 표지 이미지 읽기 |
@@ -160,7 +161,9 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 - [art_catalog.py](art_catalog.py)와 [artwork.py](artwork.py)는 같은 기종 안에서 연결되지 않은 이미지를 찾습니다. 사용자가 요청하면 [Libretro 이미지 저장소](https://github.com/libretro-thumbnails/libretro-thumbnails)의 Git 트리를 조회해 로컬에서 이름을 비교합니다. 미리보기와 저장에는 선택한 이미지의 공개 경로가 사용됩니다. Git 객체 해시와 디코딩을 검사하고 540×400 안에 맞춘 PNG를 기존 파일과 충돌하지 않는 위치에 추가합니다. GitHub 요청 한도에 걸리면 카드와 PC 이미지를 이용할 수 있습니다.
 - [storage_ops.py](storage_ops.py)의 배치 정리는 모든 백업을 다시 읽어 검증한 뒤 한 번에 제거합니다. 공유 파일은 카드에 남기고 확보 예상 용량에서도 제외합니다. [게임 추가](dialogs.py)에서 용량이 부족한 경우 복사 입력과 기존 트랙도 보호하고 창을 닫으면 다시 검사합니다. 진단 시에는 파일 크기별로 묶은 후보의 모든 트랙을 SHA-256으로 비교합니다. SD 카드 이전은 숨김 파일과 빈 폴더를 포함한 파일 단위 복사입니다. 드라이브 루트의 Windows 관리 폴더는 제외하며 파티션이나 부트 영역을 복제하지 않습니다.
 - 공간 확보 추천은 즐겨찾기와 최근 30일 내에 플레이한 게임을 보호합니다. 플레이 날짜를 알 수 없는 게임은 사용자가 포함하도록 지정한 경우에만 추천합니다. 추천 항목은 실행 전에 변경할 수 있습니다.
-- 게임 목록 관리는 구조를 확인한 순정 `cache7`의 기존 항목에만 표시명을 씁니다. PC에 원본을 백업하고 수정 결과를 확인합니다. 기기에서 목록을 새로 만들면 변경한 이름이 초기화될 수 있습니다. CSV·HTML은 열람용이며 컬렉션 공유는 카드의 상대 경로를 기준으로 JSON을 사용합니다.
+- **게임기 표시명**은 순정 `cache7`에 있는 항목의 이름을 편집합니다. 기기에서 목록을 새로 만들면 변경한 이름이 초기화될 수 있습니다. CSV·HTML은 열람용이며 컬렉션 공유는 카드의 상대 경로를 기준으로 JSON을 사용합니다.
+- **목록 복구**는 연결·새로 고침 시와 설치·복원 직후에 카드의 게임 경로를 순정 목록과 비교합니다. 조회할 때는 SQLite 데이터베이스를 메모리로 읽습니다. 파일 수가 같더라도 기존 별칭, 카테고리, BIOS 항목을 게임과 혼동하지 않도록 경로별로 판정합니다. 사용자가 최종 확인한 게임만 추가하며 이미 있던 행은 보존합니다. 목록이 없거나 구조가 다르거나 하위 폴더에 있는 게임은 본체의 **Game → MENU → Refresh Roms**를 안내합니다.
+- 목록에 쓰기 전에 PC 백업 폴더 아래 `Display Names/<카드 식별자>/<기종>/`에 원본을 저장하고 SHA-256을 확인합니다. 카드 교체, 원본 변경, 활성 저널이나 백업 오류가 감지되면 중단합니다. 파일 교체 직전과 직후에 내용을 재확인하며 다른 프로그램의 변경을 덮어쓰지 않습니다. 관련 테스트는 `python -m unittest tests.test_cache_repair tests.test_cache_window tests.test_game_lists`로 실행합니다.
 - [device.py](device.py)는 사용자가 확인한 TG5040의 펌웨어 버전과 [공식 릴리스](https://github.com/trimui/firmware_smartpro/releases)를 비교합니다. 펌웨어 쓰기와 Windows 앱 업데이트는 별개입니다.
 - [wifi.py](wifi.py)와 [wifi_link.py](wifi_link.py)는 사용자가 지정하거나 같은 네트워크에서 mDNS로 발견한 사설 IPv4 주소에 연결합니다. 사용자가 주소와 호스트 키 지문을 기억하도록 설정하면 다음에 Wi-Fi 창을 열 때 키를 다시 대조합니다. 키가 바뀌면 자동 연결을 중단합니다. 호스트 키를 확인한 세션에서 비밀번호 인증 후 `/mnt/SDCARD` 아래 지원 경로에 접근합니다. USB 저장 모드를 먼저 종료하세요. 단일 파일을 전송하고 다시 읽어 검증합니다. 세이브 동기화는 선택한 폴더 한 단계에서 누락 파일만 양방향 복사합니다. 충돌하거나 변경된 파일을 덮어쓰지 않습니다. 비밀번호는 저장하지 않습니다. 기기 상태 창은 인증된 연결로 3초마다 읽을 수 있는 상태만 조회합니다. 실제 기기에서 SFTP 하위 시스템을 제공해야 하며 테스트는 임시 서버에서 진행합니다.
 
@@ -176,10 +179,10 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 .\.venv\Scripts\python.exe -m unittest tests.test_releases tests.test_update_install tests.test_window -v
 ```
 
-v1.7.3의 폴더 설정, 일괄 선택, 가이드 이미지와 v1.7.2부터 지원하는 관리 도구는 다음 명령으로 확인할 수 있습니다.
+v1.7.4의 순정 게임 목록 검사와 복구, 폴더 설정, 일괄 선택, 가이드 이미지와 관리 도구는 다음 명령으로 확인할 수 있습니다.
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest tests.test_pc_sync tests.test_folders tests.test_exchange tests.test_guide tests.test_locales tests.test_inspector tests.test_game_lists tests.test_wifi_discovery -v
+.\.venv\Scripts\python.exe -m unittest tests.test_pc_sync tests.test_folders tests.test_exchange tests.test_guide tests.test_locales tests.test_inspector tests.test_game_lists tests.test_cache_repair tests.test_cache_window tests.test_wifi_discovery -v
 ```
 
 위의 `discover` 명령은 전체 테스트를 실행합니다. 다른 명령은 기능별로 검사할 때 씁니다. [테스트](../tests/)는 임시 카드와 가상 데이터를 사용합니다. 업데이트 테스트는 실제 배포 파일을 실행하지 않고 연결 실패, 취소, 파일 변조, 재시작 실패와 복구를 검증합니다.
@@ -207,7 +210,7 @@ v1.7.3의 폴더 설정, 일괄 선택, 가이드 이미지와 v1.7.2부터 지�
 
 ### GitHub 릴리스
 
-기능별로 태그를 만들지 않고 변경 사항과 회귀 테스트를 모아 한 번에 배포합니다. 새 버전을 배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.7.3`이면 릴리스 태그는 `v1.7.3`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
+기능별로 태그를 만들지 않고 변경 사항과 회귀 테스트를 모아 한 번에 배포합니다. 새 버전을 배포하기 전에 `trimui/__init__.py`의 버전을 올리고 새로 빌드합니다. 예를 들어 앱 버전이 `1.7.4`이면 릴리스 태그는 `v1.7.4`입니다. 재시작 시 두 값이 다르면 업데이트가 실패합니다. GitHub Releases에 **`TRIMUI-Manager.exe`**를 같은 파일명으로 한 번만 첨부하고 최신 정식 릴리스로 지정합니다. 자산 크기는 160 MiB 이하여야 합니다. [최신 버전 다운로드 링크](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe)의 파일과 로컬 빌드의 SHA-256이 일치하는지 확인합니다.
 
 배포에 포함되는 라이브러리의 버전을 변경할 때는 [외부 라이브러리 고지](../docs/licenses/README.md)와 번들에 포함되는 라이선스 파일도 함께 확인하세요.
 

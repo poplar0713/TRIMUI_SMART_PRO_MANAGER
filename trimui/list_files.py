@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import sqlite3
 import tempfile
+from threading import Lock
 import xml.etree.ElementTree as ET
 
 from . import library, personal, transfer
@@ -20,6 +21,7 @@ from .activity import _canonical
 from .transfer import TransferError
 
 _CACHE_LIMIT = 32 * 1024 * 1024
+_CACHE_WRITE = Lock()
 _TAG = re.compile(
     r"\s*(?:\((?:(?:USA|U|E|J|World|Europe|Japan|Korea|China|Australia|Asia|Brazil|"
     r"Canada|France|Germany|Italy|Spain|UK)(?:,\s*)?)+\)|"
@@ -217,6 +219,7 @@ def _stock_db(raw, system):
         # Reject triggers, extra tables, indexes, foreign schemas and virtual tables.
         entries = db.execute("SELECT type,name,sql FROM sqlite_schema WHERE name!='sqlite_sequence'").fetchmany(2)
         if (len(entries) != 1 or entries[0][:2] != ("table", table)
+                or not isinstance(entries[0][2], str)
                 or not entries[0][2].upper().startswith("CREATE TABLE ")):
             raise ValueError("schema")
         cols = db.execute(f'PRAGMA table_xinfo("{table}")').fetchall()
@@ -305,6 +308,52 @@ def _stage(root, token, target, old, new):
         raise
 
 
+def _backup_cache(root, token, vault, system, old, new):
+    """Keep an exact verified pre-edit image in the PC vault before staging."""
+    transfer._check(root, token)
+    directory = _backup_dir(root, token, vault, system)
+    directory.mkdir(parents=True, exist_ok=True)
+    digest = _sha(old)
+    backup = _pc(root, directory / f"{_sha(new)[:32]}-{digest}.db")
+    if not backup.exists():
+        write_new(root, backup, old)
+    if transfer._digest(backup) != digest:
+        raise TransferError("corrupt", backup)
+    return backup
+
+
+def _commit_cache(root, token, target, old, new, backup):
+    """Serialize the check-and-swap across label changes and new registrations."""
+    if not _CACHE_WRITE.acquire(blocking=False):
+        raise TransferError("changed", target)
+    try:
+        # Backup and preview may have taken time. Revalidate both paths just
+        # before staging so a moved vault or new journal blocks the change.
+        if _cache(root, token, target.parent.name) != target:
+            raise TransferError("changed", target)
+        if transfer._digest(_pc(root, backup)) != _sha(old):
+            raise TransferError("corrupt", backup)
+        _stage(root, token, target, old, new)
+        try:
+            transfer._check(root, token)
+            if transfer._digest(target) != _sha(new):
+                raise TransferError("corrupt", target)
+        except (TransferError, OSError) as error:
+            # Never roll back over a third party's changes or onto a replacement card.
+            try:
+                if _cache(root, token, target.parent.name) != target:
+                    raise TransferError("changed", target)
+                _stage(root, token, target, new, old)
+                transfer._check(root, token)
+                if transfer._digest(target) != _sha(old):
+                    raise TransferError("corrupt", target)
+            except (TransferError, OSError) as rollback:
+                raise TransferError("partial", backup) from rollback
+            raise TransferError("corrupt", backup) from error
+    finally:
+        _CACHE_WRITE.release()
+
+
 @transfer._translate_io
 def update_names(root, token, vault, snapshot, changes):
     """Apply only reviewed labels, preserving paths, sort keys and all other rows."""
@@ -329,23 +378,6 @@ def update_names(root, token, vault, snapshot, changes):
     with _stock_db(new, system) as (db, table):
         if {r: v[1] for r, v in _rows(db, table, labels).items()} != labels:
             raise TransferError("corrupt", target)
-    directory = _backup_dir(root, token, vault, system)
-    directory.mkdir(parents=True, exist_ok=True)
-    backup = _pc(root, directory / f"{_sha(new)[:32]}-{snapshot.digest}.db")
-    if not backup.exists():
-        write_new(root, backup, old)
-    if transfer._digest(backup) != snapshot.digest:
-        raise TransferError("corrupt", backup)
-    _stage(root, token, target, old, new)
-    try:
-        transfer._check(root, token)
-        if transfer._digest(target) != _sha(new):
-            raise TransferError("corrupt", target)
-    except (TransferError, OSError) as error:
-        # Never roll back over a third party's changes or onto a replacement card.
-        try:
-            _stage(root, token, target, new, old)
-        except (TransferError, OSError) as rollback:
-            raise TransferError("partial", backup) from rollback
-        raise TransferError("corrupt", backup) from error
+    backup = _backup_cache(root, token, vault, system, old, new)
+    _commit_cache(root, token, target, old, new, backup)
     return backup

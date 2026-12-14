@@ -1,6 +1,7 @@
 """Extra steps for the PC library in existing chapters. Keep menu names in sync with the UI."""
 from ..i18n import LANGUAGES, translator
 from ..art_text import COVER_HELP
+from ..cache_text import HELP as REPAIR, cache_text
 from ..inspect_text import BIOS_HELP, HELP as IDENTIFY, tr
 from ..library_text import language
 from ..list_text import HELP as LISTS, list_text, name_help
@@ -148,6 +149,7 @@ def new_steps(lang):
         ("tools_overview", t("toolbox") + arrow + tr(lang, "heading"), IDENTIFY[lang]),
         ("tools_overview", "BIOS", BIOS_HELP[lang] + ("" if lang in ("ja", "zh") else " ") + tr(lang, "bios_note")),
         ("tools_overview", t("toolbox") + arrow + list_text(lang, "title"), LISTS[lang]),
+        ("tools_overview", cache_text(lang, "title"), REPAIR[lang]),
         ("game_notes", list_text(lang, "names"), name_help(lang, t, arrow)),
         ("wifi_transfer", t("wireless") + " · mDNS", WIRELESS[lang]),
     )
