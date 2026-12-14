@@ -1,6 +1,6 @@
 # TRIMUI Smart Pro Manager 개발자 가이드
 
-일반 사용자용 다운로드와 언어별 사용법은 [저장소 첫 화면](../README.md)에 있습니다. 이 문서는 Windows x64에서 앱을 개발하고 테스트한 뒤 단일 EXE로 배포하는 과정을 다룹니다.
+일반 사용자용 다운로드와 언어별 사용법은 [저장소 첫 화면](../README.md)에 있습니다. 이 문서는 Windows x64에서 앱을 개발하고 테스트한 뒤 단일 EXE로 배포하는 과정을 다룹니다. Apple Silicon Mac용 앱과 DMG는 [macOS 앱 배포](#macos-apple-silicon-앱-배포)를 참고하세요.
 
 ## 개발 환경과 실행
 
@@ -210,3 +210,29 @@ v1.7.3의 폴더 설정, 일괄 선택, 가이드 이미지와 v1.7.2부터 지�
 배포에 포함되는 라이브러리의 버전을 변경할 때는 [외부 라이브러리 고지](../docs/licenses/README.md)와 번들에 포함되는 라이선스 파일도 함께 확인하세요.
 
 버전 번호를 유지한 채 EXE를 교체하면 같은 버전의 사용자는 자동 업데이트 대상에서 제외됩니다. 릴리스 설명에 수동 다운로드 방법, 빌드에 사용한 커밋과 새 SHA-256을 함께 기록합니다.
+
+## macOS Apple Silicon 앱 배포
+
+macOS 빌드는 Apple Silicon(arm64) 전용이며 Apple 공증 없이 임시(ad hoc) 서명으로 배포합니다. Apple Silicon Mac에서 **저장소 최상위 폴더**를 터미널로 엽니다. Python은 [python.org의 macOS 설치 프로그램](https://www.python.org/downloads/macos/)으로 설치한 3.12를 사용합니다. Homebrew Python은 빌드한 Mac의 macOS 버전에 맞춰 컴파일되어 있어, 그 Python으로 만든 앱은 이전 macOS에서 실행되지 않습니다.
+
+```bash
+/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python main.py
+QT_QPA_PLATFORM=offscreen .venv/bin/python -m unittest discover -v
+./build_macos.sh
+```
+
+[빌드 스크립트](../build_macos.sh)는 `dist/TRIMUI Manager.app`과 `dist/TRIMUI-Manager-macOS-arm64.dmg`를 만들고 DMG의 SHA-256을 출력합니다. Windows와 같은 `--check-bundle` 검사를 앱 번들 안에서 실행하고, macOS에서는 루트 인증서가 실제로 로드되는지도 확인합니다. `./build_macos.sh --check-network`는 Windows의 `-CheckNetwork`와 같습니다. 다른 Python을 쓰려면 `PYTHON=/경로/python ./build_macos.sh`처럼 지정합니다.
+
+- **최소 macOS**  스크립트의 `supported_macos`(현재 26.0)가 지원 최소 버전이며 `LSMinimumSystemVersion`에 기록됩니다. PySide6 6.12의 바인딩 모듈과 `libshiboken6`이 macOS 26을 요구합니다(Qt 프레임워크 자체는 14.4). macOS 26은 모든 Apple Silicon Mac에 설치할 수 있습니다. 번들 안에 이보다 높은 버전을 요구하는 파일이 있으면 빌드를 중단합니다. PySide6를 바꿔 요구 버전이 달라지면 `supported_macos`와 [사용자 안내](../README.md)의 13개 언어 문구를 함께 고칩니다. `ALLOW_NEWER_MACOS=1`은 이 검사를 건너뛰며 로컬 시험 빌드에만 사용합니다.
+- **인증서**  python.org와 Homebrew의 OpenSSL은 빌드한 Mac의 Python 폴더에서 루트 인증서를 찾으므로, 다른 Mac에서는 HTTPS 요청이 모두 실패합니다. 앱 번들에서는 [main.py](../main.py)가 macOS에 기본으로 들어 있는 `/etc/ssl/cert.pem`을 `SSL_CERT_FILE`로 지정합니다.
+- **서명**  Developer ID 인증서가 없으므로 Info.plist를 수정한 뒤 `codesign --sign -`로 다시 서명합니다. 사용자는 처음 한 번 **시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기**로 실행을 허용해야 합니다.
+- **권한 문구**  이동식 볼륨, 문서·다운로드·데스크탑 폴더, 네트워크 볼륨, 로컬 네트워크 접근 이유를 Info.plist에 넣습니다. `NSBonjourServices`에는 [Wi-Fi 검색](wifi_discovery.py)의 `_TYPES`와 같은 서비스를 적습니다. 서비스 종류를 바꾸면 스크립트도 함께 고칩니다.
+- **업데이트**  macOS 앱은 업데이트를 직접 설치하지 않습니다. 시작할 때 새 버전을 확인하고 새 DMG를 받아 교체하라고 안내합니다(`update_install.mac_app()`, `upd_mac` 문구).
+- **테스트**  macOS의 `/var`와 `/tmp`는 `/private` 아래를 가리키는 심볼릭 링크입니다. 앱은 링크를 거친 경로를 거부하므로 [tests/__init__.py](../tests/__init__.py)가 임시 폴더를 실제 경로로 바꿔 둡니다.
+- **FAT32 검사**  Windows는 볼륨 정보를, macOS와 Linux는 `QStorageInfo`의 파일 시스템 종류(`msdos`, `vfat`)를 읽어 4 GiB 이상 파일을 복사 전에 막습니다.
+
+### macOS 릴리스
+
+DMG는 **Windows EXE와 같은 릴리스**에 `TRIMUI-Manager-macOS-arm64.dmg`라는 이름으로 첨부합니다. Windows 앱은 최신 릴리스에서 `TRIMUI-Manager.exe`를 찾으므로, DMG만 있는 릴리스를 최신으로 지정하면 Windows 사용자의 업데이트 확인이 실패합니다. 이미 배포한 버전에 DMG를 추가할 때는 릴리스 설명에 빌드 커밋과 DMG의 SHA-256을 기록합니다.

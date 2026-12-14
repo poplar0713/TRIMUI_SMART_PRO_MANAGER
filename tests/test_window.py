@@ -129,6 +129,24 @@ class ManagerTests(unittest.TestCase):
         u.checked(False, Release("v" + __version__, 123, "b" * 64), None)
         self.assertEqual(u.state, "latest")
 
+    def test_macos_app_checks_on_startup_and_asks_for_a_new_disk_image(self):
+        w, u = self.window, self.window.updates
+        future = Release("v8.0.0", 120, "a" * 64)
+        with patch("trimui.updates.update_install.mac_app", return_value=True), patch(
+            "trimui.updates.releases.fetch_latest", return_value=future
+        ), patch("trimui.updates.update_install.prepare") as prepare:
+            with patch.object(QTimer, "singleShot") as later:
+                u.startup()
+            later.assert_called_once_with(1000, u.automatic_check)
+            u.button.click()
+            u.dialog.check.click()
+            spin_until(lambda: u.state == "available")
+            self.assertTrue(u.dialog.install.isHidden())
+            self.assertEqual(u.dialog.caption.text(), w.t("upd_mac"))
+            u.begin()
+            prepare.assert_not_called()
+            u.dialog.reject()
+
     def test_update_cancellation_exclusion_and_restart(self):
         w, u = self.window, self.window.updates
         future = Release("v8.0.0", 120, "a" * 64)

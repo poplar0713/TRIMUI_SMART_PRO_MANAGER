@@ -68,6 +68,7 @@
     "upd_invalid": "Thông tin phiên bản hoặc mã SHA-256 không khớp. Đã dừng cập nhật.",
     "upd_disk": "Không thể lưu hoặc thay tệp ứng dụng. Hãy kiểm tra dung lượng trống và quyền truy cập thư mục.",
     "upd_source": "Bạn đang chạy từ mã nguồn. Hãy tải mã mới nhất trên GitHub.",
+    "upd_mac": "Bản macOS không tự cài đặt bản cập nhật. Hãy tải tệp DMG mới trên GitHub và thay thế ứng dụng trong thư mục Ứng dụng.",
     "upd_busy": "Hãy đợi đến khi truyền xong tệp trò chơi.",
     "upd_manual": "Tải thủ công",
     "upd_success": "Đã cập nhật lên v{version}.",

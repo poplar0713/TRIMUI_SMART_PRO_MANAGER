@@ -2,7 +2,7 @@
 
 <img align="right" width="40%" src="docs/branding/trimui-smart-pro-manager.png" alt="TRIMUI Smart Pro Manager in pixel art with a lavender handheld at sunset">
 
-**A Windows ROM and save manager for the TRIMUI Smart Pro (TG5040).**
+**A Windows and macOS ROM and save manager for the TRIMUI Smart Pro (TG5040).**
 
 Need room for a new game? Back up a game and its detected saves to your PC. If you choose to remove it from the SD card, the app verifies the backup first. Restore both when you're ready to play again.
 
@@ -13,6 +13,10 @@ Need room for a new game? Back up a game and its detected saves to your PC. If y
 **[⬇ Download for Windows x64 · 단일 EXE 다운로드](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)** &nbsp; · &nbsp; [Releases & SHA-256](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest)
 
 Run `TRIMUI-Manager.exe` directly. No installation or Python required. &nbsp; · &nbsp; 설치 없이 바로 실행하세요.
+
+**[⬇ Download for macOS · Apple Silicon DMG · Mac용 DMG 다운로드](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+macOS 26 or later on Apple silicon (M1 or later). Drag the app to Applications and allow it once in System Settings. &nbsp; · &nbsp; 응용 프로그램 폴더로 옮긴 뒤 시스템 설정에서 한 번 허용하세요. &nbsp; [First launch on a Mac](#macos-en) · [Mac 첫 실행 안내](#macos-ko)
 
 **Guides in 13 languages · 13개 언어 사용 가이드**
 
@@ -98,6 +102,36 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 - 게임과 저장 데이터는 전송하지 않으며 게임기 펌웨어도 변경하지 않습니다. 업데이트에 실패하면 위 링크에서 최신 EXE를 직접 받을 수 있습니다.
 
 ![앱 버전과 시작 시 자동 확인 설정이 표시된 업데이트 창](docs/screenshots/ko-update.png)
+
+</details>
+
+<a name="macos-ko"></a>
+
+**[⬇ macOS용 DMG 다운로드 · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+M1 이상의 Apple Silicon Mac, macOS 26 이상에서 실행됩니다. Intel Mac은 지원하지 않습니다.
+
+<details>
+<summary>Mac에서 처음 실행하기 · 권한 · 업데이트</summary>
+
+Mac 버전은 Apple의 공증을 받지 않았습니다. 처음 한 번은 실행을 직접 허용해야 합니다.
+
+1. DMG를 열고 **TRIMUI Manager**를 **응용 프로그램** 폴더로 끌어 놓으세요. DMG 안에서 바로 열지 말고 응용 프로그램 폴더에서 여세요.
+2. 앱을 열 수 없다는 경고가 나타나면 **완료**를 눌러 닫으세요.
+3. 바로 **시스템 설정 → 개인정보 보호 및 보안**을 열고 아래쪽 **보안** 항목에서 **그래도 열기**를 누르세요. 암호를 입력하고 다시 **그래도 열기**를 누르면 앱이 실행됩니다. 다음부터는 바로 열립니다.
+4. 앱이 손상되었다는 메시지만 나오고 **그래도 열기**가 보이지 않으면 이 저장소의 Releases에서 받은 파일인지 확인하세요. 그런 다음 터미널에서 아래 명령을 실행하고 앱을 다시 여세요.
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**권한**  앱이 SD 카드를 처음 읽을 때 이동식 볼륨 접근을 묻는 창이 나타나면 **허용**을 누르세요. Wi-Fi 전송에서 게임기를 찾을 때 로컬 네트워크 접근을 물으면 역시 **허용**을 누르세요. 실수로 거부했다면 **시스템 설정 → 개인정보 보호 및 보안**의 **파일 및 폴더**와 **로컬 네트워크**에서 TRIMUI Manager를 켜세요.
+
+**SD 카드**  카드를 연결하면 앱이 자동으로 찾습니다. 찾지 못하면 **드라이브 선택**을 누르고 Finder 사이드바에서 카드의 최상위 폴더를 고르세요. 카드를 빼기 전에 Finder에서 꺼내기(⏏)를 누르세요.
+
+**숨김 파일**  Finder로 카드에 파일을 복사하면 `._`로 시작하는 숨김 파일이 함께 생길 수 있습니다. 앱으로 옮긴 파일에는 생기지 않습니다. 게임기 목록에 이런 항목이 보이면 터미널에서 `dot_clean -m /Volumes/카드이름`을 실행하세요.
+
+**업데이트**  Mac 앱은 시작할 때 새 버전을 확인하지만 직접 설치하지는 않습니다. 새 버전이 나오면 위 링크에서 DMG를 받아 응용 프로그램 폴더의 앱을 교체하세요. 설정과 백업(기본 위치: 홈 폴더의 `TRIMUI Backups`)은 그대로 남습니다. 교체한 앱을 처음 열 때 2, 3번 과정이 다시 필요할 수 있습니다.
 
 </details>
 
@@ -371,6 +405,36 @@ Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **
 - No games or saves are uploaded. The handheld’s firmware stays unchanged. If an update fails, download the latest EXE from the link above.
 
 ![App version and automatic startup check in the update window](docs/screenshots/en-update.png)
+
+</details>
+
+<a name="macos-en"></a>
+
+**[⬇ Download the macOS DMG · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+Runs on Mac computers with Apple silicon (M1 or later) and macOS 26 or later. Intel-based Mac computers aren’t supported.
+
+<details>
+<summary>First launch on a Mac · Permissions · Updates</summary>
+
+The Mac version isn’t notarized by Apple, so you need to allow it to open once.
+
+1. Open the DMG and drag **TRIMUI Manager** to the **Applications** folder. Open the app from Applications, not from the DMG.
+2. If a warning says the app can’t be opened, select **Done**.
+3. Right away, open **System Settings → Privacy & Security**, scroll down to **Security** and select **Open Anyway**. Enter your password and select **Open Anyway** again. From then on, the app opens directly.
+4. If macOS only says the app is damaged and **Open Anyway** doesn’t appear, make sure you downloaded it from this repository’s Releases. Then run the following command in Terminal and open the app again.
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**Permissions**  When the app first reads the SD card, macOS asks for access to files on a removable volume. Select **Allow**. Also allow local network access when you search for the handheld for Wi-Fi transfers. If you selected Don’t Allow, turn on TRIMUI Manager under **Files & Folders** and **Local Network** in **System Settings → Privacy & Security**.
+
+**SD card**  The app finds the card when you connect it. If it doesn’t, select **Select drive** and choose the card’s root folder in the Finder sidebar. Eject the card in Finder (⏏) before you unplug it.
+
+**Hidden files**  Copying files to the card in Finder can add hidden files whose names start with `._`. Files transferred with the app don’t get them. If such entries appear on the handheld, run `dot_clean -m /Volumes/CARD_NAME` in Terminal.
+
+**Updates**  The Mac app checks for new versions at startup, but it doesn’t install them. When a new version is out, download the DMG from the link above and replace the app in Applications. Your settings and backups (by default in `TRIMUI Backups` in your home folder) stay as they are. You may need steps 2 and 3 again the first time you open the new version.
 
 </details>
 
@@ -648,6 +712,36 @@ DAT 中没有匹配项并不代表游戏文件已损坏。BIOS 检查需要连�
 
 </details>
 
+<a name="macos-zh"></a>
+
+**[⬇ 下载 macOS 版 DMG · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+适用于搭载 Apple 芯片（M1 或更新）且运行 macOS 26 或更高版本的 Mac。不支持搭载 Intel 处理器的 Mac。
+
+<details>
+<summary>在 Mac 上首次打开 · 权限 · 更新</summary>
+
+Mac 版未经过 Apple 公证，首次打开时需要手动允许一次。
+
+1. 打开 DMG，将 **TRIMUI Manager** 拖到 **应用程序** 文件夹。请从“应用程序”文件夹打开，不要直接在 DMG 中运行。
+2. 如果出现无法打开应用的警告，请点按 **完成**。
+3. 随后打开 **系统设置 → 隐私与安全性**，向下滚动到 **安全性**，点按 **仍要打开**。输入密码后再次点按 **仍要打开** 即可运行。之后可以直接打开。
+4. 如果只提示应用已损坏，且没有出现 **仍要打开**，请确认文件来自本仓库的 Releases，然后在“终端”中运行以下命令并重新打开应用。
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**权限**  应用首次读取 SD 卡时，系统会询问是否允许访问可移除宗卷上的文件，请点按 **允许**。通过 Wi-Fi 传输查找掌机时，也请允许访问本地网络。如果误点了“不允许”，请在 **系统设置 → 隐私与安全性** 的 **文件与文件夹** 和 **本地网络** 中为 TRIMUI Manager 打开权限。
+
+**SD 卡**  连接存储卡后，应用会自动找到它。如果没有找到，请点按 **选择驱动器**，然后在访达边栏中选择存储卡的根目录。拔出存储卡前，请先在访达中点按推出（⏏）。
+
+**隐藏文件**  用访达向存储卡复制文件时，可能会同时生成以 `._` 开头的隐藏文件。通过本应用传输的文件不会生成这类文件。如果掌机的列表中出现这类项目，请在“终端”中运行 `dot_clean -m /Volumes/存储卡名称`。
+
+**更新**  Mac 版会在启动时检查新版本，但不会自动安装。发布新版本后，请通过上方链接下载 DMG，并替换“应用程序”文件夹中的应用。设置和备份（默认位于个人文件夹中的 `TRIMUI Backups`）会保留。首次打开新版本时，可能需要再次执行第 2、3 步。
+
+</details>
+
 ### 1. 连接游戏机，查看剩余空间
 
 - 退出游戏，用 USB 连接电脑并在游戏机上开启存储模式，或将 microSD 卡插入读卡器。应用会自动识别存储卡。
@@ -918,6 +1012,36 @@ DAT に一致する項目がなくても、ファイルが破損していると�
 - ゲームやセーブデータの送信、本体のファームウェアの変更は行いません。更新に失敗した場合は、上のリンクから最新版をダウンロードできます。
 
 ![アプリのバージョンと起動時の自動確認設定が表示された更新画面](docs/screenshots/ja-update.png)
+
+</details>
+
+<a name="macos-ja"></a>
+
+**[⬇ macOS 版 DMG をダウンロード · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+Apple シリコン（M1 以降）搭載の Mac と macOS 26 以降で動作します。Intel プロセッサ搭載の Mac には対応していません。
+
+<details>
+<summary>Mac で初めて開く · アクセス許可 · アップデート</summary>
+
+Mac 版は Apple の公証を受けていないため、最初の 1 回だけ起動を許可する必要があります。
+
+1. DMG を開き、**TRIMUI Manager** を **アプリケーション** フォルダにドラッグします。DMG の中からではなく、アプリケーションフォルダから開いてください。
+2. アプリを開けないという警告が表示されたら、**完了** をクリックします。
+3. 続けて **システム設定 → プライバシーとセキュリティ** を開き、下の **セキュリティ** で **このまま開く** をクリックします。パスワードを入力し、もう一度 **このまま開く** をクリックすると起動します。次回からはそのまま開けます。
+4. アプリが壊れているというメッセージだけが表示され、**このまま開く** が見当たらない場合は、このリポジトリの Releases からダウンロードしたファイルか確認してください。そのうえで「ターミナル」で次のコマンドを実行し、アプリを開き直します。
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**アクセス許可**  アプリが初めて SD カードを読み込むとき、リムーバブルボリューム上のファイルへのアクセスを求められたら **許可** をクリックします。Wi-Fi 転送で本体を探すときにローカルネットワークへのアクセスを求められた場合も許可してください。誤って拒否した場合は、**システム設定 → プライバシーとセキュリティ** の **ファイルとフォルダ** と **ローカルネットワーク** で TRIMUI Manager をオンにします。
+
+**SD カード**  カードを接続すると自動で検出されます。見つからない場合は **ドライブを選択** をクリックし、Finder のサイドバーからカードのルートフォルダを選びます。カードを抜く前に Finder で取り出し（⏏）をクリックしてください。
+
+**隠しファイル**  Finder でカードにファイルをコピーすると、`._` で始まる隠しファイルが作られることがあります。アプリで転送したファイルには作られません。本体の一覧にこうした項目が表示される場合は、「ターミナル」で `dot_clean -m /Volumes/カード名` を実行してください。
+
+**アップデート**  Mac 版は起動時に新しいバージョンを確認しますが、自動ではインストールしません。新しいバージョンが公開されたら上のリンクから DMG をダウンロードし、アプリケーションフォルダのアプリを置き換えてください。設定とバックアップ（既定ではホームフォルダの `TRIMUI Backups`）はそのまま残ります。新しいバージョンを初めて開くときに、手順 2 と 3 がもう一度必要になる場合があります。
 
 </details>
 
@@ -1194,6 +1318,36 @@ Las **actualizaciones desde la aplicación** están disponibles a partir de la v
 
 </details>
 
+<a name="macos-es"></a>
+
+**[⬇ Descarga el DMG para macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+Funciona en Mac con chip de Apple (M1 o posterior) y macOS 26 o posterior. No es compatible con Mac con procesador Intel.
+
+<details>
+<summary>Primer uso en un Mac · Permisos · Actualizaciones</summary>
+
+La versión para Mac no está notarizada por Apple, así que tendrás que permitir que se abra la primera vez.
+
+1. Abre el DMG y arrastra **TRIMUI Manager** a la carpeta **Aplicaciones**. Ábrela desde Aplicaciones, no desde el DMG.
+2. Si aparece un aviso de que la app no se puede abrir, haz clic en **OK**.
+3. A continuación, abre **Ajustes del Sistema → Privacidad y seguridad**, desplázate hasta **Seguridad** y haz clic en **Abrir igualmente**. Introduce tu contraseña y vuelve a hacer clic en **Abrir igualmente**. A partir de entonces, la app se abrirá directamente.
+4. Si macOS solo indica que la app está dañada y no aparece **Abrir igualmente**, comprueba que la descargaste desde Releases de este repositorio. Después ejecuta este comando en Terminal y vuelve a abrir la app.
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**Permisos**  Cuando la app lea la tarjeta SD por primera vez, macOS pedirá acceso a los archivos de un volumen extraíble. Haz clic en **Permitir**. Permite también el acceso a la red local cuando busques la consola para transferir por Wi-Fi. Si lo denegaste, activa TRIMUI Manager en **Archivos y carpetas** y **Red local**, dentro de **Ajustes del Sistema → Privacidad y seguridad**.
+
+**Tarjeta SD**  La app detecta la tarjeta al conectarla. Si no la encuentra, haz clic en **Elegir unidad** y selecciona la carpeta raíz de la tarjeta en la barra lateral del Finder. Expulsa la tarjeta en el Finder (⏏) antes de desconectarla.
+
+**Archivos ocultos**  Al copiar archivos a la tarjeta con el Finder pueden aparecer archivos ocultos que empiezan por `._`. Los archivos transferidos con la app no los generan. Si ves esas entradas en la consola, ejecuta `dot_clean -m /Volumes/NOMBRE_DE_LA_TARJETA` en Terminal.
+
+**Actualizaciones**  La app para Mac busca nuevas versiones al iniciarse, pero no las instala. Cuando haya una nueva, descarga el DMG desde el enlace de arriba y reemplaza la app en Aplicaciones. Tus ajustes y copias (por defecto en `TRIMUI Backups`, dentro de tu carpeta de inicio) se conservan. Es posible que tengas que repetir los pasos 2 y 3 la primera vez que abras la nueva versión.
+
+</details>
+
 ### 1. Conecta tu Smart Pro
 
 - Cierra el juego y activa el almacenamiento USB en la consola o inserta la tarjeta microSD en un lector. Si la aplicación no detecta la tarjeta, pulsa **Elegir unidad** y selecciona la carpeta raíz de la tarjeta. Debe contener `Roms` y `Emus`, además de `RetroArch` o `Imgs`.
@@ -1407,6 +1561,36 @@ No se guardan tus credenciales. Usa USB para juegos con varios archivos, copias 
 **[Скачать TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
 Запустите файл двойным щелчком. Устанавливать программу или Python не нужно.
+
+<a name="macos-ru"></a>
+
+**[⬇ Скачать DMG для macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+Работает на компьютерах Mac с чипом Apple (M1 или новее) и macOS 26 или новее. Компьютеры Mac с процессором Intel не поддерживаются.
+
+<details>
+<summary>Первый запуск на Mac · Разрешения · Обновления</summary>
+
+Версия для Mac не заверена Apple, поэтому при первом запуске её нужно разрешить вручную.
+
+1. Откройте DMG и перетащите **TRIMUI Manager** в папку **Программы**. Запускайте приложение из папки «Программы», а не из DMG.
+2. Если появится предупреждение о том, что приложение нельзя открыть, нажмите **Готово**.
+3. Сразу после этого откройте **Системные настройки → Конфиденциальность и безопасность**, прокрутите до раздела **Безопасность** и нажмите **Все равно открыть** (Open Anyway). Введите пароль и ещё раз нажмите **Все равно открыть**. В дальнейшем приложение будет открываться сразу.
+4. Если macOS сообщает только, что приложение повреждено, а кнопки **Все равно открыть** нет, убедитесь, что файл скачан из раздела Releases этого репозитория. Затем выполните в Терминале команду ниже и снова откройте приложение.
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**Разрешения**  Когда приложение впервые читает SD-карту, macOS запрашивает доступ к файлам на съёмном томе. Нажмите **Разрешить**. Разрешите и доступ к локальной сети, когда ищете консоль для передачи по Wi-Fi. Если вы отказали, включите TRIMUI Manager в разделах **Файлы и папки** и **Локальная сеть** в **Системные настройки → Конфиденциальность и безопасность**.
+
+**SD-карта**  Приложение находит карту при подключении. Если этого не произошло, нажмите **Выбрать диск** и выберите корневую папку карты на боковой панели Finder. Перед отключением карты извлеките её в Finder (⏏).
+
+**Скрытые файлы**  При копировании файлов на карту через Finder могут появиться скрытые файлы, имена которых начинаются с `._`. При передаче через приложение такие файлы не создаются. Если они видны в списке на консоли, выполните в Терминале `dot_clean -m /Volumes/ИМЯ_КАРТЫ`.
+
+**Обновления**  Приложение для Mac проверяет новые версии при запуске, но не устанавливает их само. Когда выйдет новая версия, скачайте DMG по ссылке выше и замените приложение в папке «Программы». Настройки и резервные копии (по умолчанию в папке `TRIMUI Backups` в вашей домашней папке) сохранятся. При первом запуске новой версии может снова понадобиться выполнить шаги 2 и 3.
+
+</details>
 
 **v1.7.3** · Исправлено зависание при выборе большого числа игр для синхронизации. В разделе «Управление папками» можно указать папку резервных копий и расположение исходных файлов игр. Снимки экрана и схемы в руководствах можно увеличивать.
 
@@ -1750,6 +1934,36 @@ Confira o espaço no console, guarde jogos no PC e restaure as partidas quando q
 
 Clique duas vezes no arquivo para abrir o app. Não é preciso instalar o app nem o Python.
 
+<a name="macos-pt"></a>
+
+**[⬇ Baixar o DMG para macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+Funciona em Macs com Apple Silicon (M1 ou posterior) e macOS 26 ou posterior. Macs com processador Intel não são compatíveis.
+
+<details>
+<summary>Primeiro uso no Mac · Permissões · Atualizações</summary>
+
+A versão para Mac não é autenticada pela Apple, então você precisa permitir que ela abra na primeira vez.
+
+1. Abra o DMG e arraste o **TRIMUI Manager** para a pasta **Aplicativos**. Abra o app pela pasta Aplicativos, não pelo DMG.
+2. Se aparecer um aviso de que o app não pode ser aberto, clique em **OK**.
+3. Em seguida, abra **Ajustes do Sistema → Privacidade e Segurança**, role até **Segurança** e clique em **Abrir Mesmo Assim** (Open Anyway). Digite sua senha e clique em **Abrir Mesmo Assim** de novo. Depois disso, o app abre normalmente.
+4. Se o macOS disser apenas que o app está danificado e **Abrir Mesmo Assim** não aparecer, confirme que você baixou o arquivo na seção Releases deste repositório. Depois execute o comando abaixo no Terminal e abra o app de novo.
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**Permissões**  Quando o app ler o cartão SD pela primeira vez, o macOS vai pedir acesso aos arquivos de um volume removível. Clique em **Permitir**. Permita também o acesso à rede local ao procurar o console para transferências por Wi-Fi. Se você recusou, ative o TRIMUI Manager em **Arquivos e Pastas** e **Rede Local**, em **Ajustes do Sistema → Privacidade e Segurança**.
+
+**Cartão SD**  O app encontra o cartão quando você o conecta. Se isso não acontecer, clique em **Selecionar unidade** e escolha a pasta raiz do cartão na barra lateral do Finder. Ejete o cartão no Finder (⏏) antes de desconectá-lo.
+
+**Arquivos ocultos**  Copiar arquivos para o cartão pelo Finder pode criar arquivos ocultos com nomes que começam com `._`. Arquivos transferidos pelo app não recebem esses arquivos. Se esses itens aparecerem no console, execute `dot_clean -m /Volumes/NOME_DO_CARTAO` no Terminal.
+
+**Atualizações**  O app para Mac verifica novas versões ao abrir, mas não as instala. Quando sair uma nova versão, baixe o DMG pelo link acima e substitua o app na pasta Aplicativos. Suas configurações e backups (por padrão em `TRIMUI Backups`, na sua pasta de início) continuam onde estão. Talvez seja preciso repetir os passos 2 e 3 na primeira vez que abrir a nova versão.
+
+</details>
+
 **v1.7.3** · Corrigimos o travamento ao selecionar muitos jogos de uma vez para sincronizar. Em **Gerenciar pastas**, configure o destino dos backups e a origem dos jogos. Agora você pode ampliar as capturas de tela e as ilustrações nos guias.
 
 <details>
@@ -2092,6 +2306,36 @@ Xem dung lượng còn lại, chuyển trò chơi sang PC rồi khôi phục c�
 
 Nhấp đúp vào tệp để mở ứng dụng. Không cần cài đặt ứng dụng hay Python.
 
+<a name="macos-vi"></a>
+
+**[⬇ Tải xuống DMG cho macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+Chạy trên máy Mac dùng chip Apple (M1 trở lên) với macOS 26 trở lên. Không hỗ trợ máy Mac dùng bộ xử lý Intel.
+
+<details>
+<summary>Mở lần đầu trên Mac · Quyền truy cập · Cập nhật</summary>
+
+Bản Mac chưa được Apple công chứng, vì vậy bạn cần cho phép ứng dụng mở trong lần đầu tiên.
+
+1. Mở tệp DMG và kéo **TRIMUI Manager** vào thư mục **Ứng dụng** (Applications). Hãy mở ứng dụng từ thư mục Ứng dụng, không mở trực tiếp từ DMG.
+2. Nếu xuất hiện cảnh báo không thể mở ứng dụng, hãy bấm **Xong** (Done).
+3. Ngay sau đó, mở **Cài đặt hệ thống → Quyền riêng tư & Bảo mật** (Privacy & Security), cuộn xuống mục **Bảo mật** và bấm **Vẫn mở** (Open Anyway). Nhập mật khẩu rồi bấm **Vẫn mở** thêm một lần nữa. Từ lần sau, ứng dụng sẽ mở bình thường.
+4. Nếu macOS chỉ báo ứng dụng bị hỏng và không có nút **Vẫn mở**, hãy kiểm tra rằng bạn đã tải tệp từ mục Releases của kho mã này. Sau đó chạy lệnh dưới đây trong Terminal rồi mở lại ứng dụng.
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**Quyền truy cập**  Khi ứng dụng đọc thẻ SD lần đầu, macOS sẽ hỏi quyền truy cập tệp trên ổ đĩa di động. Hãy bấm **Cho phép**. Khi tìm máy chơi game để truyền qua Wi-Fi, hãy cho phép cả quyền truy cập mạng cục bộ. Nếu lỡ từ chối, hãy bật TRIMUI Manager trong **Tệp & Thư mục** (Files & Folders) và **Mạng cục bộ** (Local Network) ở **Cài đặt hệ thống → Quyền riêng tư & Bảo mật**.
+
+**Thẻ SD**  Ứng dụng tự tìm thẻ khi bạn kết nối. Nếu không thấy, hãy bấm **Chọn ổ đĩa** và chọn thư mục gốc của thẻ trong thanh bên của Finder. Hãy bấm đẩy ra (⏏) trong Finder trước khi rút thẻ.
+
+**Tệp ẩn**  Khi chép tệp vào thẻ bằng Finder, các tệp ẩn có tên bắt đầu bằng `._` có thể được tạo thêm. Tệp truyền bằng ứng dụng không tạo ra các tệp này. Nếu thấy chúng trong danh sách trên máy, hãy chạy `dot_clean -m /Volumes/TEN_THE` trong Terminal.
+
+**Cập nhật**  Bản Mac kiểm tra phiên bản mới khi khởi động nhưng không tự cài đặt. Khi có phiên bản mới, hãy tải DMG từ liên kết ở trên và thay thế ứng dụng trong thư mục Ứng dụng. Cài đặt và bản sao lưu (mặc định nằm trong `TRIMUI Backups` ở thư mục người dùng) vẫn được giữ nguyên. Khi mở phiên bản mới lần đầu, bạn có thể cần làm lại bước 2 và 3.
+
+</details>
+
 **v1.7.3** · Đã khắc phục lỗi ứng dụng bị treo khi chọn nhiều trò chơi cùng lúc để đồng bộ. Trong **Quản lý thư mục**, bạn có thể đặt nơi lưu bản sao lưu và chọn thư mục chứa trò chơi gốc. Bạn có thể phóng to ảnh chụp màn hình và hình minh họa trong hướng dẫn.
 
 <details>
@@ -2433,6 +2677,36 @@ Chọn **Xem ảnh lớn** để xem toàn bộ ảnh chụp ứng dụng hoặc
 **[ดาวน์โหลด TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
 ดับเบิลคลิกไฟล์เพื่อเปิดแอปได้เลย ไม่ต้องติดตั้งแอปหรือ Python
+
+<a name="macos-th"></a>
+
+**[⬇ ดาวน์โหลด DMG สำหรับ macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+ใช้งานได้บน Mac ที่ใช้ชิป Apple (M1 ขึ้นไป) และ macOS 26 ขึ้นไป ไม่รองรับ Mac ที่ใช้โปรเซสเซอร์ Intel
+
+<details>
+<summary>เปิดครั้งแรกบน Mac · สิทธิ์การเข้าถึง · การอัปเดต</summary>
+
+เวอร์ชัน Mac ยังไม่ผ่านการรับรอง (notarization) จาก Apple จึงต้องอนุญาตให้เปิดเองในครั้งแรก
+
+1. เปิดไฟล์ DMG แล้วลาก **TRIMUI Manager** ไปไว้ในโฟลเดอร์ **แอปพลิเคชัน** (Applications) โปรดเปิดแอปจากโฟลเดอร์แอปพลิเคชัน ไม่ใช่จาก DMG
+2. หากมีคำเตือนว่าเปิดแอปไม่ได้ ให้คลิก **เสร็จสิ้น** (Done)
+3. จากนั้นเปิด **การตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย** (Privacy & Security) เลื่อนลงไปที่ **ความปลอดภัย** แล้วคลิก **Open Anyway** ป้อนรหัสผ่านแล้วคลิก **Open Anyway** อีกครั้ง ครั้งต่อไปจะเปิดแอปได้ทันที
+4. หาก macOS แจ้งเพียงว่าแอปเสียหายและไม่มีปุ่ม **Open Anyway** ให้ตรวจสอบว่าดาวน์โหลดไฟล์จาก Releases ของที่เก็บนี้ จากนั้นเรียกใช้คำสั่งด้านล่างใน Terminal แล้วเปิดแอปอีกครั้ง
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**สิทธิ์การเข้าถึง**  เมื่อแอปอ่านการ์ด SD ครั้งแรก macOS จะขอสิทธิ์เข้าถึงไฟล์บนวอลุ่มแบบถอดได้ ให้คลิก **อนุญาต** และอนุญาตการเข้าถึงเครือข่ายเฉพาะที่เมื่อค้นหาเครื่องเพื่อส่งไฟล์ผ่าน Wi-Fi หากเผลอปฏิเสธ ให้เปิด TRIMUI Manager ใน **ไฟล์และโฟลเดอร์** (Files & Folders) และ **เครือข่ายเฉพาะที่** (Local Network) ที่ **การตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย**
+
+**การ์ด SD**  แอปจะค้นหาการ์ดให้เองเมื่อเชื่อมต่อ หากไม่พบ ให้คลิก **เลือกไดรฟ์** แล้วเลือกโฟลเดอร์บนสุดของการ์ดจากแถบด้านข้างของ Finder ก่อนถอดการ์ด ให้คลิกดีดออก (⏏) ใน Finder
+
+**ไฟล์ที่ซ่อนอยู่**  การคัดลอกไฟล์ลงการ์ดด้วย Finder อาจสร้างไฟล์ซ่อนที่ชื่อขึ้นต้นด้วย `._` เพิ่มขึ้นมา ไฟล์ที่ส่งผ่านแอปจะไม่มีไฟล์เหล่านี้ หากเห็นรายการดังกล่าวบนเครื่อง ให้เรียกใช้ `dot_clean -m /Volumes/CARD_NAME` ใน Terminal
+
+**การอัปเดต**  แอปบน Mac จะตรวจหาเวอร์ชันใหม่เมื่อเปิดแอป แต่จะไม่ติดตั้งให้เอง เมื่อมีเวอร์ชันใหม่ ให้ดาวน์โหลด DMG จากลิงก์ด้านบนแล้วแทนที่แอปในโฟลเดอร์แอปพลิเคชัน การตั้งค่าและข้อมูลสำรอง (ค่าเริ่มต้นอยู่ที่ `TRIMUI Backups` ในโฟลเดอร์บ้าน) จะยังอยู่เหมือนเดิม เมื่อเปิดเวอร์ชันใหม่ครั้งแรกอาจต้องทำขั้นตอนที่ 2 และ 3 อีกครั้ง
+
+</details>
 
 **v1.7.3** · แก้ปัญหาแอปค้างเมื่อเลือกเกมจำนวนมากพร้อมกันเพื่อซิงค์แล้ว กำหนดตำแหน่งเก็บข้อมูลสำรองและที่อยู่ไฟล์เกมต้นฉบับได้ใน “จัดการโฟลเดอร์” คู่มือมีภาพหน้าจอและภาพประกอบที่กดขยายได้
 
@@ -2778,6 +3052,36 @@ Chọn **Xem ảnh lớn** để xem toàn bộ ảnh chụp ứng dụng hoặc
 
 انقر مرتين على الملف لتشغيل التطبيق دون تثبيت برامج إضافية.
 
+<a name="macos-ar"></a>
+
+**[⬇ تنزيل ملف DMG لنظام macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+يعمل على أجهزة Mac المزوّدة بشريحة Apple ‏(M1 أو أحدث) مع macOS 26 أو أحدث. أجهزة Mac بمعالج Intel غير مدعومة.
+
+<details>
+<summary>التشغيل الأول على Mac · الأذونات · التحديثات</summary>
+
+إصدار Mac غير موثّق من Apple، لذا يجب السماح بفتحه بنفسك في المرة الأولى.
+
+1. افتح ملف DMG واسحب **TRIMUI Manager** إلى مجلد **التطبيقات** (Applications). افتح التطبيق من مجلد التطبيقات، لا من داخل DMG.
+2. إذا ظهر تحذير بأنه لا يمكن فتح التطبيق، فانقر **تم** (Done).
+3. بعد ذلك مباشرة افتح **إعدادات النظام ← الخصوصية والأمن** (Privacy & Security)، ومرّر إلى قسم **الأمن** وانقر **فتح على أي حال** (Open Anyway). أدخل كلمة السر ثم انقر **فتح على أي حال** مرة أخرى. بعدها سيفتح التطبيق مباشرة.
+4. إذا ذكر macOS فقط أن التطبيق تالف ولم يظهر زر **فتح على أي حال**، فتأكد من أنك نزّلت الملف من قسم Releases في هذا المستودع. ثم نفّذ الأمر التالي في تطبيق Terminal وافتح التطبيق مجددًا.
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**الأذونات**  عندما يقرأ التطبيق بطاقة SD لأول مرة، يطلب macOS إذنًا للوصول إلى الملفات على وحدة تخزين قابلة للإزالة. انقر **سماح**. واسمح أيضًا بالوصول إلى الشبكة المحلية عند البحث عن الجهاز للنقل عبر Wi-Fi. إذا رفضت الإذن، فشغّل TRIMUI Manager في **الملفات والمجلدات** (Files & Folders) و**الشبكة المحلية** (Local Network) ضمن **إعدادات النظام ← الخصوصية والأمن**.
+
+**بطاقة SD**  يعثر التطبيق على البطاقة عند توصيلها. إذا لم يعثر عليها، فانقر **اختيار محرك الأقراص** واختر المجلد الرئيسي للبطاقة من الشريط الجانبي في Finder. أخرج البطاقة من Finder ‏(⏏) قبل فصلها.
+
+**الملفات المخفية**  قد يؤدي نسخ الملفات إلى البطاقة عبر Finder إلى إنشاء ملفات مخفية تبدأ أسماؤها بـ `._`. لا تُنشأ هذه الملفات عند النقل باستخدام التطبيق. إذا ظهرت هذه العناصر في قائمة الجهاز، فنفّذ `dot_clean -m /Volumes/CARD_NAME` في Terminal.
+
+**التحديثات**  يتحقق تطبيق Mac من وجود إصدار جديد عند بدء التشغيل لكنه لا يثبّته بنفسه. عند صدور إصدار جديد، نزّل ملف DMG من الرابط أعلاه واستبدل التطبيق في مجلد التطبيقات. تبقى الإعدادات والنسخ الاحتياطية (افتراضيًا في `TRIMUI Backups` داخل مجلد المستخدم) كما هي. قد تحتاج إلى تكرار الخطوتين 2 و3 عند فتح الإصدار الجديد أول مرة.
+
+</details>
+
 **v1.7.3** · أصلحنا مشكلة توقّف التطبيق عن الاستجابة عند تحديد عدد كبير من الألعاب للمزامنة دفعة واحدة. يمكنك ضبط موقع النسخ الاحتياطية ومصادر الألعاب معًا في «إدارة المجلدات». ويمكنك تكبير لقطات الشاشة والرسوم التوضيحية في الدليلين.
 
 <details>
@@ -3122,6 +3426,36 @@ Consultez l’espace libre, déplacez des jeux sur le PC et remettez-les sur la 
 
 Double-cliquez sur le fichier pour lancer l’application. Aucune installation n’est nécessaire.
 
+<a name="macos-fr"></a>
+
+**[⬇ Télécharger le DMG pour macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+Fonctionne sur les Mac avec puce Apple (M1 ou ultérieure) et macOS 26 ou ultérieur. Les Mac à processeur Intel ne sont pas pris en charge.
+
+<details>
+<summary>Premier lancement sur Mac · Autorisations · Mises à jour</summary>
+
+La version Mac n’est pas notarisée par Apple. Vous devez donc autoriser son ouverture la première fois.
+
+1. Ouvrez le DMG et faites glisser **TRIMUI Manager** dans le dossier **Applications**. Ouvrez l’app depuis Applications, pas depuis le DMG.
+2. Si un avertissement indique que l’app ne peut pas être ouverte, cliquez sur **OK**.
+3. Juste après, ouvrez **Réglages Système → Confidentialité et sécurité**, faites défiler jusqu’à **Sécurité** et cliquez sur **Ouvrir quand même**. Saisissez votre mot de passe, puis cliquez de nouveau sur **Ouvrir quand même**. L’app s’ouvrira ensuite directement.
+4. Si macOS indique seulement que l’app est endommagée et que **Ouvrir quand même** n’apparaît pas, vérifiez que vous l’avez téléchargée depuis les Releases de ce dépôt. Exécutez ensuite la commande ci-dessous dans Terminal, puis rouvrez l’app.
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**Autorisations**  Lorsque l’app lit la carte SD pour la première fois, macOS demande l’accès aux fichiers d’un volume amovible. Cliquez sur **Autoriser**. Autorisez aussi l’accès au réseau local lorsque vous recherchez la console pour un transfert Wi-Fi. Si vous avez refusé, activez TRIMUI Manager dans **Fichiers et dossiers** et **Réseau local**, sous **Réglages Système → Confidentialité et sécurité**.
+
+**Carte SD**  L’app détecte la carte dès que vous la connectez. Sinon, cliquez sur **Choisir le lecteur** et sélectionnez le dossier racine de la carte dans la barre latérale du Finder. Éjectez la carte dans le Finder (⏏) avant de la débrancher.
+
+**Fichiers cachés**  Copier des fichiers sur la carte avec le Finder peut créer des fichiers cachés dont le nom commence par `._`. Les fichiers transférés avec l’app n’en créent pas. Si ces éléments apparaissent sur la console, exécutez `dot_clean -m /Volumes/NOM_DE_LA_CARTE` dans Terminal.
+
+**Mises à jour**  L’app Mac recherche les nouvelles versions au démarrage, mais ne les installe pas. Lorsqu’une nouvelle version paraît, téléchargez le DMG avec le lien ci-dessus et remplacez l’app dans Applications. Vos réglages et sauvegardes (par défaut dans `TRIMUI Backups`, dans votre dossier de départ) sont conservés. Il faudra peut-être refaire les étapes 2 et 3 à la première ouverture de la nouvelle version.
+
+</details>
+
 **v1.7.3** · Correction d’un blocage lors de la sélection simultanée de nombreux jeux à synchroniser. Dans **Gérer les dossiers**, choisissez l’emplacement des copies et les sources des jeux. Vous pouvez désormais agrandir les captures d’écran et les schémas des guides.
 
 <details>
@@ -3464,6 +3798,36 @@ Prüfe den freien Platz, verschiebe Spiele auf den PC und hole sie mit ihren Spi
 
 Starte die Datei per Doppelklick. Du brauchst weder die App noch Python zu installieren.
 
+<a name="macos-de"></a>
+
+**[⬇ DMG für macOS herunterladen · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+Läuft auf Mac-Computern mit Apple Chip (M1 oder neuer) und macOS 26 oder neuer. Mac-Computer mit Intel-Prozessor werden nicht unterstützt.
+
+<details>
+<summary>Erster Start auf dem Mac · Berechtigungen · Updates</summary>
+
+Die Mac-Version ist nicht von Apple beglaubigt. Beim ersten Start musst du das Öffnen deshalb selbst erlauben.
+
+1. Öffne das DMG und ziehe **TRIMUI Manager** in den Ordner **Programme**. Öffne die App aus dem Ordner „Programme“, nicht direkt aus dem DMG.
+2. Wenn eine Warnung meldet, dass die App nicht geöffnet werden kann, klicke auf **Fertig**.
+3. Öffne direkt danach **Systemeinstellungen → Datenschutz & Sicherheit**, scrolle zu **Sicherheit** und klicke auf **Dennoch öffnen**. Gib dein Passwort ein und klicke erneut auf **Dennoch öffnen**. Danach öffnet sich die App direkt.
+4. Meldet macOS nur, dass die App beschädigt ist, und **Dennoch öffnen** erscheint nicht, prüfe, ob du die Datei aus den Releases dieses Repositorys geladen hast. Führe dann den folgenden Befehl im Terminal aus und öffne die App erneut.
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**Berechtigungen**  Wenn die App die SD-Karte zum ersten Mal liest, fragt macOS nach dem Zugriff auf Dateien auf einem Wechselmedium. Klicke auf **Erlauben**. Erlaube auch den Zugriff auf das lokale Netzwerk, wenn du den Handheld für die WLAN-Übertragung suchst. Falls du abgelehnt hast, aktiviere TRIMUI Manager unter **Dateien und Ordner** und **Lokales Netzwerk** in **Systemeinstellungen → Datenschutz & Sicherheit**.
+
+**SD-Karte**  Die App findet die Karte, sobald du sie anschließt. Falls nicht, klicke auf **Laufwerk wählen** und wähle den obersten Ordner der Karte in der Finder-Seitenleiste. Wirf die Karte im Finder aus (⏏), bevor du sie trennst.
+
+**Versteckte Dateien**  Wenn du Dateien mit dem Finder auf die Karte kopierst, können versteckte Dateien entstehen, deren Namen mit `._` beginnen. Mit der App übertragene Dateien erzeugen keine. Wenn solche Einträge auf dem Handheld erscheinen, führe im Terminal `dot_clean -m /Volumes/KARTENNAME` aus.
+
+**Updates**  Die Mac-App sucht beim Start nach neuen Versionen, installiert sie aber nicht selbst. Wenn eine neue Version erscheint, lade das DMG über den Link oben und ersetze die App im Ordner „Programme“. Deine Einstellungen und Sicherungen (standardmäßig in `TRIMUI Backups` in deinem Benutzerordner) bleiben erhalten. Beim ersten Öffnen der neuen Version sind die Schritte 2 und 3 eventuell noch einmal nötig.
+
+</details>
+
 **v1.7.3** · Die App reagiert jetzt auch dann, wenn du viele Spiele gleichzeitig zum Abgleich auswählst. Unter „Ordner verwalten“ legst du den Sicherungsordner und die Spielquellen fest. Screenshots und Abbildungen in den Anleitungen kannst du vergrößern.
 
 <details>
@@ -3805,6 +4169,36 @@ Zkontrolujte volné místo na konzoli. Hry můžete přesunout na PC a později 
 **[Stáhnout TRIMUI-Manager.exe · Windows x64](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager.exe)**
 
 Dvojím kliknutím na soubor aplikaci spustíte. Aplikaci ani Python nemusíte instalovat.
+
+<a name="macos-cs"></a>
+
+**[⬇ Stáhnout DMG pro macOS · Apple Silicon](https://github.com/poplar0713/TRIMUI_SMART_PRO_MANAGER/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
+
+Funguje na Macích s čipem Apple (M1 nebo novějším) a systémem macOS 26 nebo novějším. Macy s procesorem Intel nejsou podporovány.
+
+<details>
+<summary>První spuštění na Macu · Oprávnění · Aktualizace</summary>
+
+Verze pro Mac není ověřená (notarizovaná) společností Apple, proto ji musíte při prvním spuštění povolit.
+
+1. Otevřete DMG a přetáhněte **TRIMUI Manager** do složky **Aplikace**. Aplikaci otevírejte ze složky Aplikace, ne přímo z DMG.
+2. Pokud se zobrazí upozornění, že aplikaci nelze otevřít, klikněte na **Hotovo** (Done).
+3. Hned potom otevřete **Nastavení systému → Soukromí a zabezpečení** (Privacy & Security), přejděte dolů k části **Zabezpečení** a klikněte na **Přesto otevřít** (Open Anyway). Zadejte heslo a znovu klikněte na **Přesto otevřít**. Příště se aplikace otevře rovnou.
+4. Pokud macOS hlásí jen to, že je aplikace poškozená, a tlačítko **Přesto otevřít** se nezobrazí, ověřte, že jste soubor stáhli z Releases tohoto repozitáře. Potom v Terminálu spusťte následující příkaz a aplikaci otevřete znovu.
+
+```
+xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
+```
+
+**Oprávnění**  Když aplikace poprvé čte SD kartu, macOS požádá o přístup k souborům na vyměnitelném svazku. Klikněte na **Povolit**. Povolte také přístup k místní síti, když hledáte konzoli pro přenos přes Wi-Fi. Pokud jste přístup zamítli, zapněte TRIMUI Manager v částech **Soubory a složky** (Files & Folders) a **Místní síť** (Local Network) v **Nastavení systému → Soukromí a zabezpečení**.
+
+**SD karta**  Aplikace kartu po připojení najde sama. Pokud ne, klikněte na **Vybrat jednotku** a v postranním panelu Finderu vyberte kořenovou složku karty. Před odpojením kartu ve Finderu vysuňte (⏏).
+
+**Skryté soubory**  Při kopírování souborů na kartu ve Finderu mohou vzniknout skryté soubory, jejichž názvy začínají `._`. Soubory přenesené aplikací je nevytvářejí. Pokud se takové položky objeví v konzoli, spusťte v Terminálu `dot_clean -m /Volumes/NAZEV_KARTY`.
+
+**Aktualizace**  Aplikace pro Mac při spuštění hledá nové verze, ale sama je neinstaluje. Když vyjde nová verze, stáhněte DMG z odkazu výše a nahraďte aplikaci ve složce Aplikace. Nastavení a zálohy (ve výchozím nastavení ve složce `TRIMUI Backups` ve vaší domovské složce) zůstanou zachovány. Při prvním otevření nové verze může být nutné kroky 2 a 3 zopakovat.
+
+</details>
 
 **v1.7.3** · Opravili jsme zamrzání aplikace při výběru velkého počtu her k synchronizaci. V nabídce **Správa složek** nastavíte umístění záloh i zdrojové složky her. Snímky obrazovky a schémata v obou návodech můžete zvětšit.
 

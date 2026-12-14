@@ -68,6 +68,7 @@
     "upd_invalid": "Os dados da versão ou o código SHA-256 não conferem. A atualização foi interrompida.",
     "upd_disk": "Não foi possível gravar ou substituir o app. Confira o espaço livre e as permissões da pasta.",
     "upd_source": "O app está rodando a partir do código-fonte. Baixe o código atualizado no GitHub.",
+    "upd_mac": "A versão para macOS não instala atualizações sozinha. Baixe o novo DMG no GitHub e substitua o app na pasta Aplicativos.",
     "upd_busy": "Aguarde o fim da transferência dos jogos.",
     "upd_manual": "Baixar manualmente",
     "upd_success": "App atualizado para v{version}.",

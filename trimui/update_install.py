@@ -23,6 +23,11 @@ def packaged() -> bool:
     return sys.platform == "win32" and bool(getattr(sys, "frozen", False))
 
 
+def mac_app() -> bool:
+    """The macOS app checks for releases, but is replaced from a new disk image."""
+    return sys.platform == "darwin" and bool(getattr(sys, "frozen", False))
+
+
 def _regular(path: Path, directory=False):
     info = path.lstat()
     kind = stat.S_ISDIR if directory else stat.S_ISREG

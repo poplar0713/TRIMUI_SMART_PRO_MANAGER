@@ -145,7 +145,10 @@ def _current(root: Path, rom: str) -> Game:
 
 def _fat32(path: Path) -> bool:
     if os.name != "nt":
-        return False
+        # macOS reports FAT12/16/32 volumes as msdos and Linux as vfat.
+        from PySide6.QtCore import QStorageInfo
+        volume = QStorageInfo(str(path))
+        return volume.isValid() and volume.fileSystemType().data().lower() in {b"msdos", b"vfat"}
     import ctypes
     fs = ctypes.create_unicode_buffer(64)
     ok = ctypes.windll.kernel32.GetVolumeInformationW(

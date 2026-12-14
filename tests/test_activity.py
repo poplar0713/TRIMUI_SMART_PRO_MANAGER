@@ -175,7 +175,9 @@ class ActivityTests(unittest.TestCase):
 
     def test_creation_timestamp_not_mtime(self):
         path = self.card / self.game
-        os.utime(path, (1, 1))
+        # A later mtime keeps the birth time. APFS moves it back to an older mtime.
+        later = path.stat().st_mtime + 7200
+        os.utime(path, (later, later))
         self.read()
         birth = getattr(path.stat(), "st_birthtime", None)
         if birth is not None:

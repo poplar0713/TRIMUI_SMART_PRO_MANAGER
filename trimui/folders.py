@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import sys
 
 from PySide6.QtCore import QSettings, Qt
 from PySide6.QtGui import QColor, QFont
@@ -220,7 +221,7 @@ class LibraryFolders(Panel):
 
     def _refresh(self):
         self.list.clear()
-        path_font = QFont("Segoe UI")
+        path_font = QFont("Segoe UI") if sys.platform == "win32" else QFont()
         rows = []
         for path, system in self.sources.items():
             item = QTreeWidgetItem([path, system or self.t("detect_system")])

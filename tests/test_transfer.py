@@ -146,6 +146,15 @@ class Transfers(unittest.TestCase):
                 usage.return_value.free = 2**34
                 transfer._space(self.root, {"a.iso": 2**31, "b.iso": 2**31})
 
+    @unittest.skipIf(transfer.os.name == "nt", "Windows reads the volume type directly")
+    def test_fat_volume_type_outside_windows(self):
+        for kind, fat in ((b"msdos", True), (b"vfat", True), (b"exfat", False), (b"apfs", False)):
+            with patch("PySide6.QtCore.QStorageInfo") as storage:
+                storage.return_value.isValid.return_value = True
+                storage.return_value.fileSystemType.return_value.data.return_value = kind
+                self.assertIs(transfer._fat32(self.root), fat, kind)
+        self.assertFalse(transfer._fat32(self.root))
+
     def test_interrupted_removal_rolls_back_and_keeps_pc_copy(self):
         publish = transfer._publish
         def fail_second(src, target):

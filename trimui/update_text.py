@@ -83,6 +83,13 @@ TEXT = {
         "ソースコードから実行中です。GitHub から最新のコードを取得して更新してください。",
         "Estás ejecutando la aplicación desde el código fuente. Descarga el código más reciente de GitHub para actualizarla.",
     ),
+    "upd_mac": (
+        "macOS 앱은 업데이트를 자동으로 설치하지 않습니다. GitHub에서 새 DMG를 받아 응용 프로그램 폴더의 앱을 교체하세요.",
+        "The macOS app doesn’t install updates itself. Download the new DMG from GitHub and replace the app in Applications.",
+        "macOS 版不会自动安装更新。请从 GitHub 下载新的 DMG，并替换“应用程序”文件夹中的应用。",
+        "macOS 版は更新を自動でインストールしません。GitHub から新しい DMG をダウンロードし、「アプリケーション」フォルダのアプリを置き換えてください。",
+        "La versión para macOS no instala las actualizaciones por sí sola. Descarga el nuevo DMG de GitHub y reemplaza la aplicación en Aplicaciones.",
+    ),
     "upd_busy": (
         "게임 파일 전송이 끝날 때까지 기다려 주세요.",
         "Wait for the game file transfer to finish.",

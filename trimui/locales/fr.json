@@ -68,6 +68,7 @@
     "upd_invalid": "Les informations de version ou l’empreinte SHA-256 ne correspondent pas. Mise à jour interrompue.",
     "upd_disk": "Impossible d’enregistrer ou de remplacer l’application. Vérifiez l’espace libre et les droits d’accès au dossier.",
     "upd_source": "L’application est lancée depuis les sources. Pour la mettre à jour, récupérez le dernier code sur GitHub.",
+    "upd_mac": "La version macOS n’installe pas les mises à jour elle-même. Téléchargez le nouveau DMG sur GitHub et remplacez l’app dans le dossier Applications.",
     "upd_busy": "Attendez la fin du transfert des fichiers du jeu.",
     "upd_manual": "Télécharger manuellement",
     "upd_success": "Mise à jour vers la v{version} terminée.",

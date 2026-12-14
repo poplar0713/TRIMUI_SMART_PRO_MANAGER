@@ -1,9 +1,10 @@
 """Launch the TRIMUI Smart Pro Manager desktop app."""
+import os
 import sys
 from threading import Thread
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QFont, QIcon
+from PySide6.QtGui import QFont, QFontDatabase, QIcon
 from PySide6.QtWidgets import QApplication
 
 from trimui import __version__
@@ -12,6 +13,16 @@ from trimui.guide import BOOKS, Guide
 from trimui.i18n import LANGUAGES
 from trimui.update_install import startup_session
 from trimui.window import Manager
+
+
+def certificates():
+    """Use the root certificates that ship with macOS in the app bundle.
+
+    The bundled OpenSSL otherwise looks where the build machine's Python
+    keeps them, which does not exist on other Macs.
+    """
+    if sys.platform == "darwin" and getattr(sys, "frozen", False):
+        os.environ.setdefault("SSL_CERT_FILE", "/etc/ssl/cert.pem")
 
 
 def application():
@@ -23,7 +34,11 @@ def application():
     app.setApplicationVersion(__version__)
     app.setStyle("Fusion")
     font = QFont()
-    font.setFamilies(["Segoe UI", "Malgun Gothic", "Yu Gothic UI", "Microsoft YaHei UI", "sans-serif"])
+    if sys.platform == "darwin":
+        # Core Text supplies the system font and its CJK, Thai and Arabic fallbacks.
+        font.setFamilies([QFontDatabase.systemFont(QFontDatabase.GeneralFont).family()])
+    else:
+        font.setFamilies(["Segoe UI", "Malgun Gothic", "Yu Gothic UI", "Microsoft YaHei UI", "sans-serif"])
     app.setFont(font)
     app.setStyleSheet(STYLES)
     app.setWindowIcon(QIcon(console(5, False).copy(65, 0, 250, 180)))
@@ -32,6 +47,7 @@ def application():
 
 
 def run():
+    certificates()
     app = application()
     if "--check-network" in sys.argv:
         from trimui.network import check_services
@@ -42,6 +58,9 @@ def run():
         try:
             context = ssl.create_default_context()
             if not context.check_hostname or context.verify_mode != ssl.CERT_REQUIRED:
+                return 2
+            # Windows reads its certificate store. On macOS, require loaded roots.
+            if sys.platform == "darwin" and not context.get_ca_certs():
                 return 2
         except OSError:
             return 2

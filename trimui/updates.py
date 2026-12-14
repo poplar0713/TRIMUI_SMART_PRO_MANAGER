@@ -83,8 +83,9 @@ class UpdatePanel(Panel):
         self.dismiss.setEnabled(state != "installing")
         self.caption.setVisible(ready or busy)
         if ready:
+            manual = "upd_mac" if update_install.mac_app() else "upd_source"
             self.caption.setText(f"{releases.ASSET_NAME}   ·   {pretty_size(u.release.size)}"
-                                 if available else t("upd_source"))
+                                 if available else t(manual))
         elif busy:
             self.caption.setText(u.release.tag + "   ·   " + releases.ASSET_NAME)
         self.bar.setVisible(busy or state == "checking")
@@ -143,7 +144,7 @@ class Updater(QObject):
     def startup(self, restarted=False):
         if restarted:
             self.change("success")
-        elif self.enabled and update_install.packaged():
+        elif self.enabled and (update_install.packaged() or update_install.mac_app()):
             QTimer.singleShot(1000, self.automatic_check)
 
     def automatic_check(self):

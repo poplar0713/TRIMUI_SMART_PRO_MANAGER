@@ -68,6 +68,7 @@
     "upd_invalid": "Údaje o verzi nebo otisk SHA-256 nesouhlasí. Aktualizace se zastavila.",
     "upd_disk": "Soubor aplikace se nepodařilo uložit nebo nahradit. Zkontrolujte volné místo a oprávnění ke složce.",
     "upd_source": "Aplikace běží ze zdrojového kódu. Pro aktualizaci stáhněte nejnovější kód z GitHubu.",
+    "upd_mac": "Verze pro macOS neinstaluje aktualizace sama. Stáhněte nový soubor DMG z GitHubu a nahraďte aplikaci ve složce Aplikace.",
     "upd_busy": "Počkejte na dokončení přenosu herních souborů.",
     "upd_manual": "Stáhnout ručně",
     "upd_success": "Aktualizováno na v{version}.",

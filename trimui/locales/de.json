@@ -68,6 +68,7 @@
     "upd_invalid": "Versionsdaten oder SHA-256-Prüfsumme stimmen nicht überein. Update abgebrochen.",
     "upd_disk": "Die App lässt sich nicht speichern oder ersetzen. Prüfe den freien Speicher und die Ordnerrechte.",
     "upd_source": "Du startest die App aus dem Quellcode. Lade für ein Update den aktuellen Code von GitHub.",
+    "upd_mac": "Die macOS-Version installiert Updates nicht selbst. Lade das neue DMG von GitHub und ersetze die App im Ordner „Programme“.",
     "upd_busy": "Warte, bis die Spieldateien übertragen sind.",
     "upd_manual": "Manuell herunterladen",
     "upd_success": "Auf v{version} aktualisiert.",
