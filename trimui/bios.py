@@ -76,6 +76,12 @@ _ALIASES = {"beetlepsx": "mednafenpsx", "beetlepsxhw": "mednafenpsx",
             "mednafenpsxhw": "mednafenpsx", "beetlesaturn": "mednafensaturn",
             "beetlelynx": "mednafenlynx", "beetlepcefast": "mednafenpcefast"}
 
+# PSP games use PPSSPP's built-in firmware emulation. Match the default
+# launcher exactly, never just a card's Emus folder or an alternate launcher.
+# https://www.ppsspp.org/docs/faq/ and https://docs.libretro.com/library/ppsspp/
+_PPSSPP = {"ppsspp", "ppsspp performance mode", "ppssppsdl",
+           "ppsspp (standalone)", "ppsspp (libretro)", "ppsspp_libretro"}
+
 
 def _directory(root):
     """Only interpret safe, card-local RetroArch paths. Never expand shell variables."""
@@ -141,7 +147,8 @@ def inspect(root: Path, system: str = "", path: Path | None = None):
         key = re.sub("[^a-z0-9]", "", engine.lower())
         profile = _PROFILES.get((_ALIASES.get(key, key), code.upper()))
         if not profile:
-            results.append(Check(code, engine, "", "", "", "unmapped"))
+            no_bios = code.upper() == "PSP" and engine.casefold() in _PPSSPP
+            results.append(Check(code, engine, "", "", "", "not_needed" if no_bios else "unmapped"))
             continue
         ext = payload_extension(path) if code.upper() in ("FC", "PCE") else ""
         if ((code.upper() == "FC" and ext in (".nes", ".unf", ".unif"))

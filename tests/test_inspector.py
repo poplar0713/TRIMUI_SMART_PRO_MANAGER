@@ -17,6 +17,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QImage
 
 from main import application
+from tests.test_psp_metadata import _iso, EXPECTED
 from tests.test_window import spin_until
 from trimui import art_catalog as art, artwork, bios, identify, inspector, library, transfer
 from trimui.i18n import LANGUAGES
@@ -94,6 +95,8 @@ game (
         self.assertFalse(result.strong)
         identify.import_dat("GB", self.dat)
         self.assertTrue(identify.identify(self.rom).ambiguous)
+        self.assertEqual(identify.identify(self.rom, "gb").system, "GB")
+        self.assertIsNone(identify.identify(self.rom, "PSP"))
         self.dat.write_text(f'<datafile><game name="Test"><rom size="8" crc="{self.crc}" '
                             f'sha1="{"a" * 40}"/></game></datafile>', encoding="utf8")
         identify.import_dat("GB", self.dat)
@@ -219,3 +222,114 @@ game (
                 self.assertIn("gb_bios.bin", dlg.details.text())
                 dlg.reject()
             fetch.assert_not_called()
+
+    def inspector(self, **options):
+        dlg = inspector.InspectorDialog(self.root, "ko", **options)
+        self.addCleanup(dlg.reject)
+        dlg.setAttribute(Qt.WA_DontShowOnScreen)
+        dlg.show()
+        spin_until(lambda: not dlg.busy)
+        return dlg
+
+    def test_selected_psp_without_catalogue_is_immediate_and_scoped(self):
+        self.core("PSP", "PPSSPP Performance Mode")
+        rom = self.root / "Roms/PSP/unrelated.iso"
+        rom.write_bytes(_iso())
+        with patch.object(identify, "fingerprint") as hashing, patch.object(art, "_fetch") as fetch:
+            dlg = self.inspector(system="PSP", path=rom)
+            self.assertIn(EXPECTED.title, dlg.result.text())
+            self.assertIn(EXPECTED.disc_id, dlg.result.text())
+            self.assertIn("UMD 1/2", dlg.result.text())
+            self.assertIn(dlg.tr_id("no_catalogue"), dlg.result.text())
+            self.assertIn(dlg.tr_id("not_needed"), dlg.result.text())
+            dlg.bios_tab.click()
+            spin_until(lambda: not dlg.busy)
+            self.assertEqual(dlg.listing.count(), 1)
+            self.assertIn("PPSSPP Performance Mode", dlg.listing.item(0).text())
+            self.assertEqual(dlg.details.text(), dlg.tr_id("not_needed"))
+            self.assertTrue(dlg.faq.isVisible())
+            hashing.assert_not_called()
+            fetch.assert_not_called()
+
+    def test_choose_psp_in_tools_and_compare_separately(self):
+        self.core("PSP", "PPSSPP")
+        rom = self.pc / "unknown.ISO"
+        rom.write_bytes(_iso())
+        identify.import_dat("PSP", self.dat)
+        dlg = self.inspector()
+        dlg.bios_tab.click()
+        spin_until(lambda: not dlg.busy)
+        self.assertGreaterEqual(dlg.listing.count(), 2)
+        dlg.games_tab.click()
+        with patch.object(inspector.QFileDialog, "getOpenFileName", return_value=(str(rom), "")), \
+                patch.object(identify, "fingerprint") as hashing:
+            dlg.choose.click()
+            spin_until(lambda: not dlg.busy)
+            hashing.assert_not_called()
+        self.assertEqual(dlg.system.currentData(), "PSP")
+        self.assertIn(dlg.tr_id("pending"), dlg.result.text())
+        dlg.checksum.click()
+        spin_until(lambda: not dlg.busy)
+        self.assertIn(EXPECTED.title, dlg.result.text())
+        self.assertIn(dlg.tr_id("nomatch"), dlg.result.text())
+        self.assertIn(sha1(rom.read_bytes()).hexdigest(), dlg.result.text())
+        dlg.system.setCurrentText("GB")
+        spin_until(lambda: not dlg.busy)
+        self.assertNotIn(EXPECTED.disc_id, dlg.result.text())
+        self.assertIn("gb_bios.bin", dlg.result.text())
+        dlg.bios_tab.click()
+        spin_until(lambda: not dlg.busy)
+        self.assertIn("gb_bios.bin", dlg.details.text())
+        self.assertFalse(dlg.faq.isVisible())
+
+    def test_psp_metadata_survives_broken_index_and_is_escaped(self):
+        self.core("PSP", "PPSSPP")
+        identify.index_file().write_bytes(b"broken index")
+        rom = self.pc / "unrelated.iso"
+        rom.write_bytes(_iso(TITLE="<img src='x'>"))
+        dlg = self.inspector(system="PSP", path=rom)
+        self.assertNotIn("<img", dlg.result.text())
+        self.assertIn("&lt;img", dlg.result.text())
+        self.assertIn(EXPECTED.disc_id, dlg.result.text())
+        self.assertIn(dlg.tr_id("invalid"), dlg.result.text())
+        self.assertIn(dlg.tr_id("not_needed"), dlg.result.text())
+
+    def test_psp_catalogue_match_is_separate_from_embedded_title(self):
+        rom = self.pc / "game.iso"
+        raw = _iso()
+        rom.write_bytes(raw)
+        self.dat.write_text(f'<datafile><game name="Catalogue title">'
+                            f'<rom size="{len(raw)}" sha1="{sha1(raw).hexdigest()}"/>'
+                            '</game></datafile>', encoding="utf8")
+        identify.import_dat("PSP", self.dat)
+        dlg = self.inspector(system="PSP", path=rom)
+        self.assertIn(EXPECTED.title, dlg.result.text())
+        self.assertNotIn("Catalogue title", dlg.result.text())
+        dlg.checksum.click()
+        spin_until(lambda: not dlg.busy)
+        self.assertIn("Catalogue title", dlg.result.text())
+        self.assertIn(EXPECTED.title, dlg.result.text())
+        self.assertNotIn(dlg.tr_id("pending"), dlg.result.text())
+
+    def test_unreadable_psp_metadata_does_not_imply_a_match(self):
+        self.core("PSP", "PPSSPP")
+        rom = self.pc / "unknown.iso"
+        rom.write_bytes(b"not an ISO")
+        dlg = self.inspector(system="PSP", path=rom)
+        self.assertIn(dlg.tr_id("no_metadata"), dlg.result.text())
+        self.assertNotIn(dlg.tr_id("nomatch"), dlg.result.text())
+        dlg.checksum.click()
+        spin_until(lambda: not dlg.busy)
+        self.assertIn(sha1(rom.read_bytes()).hexdigest(), dlg.result.text())
+        self.assertIn(dlg.tr_id("no_catalogue"), dlg.result.text())
+
+    def test_cartridge_skips_disk_only_bios_without_card_error(self):
+        self.core("FC", "FCEUmm")
+        rom = self.pc / "game.nes"
+        rom.write_bytes(b"cartridge")
+        dlg = self.inspector(system="FC", path=rom)
+        dlg.bios_tab.click()
+        spin_until(lambda: not dlg.busy)
+        self.assertEqual(dlg.listing.count(), 0)
+        self.assertEqual(dlg.details.text(), dlg.tr_id("no_checks"))
+        self.assertFalse(dlg.status.text())

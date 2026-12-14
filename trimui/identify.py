@@ -268,19 +268,25 @@ def identify(path: Path, system: str = "", *, cancel=None) -> Match | None:
     db = index_file()
     if not db.is_file():
         return None
+    info = fingerprint(path, cancel=cancel)
+    if not info:
+        return None
     try:
-        with closing(sqlite3.connect(db, timeout=1)) as conn:
-            info = fingerprint(path, cancel=cancel)
-            if not info:
-                return None
-            size, crc, sha = info
-            rows = conn.execute(
-                "SELECT DISTINCT name,region,system,sha FROM roms "
-                "WHERE (sha=? OR (sha='' AND crc=?)) AND (crc='' OR crc=?) AND size IN (0,?) LIMIT 200",
-                (sha, crc, crc, size),
-            ).fetchall()
+        return match_fingerprint(info, system)
     except sqlite3.Error:
         return None
+
+
+def match_fingerprint(info, system: str = "") -> Match | None:
+    """Look up an existing fingerprint. Only an unscoped search spans catalogues."""
+    size, crc, sha = info
+    with closing(sqlite3.connect(index_file().as_uri() + "?mode=ro", uri=True, timeout=1)) as conn:
+        rows = conn.execute(
+            "SELECT DISTINCT name,region,system,sha FROM roms "
+            "WHERE (sha=? OR (sha='' AND crc=?)) AND (crc='' OR crc=?) AND size IN (0,?) "
+            "AND (?='' OR system=?) LIMIT 200",
+            (sha, crc, crc, size, system, system.upper()),
+        ).fetchall()
     if not rows:
         return None
     strong = any(row[3] for row in rows)

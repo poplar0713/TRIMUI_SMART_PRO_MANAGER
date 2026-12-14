@@ -28,7 +28,7 @@ py -3.12 -m venv .venv
 | [transfer.py](transfer.py) | 백업, 설치, 복원, 세이브 가져오기, 해시 검증과 실패 시 복구 |
 | [pc_library.py](pc_library.py) · [exchange.py](exchange.py) · [sync_ops.py](sync_ops.py) | PC 게임과 백업 탐색, 무결성 검사, 여러 게임 추가와 동기화 미리보기 |
 | [folders.py](folders.py) | 백업 위치와 PC 원본 설정, 드래그 앤 드롭, 폴더 경로 표시와 설정 저장 |
-| [identify.py](identify.py) · [bios.py](bios.py) · [inspector.py](inspector.py) | 기종별 DAT 가져오기, 게임 체크섬 대조, 코어별 BIOS 진단 |
+| [identify.py](identify.py) · [psp_metadata.py](psp_metadata.py) · [bios.py](bios.py) · [inspector.py](inspector.py) | 기종별 DAT 가져오기, PSP 디스크 정보 읽기, 게임 체크섬 대조, 코어별 BIOS 진단 |
 | [game_lists.py](game_lists.py) · [list_files.py](list_files.py) | 표시명 편집, 순정 캐시 백업, 게임 목록과 컬렉션 가져오기 및 내보내기 |
 | [wifi_discovery.py](wifi_discovery.py) · [wifi_monitor.py](wifi_monitor.py) | mDNS 서비스 검색, SFTP 연결 후 기기 상태 읽기 |
 | [rom_formats.py](rom_formats.py) · [zip_check.py](zip_check.py) | 파일 헤더와 ZIP 내부의 게임 형식, 크기, CRC 검사 |
@@ -129,7 +129,9 @@ PC에는 `%LOCALAPPDATA%\TRIMUIManager\TRIMUI Smart Pro Manager\activity\` 아�
 - **동기화** 화면은 선택 없이 열립니다. **PC 동기화**를 누르면 [Exchange.suggest()](exchange.py)가 현재 보이는 행 중 `Job.safe` 조건을 만족하는 게임만 추가로 선택합니다. 필터로 가린 행과 직접 고른 방향은 유지됩니다. **선택 해제**는 숨긴 행까지 모두 해제합니다. **여러 게임 추가**는 첫 검사에서만 같은 조건의 게임을 미리 선택합니다. 두 화면 모두 **변경 내용 확인 → 선택한 작업 실행**을 거쳐야 전송합니다.
 - 대량 선택 시 `_mark_many()`는 트리와 모델의 신호를 잠시 차단한 뒤 변경 범위에 대해 `dataChanged`를 한 번만 보냅니다. 행마다 열 너비와 필요 용량을 다시 계산하면 게임이 많을 때 앱이 응답하지 않을 수 있습니다. 목록 관련 코드를 바꿀 때 [동기화 화면 테스트](../tests/test_exchange.py)에서 일괄 선택, 필터, 해제를 함께 확인하세요.
 - `audit()`는 백업 폴더의 매니페스트와 파일별 SHA-256을 확인하고 읽기 오류와 누락을 보고합니다. 사용자가 따로 등록한 PC 원본은 검증된 백업으로 간주하지 않습니다.
-- 게임 식별 목록은 기종별로 사용자가 직접 받거나 로컬 DAT 또는 XML에서 가져옵니다. 게임 파일이나 단일 게임 ZIP의 CRC32와 SHA-1을 PC에서 대조합니다. EXE에 게임, DAT, BIOS를 넣지 않습니다. BIOS는 지원하는 코어의 경로와 알려진 해시를 검사합니다. 지원 목록 밖의 코어나 게임 실행 여부는 별도 확인이 필요합니다.
+- 게임 식별 목록은 기종별로 직접 받거나 로컬 DAT 또는 XML에서 가져옵니다. 선택한 기종의 목록과 게임 파일이나 단일 게임 ZIP의 CRC32와 SHA-1을 PC에서 대조합니다. EXE에 게임, DAT, BIOS를 넣지 않습니다.
+- PSP ISO와 CSO(CISO v1)는 디스크를 마운트하지 않고 `PSP_GAME/PARAM.SFO`에서 제목과 디스크 ID를 읽습니다. **체크섬 확인**을 누를 때만 전체 파일을 읽습니다. CSO는 압축된 파일 자체의 체크섬을 사용하므로 원본 ISO용 목록에 일치하지 않을 수 있습니다. 디스크 내부 정보는 DAT 일치 판정이나 세이브 연결에 사용하지 않습니다.
+- 게임을 선택하면 해당 기종과 파일 형식에 맞는 BIOS만 검사합니다. 관리 도구에서 게임을 선택하기 전에 BIOS 탭을 열면 카드 전체를 검사합니다. PPSSPP로 확인된 PSP 기본 실행기는 별도 BIOS가 필요 없다고 표시합니다. 지원 목록 밖의 실행기와 실제 게임 구동 여부는 별도 확인이 필요합니다.
 
 ## 전송과 복구
 

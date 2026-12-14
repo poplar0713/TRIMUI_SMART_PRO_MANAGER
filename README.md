@@ -14,9 +14,15 @@ Need room for a new game? Back up a game and its detected saves to your PC. If y
 
 Run `TRIMUI-Manager.exe` directly. No installation or Python required. &nbsp; · &nbsp; 설치 없이 바로 실행하세요.
 
+> **Windows v1.7.3 reissue** · This build restores update checks after the repository rename and fixes PSP identification and BIOS guidance. If you already have v1.7.3, finish any transfers, close the app and replace the EXE once. The app only offers automatic updates for higher versions.
+>
+> **Windows v1.7.3 재배포** · 저장소 이름 변경 후 발생한 업데이트 확인 오류와 PSP 게임 식별 및 BIOS 안내를 수정했습니다. 같은 버전은 자동 업데이트되지 않습니다. 기존 v1.7.3 사용자는 파일 전송을 마치고 앱을 닫은 뒤 위 EXE로 한 번 교체하세요.
+
 **[⬇ Download for macOS · Apple Silicon DMG · Mac용 DMG 다운로드](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
 
 macOS 26 or later on Apple silicon (M1 or later). Drag the app to Applications and allow it once in System Settings. &nbsp; · &nbsp; 응용 프로그램 폴더로 옮긴 뒤 시스템 설정에서 한 번 허용하세요. &nbsp; [First launch on a Mac](#macos-en) · [Mac 첫 실행 안내](#macos-ko)
+
+The Mac DMG is the original v1.7.3 build. The PSP fixes are available in the Windows EXE and source code. &nbsp; · &nbsp; Mac DMG는 기존 v1.7.3 빌드입니다. 이번 PSP 수정은 Windows EXE와 소스 코드에 반영됐습니다.
 
 **Guides in 13 languages · 13개 언어 사용 가이드**
 
@@ -72,9 +78,9 @@ macOS 26 or later on Apple silicon (M1 or later). Drag the app to Applications a
 
 **공간 확보**에서 **정리 추천**을 누르면 필요한 용량에 맞춰 오래 플레이하지 않은 게임을 고릅니다. **클리어 우선**도 선택할 수 있습니다. 즐겨찾기와 최근 30일 안에 플레이한 게임은 제외됩니다. **+ 날짜 기록 없음**을 켜면 플레이 날짜를 모르는 게임도 포함됩니다. 기록이 없어도 실제로 플레이했을 수 있으니 백업 후 제거할 게임을 꼭 확인하세요.
 
-**관리 도구 → 게임 식별 및 BIOS 검사**  게임 식별 및 BIOS 검사에서 기종을 고르고 Libretro 목록을 받거나 DAT 파일을 불러오세요. 파일을 선택하면 PC에서 체크섬을 대조합니다. BIOS 탭에서 필요한 파일과 경로를 확인하세요. 표지 찾기에서 모든 기종을 선택하면 여러 기종을 함께 검색합니다. 불확실한 후보는 미리본 뒤 직접 선택하세요.
+**관리 도구 → 게임 식별 및 BIOS 검사**  ‘게임 파일 선택’에서 PSP 게임(ISO·CSO)을 고르면 목록 없이도 파일에 담긴 제목과 ID를 볼 수 있습니다. 체크섬을 대조하려면 기종을 고른 뒤 ‘목록 받기’로 Libretro 목록을 저장하거나 ‘DAT 가져오기’로 DAT 또는 XML 파일을 불러오세요. PSP의 ISO·CSO 파일은 ‘체크섬 확인’을 누르면 대조합니다. 다른 게임은 목록이 있으면 자동으로 대조합니다. 일치하는 항목이 없어도 파일이 손상됐다고 단정할 수 없습니다. BIOS 탭에서 필요한 파일과 경로를 확인하세요. 표지 찾기에서 모든 기종을 선택하면 여러 기종을 함께 검색합니다. 불확실한 후보는 미리본 뒤 직접 선택하세요.
 
-DAT에 일치하는 항목이 없어도 게임 파일이 손상되었다고 단정할 수 없습니다. BIOS 검사는 연결된 카드에서 지원하는 코어의 파일을 읽기만 하며, 실행 여부는 게임기에서 확인하세요.
+PPSSPP · PSP 게임에는 별도 BIOS가 필요 없습니다. BIOS 검사는 연결된 카드에서 지원하는 코어의 파일을 읽기만 하며, 실행 여부는 게임기에서 확인하세요.
 
 ![관리 도구 → 게임 식별 및 BIOS 검사](docs/screenshots/ko-bios.png)
 
@@ -92,7 +98,7 @@ TRIMUI Smart Pro의 게임과 저장 데이터를 Windows PC에서 관리합니�
 
 [Windows x64용 단일 EXE 다운로드](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager.exe) 후 `TRIMUI-Manager.exe`를 더블 클릭하세요. 별도 설치나 Python이 필요 없습니다. 언어는 왼쪽 아래 **한국어** 메뉴에서 바꿀 수 있습니다.
 
-**앱 업데이트**는 v1.4.0부터 지원합니다. 이전 버전을 쓰고 있다면 위 링크에서 최신 EXE를 한 번 내려받아 실행하세요.
+> **기존 Windows 사용자** · 저장소 이름이 바뀌기 전에 받은 EXE는 업데이트를 확인할 수 없습니다. v1.7.3을 쓰고 있어도 파일 전송이 끝나면 앱을 닫고 위 링크의 EXE로 한 번 교체하세요. 이후에는 앱에서 새 버전을 확인할 수 있습니다.
 
 <details>
 <summary>업데이트 확인과 설치 방법 · 화면 보기</summary>
@@ -375,9 +381,9 @@ Adding a game links to the original file without creating a backup. Keep game fi
 
 In **Free up space**, use **Suggest games** to find older games that cover the space you need. You can enable **Finished first**. Suggestions skip favorites and games played in the last 30 days. **+ Date unavailable** includes games with no recorded play date. You may have played them, so review the list before approving backup and removal.
 
-**Tools → Game ID & BIOS**  In Game ID & BIOS, select a system and download its Libretro catalogue or import a DAT. Choose a file to compare checksums locally. The BIOS tab lists required files and paths. In Find missing covers, select All systems to search across platforms. Preview uncertain matches before selecting them.
+**Tools → Game ID & BIOS**  Use “Choose game file” to see the title and ID stored in a PSP ISO or CSO without a catalogue. To compare checksums, choose a system and use “Download catalogue” for Libretro or “Import DAT” for a DAT or XML file. For PSP ISOs and CSOs, select “Verify checksum”. Other games are checked automatically when a catalogue is available. A missing match doesn’t mean the file is damaged. The BIOS tab lists required files and paths. In Find missing covers, select All systems to search across platforms. Preview uncertain matches before selecting them.
 
-A missing DAT match alone does not mean a game is damaged. The read-only BIOS check needs a connected card and covers supported cores. Test the game on the handheld to confirm it runs.
+PPSSPP · PSP games don’t need a separate BIOS. The read-only BIOS check needs a connected card and covers supported cores. Test the game on the handheld to confirm it runs.
 
 ![Tools → Game ID & BIOS](docs/screenshots/en-bios.png)
 
@@ -395,7 +401,7 @@ Use `A− / A+` in **User guide** or **Tools** to adjust the text size. Both scr
 
 Run `TRIMUI-Manager.exe` directly. No installation or Python required. Select **English** from the menu at the bottom left, initially labeled **한국어**.
 
-**In-app updates** are available from v1.4.0. If you use an earlier version, download and run the latest EXE once using the link above.
+> **Existing Windows users** · Copies downloaded before the repository was renamed cannot check for updates. Even if you have v1.7.3, finish any transfers, close the app and replace the EXE once using the link above. Future update checks will work in the app.
 
 <details>
 <summary>Check for and install updates · View screenshot</summary>
@@ -679,9 +685,9 @@ Login details are never saved. Use USB for multi-file games, full backups or whe
 
 在「腾出空间」中点击「推荐清理」，根据所需空间选择较久没玩的游戏。可开启「优先已通关」。收藏的游戏和最近 30 天玩过的游戏不在推荐之列。勾选「+ 无日期记录」可包含没有游玩日期的游戏。没有日期并不代表从未玩过，确认备份并移除前请仔细核对。
 
-**管理工具 → 游戏识别与 BIOS 检查**  在“游戏识别与 BIOS 检查”中选择平台，下载 Libretro 目录或导入 DAT。选择游戏文件后会在本地核对校验和。BIOS 页列出所需文件和路径。查找封面时选择“全部平台”即可批量搜索。不确定的结果请先预览再选择。
+**管理工具 → 游戏识别与 BIOS 检查**  点击“选择游戏文件”选择 PSP 的 ISO 或 CSO 文件，无需目录即可查看文件中的游戏名称和 ID。要比对校验和，请先选择平台，再点击“下载目录”获取 Libretro 目录，或用“导入 DAT”导入 DAT 或 XML 文件。对于 PSP 的 ISO 和 CSO 文件，请点击“核对校验和”。有目录时，其他游戏会自动比对。未找到匹配项并不代表文件损坏。BIOS 页列出所需文件和路径。查找封面时选择“全部平台”即可批量搜索。不确定的结果请先预览再选择。
 
-DAT 中没有匹配项并不代表游戏文件已损坏。BIOS 检查需要连接存储卡，只读取受支持核心的相关文件。请在掌机上试运行游戏。
+PPSSPP · PSP 游戏无需额外的 BIOS 文件。BIOS 检查需要连接存储卡，只读取受支持核心的相关文件。请在掌机上试运行游戏。
 
 ![管理工具 → 游戏识别与 BIOS 检查](docs/screenshots/zh-bios.png)
 
@@ -699,7 +705,7 @@ DAT 中没有匹配项并不代表游戏文件已损坏。BIOS 检查需要连�
 
 无需安装，也无需 Python。双击 `TRIMUI-Manager.exe`，在左下角的「한국어」菜单中选择「简体中文」。
 
-**应用内更新**从 v1.4.0 起可用。使用旧版本时，请先通过上方链接手动下载并运行一次最新版 EXE。
+> **Windows 用户请注意** · 仓库更名之前下载的 EXE 无法检查更新。即使已是 v1.7.3，也请等文件传输结束后关闭应用，用上方链接下载的 EXE 替换旧文件。此后即可在应用内检查更新。
 
 <details>
 <summary>检查并安装更新 · 查看截图</summary>
@@ -982,9 +988,9 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 「空きを増やす」の「整理候補」で必要な空き容量に合わせて候補を選びます。「クリア済み優先」も選べます。お気に入りと過去30日以内に遊んだゲームは対象外です。「+ 日時不明」をオンにするとプレイ日の記録がないゲームも含まれます。実際には遊んだ可能性があるので、バックアップと削除を承認する前に確認してください。
 
-**管理ツール → ゲームの識別と BIOS 検査**  「ゲームの識別と BIOS 検査」で機種を選び、Libretro のカタログを取得するか DAT を読み込みます。ファイルを選ぶと PC 上でチェックサムを照合します。BIOS タブで必要なファイルとパスを確認できます。カバー検索で「すべての機種」を選ぶと一括検索できます。候補が不確かな場合はプレビューしてから選んでください。
+**管理ツール → ゲームの識別と BIOS 検査**  「ゲームファイルを選択」で PSP の ISO または CSO を選ぶと、カタログなしでファイル内のタイトルと ID を確認できます。チェックサムを照合するには、機種を選び、「カタログを取得」で Libretro のカタログを取得するか、「DAT を取り込む」で DAT または XML を読み込みます。PSP の ISO・CSO は「チェックサムを確認」を押してください。ほかのゲームはカタログがあれば自動で照合します。一致しなくてもファイルが破損しているとは限りません。BIOS タブで必要なファイルとパスを確認できます。カバー検索で「すべての機種」を選ぶと一括検索できます。候補が不確かな場合はプレビューしてから選んでください。
 
-DAT に一致する項目がなくても、ファイルが破損しているとは限りません。BIOS 検査では、接続したカードから対応コアのファイルを読み取るだけです。実際に動くかは本体で確認してください。
+PPSSPP · PSP ゲームには別途 BIOS を用意する必要はありません。BIOS 検査では、接続したカードから対応コアのファイルを読み取るだけです。実際に動くかは本体で確認してください。
 
 ![管理ツール → ゲームの識別と BIOS 検査](docs/screenshots/ja-bios.png)
 
@@ -1002,7 +1008,7 @@ DAT に一致する項目がなくても、ファイルが破損していると�
 
 アプリのインストールも Python の準備も不要です。`TRIMUI-Manager.exe` をダブルクリックし、左下の「한국어」メニューから「日本語」を選びます。
 
-**アプリ内での更新**は v1.4.0 から利用できます。以前のバージョンをお使いの場合は、初回のみ上のリンクから最新版の EXE をダウンロードして実行してください。
+> **Windows 版をお使いの方へ** · リポジトリ名の変更前にダウンロードした EXE では更新を確認できません。v1.7.3 でも、転送が終わったらアプリを閉じ、上のリンクからダウンロードした EXE に一度だけ置き換えてください。以降はアプリ内で更新を確認できます。
 
 <details>
 <summary>更新の確認とインストール方法 · 画面を見る</summary>
@@ -1285,9 +1291,9 @@ Usa carpetas separadas para las copias y los juegos sin poner una dentro de la o
 
 En **Liberar espacio**, pulsa **Sugerir juegos** para cubrir el espacio que falta. Puedes activar **Terminados primero**. Se excluyen los favoritos y los juegos usados en los últimos 30 días. **+ Sin fecha** incluye los que no tienen fecha registrada. Puede que hayas jugado a ellos, así que revisa la lista antes de confirmar la copia y la eliminación.
 
-**Herramientas → Identificación de juegos y BIOS**  En Identificación de juegos y BIOS, elige una plataforma y descarga su catálogo de Libretro o importa un DAT. Selecciona un archivo para comparar sus sumas de comprobación en el PC. La pestaña BIOS indica los archivos necesarios y sus rutas. Al buscar portadas, elige Todas las plataformas y revisa la vista previa de las coincidencias dudosas antes de marcarlas.
+**Herramientas → Identificación de juegos y BIOS**  Con «Elegir archivo de juego» puedes ver el título y el ID de un ISO o CSO de PSP sin catálogo. Para comparar las sumas de comprobación, elige una plataforma y usa «Descargar catálogo» para obtener el catálogo de Libretro o «Importar DAT» para abrir un DAT o XML. Para los ISO y CSO de PSP, pulsa «Verificar suma de comprobación». Si hay un catálogo, los demás juegos se comprueban automáticamente. La falta de coincidencias no implica que el archivo esté dañado. La pestaña BIOS indica los archivos necesarios y sus rutas. Al buscar portadas, elige Todas las plataformas y revisa la vista previa de las coincidencias dudosas antes de marcarlas.
 
-Que el DAT no tenga una coincidencia no implica que el juego esté dañado. La comprobación de BIOS solo lee los archivos de los núcleos compatibles en la tarjeta conectada. Prueba el juego en la consola.
+PPSSPP · Los juegos de PSP no necesitan una BIOS aparte. La comprobación de BIOS solo lee los archivos de los núcleos compatibles en la tarjeta conectada. Prueba el juego en la consola.
 
 ![Herramientas → Identificación de juegos y BIOS](docs/screenshots/es-bios.png)
 
@@ -1305,7 +1311,7 @@ Usa `A− / A+` en la guía o en las herramientas para ajustar el tamaño del te
 
 Ejecuta `TRIMUI-Manager.exe` directamente. No necesitas instalar la aplicación ni Python. Abre el menú **한국어** de la esquina inferior izquierda y elige **Español**.
 
-Las **actualizaciones desde la aplicación** están disponibles a partir de la versión 1.4.0. Si usas una versión anterior, descarga y ejecuta una vez el EXE más reciente desde el enlace de arriba.
+> **Si ya usas Windows** · El EXE descargado antes del cambio de nombre del repositorio no puede buscar actualizaciones. Incluso si tienes la versión 1.7.3, espera a que terminen las transferencias, cierra la aplicación y sustituye el EXE una vez con el del enlace anterior. Después podrás buscar actualizaciones desde la aplicación.
 
 <details>
 <summary>Cómo buscar e instalar actualizaciones · Ver captura</summary>
@@ -1562,6 +1568,8 @@ No se guardan tus credenciales. Usa USB para juegos con varios archivos, copias 
 
 Запустите файл двойным щелчком. Устанавливать программу или Python не нужно.
 
+> **Для пользователей Windows** · EXE, загруженный до переименования репозитория, не может проверить обновления. Даже если у вас v1.7.3, дождитесь окончания передачи файлов, закройте приложение и один раз замените EXE файлом по ссылке выше. После этого можно проверять обновления в приложении.
+
 <a name="macos-ru"></a>
 
 **[⬇ Скачать DMG для macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
@@ -1625,9 +1633,9 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 В разделе «Освободить место» нажмите «Подобрать игры». При желании включите «Сначала пройденные». Избранное и игры, запущенные за последние 30 дней, исключены. Флажок «+ Дата неизвестна» добавляет в подборку игры без даты запуска. Возможно, вы в них играли. Перед копированием и удалением проверьте список.
 
-**Инструменты → Определение игр и BIOS**  В разделе «Определение игр и BIOS» выберите платформу и скачайте каталог Libretro или импортируйте DAT. Выберите файл для локальной проверки контрольных сумм. На вкладке BIOS указаны нужные файлы и пути. Для общего поиска обложек выберите «Все платформы». Сначала просмотрите сомнительные варианты.
+**Инструменты → Определение игр и BIOS**  Нажмите «Выбрать файл игры» и выберите ISO или CSO для PSP. Название и ID игры можно прочитать из файла без каталога. Для сверки контрольных сумм выберите платформу, затем «Скачать каталог» для каталога Libretro или «Импорт DAT» для файла DAT или XML. Для ISO и CSO на PSP нажмите «Проверить контрольную сумму». При наличии каталога остальные игры проверяются автоматически. Отсутствие совпадений не означает, что файл повреждён. На вкладке BIOS указаны нужные файлы и пути. Для общего поиска обложек выберите «Все платформы». Сначала просмотрите сомнительные варианты.
 
-Отсутствие совпадения в DAT само по себе не означает, что игра повреждена. Проверка BIOS только читает файлы поддерживаемых ядер на подключённой карте. Проверьте запуск на консоли.
+PPSSPP · Для игр PSP отдельный BIOS не нужен. Проверка BIOS только читает файлы поддерживаемых ядер на подключённой карте. Проверьте запуск на консоли.
 
 ![Инструменты → Определение игр и BIOS](docs/screenshots/ru-bios.png)
 
@@ -1934,6 +1942,8 @@ Confira o espaço no console, guarde jogos no PC e restaure as partidas quando q
 
 Clique duas vezes no arquivo para abrir o app. Não é preciso instalar o app nem o Python.
 
+> **Para quem já usa o app no Windows** · O EXE baixado antes da mudança de nome do repositório não consegue verificar atualizações. Mesmo se você já usa a v1.7.3, aguarde o fim das transferências, feche o app e substitua o EXE uma vez pelo arquivo do link acima. Depois, volte a verificar atualizações pelo app.
+
 <a name="macos-pt"></a>
 
 **[⬇ Baixar o DMG para macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
@@ -1997,9 +2007,9 @@ Use pastas separadas para os backups e os jogos, sem colocar uma dentro da outra
 
 Em **Liberar espaço**, clique em **Sugerir jogos** para liberar o espaço necessário. Se quiser, ative **Concluídos primeiro**. Os favoritos e os jogos usados nos últimos 30 dias ficam de fora. **+ Sem data** inclui os jogos sem data registrada. Você pode já ter jogado esses títulos, por isso confira a lista antes de confirmar o backup e a remoção.
 
-**Ferramentas → Identificação de jogos e BIOS**  Em Identificação de jogos e BIOS, selecione uma plataforma e baixe o catálogo do Libretro ou importe um DAT. Escolha um arquivo para comparar as somas de verificação no PC. A aba BIOS mostra os arquivos necessários e os caminhos. Ao buscar capas, selecione todas as plataformas e confira as sugestões incertas antes de marcá-las.
+**Ferramentas → Identificação de jogos e BIOS**  Use “Escolher arquivo do jogo” para ver o título e o ID de um jogo de PSP em ISO ou CSO sem catálogo. Para comparar as somas de verificação, escolha a plataforma e use “Baixar catálogo” para obter o catálogo do Libretro ou “Importar DAT” para abrir um DAT ou XML. Para arquivos ISO e CSO de PSP, clique em “Conferir checksum”. Com o catálogo salvo, os outros jogos são verificados automaticamente. A falta de correspondência não significa que o arquivo esteja danificado. A aba BIOS mostra os arquivos necessários e os caminhos. Ao buscar capas, selecione todas as plataformas e confira as sugestões incertas antes de marcá-las.
 
-Um jogo sem correspondência no DAT pode estar em boas condições. A verificação de BIOS apenas lê os arquivos dos núcleos compatíveis no cartão conectado. Teste o jogo no aparelho.
+PPSSPP · Jogos de PSP não precisam de uma BIOS separada. A verificação de BIOS apenas lê os arquivos dos núcleos compatíveis no cartão conectado. Teste o jogo no aparelho.
 
 ![Ferramentas → Identificação de jogos e BIOS](docs/screenshots/pt-bios.png)
 
@@ -2306,6 +2316,8 @@ Xem dung lượng còn lại, chuyển trò chơi sang PC rồi khôi phục c�
 
 Nhấp đúp vào tệp để mở ứng dụng. Không cần cài đặt ứng dụng hay Python.
 
+> **Dành cho người đang dùng Windows** · Tệp EXE tải trước khi kho mã đổi tên không thể kiểm tra bản cập nhật. Kể cả khi đang dùng v1.7.3, hãy chờ truyền tệp xong, đóng ứng dụng và thay tệp EXE bằng bản tải từ liên kết trên. Bạn chỉ cần làm một lần để có thể kiểm tra cập nhật trong ứng dụng.
+
 <a name="macos-vi"></a>
 
 **[⬇ Tải xuống DMG cho macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
@@ -2369,9 +2381,9 @@ Chọn hai thư mục riêng cho bản sao lưu và trò chơi, không đặt th
 
 Trong **Dọn bộ nhớ**, bấm **Gợi ý trò chơi** để tìm đủ chỗ trống. Bạn có thể bật **Ưu tiên đã hoàn thành**. Ứng dụng bỏ qua trò yêu thích và các trò đã chơi trong 30 ngày qua. **+ Không rõ ngày** cho phép gợi ý cả các trò không ghi ngày chơi. Có thể bạn đã chơi chúng, nên hãy xem lại danh sách trước khi sao lưu rồi gỡ khỏi thẻ.
 
-**Công cụ → Nhận diện trò chơi và BIOS**  Trong Nhận diện trò chơi và BIOS, chọn hệ máy, tải danh mục Libretro hoặc nhập DAT. Chọn tệp để so sánh mã kiểm tra trên PC. Thẻ BIOS liệt kê các tệp cần thiết và đường dẫn. Khi tìm bìa, chọn tất cả hệ máy để tìm cùng lúc. Xem trước các kết quả chưa chắc chắn rồi mới chọn.
+**Công cụ → Nhận diện trò chơi và BIOS**  Bấm “Chọn tệp trò chơi” để xem tên và ID trò chơi trong tệp ISO hoặc CSO của PSP mà không cần danh mục. Để đối chiếu mã kiểm tra, hãy chọn hệ máy rồi bấm “Tải danh mục” để tải danh mục Libretro hoặc “Nhập DAT” để mở tệp DAT hoặc XML. Với tệp ISO và CSO của PSP, bấm “Đối chiếu mã kiểm tra”. Các trò chơi khác được đối chiếu tự động khi có danh mục. Không tìm thấy kết quả khớp không có nghĩa là tệp bị hỏng. Thẻ BIOS liệt kê các tệp cần thiết và đường dẫn. Khi tìm bìa, chọn tất cả hệ máy để tìm cùng lúc. Xem trước các kết quả chưa chắc chắn rồi mới chọn.
 
-Không tìm thấy trong DAT chưa có nghĩa là tệp trò chơi bị hỏng. Kiểm tra BIOS chỉ đọc các tệp của lõi được hỗ trợ trên thẻ đã kết nối. Hãy chạy thử trò chơi trên máy.
+PPSSPP · Trò chơi PSP không cần BIOS riêng. Kiểm tra BIOS chỉ đọc các tệp của lõi được hỗ trợ trên thẻ đã kết nối. Hãy chạy thử trò chơi trên máy.
 
 ![Công cụ → Nhận diện trò chơi và BIOS](docs/screenshots/vi-bios.png)
 
@@ -2678,6 +2690,8 @@ Chọn **Xem ảnh lớn** để xem toàn bộ ảnh chụp ứng dụng hoặc
 
 ดับเบิลคลิกไฟล์เพื่อเปิดแอปได้เลย ไม่ต้องติดตั้งแอปหรือ Python
 
+> **สำหรับผู้ใช้ Windows** · ไฟล์ EXE ที่ดาวน์โหลดก่อนเปลี่ยนชื่อคลังโค้ดจะตรวจหาการอัปเดตไม่ได้ แม้จะใช้ v1.7.3 อยู่ ให้รอจนโอนไฟล์เสร็จ ปิดแอป แล้วแทนที่ไฟล์ EXE ด้วยไฟล์จากลิงก์ด้านบนเพียงครั้งเดียว หลังจากนั้นจะตรวจหาการอัปเดตในแอปได้
+
 <a name="macos-th"></a>
 
 **[⬇ ดาวน์โหลด DMG สำหรับ macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
@@ -2741,9 +2755,9 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 ใน “เพิ่มพื้นที่ว่าง” กด “แนะนำเกม” เพื่อหาพื้นที่ให้พอ จะเปิด “เกมที่จบแล้วก่อน” ด้วยก็ได้ ระบบจะข้ามเกมโปรดและเกมที่เล่นในช่วง 30 วันที่ผ่านมา เปิด “+ ไม่มีวันที่” เพื่อรวมเกมที่ไม่มีวันที่เล่น คุณอาจเคยเล่นเกมเหล่านี้แล้ว โปรดตรวจรายการก่อนยืนยันการสำรองและนำเกมออก
 
-**เครื่องมือ → ระบุเกมและตรวจ BIOS**  ในหน้าระบุเกมและตรวจ BIOS ให้เลือกระบบแล้วดาวน์โหลดแค็ตตาล็อก Libretro หรือนำเข้า DAT เลือกไฟล์เพื่อเทียบค่าตรวจสอบบนพีซี แท็บ BIOS แสดงไฟล์ที่จำเป็นและเส้นทาง เมื่อต้องการค้นหาปกพร้อมกันให้เลือกทุกระบบ ดูตัวอย่างปกที่ไม่แน่ใจก่อนเลือก
+**เครื่องมือ → ระบุเกมและตรวจ BIOS**  กด “เลือกไฟล์เกม” แล้วเลือกไฟล์ ISO หรือ CSO ของ PSP เพื่อดูชื่อและ ID เกมได้โดยไม่ต้องมีแค็ตตาล็อก หากต้องการเปรียบเทียบค่าเช็กซัม ให้เลือกระบบเกมแล้วกด “ดาวน์โหลดแค็ตตาล็อก” เพื่อรับแค็ตตาล็อก Libretro หรือ “นำเข้า DAT” เพื่อเปิดไฟล์ DAT หรือ XML สำหรับไฟล์ ISO และ CSO ของ PSP ให้กด “ตรวจสอบค่าเช็กซัม” ส่วนเกมอื่นจะตรวจสอบอัตโนมัติเมื่อมีแค็ตตาล็อก หากไม่พบรายการที่ตรงกันก็ไม่ได้หมายความว่าไฟล์เสียหาย แท็บ BIOS แสดงไฟล์ที่จำเป็นและเส้นทาง เมื่อต้องการค้นหาปกพร้อมกันให้เลือกทุกระบบ ดูตัวอย่างปกที่ไม่แน่ใจก่อนเลือก
 
-แม้ไม่พบข้อมูลตรงกันใน DAT ไฟล์เกมก็อาจใช้งานได้ การตรวจ BIOS จะอ่านเฉพาะไฟล์ของคอร์ที่รองรับในการ์ดที่เชื่อมต่ออยู่ ลองเปิดเกมบนเครื่องเกมเพื่อยืนยัน
+PPSSPP · เกม PSP ไม่ต้องใช้ไฟล์ BIOS แยก การตรวจ BIOS จะอ่านเฉพาะไฟล์ของคอร์ที่รองรับในการ์ดที่เชื่อมต่ออยู่ ลองเปิดเกมบนเครื่องเกมเพื่อยืนยัน
 
 ![เครื่องมือ → ระบุเกมและตรวจ BIOS](docs/screenshots/th-bios.png)
 
@@ -3052,6 +3066,8 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 انقر مرتين على الملف لتشغيل التطبيق دون تثبيت برامج إضافية.
 
+> **لمستخدمي Windows** · يتعذر على ملف EXE الذي نزّلته قبل تغيير اسم المستودع البحث عن تحديثات. حتى لو كنت تستخدم الإصدار v1.7.3، انتظر انتهاء نقل الملفات ثم أغلق التطبيق واستبدل ملف EXE مرة واحدة بالملف المتاح من الرابط أعلاه. بعدها يمكنك البحث عن التحديثات من داخل التطبيق.
+
 <a name="macos-ar"></a>
 
 **[⬇ تنزيل ملف DMG لنظام macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
@@ -3115,9 +3131,9 @@ xattr -dr com.apple.quarantine "/Applications/TRIMUI Manager.app"
 
 من «تحرير مساحة» اضغط «اقتراح ألعاب» لتوفير المساحة المطلوبة. يمكنك تفعيل «المكتملة أولًا». تُستبعد الألعاب المفضلة وما لعبته خلال آخر 30 يومًا. فعّل «+ التاريخ غير متاح» لإدراج الألعاب التي لا يُعرف تاريخ تشغيلها. ربما لعبتها من قبل، لذا راجع القائمة قبل تأكيد النسخ الاحتياطي والإزالة.
 
-**الأدوات ← تحديد الألعاب وفحص BIOS**  في شاشة تحديد الألعاب وفحص BIOS، اختر منصة ونزّل فهرس Libretro أو استورد ملف DAT. اختر ملف لعبة لمقارنة البصمات محليًا. تعرض علامة BIOS الملفات اللازمة ومساراتها. عند البحث عن الأغلفة، اختر كل المنصات للبحث فيها معًا. عاين النتائج غير المؤكدة قبل تحديدها.
+**الأدوات ← تحديد الألعاب وفحص BIOS**  اضغط على «اختر ملف اللعبة» لعرض اسم اللعبة ومعرّفها من ملف ISO أو CSO لألعاب PSP دون فهرس. لمقارنة المجاميع الاختبارية، اختر المنصة ثم اضغط على «تنزيل الفهرس» لتنزيل فهرس Libretro أو «استيراد DAT» لفتح ملف DAT أو XML. لملفات ISO وCSO الخاصة بألعاب PSP، اضغط على «فحص المجموع الاختباري». تُفحص الألعاب الأخرى تلقائيًا عند توفر الفهرس. عدم وجود تطابق لا يعني أن الملف تالف. تعرض علامة BIOS الملفات اللازمة ومساراتها. عند البحث عن الأغلفة، اختر كل المنصات للبحث فيها معًا. عاين النتائج غير المؤكدة قبل تحديدها.
 
-عدم وجود تطابق في DAT لا يعني بالضرورة أن ملف اللعبة تالف. يقتصر فحص BIOS على قراءة ملفات أنوية المحاكاة المدعومة من البطاقة المتصلة. جرّب تشغيل اللعبة على الجهاز.
+PPSSPP · لا تحتاج ألعاب PSP إلى ملف BIOS منفصل. يقتصر فحص BIOS على قراءة ملفات أنوية المحاكاة المدعومة من البطاقة المتصلة. جرّب تشغيل اللعبة على الجهاز.
 
 ![الأدوات ← تحديد الألعاب وفحص BIOS](docs/screenshots/ar-bios.png)
 
@@ -3426,6 +3442,8 @@ Consultez l’espace libre, déplacez des jeux sur le PC et remettez-les sur la 
 
 Double-cliquez sur le fichier pour lancer l’application. Aucune installation n’est nécessaire.
 
+> **Si vous utilisez déjà l’application sous Windows** · Les fichiers EXE téléchargés avant le changement de nom du dépôt ne peuvent plus rechercher de mises à jour. Même avec la v1.7.3, attendez la fin des transferts, fermez l’application et remplacez le fichier EXE par celui du lien ci-dessus. Cette opération n’est nécessaire qu’une fois.
+
 <a name="macos-fr"></a>
 
 **[⬇ Télécharger le DMG pour macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
@@ -3489,9 +3507,9 @@ Choisissez des dossiers distincts pour les copies et les jeux, sans placer l’u
 
 Dans **Libérer de la place**, cliquez sur **Suggérer des jeux** pour récupérer l’espace nécessaire. Vous pouvez activer **Jeux terminés en premier**. Les favoris et les jeux lancés dans les 30 derniers jours sont exclus. **+ Date inconnue** ajoute les jeux sans date enregistrée. Vous y avez peut-être déjà joué, alors vérifiez la liste avant de confirmer la copie puis la suppression.
 
-**Outils → Identification des jeux et BIOS**  Dans Identification des jeux et BIOS, choisissez une console et téléchargez son catalogue Libretro ou importez un fichier DAT. Choisissez un jeu pour comparer les sommes de contrôle sur le PC. L’onglet BIOS indique les fichiers nécessaires et leurs chemins. Pour les couvertures, recherchez sur toutes les consoles et prévisualisez les résultats incertains avant de les cocher.
+**Outils → Identification des jeux et BIOS**  Avec « Choisir un fichier de jeu », consultez le titre et l’identifiant d’un jeu PSP au format ISO ou CSO sans catalogue. Pour comparer les sommes de contrôle, choisissez une plateforme, puis « Télécharger le catalogue » pour le catalogue Libretro ou « Importer un DAT » pour un fichier DAT ou XML. Pour les ISO et CSO PSP, cliquez sur « Vérifier la somme de contrôle ». Les autres jeux sont vérifiés automatiquement si un catalogue est disponible. L’absence de correspondance ne signifie pas que le fichier est endommagé. L’onglet BIOS indique les fichiers nécessaires et leurs chemins. Pour les couvertures, recherchez sur toutes les consoles et prévisualisez les résultats incertains avant de les cocher.
 
-L’absence de correspondance dans le DAT ne suffit pas à conclure que le fichier est endommagé. Le contrôle du BIOS lit uniquement les fichiers des cœurs pris en charge sur la carte connectée. Essayez le jeu sur la console.
+PPSSPP · Les jeux PSP ne nécessitent pas de BIOS distinct. Le contrôle du BIOS lit uniquement les fichiers des cœurs pris en charge sur la carte connectée. Essayez le jeu sur la console.
 
 ![Outils → Identification des jeux et BIOS](docs/screenshots/fr-bios.png)
 
@@ -3798,6 +3816,8 @@ Prüfe den freien Platz, verschiebe Spiele auf den PC und hole sie mit ihren Spi
 
 Starte die Datei per Doppelklick. Du brauchst weder die App noch Python zu installieren.
 
+> **Für bisherige Windows-Nutzer** · Die vor der Umbenennung des Repositorys heruntergeladene EXE kann nicht mehr nach Updates suchen. Warte auch bei v1.7.3, bis alle Übertragungen abgeschlossen sind. Schließe dann die App und ersetze die EXE einmalig durch die Datei vom Link oben. Danach kannst du in der App wieder nach Updates suchen.
+
 <a name="macos-de"></a>
 
 **[⬇ DMG für macOS herunterladen · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
@@ -3861,9 +3881,9 @@ Lege Spiele und Sicherungen in getrennten Ordnern ab, die nicht ineinander liege
 
 Wähle unter **Platz schaffen** die Option **Spiele vorschlagen**. Bei Bedarf kannst du **Durchgespielte zuerst** aktivieren. Favoriten und in den letzten 30 Tagen gespielte Titel bleiben außen vor. Mit **+ Datum unbekannt** werden auch Spiele ohne erfasstes Spieldatum berücksichtigt. Du hast sie vielleicht schon gespielt. Prüfe die Liste vor dem Sichern und Entfernen.
 
-**Werkzeuge → Spielerkennung und BIOS**  Wähle in Spielerkennung und BIOS eine Plattform und lade den Libretro-Katalog oder importiere eine DAT-Datei. Wähle ein Spiel zum lokalen Prüfsummenvergleich. Der Reiter BIOS zeigt benötigte Dateien und Pfade. Bei der Coversuche kannst du alle Plattformen gemeinsam durchsuchen. Sieh dir unsichere Treffer vor der Auswahl in der Vorschau an.
+**Werkzeuge → Spielerkennung und BIOS**  Mit „Spieldatei wählen“ kannst du Titel und ID einer PSP-Datei (ISO oder CSO) ohne Katalog anzeigen. Zum Abgleich der Prüfsummen wählst du ein System und dann „Katalog laden“ für den Libretro-Katalog oder „DAT importieren“ für eine DAT- oder XML-Datei. Klicke bei PSP-Dateien im ISO- oder CSO-Format auf „Prüfsumme ermitteln“. Andere Spiele werden automatisch geprüft, wenn ein Katalog vorliegt. Ein fehlender Treffer bedeutet nicht, dass die Datei beschädigt ist. Der Reiter BIOS zeigt benötigte Dateien und Pfade. Bei der Coversuche kannst du alle Plattformen gemeinsam durchsuchen. Sieh dir unsichere Treffer vor der Auswahl in der Vorschau an.
 
-Ein fehlender DAT-Treffer allein bedeutet nicht, dass die Spieldatei beschädigt ist. Die BIOS-Prüfung liest nur Dateien unterstützter Kerne auf der angeschlossenen Karte. Prüfe am Gerät, ob das Spiel startet.
+PPSSPP · PSP-Spiele benötigen kein separates BIOS. Die BIOS-Prüfung liest nur Dateien unterstützter Kerne auf der angeschlossenen Karte. Prüfe am Gerät, ob das Spiel startet.
 
 ![Werkzeuge → Spielerkennung und BIOS](docs/screenshots/de-bios.png)
 
@@ -4170,6 +4190,8 @@ Zkontrolujte volné místo na konzoli. Hry můžete přesunout na PC a později 
 
 Dvojím kliknutím na soubor aplikaci spustíte. Aplikaci ani Python nemusíte instalovat.
 
+> **Pro stávající uživatele Windows** · Soubor EXE stažený před přejmenováním repozitáře nedokáže vyhledat aktualizace. I když máte v1.7.3, počkejte na dokončení přenosů, zavřete aplikaci a jednou nahraďte soubor EXE tím z odkazu výše. Potom budete moci aktualizace opět vyhledávat v aplikaci.
+
 <a name="macos-cs"></a>
 
 **[⬇ Stáhnout DMG pro macOS · Apple Silicon](https://github.com/poplar0713/trimui-smart-pro-manager/releases/latest/download/TRIMUI-Manager-macOS-arm64.dmg)**
@@ -4233,9 +4255,9 @@ Pro hry a zálohy vyberte dvě samostatné složky, které nejsou vnořené jedn
 
 V nabídce **Uvolnit místo** zvolte **Doporučit hry**. Můžete zapnout **Nejdříve dohrané**. Oblíbené hry a hry hrané v posledních 30 dnech se nenabízejí. Volba **+ Neznámé datum** zahrne i hry bez záznamu o datu hraní. Možná jste je už hráli, proto seznam před zálohováním a odebráním zkontrolujte.
 
-**Nástroje → Rozpoznání her a kontrola BIOSu**  V části Rozpoznání her a kontrola BIOSu vyberte platformu a stáhněte katalog Libretro nebo importujte soubor DAT. Výběrem hry porovnáte kontrolní součty v počítači. Karta BIOS uvádí potřebné soubory a cesty. Při hledání obalů můžete zvolit všechny platformy najednou. Nejasné shody před výběrem zkontrolujte v náhledu.
+**Nástroje → Rozpoznání her a kontrola BIOSu**  Volbou „Vybrat soubor hry“ zobrazíte název a ID hry pro PSP ze souboru ISO nebo CSO i bez katalogu. Pro porovnání kontrolních součtů vyberte systém a pak „Stáhnout katalog“ pro katalog Libretro nebo „Importovat DAT“ pro soubor DAT či XML. U souborů ISO a CSO pro PSP klikněte na „Ověřit kontrolní součet“. Pokud je k dispozici katalog, ostatní hry se ověří automaticky. Chybějící shoda neznamená, že je soubor poškozený. Karta BIOS uvádí potřebné soubory a cesty. Při hledání obalů můžete zvolit všechny platformy najednou. Nejasné shody před výběrem zkontrolujte v náhledu.
 
-Chybějící shoda v DAT sama o sobě neznamená, že je hra poškozená. Kontrola BIOSu pouze čte soubory podporovaných jader na připojené kartě. Spuštění hry ověřte na konzoli.
+PPSSPP · Hry pro PSP nepotřebují samostatný BIOS. Kontrola BIOSu pouze čte soubory podporovaných jader na připojené kartě. Spuštění hry ověřte na konzoli.
 
 ![Nástroje → Rozpoznání her a kontrola BIOSu](docs/screenshots/cs-bios.png)
 
